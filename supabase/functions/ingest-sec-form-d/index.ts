@@ -15,6 +15,9 @@
 //                                              (last 7 + backfill), newest first,
 //                                              ALL Form D / D/A filings, until a
 //                                              100 s budget is spent
+//          POST { "backfillEvidence": true, "limit": 50, "dryRun": true }
+//                                           -> add the Form D detail to pending
+//                                              candidates ingested before it was kept
 //          POST { "date": "2026-07-24" }    -> that day only
 //          POST { "date": ..., "dryRun": true, "limit": 20 } -> classify, write nothing
 //
@@ -70,6 +73,11 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { withRunLog, countKeys } from "../_shared/run-log.ts";
 import { gateFormD, secIndustryScope, type GateTier } from "../_shared/company-gate.ts";
 
+import { mergeCandidateEvidence, DETAIL_STAMP, SIGNALS_PATH } from "../_shared/candidate-evidence.ts";
+import {
+  previousRaiseSignals, formDPersonSignals, buildSignalSet,
+  type Signal, type SignalSet, type FormDFilingRow,
+} from "../_shared/candidate-signals.ts";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -190,7 +198,9 @@ function tagNumber(xml: string, name: string): number | null {
 
 // ── Form D model ────────────────────────────────────────────────────────────
 
-export interface FormDOfficer { name: string; relationships: string[]; }
+export interface FormDOfficer { name: string; relationships: string[]; address?: string; }
+
+export interface FormDPlacementAgent { name: string; crd: string | null; }
 
 export interface FormD {
   submissionType: string | null;
@@ -210,6 +220,29 @@ export interface FormD {
   totalOffering: number | null;
   totalSold: number | null;
   dateOfFirstSale: string | null;
+  /** Issuer's principal place of business, one line. */
+  issuerAddress: string | null;
+  issuerPhone: string | null;
+  /** Corporation, Limited Liability Company, ... */
+  entityType: string | null;
+  /** Declared revenue bracket ("No Revenues", "$1 - $1,000,000", ...) or net-asset-value bracket. */
+  revenueRange: string | null;
+  /** totalNumberAlreadyInvested: investors who have put money in so far. */
+  investorsCount: number | null;
+  nonAccreditedCount: number | null;
+  minInvestment: number | null;
+  /** Federal exemption items claimed, e.g. "06b" (Rule 506(b)). */
+  exemptions: string[];
+  /** Broker-dealers paid to raise the round: a sign of an organised raise. */
+  placementAgents: FormDPlacementAgent[];
+}
+
+/** One line from a Form D address block (issuer or related person). */
+function addressLine(block: string | null): string | null {
+  if (!block) return null;
+  const parts = ["street1", "street2", "city", "stateOrCountry", "zipCode"]
+    .map((t) => tagText(block, t)).filter((x): x is string => !!x);
+  return parts.length ? parts.join(", ") : null;
 }
 
 /**
@@ -254,11 +287,13 @@ export function parseFormD(xml: string): FormD | null {
     ].filter(Boolean).join(" ").trim();
     if (!name) continue;
     const relBlock = tagBlock(person, "relatedPersonRelationshipList") ?? "";
+    const personAddress = addressLine(tagBlock(person, "relatedPersonAddress"));
     officers.push({
       name,
       relationships: tagBlocks(relBlock, "relationship")
         .map((r) => decodeEntities(r).trim())
         .filter(Boolean),
+      ...(personAddress ? { address: personAddress } : {}),
     });
   }
 
@@ -279,6 +314,19 @@ export function parseFormD(xml: string): FormD | null {
     totalOffering: tagNumber(amounts, "totalOfferingAmount"),
     totalSold: tagNumber(amounts, "totalAmountSold"),
     dateOfFirstSale: tagText(tagBlock(offering, "typeOfFiling") ?? "", "dateOfFirstSale"),
+    issuerAddress: addressLine(tagBlock(issuer, "issuerAddress")),
+    issuerPhone: tagText(issuer, "issuerPhoneNumber"),
+    entityType: tagText(issuer, "entityType"),
+    revenueRange: tagText(tagBlock(offering, "issuerSize") ?? "", "revenueRange")
+      ?? tagText(tagBlock(offering, "issuerSize") ?? "", "aggregateNetAssetValueRange"),
+    investorsCount: tagNumber(offering, "totalNumberAlreadyInvested"),
+    nonAccreditedCount: tagNumber(offering, "numberNonAccreditedInvestors"),
+    minInvestment: tagNumber(offering, "minimumInvestmentAccepted"),
+    exemptions: tagBlocks(tagBlock(offering, "federalExemptionsExclusions") ?? "", "item")
+      .map((i) => decodeEntities(i).trim()).filter(Boolean),
+    placementAgents: tagBlocks(tagBlock(offering, "salesCompensationList") ?? "", "recipient")
+      .map((r) => ({ name: tagText(r, "recipientName") ?? "", crd: tagText(r, "recipientCRDNumber") }))
+      .filter((r) => r.name !== ""),
   };
 }
 
@@ -308,6 +356,17 @@ export function classifyFiling(f: FormD | null): { eligible: boolean; reason?: R
 
 /** Incorporated within five years or not yet formed — Form D's own flags. */
 export const isNewCompany = (f: FormD): boolean => f.withinFiveYears || f.yetToBeFormed;
+
+/** What the review card shows beyond the columns. Merged into company_candidates.evidence (merge_candidate_evidence). */
+export function formDEvidenceExtra(f: FormD): Record<string, unknown> {
+  return {
+    address: f.issuerAddress, phone: f.issuerPhone, entity_type: f.entityType, revenue_range: f.revenueRange,
+    investors: f.investorsCount, non_accredited: f.nonAccreditedCount, min_investment: f.minInvestment,
+    exemptions: f.exemptions.length ? f.exemptions : null,
+    placement_agents: f.placementAgents.length ? f.placementAgents : null,
+    date_of_first_sale: f.dateOfFirstSale,
+  };
+}
 
 /** Short human digest. Derived only — never a substitute for the columns. */
 export function techSummary(f: FormD): string {
@@ -392,6 +451,114 @@ async function secFetch(url: string, userAgent: string): Promise<{ ok: boolean; 
   return { ok: res.ok, status: res.status, body: res.ok ? await res.text() : "" };
 }
 
+
+
+// ── Signals: the issuer's history and its people, from filings we already hold ──
+
+const MAX_SIGNAL_PEOPLE = 5;
+
+/**
+ * No network: earlier Form D offerings by the same CIK, and each executive /
+ * director as a related person on other issuers' Form D or as a manager of a
+ * fund we hold (raw_gov_filings, vc_fund_filings). People are matched by exact
+ * name, so the signal says "same name" and a common name can mislead: the
+ * reviewer decides.
+ */
+async function collectFormDSignals(
+  supabase: SupabaseClient, cik: string | null, officers: Array<{ name?: string; relationships?: string[] }>,
+): Promise<SignalSet> {
+  const items: Signal[] = [];
+  if (cik) {
+    const { data } = await supabase.from("raw_gov_filings")
+      .select("form_type, filing_date, total_offering").eq("source", "sec_form_d").eq("cik", cik);
+    items.push(...previousRaiseSignals((data ?? []) as FormDFilingRow[], cik));
+  }
+  const people = officers
+    .filter((o) => o?.name && /executive|director/i.test((o.relationships ?? []).join(" ")))
+    .slice(0, MAX_SIGNAL_PEOPLE);
+  for (const p of people) {
+    const name = String(p.name).trim();
+    let others = supabase.from("raw_gov_filings").select("entity_name, cik, filing_date")
+      .eq("source", "sec_form_d").contains("officers", [{ name }]).limit(5);
+    if (cik) others = others.neq("cik", cik);
+    const [{ data: o }, { data: f }] = await Promise.all([
+      others,
+      supabase.from("vc_fund_filings").select("fund_name, firm_name, fund_type").contains("managers", [{ name }]).limit(3),
+    ]);
+    items.push(...formDPersonSignals(name, (o ?? []) as any[], (f ?? []) as any[]));
+  }
+  return buildSignalSet(items, new Date().toISOString());
+}
+
+// ── Backfill: candidates already waiting for review ─────────────────────────
+
+const BACKFILL_MAX = 40;       // one document request each, plus the database lookups for signals
+/** The backfill goes slower than the daily ingest: SEC answered 429 at ~8 requests/second from the shared Supabase address (2026-11-18). */
+const BACKFILL_DELAY_MS = 400;
+
+/**
+ * Read the primary_doc.xml again for pending candidates ingested before the
+ * Form D detail was kept (address, investors, exemptions, placement agents,
+ * related-person addresses) and add it to their evidence. One request each,
+ * REQUEST_DELAY_MS apart. A candidate is read once: DETAIL_STAMP marks it.
+ */
+async function backfillEvidence(
+  supabase: SupabaseClient, userAgent: string, limit: number, dryRun: boolean,
+): Promise<Response> {
+  const { data: rows, error } = await supabase
+    .from("company_candidates")
+    .select("id, name, cik, evidence")
+    .eq("source", "sec_form_d").eq("status", "pending")
+    .filter(SIGNALS_PATH, "is", null)
+    .order("first_seen_at", { ascending: false })
+    .limit(limit);
+  if (error) return json({ error: `company_candidates: ${error.message}` }, 500);
+
+  const results: Array<Record<string, unknown>> = [];
+  let updated = 0, noFiling = 0, failed = 0;
+  for (const row of rows ?? []) {
+    const now = new Date().toISOString();
+    const { data: filing, error: fErr } = await supabase
+      .from("raw_gov_filings").select("accession_number, cik")
+      .eq("candidate_id", row.id).order("filing_date", { ascending: false }).limit(1).maybeSingle();
+    if (fErr) { failed++; results.push({ name: row.name, error: fErr.message }); continue; }
+
+    let extra: Record<string, unknown> = {};
+    let officers: Array<Record<string, unknown>> | undefined;
+    const cik = (filing?.cik ?? row.cik) as string | null;
+    // Detail already kept (ingested after stage 1, or backfilled): only the signals are missing.
+    const hasDetail = Boolean((row.evidence as Record<string, unknown> | null)?.[DETAIL_STAMP]);
+    if (hasDetail) {
+      /* nothing to fetch */
+    } else if (!filing?.accession_number || !cik) {
+      noFiling++;                      // nothing to read: stamp it so it is not asked again
+    } else {
+      const doc = await secFetch(primaryDocUrl(cik, filing.accession_number as string), userAgent);
+      await sleep(BACKFILL_DELAY_MS);
+      if (doc.status === 429 || doc.status === 403) { results.push({ name: row.name, error: `HTTP ${doc.status}, stopped` }); break; }
+      if (!doc.ok) { failed++; results.push({ name: row.name, error: `HTTP ${doc.status}` }); continue; }   // not stamped: tried again next run
+      const parsed = parseFormD(doc.body);
+      if (parsed) {
+        extra = formDEvidenceExtra(parsed);
+        officers = parsed.officers as unknown as Array<Record<string, unknown>>;
+      }
+    }
+
+    let merged = mergeCandidateEvidence(row.evidence as Record<string, unknown>, extra, officers, now);
+    const signals = await collectFormDSignals(supabase, cik, (merged.officers ?? []) as Array<{ name?: string; relationships?: string[] }>);
+    merged = { ...merged, signals };
+    if (!dryRun) {
+      const { error: upErr } = await supabase
+        .from("company_candidates").update({ evidence: merged })
+        .eq("id", row.id).eq("status", "pending");
+      if (upErr) { failed++; results.push({ name: row.name, error: upErr.message }); continue; }
+    }
+    updated++;
+    results.push({ name: row.name, ok: true, address: extra.address ?? null, investors: extra.investors ?? null, signals: signals.items.map((i) => ({ level: i.level, text: i.text })) });
+  }
+  return json({ backfill: true, dryRun, found: rows?.length ?? 0, updated, noFiling, failed, results });
+}
+
 // ── Which days to process ───────────────────────────────────────────────────
 
 export type DayStatus = "pending" | "waiting" | "in_progress" | "complete" | "no_index";
@@ -460,13 +627,14 @@ Deno.serve(withRunLog("sec_form_d", countKeys("ingested", "fundsRecorded"), asyn
 
   const supabase: SupabaseClient = createClient(SUPABASE_URL, SERVICE_KEY);
 
-  let dryRun = false, reprocess = false;
+  let dryRun = false, reprocess = false, backfill = false;
   let limit = MAX_PER_RUN;
   let onlyDate: string | null = null;
   try {
     const body = await req.json();
     dryRun = body?.dryRun === true;
     reprocess = body?.reprocess === true;
+    backfill = body?.backfillEvidence === true;
     const n = Number(body?.limit);
     if (Number.isFinite(n) && n > 0) limit = Math.min(Math.floor(n), MAX_PER_RUN);
     if (typeof body?.date === "string") {
@@ -478,6 +646,8 @@ Deno.serve(withRunLog("sec_form_d", countKeys("ingested", "fundsRecorded"), asyn
   } catch {
     /* no body — worker mode */
   }
+  // POST { "backfillEvidence": true, "limit": 50, "dryRun": true } — see backfillEvidence().
+  if (backfill) return await backfillEvidence(supabase, userAgent, Math.min(limit, BACKFILL_MAX), dryRun);
   if (dryRun && !onlyDate) return json({ error: "dryRun needs a date" }, 400);
 
   const now = new Date();
@@ -634,7 +804,21 @@ Deno.serve(withRunLog("sec_form_d", countKeys("ingested", "fundsRecorded"), asyn
                 results.push({ entity: f.entityName, accession: row.accession, ok: false, reason: error.message });
               } else {
                 ingested++;
-                results.push({ entity: f.entityName, accession: row.accession, ok: true, industryGroup: f.industryGroup, gate, ...(data as Record<string, unknown>) });
+                // Address, investors, exemption... for the review card. Additive
+                // and non-fatal: the candidate exists, the card just shows less.
+                const candidateId = (data as Record<string, unknown> | null)?.candidate_id as string | null | undefined;
+                let evidenceError: string | undefined;
+                if (candidateId) {
+                  const { error: mergeError } = await supabase.rpc("merge_candidate_evidence", {
+                    p_candidate_id: candidateId,
+                    p_extra: {
+                      ...formDEvidenceExtra(f), [DETAIL_STAMP]: new Date().toISOString(),
+                      signals: await collectFormDSignals(supabase, f.cik ?? row.cik, f.officers),
+                    },
+                  });
+                  if (mergeError) evidenceError = mergeError.message;
+                }
+                results.push({ entity: f.entityName, accession: row.accession, ok: true, industryGroup: f.industryGroup, gate, ...(data as Record<string, unknown>), ...(evidenceError ? { evidenceError } : {}) });
               }
             }
           }

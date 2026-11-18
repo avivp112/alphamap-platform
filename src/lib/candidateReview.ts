@@ -7,12 +7,62 @@
 // startups row only when an admin approves it.
 
 export type CandidateSource = "sec_form_d" | "uk_companies_house" | "epo_ops" | "oss_github" | "hf_org";
-export type CandidateStatus = "pending" | "approved" | "rejected";
+/** watching / expired: a UK candidate with no strong signal waits on the watchlist (20261205000000); expired = no event in 12 months. */
+export type CandidateStatus = "pending" | "approved" | "rejected" | "watching" | "expired";
 export type CandidateTier = "queue" | "alert";
 
 export interface CandidateOfficer {
   name?: string;
   relationships?: string[];
+  // UK Companies House (register spelling, stored as-is).
+  appointed_on?: string;
+  nationality?: string;
+  country_of_residence?: string;
+  /** "YYYY-MM": the register publishes month and year of birth only. */
+  born?: string;
+  appointments_url?: string;
+  // SEC Form D related person.
+  address?: string;
+}
+
+/** A fact from the registers about the company or its people (supabase/functions/_shared/candidate-signals.ts). */
+export interface CandidateSignal {
+  kind: string;
+  level: "positive" | "info" | "warning";
+  text: string;
+  /** The page at the source where the fact can be checked. */
+  url?: string;
+}
+
+export interface CandidateEnrichment {
+  status: "verified" | "unverified" | "no_site";
+  website: string | null;
+  match_signals: Array<{ kind: string; text: string; url: string }>;
+  site_signals: Array<{ kind: string; level: "product" | "services"; text: string; url: string }>;
+  description_he: string | null;
+  description_quote: string | null;
+  description_source_url: string | null;
+  source_urls: string[];
+  notes: string[];
+  enriched_at: string;
+}
+
+const MATCH_LABEL: Record<string, string> = {
+  director: "שם דירקטור", company_number: "מספר חברה", postcode: "מיקוד", legal_name: "שם משפטי מלא", city: "עיר", founded: "שנת הקמה", domain_name: "דומיין זהה לשם החברה",
+};
+
+/** The website line of the card, in Hebrew; "no verified digital identity" is said outright, never softened. */
+export function websiteLine(e: CandidateEnrichment | undefined): string | null {
+  if (!e) return null;
+  if (e.status === "no_site") return "לא נמצאה זהות דיגיטלית מאומתת";
+  const matches = [...new Set(e.match_signals.map((m) => MATCH_LABEL[m.kind] ?? m.kind))].join(", ");
+  if (e.status === "verified") return `${e.website} (מאומת לפי: ${matches})`;
+  return `${e.website} — לא מאומת (התאמה אחת בלבד${matches ? `: ${matches}` : ""}); לא נמצאה זהות דיגיטלית מאומתת`;
+}
+
+export interface CandidatePlacementAgent {
+  name?: string;
+  crd?: string | null;
 }
 
 export interface CandidateEvidence {
@@ -27,6 +77,28 @@ export interface CandidateEvidence {
   title?: string;
   abstract?: string;
   filing_date?: string;
+  // Added after the ingest by merge_candidate_evidence (20261204000000).
+  /** UK registered office / SEC issuer's principal place of business, one line. */
+  address?: string;
+  postal_code?: string;
+  care_of?: string;
+  company_status?: string;
+  date_of_creation?: string;
+  phone?: string;
+  entity_type?: string;
+  revenue_range?: string;
+  investors?: number;
+  non_accredited?: number;
+  min_investment?: number;
+  exemptions?: string[];
+  placement_agents?: CandidatePlacementAgent[];
+  date_of_first_sale?: string;
+  // Added by the signals step (stage 2): absent until the candidate has been checked.
+  signals?: { checked_at: string; v?: number; items: CandidateSignal[] };
+  /** Stage 4: the candidate's own website, verified against the registry record (worker/candidateIdentity.ts). */
+  enrichment?: CandidateEnrichment;
+  /** What surfaced a watched candidate (stage 3). */
+  watch_events?: Array<{ kind: string; text: string; url?: string }>;
   // oss_github (migration 20261125000000): a growing GitHub project with a homepage of its own.
   github_url?: string;
   owner?: string;
@@ -78,6 +150,11 @@ export interface CompanyCandidate {
   startup_id: string | null;
   reviewed_at: string | null;
   review_note: string | null;
+  watch_started_at?: string | null;
+  watch_checked_at?: string | null;
+  promoted_at?: string | null;
+  /** Why a watched candidate came to review, e.g. "Share allotment filed (1, latest 2026-12-01)". */
+  promoted_reason?: string | null;
 }
 
 /** What get_candidate_preview() returns: everything for a live candidate, only id + status once rejected. */
@@ -140,13 +217,42 @@ export function formatPeople(officers: CandidateOfficer[] | undefined, max = 4):
   return people.length > max ? `${shown.join(", ")} +${people.length - max}` : shown.join(", ");
 }
 
+/**
+ * "Jo Bloggs: appointed 2026-07-20, British, lives in United Kingdom, born 1985-03" —
+ * only the people for whom the register or the form gave something beyond a name.
+ */
+export function formatPeopleDetails(officers: CandidateOfficer[] | undefined, max = 4): string | null {
+  const rows = (officers ?? [])
+    .filter((o) => o?.name && o.name.trim())
+    .map((o) => {
+      const bits = [
+        o.appointed_on ? `appointed ${o.appointed_on}` : null,
+        o.nationality ? o.nationality : null,
+        o.country_of_residence ? `lives in ${o.country_of_residence}` : null,
+        o.born ? `born ${o.born}` : null,
+        o.address ? o.address : null,
+      ].filter(Boolean);
+      return bits.length ? `${o.name!.trim()}: ${bits.join(", ")}` : null;
+    })
+    .filter((x): x is string => x !== null);
+  if (rows.length === 0) return null;
+  return rows.length > max ? `${rows.slice(0, max).join("; ")}; +${rows.length - max}` : rows.join("; ");
+}
+
+/** The signals of one level, newest facts first as stored, in one reviewer-facing sentence list. */
+export function signalTexts(e: CandidateEvidence | undefined, level: CandidateSignal["level"]): string[] {
+  return (e?.signals?.items ?? []).filter((i) => i?.level === level && i.text).map((i) => i.text);
+}
+
 export interface EvidenceLine {
   label: string;
   value: string;
 }
 
 /** What the reviewer needs to decide, in the order that matters for each source. */
-export function evidenceLines(c: Pick<CompanyCandidate, "source" | "evidence" | "country" | "founded_year">): EvidenceLine[] {
+export function evidenceLines(
+  c: Pick<CompanyCandidate, "source" | "evidence" | "country" | "founded_year"> & Partial<Pick<CompanyCandidate, "promoted_reason" | "watch_started_at">>,
+): EvidenceLine[] {
   const e = c.evidence ?? {};
   const lines: EvidenceLine[] = [];
   const add = (label: string, value: string | null | undefined) => {
@@ -159,6 +265,17 @@ export function evidenceLines(c: Pick<CompanyCandidate, "source" | "evidence" | 
     const raising = formatUsd(e.total_offering);
     const sold = formatUsd(e.total_sold);
     add("Raising", raising && sold ? `${raising} (sold ${sold})` : raising ?? sold);
+    add("Revenue", e.revenue_range);
+    add("Investors", e.investors != null
+      ? `${e.investors} in so far${e.non_accredited ? ` (${e.non_accredited} non-accredited)` : ""}`
+      : null);
+    add("Min. investment", formatUsd(e.min_investment));
+    add("Exemption", e.exemptions && e.exemptions.length ? e.exemptions.join(", ") : null);
+    add("Placement agents", e.placement_agents && e.placement_agents.length
+      ? e.placement_agents.filter((a) => a?.name).map((a) => a.crd && /^\d+$/.test(a.crd) ? `${a.name} (CRD ${a.crd})` : a.name).join(", ")
+      : null);
+    add("First sale", e.date_of_first_sale);
+    add("Entity type", e.entity_type);
   }
   if (c.source === "oss_github") {
     add("Project", e.owner && e.repo ? `${e.owner}/${e.repo}${e.owner_type ? ` (${e.owner_type.toLowerCase()})` : ""}` : null);
@@ -187,8 +304,25 @@ export function evidenceLines(c: Pick<CompanyCandidate, "source" | "evidence" | 
   add(c.source === "uk_companies_house" ? "SIC codes" : c.source === "epo_ops" ? "CPC codes" : "Codes",
     e.codes && e.codes.length ? e.codes.slice(0, 8).join(" ") + (e.codes.length > 8 ? " …" : "") : null);
   add(people, formatPeople(e.officers));
+  add(c.source === "uk_companies_house" ? "Director details" : c.source === "sec_form_d" ? "People details" : "",
+    c.source === "uk_companies_house" || c.source === "sec_form_d" ? formatPeopleDetails(e.officers) : null);
+  if (c.source === "uk_companies_house" || c.source === "sec_form_d") {
+    add(c.source === "uk_companies_house" ? "Registered office" : "Address",
+      [e.care_of ? `c/o ${e.care_of}` : null, e.address].filter(Boolean).join(", "));
+    add("Phone", e.phone);
+    add("Status", c.source === "uk_companies_house" ? e.company_status : null);
+  }
   add("Company type", c.source === "uk_companies_house" ? e.form_type : null);
   add("Jurisdiction", e.jurisdiction);
+  add("אתר רשמי", websiteLine(e.enrichment));
+  add("מה החברה עושה", e.enrichment?.status === "verified" ? e.enrichment.description_he : null);
+  add("סיגנלי אתר", e.enrichment?.status === "verified" ? (e.enrichment.site_signals ?? []).map((x) => x.text).join(" · ") : null);
+  add("Surfaced from watchlist", c.promoted_reason);
+  add("Watching since", c.watch_started_at ? c.watch_started_at.slice(0, 10) : null);
+  const good = signalTexts(e, "positive"), notes = signalTexts(e, "info"), warns = signalTexts(e, "warning");
+  add("Signals", good.join(" · "));
+  add("Warnings", warns.join(" · "));
+  add("Notes", notes.join(" · "));
   add("Founded", c.founded_year ? String(c.founded_year) : null);
   add("Country", c.country);
   add("Filed", e.filing_date);

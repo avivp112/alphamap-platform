@@ -1431,7 +1431,7 @@ export async function fetchCompanyCandidates(opts: {
     .eq("status", opts.status)
     // Alert tier first (those reach users), then newest.
     .order("gate_tier", { ascending: true })
-    .order(opts.status === "pending" ? "first_seen_at" : "reviewed_at", { ascending: false })
+    .order(opts.status === "pending" ? "first_seen_at" : opts.status === "watching" ? "watch_started_at" : "reviewed_at", { ascending: false })
     .range(offset, offset + limit - 1);
   if (opts.source && opts.source !== "all") q = q.eq("source", opts.source);
   const { data, error } = await q;
@@ -1458,6 +1458,15 @@ export async function approveCompanyCandidate(id: string, note?: string): Promis
 
 export async function rejectCompanyCandidate(id: string, note?: string): Promise<void> {
   const { error } = await supabase.rpc("reject_company_candidate", { p_candidate_id: id, p_note: note ?? null });
+  if (error) throw error;
+}
+
+/**
+ * What the analyst's recommendation was when the owner decided (record_candidate_recommendation,
+ * 20261206000000): the basis for comparing recommendation with decision. Best effort.
+ */
+export async function recordCandidateRecommendation(id: string, verdict: string, rules: string[]): Promise<void> {
+  const { error } = await supabase.rpc("record_candidate_recommendation", { p_candidate_id: id, p_verdict: verdict, p_rules: rules });
   if (error) throw error;
 }
 
