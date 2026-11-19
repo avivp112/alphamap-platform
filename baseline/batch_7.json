@@ -1,0 +1,1126 @@
+{
+ "batch": 7,
+ "commit": "970930676fd899b51bd51743feee51b05dd063d9",
+ "created_at": "2026-11-19T08:52:08.770Z",
+ "companies": 50,
+ "source": "the code at 970930676f, from the recordings",
+ "values": [
+  {
+   "company": "Agrosmart",
+   "field": "description",
+   "value": "Agrosmart sells climate monitoring and irrigation management tools, along with agronomic intelligence, ESG indicator reporting, and risk management solutions, delivered through its BoosterAGRO, BoosterPRO and ESG Platform offerings. Its solutions are offered to producers and agro-industries in Latin America, and the company says it serves agribusiness in the field."
+  },
+  {
+   "company": "Agrosmart",
+   "field": "news",
+   "value": "2019-09-04 — Brazil’s Agrosmart raises $5.8m Series A for digital tool serving Coca-Cola & Cargill"
+  },
+  {
+   "company": "Agrosmart",
+   "field": "news",
+   "value": "2022-03-31 — SUCAFINA INVESTS IN ‘CLIMATE-SMART AGRICULTURE’ STARTUP AGROSMART"
+  },
+  {
+   "company": "Agrosmart",
+   "field": "round",
+   "value": "Series A $5.8M · 2019-09-04"
+  },
+  {
+   "company": "Agrosmart",
+   "field": "sector",
+   "value": "Food & Agriculture"
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "description",
+   "value": "Ardens Health Informatics Ltd provides support and knowledge-base content for clinical software, including EMIS Web and SystmOne."
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "office",
+   "value": "Downton, United Kingdom"
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "office",
+   "value": "Fordingbridge, United Kingdom"
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Ardens Health Informatics",
+   "field": "tags",
+   "value": "Healthcare IT & Administration"
+  },
+  {
+   "company": "Azos",
+   "field": "description",
+   "value": "Azos is a Brazilian insurtech that sells life insurance online, with optional coverages for critical illness, total disability by accident and funeral assistance, plus a Guardian feature that lets a trusted person ensure the policy is triggered. Azos sells its life insurance to individuals across Brazil, including people who have financial dependents and want coverage without medical exams. Azos states that it is the only life insurance company in Brazil that performs a monthly check of its policyholders' CPF, and it contracts policies through digital purchase with approval in up to 1 business day."
+  },
+  {
+   "company": "Azos",
+   "field": "founded_year",
+   "value": "2021"
+  },
+  {
+   "company": "Azos",
+   "field": "founding_country",
+   "value": "Brazil"
+  },
+  {
+   "company": "Azos",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Azos",
+   "field": "tags",
+   "value": "Insurance / Insurtech"
+  },
+  {
+   "company": "Contraktor",
+   "field": "description",
+   "value": "Contraktor sells a cloud-based contract lifecycle management platform, with AI agent and assistant infrastructure, for managing documents from drafting through signature and control. The platform is built for legal, commercial and operations teams in companies of all departments."
+  },
+  {
+   "company": "Contraktor",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Contraktor",
+   "field": "founder",
+   "value": "Henrique Flores — Co-founder"
+  },
+  {
+   "company": "Contraktor",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Contraktor",
+   "field": "tags",
+   "value": "Legal & Compliance Software, AI Agents"
+  },
+  {
+   "company": "Debug Mail",
+   "field": "description",
+   "value": "Debug Mail is a fake SMTP server that captures and stores emails sent during testing instead of delivering them to real recipients, so they can be analyzed for errors. Developers use Debug Mail to test the outgoing emails of their applications and online stores, and its users include Microsoft, Disney, ORACLE, and IBM. Debug Mail allows multiple sharable mailboxes and lets team members share projects with colleagues."
+  },
+  {
+   "company": "Debug Mail",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Debug Mail",
+   "field": "tags",
+   "value": "Developer Tools"
+  },
+  {
+   "company": "GlobKurier",
+   "field": "description",
+   "value": "GlobKurier.pl is a European transport platform that brings over 100 carriers together in one place and automates and simplifies shipping processes. It is a logistics ecosystem for businesses and e-commerce, including online stores that connect their sales systems to the platform."
+  },
+  {
+   "company": "GlobKurier",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "GlobKurier",
+   "field": "tags",
+   "value": "Logistics / Supply Chain, Marketplaces"
+  },
+  {
+   "company": "Gousto",
+   "field": "competitor_declared",
+   "value": "HelloFresh"
+  },
+  {
+   "company": "Gousto",
+   "field": "description",
+   "value": "Gousto sells recipe boxes, delivering fresh ingredients and recipes for home cooking, including 10 minute meals and heat-and-eat meals."
+  },
+  {
+   "company": "Gousto",
+   "field": "founder",
+   "value": "Timo Boldt — Founder & CEO"
+  },
+  {
+   "company": "Gousto",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "Gousto",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Gousto",
+   "field": "leader",
+   "value": "Timo Boldt — Founder & CEO"
+  },
+  {
+   "company": "Gousto",
+   "field": "news",
+   "value": "2014-09-17 — Gousto raises further USD8.3m funding round with help from Unilever"
+  },
+  {
+   "company": "Gousto",
+   "field": "news",
+   "value": "2015-12-11 — How Gousto will challenge Tesco and make fresh food delivery fashionable with 9m pot"
+  },
+  {
+   "company": "Gousto",
+   "field": "news",
+   "value": "2017-10-08 — Meal delivery kit startup Gousto has developed an Alexa app as it looks to compete with HelloFresh"
+  },
+  {
+   "company": "Gousto",
+   "field": "news",
+   "value": "2023-02-07 — Recipe box subscription unicorn Gousto cuts valuation after £50m raise"
+  },
+  {
+   "company": "Gousto",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "Hibank",
+   "field": "founded_year",
+   "value": "1993"
+  },
+  {
+   "company": "Hibank",
+   "field": "news",
+   "value": "2023-05-25 — PT Bank Mayora Officially Rebranding to PT Bank Hibank Indonesia"
+  },
+  {
+   "company": "Hibank",
+   "field": "news",
+   "value": "2023-11-13 — Hibank Promotes MSMEs with #everydayhiro Campaign"
+  },
+  {
+   "company": "Hibank",
+   "field": "news",
+   "value": "2024-10-14 — BNI clarifies potential stake in Hibank by Sea Group"
+  },
+  {
+   "company": "Hibank",
+   "field": "office",
+   "value": "Jakarta Selatan, Indonesia"
+  },
+  {
+   "company": "Hibank",
+   "field": "tags",
+   "value": "Lending"
+  },
+  {
+   "company": "Inipharm",
+   "field": "description",
+   "value": "Inipharm is a clinical-stage biopharmaceutical company that develops small-molecule inhibitors of HSD17B13, with its lead candidate INI-822 in clinical development. Inipharm's therapies are being developed to treat severe and fibrotic liver diseases, including MASH."
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2018-11-29 — Jubilant Life arm inks pact to acquire Inipharm Inc for around USD 28.5 mn"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2020-11-11 — Inipharm raises $35M to combat liver diseases with a genetics approach"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2022-10-25 — Inipharm to Present Data on Anti-Fibrotic Effects of Its Development Candidate Targeting HSD17B13 at AASLD’s The Liver Meeting"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2023-11-30 — Inipharm Initiates Dosing in Phase 1 Study of Its Small Molecule Inhibitor INI-822"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2024-05-22 — Inipharm to Present Pharmacokinetic Data From a Phase 1 Clinical Trial of INI-822, a Small Molecule Inhibitor of HSD17B13"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2026-06-02 — Inipharm Initiates Dosing in 12-Week Proof-of-Concept Clinical Study in MASH With Its Oral HSD17B13 Inhibitor INI-822"
+  },
+  {
+   "company": "Inipharm",
+   "field": "news",
+   "value": "2026-06-03 — Inipharm commences dosing in INI-822 trial for MASH"
+  },
+  {
+   "company": "Inipharm",
+   "field": "round",
+   "value": "Series A $35M · 2020-11-11"
+  },
+  {
+   "company": "Inipharm",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Kashat",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "Kashat",
+   "field": "acquired",
+   "value": "Raseedi"
+  },
+  {
+   "company": "Kashat",
+   "field": "description",
+   "value": "Kashat is a mobile app that offers instant, small, short-term nano loans, which users apply for and withdraw through the app. Kashat serves the un- and underbanked population in Egypt, including micro business owners and freelancers."
+  },
+  {
+   "company": "Kashat",
+   "field": "founded_year",
+   "value": "2019"
+  },
+  {
+   "company": "Kashat",
+   "field": "founder",
+   "value": "Karim Nour — Co-founder & CEO"
+  },
+  {
+   "company": "Kashat",
+   "field": "founder",
+   "value": "Sumair Farooqui — Co-founder"
+  },
+  {
+   "company": "Kashat",
+   "field": "hq_country",
+   "value": "Egypt"
+  },
+  {
+   "company": "Kashat",
+   "field": "news",
+   "value": "2021-09-12 — Egyptian fintech Kashat raises $1.75 million Bridge round"
+  },
+  {
+   "company": "Kashat",
+   "field": "round",
+   "value": "Unknown $1.75M · 2021-09-12"
+  },
+  {
+   "company": "Kashat",
+   "field": "round",
+   "value": "Unknown $1M · 2023-10 (month only)"
+  },
+  {
+   "company": "Kashat",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Kashat",
+   "field": "tags",
+   "value": "Lending"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "competitor_declared",
+   "value": "Sitecore"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "description",
+   "value": "Kontent.ai provides a cloud-based content management system (CMS), delivered as a headless CMS through APIs. Kontent.ai sells its headless CMS to organizations that run digital experiences, including government organizations that need to meet legal and regulatory standards."
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "founded_year",
+   "value": "2015"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "leader",
+   "value": "Mark Greenaway — Chief Executive Officer"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "leader",
+   "value": "Martin Michalik — Chief Product & Technology Officer"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "news",
+   "value": "2022-07-13 — Kontent secures new capital to grow its CMS customer base"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "news",
+   "value": "2024-06-25 — Kontent.ai Appoints Rob Levy to the Company"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "news",
+   "value": "2026-01-21 — Kontent.ai Launches AI-Powered SEO and GEO Workflows to Cut Optimization Time"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "news",
+   "value": "2026-03-31 — The World's First Agentic CMS Just Got Smarter: Kontent.ai Launches Expert Agents"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "news",
+   "value": "2026-04-27 — Company Media Room of Kontent.ai"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "round",
+   "value": "Growth $40M · 2022-07 (month only) · lead Expedition Growth Capital"
+  },
+  {
+   "company": "Kontent.ai",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "LionDesk",
+   "field": "acquired",
+   "value": "2021-05-11"
+  },
+  {
+   "company": "LionDesk",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "LionDesk",
+   "field": "acquired",
+   "value": "Lone Wolf"
+  },
+  {
+   "company": "LionDesk",
+   "field": "founder",
+   "value": "David Anderson — CEO & Founder"
+  },
+  {
+   "company": "LionDesk",
+   "field": "news",
+   "value": "2021-05-11 — Lone Wolf acquires LionDesk and HomeSpotter, expanding real estate"
+  },
+  {
+   "company": "Luvly",
+   "field": "description",
+   "value": "Luvly makes the Luvly O, a light urban electric vehicle built with a sandwich composite safety shell and energy absorbers, based on what the company calls slow formula racing tech. The Luvly O is offered as an alternative to multi-tonne cars for personal urban transport, aimed at people who want ethical and sustainable personal transport in cities. The company states that Luvly vehicles use a patented flatpack design that reduces the ecological impact of manufacture, transport, and assembly."
+  },
+  {
+   "company": "Luvly",
+   "field": "founder",
+   "value": "Björn Lindblom — Chairman & Co-founder"
+  },
+  {
+   "company": "Luvly",
+   "field": "founder",
+   "value": "Håkan Lutz — Founder"
+  },
+  {
+   "company": "Luvly",
+   "field": "hq_city",
+   "value": "Stockholm"
+  },
+  {
+   "company": "Luvly",
+   "field": "hq_country",
+   "value": "Sweden"
+  },
+  {
+   "company": "Luvly",
+   "field": "news",
+   "value": "2023-02-11 — Luvly is a new Swedish mobility brand hoping to reinvent the role of the car in the city"
+  },
+  {
+   "company": "Luvly",
+   "field": "news",
+   "value": "2023-04-20 — Meet Luvly that wants to be known as the Ikea of tiny electric cars"
+  },
+  {
+   "company": "Luvly",
+   "field": "news",
+   "value": "2025-03-13 — Stellantis partners with Luvly to evaluate light urban vehicle technology"
+  },
+  {
+   "company": "Luvly",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Mama Money",
+   "field": "description",
+   "value": "Mama Money offers a mobile app and WhatsApp service that facilitates online and cash-based international money transfers, along with the Mama Money Card and a Wallet for managing and saving money. Mama Money serves customers in South Africa who send money to family and loved ones back home."
+  },
+  {
+   "company": "Mama Money",
+   "field": "founder",
+   "value": "Mathieu Coquillon — Co-Founder"
+  },
+  {
+   "company": "Mama Money",
+   "field": "founder",
+   "value": "Raphael Grojnowski — Co-Founder"
+  },
+  {
+   "company": "Mama Money",
+   "field": "news",
+   "value": "2015-01-01 — Meet Mama Money, the mobile social startup looking to break open the African remittance market"
+  },
+  {
+   "company": "Mama Money",
+   "field": "news",
+   "value": "2020-07-01 — SA Fintech Mama Money expands globally"
+  },
+  {
+   "company": "Mama Money",
+   "field": "news",
+   "value": "2023-02-07 — Mama Money and TNM partner for money transfers to Malawi"
+  },
+  {
+   "company": "Mama Money",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Mama Money",
+   "field": "tags",
+   "value": "Payments"
+  },
+  {
+   "company": "Netcash",
+   "field": "acquired",
+   "value": "2010-05-05"
+  },
+  {
+   "company": "Netcash",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "Netcash",
+   "field": "acquired",
+   "value": "Softline"
+  },
+  {
+   "company": "Netcash",
+   "field": "description",
+   "value": "Netcash is a third party payment provider whose client-centric payment services include Debit Orders, Salary and Creditor Payments, Billing, Payment Request, Scan to Pay, Retail Payments, Risk Reports and eCommerce solutions. Netcash specialises in payment and collection services for South African businesses and organisations."
+  },
+  {
+   "company": "Netcash",
+   "field": "founded_year",
+   "value": "2003"
+  },
+  {
+   "company": "Netcash",
+   "field": "news",
+   "value": "2010-05-05 — Softline buys Netcash for R96m"
+  },
+  {
+   "company": "Netcash",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Netcash",
+   "field": "tags",
+   "value": "Payments"
+  },
+  {
+   "company": "Nilo Saúde",
+   "field": "founded_year",
+   "value": "2020"
+  },
+  {
+   "company": "Nilo Saúde",
+   "field": "news",
+   "value": "2022-01-28 — Nilo Saúde levanta série A de R$ 55 mi com SoftBank e GFC"
+  },
+  {
+   "company": "Nilo Saúde",
+   "field": "office",
+   "value": "São Paulo"
+  },
+  {
+   "company": "Outvest",
+   "field": "acquired",
+   "value": "2023-11-09"
+  },
+  {
+   "company": "Outvest",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "Outvest",
+   "field": "acquired",
+   "value": "Alexforbes"
+  },
+  {
+   "company": "Outvest",
+   "field": "description",
+   "value": "Alexforbes Invest is a fully digital investment platform that makes saving and investing simple to start, easy to manage and clear about what it costs. The platform serves individuals who want to invest towards personal goals, such as children's education, life events, travel, or emergency savings, and who can choose between a guided fund suggestion or their own fund selection. Alexforbes Invest offers a choice between a digital adviser that suggests a fund after a few questions and a self-selected range of funds from which the customer picks their own."
+  },
+  {
+   "company": "Outvest",
+   "field": "news",
+   "value": "2021-04-12 — IFAs can service more clients in less time. And OUTvest is making it possible"
+  },
+  {
+   "company": "Outvest",
+   "field": "news",
+   "value": "2023-08-02 — Outsurance mulls selling Outvest"
+  },
+  {
+   "company": "Outvest",
+   "field": "news",
+   "value": "2023-11-09 — Alexforbes buys digital wealth platform OUTvest as it continues to snap up acquisitions"
+  },
+  {
+   "company": "Outvest",
+   "field": "news",
+   "value": "2024-02-05 — Acquisition of OUTvest paves the way for ‘digital disruption’, Alexforbes says"
+  },
+  {
+   "company": "Outvest",
+   "field": "news",
+   "value": "2024-06-20 — Alexforbes: OUTvest lift-and-shift date set for 1 July"
+  },
+  {
+   "company": "Outvest",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "ShopX",
+   "field": "competitor_declared",
+   "value": "Peel-Works"
+  },
+  {
+   "company": "ShopX",
+   "field": "competitor_declared",
+   "value": "ShopKirana"
+  },
+  {
+   "company": "ShopX",
+   "field": "competitor_market",
+   "value": "Jumbotail"
+  },
+  {
+   "company": "ShopX",
+   "field": "description",
+   "value": "ShopX is a B2B enterprise application that helps small retailers aggregate demand and access products and prices, and it runs an omnichannel retail chain called ShopXEdge. ShopX works with existing kirana and mobile stores in the mobile, electronics and FMCG sectors across India, and brands such as Puma use its platform to reach retailers."
+  },
+  {
+   "company": "ShopX",
+   "field": "founder",
+   "value": "Amit Sharma — CEO & Co-Founder"
+  },
+  {
+   "company": "ShopX",
+   "field": "founder",
+   "value": "Apoorva Jois — COO & Co-Founder"
+  },
+  {
+   "company": "ShopX",
+   "field": "hq_city",
+   "value": "Bengaluru"
+  },
+  {
+   "company": "ShopX",
+   "field": "hq_country",
+   "value": "India"
+  },
+  {
+   "company": "ShopX",
+   "field": "news",
+   "value": "2018-08-01 — ShopX gets $35M from Fung Strategies Holdings"
+  },
+  {
+   "company": "ShopX",
+   "field": "news",
+   "value": "2018-08-07 — B2B e-commerce platform ShopX raises fresh capital from Hong Kong investor"
+  },
+  {
+   "company": "ShopX",
+   "field": "news",
+   "value": "2019-02-13 — ShopX Acquihires Gabbardeals To Expand Its Omnichannel Brand"
+  },
+  {
+   "company": "ShopX",
+   "field": "round",
+   "value": "Other $35M · 2018-08-06 · lead Fung Strategic Holdings"
+  },
+  {
+   "company": "ShopX",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "ShopX",
+   "field": "tags",
+   "value": "Retail Tech"
+  },
+  {
+   "company": "Sikhona",
+   "field": "acquired",
+   "value": "2022-11-03"
+  },
+  {
+   "company": "Sikhona",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "Sikhona",
+   "field": "acquired",
+   "value": "Euronet's Ria Money Transfer"
+  },
+  {
+   "company": "Sikhona",
+   "field": "founded_year",
+   "value": "2010"
+  },
+  {
+   "company": "Sikhona",
+   "field": "news",
+   "value": "2021-01-30 — Sikhona Money Transfers for the Most Affordable Money Transfer Services in South Africa – Page 2"
+  },
+  {
+   "company": "Sikhona",
+   "field": "news",
+   "value": "2021-03-17 — Send and Receive Money to Your Loved Ones Anywhere Across the World When You Choose to use Sikhona Money Transfer’s Services | Sedibeng Ster"
+  },
+  {
+   "company": "Sikhona",
+   "field": "news",
+   "value": "2022-11-03 — Euronet's Ria Money Transfer announces acquisition of Sikhona"
+  },
+  {
+   "company": "Snupit",
+   "field": "description",
+   "value": "Snupit is an online marketplace where customers post a service request and compare quotes from local service professionals. Snupit serves customers in South Africa who need to hire local service professionals, such as human resource consultants, recruitment agencies and caterers."
+  },
+  {
+   "company": "Snupit",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "Sycamore",
+   "field": "description",
+   "value": "Sycamore Capital Group is a financial technology and services group that offers loans, savings, investments, bill payments, payments and transfers, and asset management through the Sycamore app. Sycamore serves individuals and businesses across Africa, including hardworking individuals, growing businesses, and entrepreneurs. Sycamore operates a regulated asset management business and builds its platforms with its own technology subsidiary, Sycamore Integrated Solutions Ltd."
+  },
+  {
+   "company": "Sycamore",
+   "field": "founder",
+   "value": "Mayowa Adeosun — Co-founder & COO"
+  },
+  {
+   "company": "Sycamore",
+   "field": "founder",
+   "value": "Oyninye Okonji — Cofounder and CMO"
+  },
+  {
+   "company": "Sycamore",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Sycamore",
+   "field": "tags",
+   "value": "Lending, Payments, WealthTech"
+  },
+  {
+   "company": "TrustLayer",
+   "field": "competitor_declared",
+   "value": "Microsoft"
+  },
+  {
+   "company": "TrustLayer",
+   "field": "competitor_declared",
+   "value": "Proofpoint"
+  },
+  {
+   "company": "TrustLayer",
+   "field": "description",
+   "value": "TrustLayer sells a cybersecurity platform covering email, web, users, cloud and AI tool use, built as layered modules that include Mail, Browse, Users and Posture. TrustLayer sells its security platform to UK organisations, including businesses and SMEs, and is sold through BT, managed service providers and resellers."
+  },
+  {
+   "company": "TrustLayer",
+   "field": "founded_year",
+   "value": "2015"
+  },
+  {
+   "company": "TrustLayer",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "UltraVox",
+   "field": "acquired",
+   "value": "acquired"
+  },
+  {
+   "company": "UltraVox",
+   "field": "acquired",
+   "value": "Inworld AI"
+  },
+  {
+   "company": "UltraVox",
+   "field": "description",
+   "value": "Ultravox sells a real-time voice AI infrastructure layer, a speech-native platform with APIs, SDKs and built-in tools that lets developers build fast, natural voice agents. Ultravox sells its voice agent platform to companies that build voice agents, including customer-facing teams in sales and customer service. Ultravox trains its own speech-native model and runs it on dedicated infrastructure, so speech is processed directly without transcription."
+  },
+  {
+   "company": "UltraVox",
+   "field": "founded_year",
+   "value": "2022"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder",
+   "value": "Hessam Bagherinezhad — Co-founder"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder",
+   "value": "Justin Uberti — Co-founder, CTO"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder",
+   "value": "Matt Welsh — Founder"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder",
+   "value": "Zach Koch — Co-founder, CEO"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder_background",
+   "value": "Justin Uberti: previous role — OpenAI, Not stated"
+  },
+  {
+   "company": "UltraVox",
+   "field": "founder_background",
+   "value": "Matt Welsh: previous role — Palantir Technologies, Head of AI systems"
+  },
+  {
+   "company": "UltraVox",
+   "field": "news",
+   "value": "2025-10-29 — Ultravox and Voximplant Make Voice AI Agents Accessible via Calls Globally"
+  },
+  {
+   "company": "UltraVox",
+   "field": "round",
+   "value": "Seed $17M · 2023-03 (month only)"
+  },
+  {
+   "company": "UltraVox",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "UltraVox",
+   "field": "tags",
+   "value": "Voice & Speech AI, AI Infrastructure, API Platforms"
+  },
+  {
+   "company": "Uxcel",
+   "field": "competitor_declared",
+   "value": "Coursera"
+  },
+  {
+   "company": "Uxcel",
+   "field": "competitor_declared",
+   "value": "Interaction Design Foundation"
+  },
+  {
+   "company": "Uxcel",
+   "field": "description",
+   "value": "Uxcel is an interactive learning platform that delivers focused lessons, which can be completed in five minutes, to build UX, PM, and AI skills. Uxcel sells its learning to professionals and product teams, including organizations that train their staff across the whole product team."
+  },
+  {
+   "company": "Uxcel",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "description",
+   "value": "Volumina Medical develops biomaterial technologies for soft-tissue regeneration, and its injectable AdiPearl product uses a polysaccharide-based scaffold that lets the body's own tissue grow through it. The company offers AdiPearl to physicians for injection via needle or cannula, and it is being studied as a option for patients seeking soft-tissue restoration. The company's devices are manufactured in Switzerland under ISO 13485 and MDR standards, and they are born from research at EPFL."
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "founded_year",
+   "value": "2018"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "founder",
+   "value": "Philippe Renaud — Founder"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "founder",
+   "value": "Thomas Braschler — Founder"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "hq_city",
+   "value": "Epalinges"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "hq_country",
+   "value": "Switzerland"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Volumina Medical",
+   "field": "tags",
+   "value": "MedTech"
+  },
+  {
+   "company": "WOTA",
+   "field": "leader",
+   "value": "Yosuke Maeda — Representative Director and CEO"
+  },
+  {
+   "company": "WOTA",
+   "field": "tags",
+   "value": "IoT & Connectivity"
+  },
+  {
+   "company": "Yomoni",
+   "field": "competitor_declared",
+   "value": "Mon Petit Placement"
+  },
+  {
+   "company": "Yomoni",
+   "field": "competitor_market",
+   "value": "Betterment"
+  },
+  {
+   "company": "Yomoni",
+   "field": "founded_year",
+   "value": "2015"
+  },
+  {
+   "company": "Yomoni",
+   "field": "founder",
+   "value": "Sébastien d'Ornano — Founder & Chairman"
+  },
+  {
+   "company": "Yomoni",
+   "field": "hq_city",
+   "value": "Paris"
+  },
+  {
+   "company": "Yomoni",
+   "field": "hq_country",
+   "value": "France"
+  },
+  {
+   "company": "Yomoni",
+   "field": "news",
+   "value": "2017-02-06 — Yomoni takes $5.4m for French robo-advisor"
+  },
+  {
+   "company": "Yomoni",
+   "field": "news",
+   "value": "2017-09-11 — Bankin lets you save money on Yomoni"
+  },
+  {
+   "company": "Yomoni",
+   "field": "tags",
+   "value": "Insurance / Insurtech"
+  },
+  {
+   "company": "Zanskar",
+   "field": "description",
+   "value": "Zanskar builds a model of the subsurface from field geology data to discover geothermal resources, then develops and operates the power plants that turn earth's natural heat into electricity."
+  },
+  {
+   "company": "Zanskar",
+   "field": "hq_city",
+   "value": "Salt Lake City"
+  },
+  {
+   "company": "Zanskar",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Zanskar",
+   "field": "news",
+   "value": "2024-05-06 — Zanskar Raises $30 Million to Accelerate Discovery of Geothermal Energy for Clean and Affordable Power"
+  },
+  {
+   "company": "Zanskar",
+   "field": "news",
+   "value": "2025-06-09 — Can Zanskar use AI to de-risk conventional geothermal?"
+  },
+  {
+   "company": "Zanskar",
+   "field": "news",
+   "value": "2026-01-21 — Armed with $115 million, geothermal startup Zanskar gets ready to build"
+  },
+  {
+   "company": "Zanskar",
+   "field": "news",
+   "value": "2026-09-25 — DOE Selects Fervo, Zanskar and Quaise as Part of $99M Funding to Advance Next-Gen Geothermal"
+  },
+  {
+   "company": "Zanskar",
+   "field": "round",
+   "value": "Unknown $30M · 2024-05-06"
+  },
+  {
+   "company": "Zanskar",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Zul+",
+   "field": "description",
+   "value": "Zul+ is a digital app that brings together services for drivers, including vehicle tax and debt payments, the CRLV Digital document, the Zul+ toll tag, auto insurance, Zona Azul parking, and rodízio information."
+  },
+  {
+   "company": "Zul+",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "no_run_date_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_tag_pages_any",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_cookie_tag",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "acquired_only_from_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_rounds",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_url_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_description",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_sector",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "round_type_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_non_sentence_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "leader_role_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_customer_page_founded",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "memory_rows_pass_rules",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_competitors",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "hq_quote_is_address_or_declaration",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored_paths",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_yahoo_republish",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_paid_distribution",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_product_review_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_job_ad_tags",
+   "severity": "error",
+   "pass": true
+  }
+ ]
+}
