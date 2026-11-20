@@ -1,0 +1,445 @@
+{
+ "batch": 8,
+ "commit": "255e7faf6aca0461900d7178d0effd8fcfcc2920",
+ "created_at": "2026-11-19T08:03:19.558Z",
+ "companies": 30,
+ "source": "wet run 8f1b5b4e-1849-456e-baaf-b704f38056f1",
+ "values": [
+  {
+   "company": "Berg System",
+   "field": "description",
+   "value": "Berg System is a CRM system that lets sales teams manage their customer base, turn leads from contact forms into sales opportunities, and organize tasks into a sales plan. The system is sold to medium and large sales teams. The system can be adapted and extended to the individual requirements of each client."
+  },
+  {
+   "company": "Berg System",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "DataGateway",
+   "field": "description",
+   "value": "DataGateway offers DataArmor, a secret computation cloud that enables data accumulation, sharing, analysis, and AI processing while data remains encrypted, along with data science competitions, data analysis services, and lectures and teaching materials on data science. DataGateway provides its data analysis and data science competition services to client companies that want their data analyzed to address management challenges."
+  },
+  {
+   "company": "DataGateway",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "FindMe",
+   "field": "description",
+   "value": "FindMe sells a digital platform for real-time management of security and facilities operations, using smartphone-based patrol control with checklists, QR Codes, GPS tracking and real-time demand control. Its customers are security and facilities companies, which use the platform to manage and supervise their field teams and services. The FindMe app works offline, so field staff can complete checklists, read QR Codes and record photos without signal, and the data syncs to the cloud once the device reconnects."
+  },
+  {
+   "company": "FindMe",
+   "field": "founder",
+   "value": "Gabriel Ranyer — Co-founder & CEO"
+  },
+  {
+   "company": "FindMe",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Flagchip as Flagship",
+   "field": "description",
+   "value": "Flagchip Semiconductor designs automotive-grade chips, including its 8/16/32-bit automotive MCUs and on-chip systems. Its products are sold for use in the body, central control, domain control, chassis, powertrain and battery management areas of vehicles of all types."
+  },
+  {
+   "company": "Flagchip as Flagship",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Intellicharge",
+   "field": "description",
+   "value": "Intellicharge is a software application that helps electric vehicle owners charge their cars with the cheapest and the greenest electricity when possible, while helping electricity grids balance. The software provides visibility and control of EV charging to energy suppliers, and it can also help distribution grids manage local network congestion. The app optimises charging against the owner's electricity tariff and integrates National Grid's Carbon Intensity Index to decide when to charge."
+  },
+  {
+   "company": "Intellicharge",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Ionity",
+   "field": "description",
+   "value": "IONITY builds, operates and expands a network of high-power, ultra-fast EV charging stations along highways in 24 European countries, offering up to 600 kW charging and subscription plans with reduced kWh prices. Its charging stations are open to electric vehicles of any brand, serving drivers on holiday trips, daily commutes, highway journeys and city travel. IONITY states that it provides 100% renewable energy across its entire network."
+  },
+  {
+   "company": "Ionity",
+   "field": "hq_city",
+   "value": "Munich"
+  },
+  {
+   "company": "Ionity",
+   "field": "hq_country",
+   "value": "Germany"
+  },
+  {
+   "company": "Ionity",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Isar Interactive",
+   "field": "description",
+   "value": "Isar Interactive sells card game apps for Skat, Doppelkopf and Schafkopf, in which the player competes against computer opponents whose playing strength can be adjusted. The apps are aimed at card game players, from beginners who want to learn bidding and tactics to experienced Skat players."
+  },
+  {
+   "company": "Isar Interactive",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Kry",
+   "field": "description",
+   "value": "Kry is a digital healthcare service that lets patients consult a qualified health professional within minutes via a smartphone or tablet app, by chat, video call or in person at its health centres. Kry serves patients who need healthcare, including those who want to book appointments, renew prescriptions or speak with doctors, nurses, psychologists and physiotherapists. Kry states that it is the only company to combine scalable technology with clinical expertise and physical clinics."
+  },
+  {
+   "company": "Kry",
+   "field": "hq_city",
+   "value": "Stockholm"
+  },
+  {
+   "company": "Kry",
+   "field": "hq_country",
+   "value": "Sweden"
+  },
+  {
+   "company": "Kry",
+   "field": "round",
+   "value": "Unknown $300M · 2021-04-27"
+  },
+  {
+   "company": "Kry",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "KtoMaLek",
+   "field": "description",
+   "value": "KtoMaLek.pl is an online search tool that shows whether medicines are in stock at nearby pharmacies and lets users reserve them at a physical pharmacy."
+  },
+  {
+   "company": "KtoMaLek",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "lawhive",
+   "field": "round",
+   "value": "Seed $11.9M · no date"
+  },
+  {
+   "company": "lawhive",
+   "field": "round",
+   "value": "Series A $40M · 2024-12-05"
+  },
+  {
+   "company": "lawhive",
+   "field": "round",
+   "value": "Unknown $60M · 2026-02 (month only)"
+  },
+  {
+   "company": "Lendbox",
+   "field": "description",
+   "value": "Lendbox offers a peer-to-peer lending platform that connects individual borrowers with investors, and it also offers debt consolidation loans that can be applied for online. Lendbox serves individual borrowers who want to consolidate credit card dues and other debts, and individual investors who want to lend money through its platform."
+  },
+  {
+   "company": "Lendbox",
+   "field": "founder",
+   "value": "Bhuvan Rustagi — Co-Founder and COO"
+  },
+  {
+   "company": "Lendbox",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Lendo",
+   "field": "description",
+   "value": "Lendo is a Shariah-compliant peer-to-peer digital lending marketplace that helps pre-finance outstanding invoices for businesses. Lendo serves small and medium-sized enterprises in Saudi Arabia that need working capital financing against their invoices."
+  },
+  {
+   "company": "Lendo",
+   "field": "founder",
+   "value": "Mohamed Jawabri — Co-Founder & COO"
+  },
+  {
+   "company": "Lendo",
+   "field": "founder",
+   "value": "Osama Alraee — Co-Founder & CEO"
+  },
+  {
+   "company": "Lendo",
+   "field": "hq_city",
+   "value": "Riyadh"
+  },
+  {
+   "company": "Lendo",
+   "field": "hq_country",
+   "value": "Saudi Arabia"
+  },
+  {
+   "company": "Lendo",
+   "field": "round",
+   "value": "Series A $7.2M · no date · lead Derayah Ventures"
+  },
+  {
+   "company": "Lendo",
+   "field": "round",
+   "value": "Series B $28M · 2023-12-10 · lead Sanabil Investments"
+  },
+  {
+   "company": "Lendo",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Lulalend",
+   "field": "description",
+   "value": "Lula offers all-digital business funding, including a Lula Cash Flow Facility that gives fast, easy access to working capital, a Fixed-Term Funding option, and Lulapay, a trade credit product that pays the business instantly while its customers get up to 6 months to pay. Lula sells its funding products to small and medium-sized enterprises (SMEs) in South Africa."
+  },
+  {
+   "company": "Lulalend",
+   "field": "founder",
+   "value": "Trevor Gosling — Co-founder and CEO"
+  },
+  {
+   "company": "Lulalend",
+   "field": "round",
+   "value": "Series A $6.5M · 2019-06 (month only)"
+  },
+  {
+   "company": "Lulalend",
+   "field": "round",
+   "value": "Series B $35M · no date · lead Lightrock"
+  },
+  {
+   "company": "Lulalend",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Multiable",
+   "field": "description",
+   "value": "Multiable sells enterprise resource planning (ERP) systems, human capital management (HCM) and HRMS software, and AI-driven business solutions, including its aiM18 ERP system."
+  },
+  {
+   "company": "Multiable",
+   "field": "founded_year",
+   "value": "1989"
+  },
+  {
+   "company": "Multiable",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Nominet",
+   "field": "description",
+   "value": "Nominet is the .UK domain registry, providing internet infrastructure that runs the UK's national domain name registry. Nominet has operated the UK's national domain name registry since 1996."
+  },
+  {
+   "company": "Nominet",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Nordigen",
+   "field": "description",
+   "value": "Nordigen offers an open banking platform that lets companies access customers' banking data. Its platform is used by banks that make loan decisions based on customers' banking data."
+  },
+  {
+   "company": "Nordigen",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Orizuru Therapeutics",
+   "field": "description",
+   "value": "Orizuru Therapeutics develops cell therapy products and iPS cell-related technologies, including the OZTx-410 product provided for an investigator-initiated clinical trial. The company's cell therapy products are aimed at patients, including people with type 1 diabetes, in the field of regenerative medicine."
+  },
+  {
+   "company": "Orizuru Therapeutics",
+   "field": "founded_year",
+   "value": "2021"
+  },
+  {
+   "company": "Orizuru Therapeutics",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Screaming Frog",
+   "field": "founded_year",
+   "value": "2010"
+  },
+  {
+   "company": "Senuto",
+   "field": "company_number",
+   "value": "0000464809"
+  },
+  {
+   "company": "Senuto",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Senuto",
+   "field": "hq_city",
+   "value": "Warsaw"
+  },
+  {
+   "company": "Senuto",
+   "field": "hq_country",
+   "value": "Poland"
+  },
+  {
+   "company": "Senuto",
+   "field": "incorporation_date",
+   "value": "2013-06-05"
+  },
+  {
+   "company": "Senuto",
+   "field": "incorporation_jurisdiction",
+   "value": "Poland"
+  },
+  {
+   "company": "Senuto",
+   "field": "legal_name",
+   "value": "SENUTO SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+  },
+  {
+   "company": "Senuto",
+   "field": "registered_address",
+   "value": "UL. DOMINIKAŃSKA 13, 02-738 WARSZAWA"
+  },
+  {
+   "company": "Shyft",
+   "field": "description",
+   "value": "Shyft is a global money app that lets users buy, spend, send, store and invest foreign currency, and it now includes Vault, an interest-bearing holding account for rands. Shyft is sold to individuals aged 18 and over who are permanent residents of South Africa or Botswana and want to invest, trade and manage money globally."
+  },
+  {
+   "company": "Shyft",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Smarter Contracts",
+   "field": "description",
+   "value": "Smarter Contracts sells Pulse®, a consent and permissions management platform built on the Pulse Permissions Protocol®, which captures, stores and manages all of a customer's data permissions and preferences in one place. The platform is sold to organisations that manage customer data, including marketing teams, open banking providers, embedded finance networks and HR departments. The platform provides a single, real-time, immutable view of permissions that updates automatically when a customer grants, revokes or changes a preference."
+  },
+  {
+   "company": "Smarter Contracts",
+   "field": "founder",
+   "value": "Wayne Lloyd — Founder & CEO"
+  },
+  {
+   "company": "Smarter Contracts",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Triskell Interactive",
+   "field": "description",
+   "value": "Triskell Interactive makes 2D video games for PC set in a Victorian steampunk universe called Lethis."
+  },
+  {
+   "company": "Triskell Interactive",
+   "field": "founded_year",
+   "value": "2014"
+  },
+  {
+   "company": "Triskell Interactive",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "TrustCert",
+   "field": "description",
+   "value": "Trustcert sells SSL certificates that encrypt website connections, using 2048 or 4096-bit cryptographic keys with the SHA-256 algorithm. Its SSL certificates are sold to businesses that want to give their website customers a secure browsing experience. The company states that its certificates are up to 6 times faster than those of competitors, and it offers free reissue and unlimited licenses for servers."
+  },
+  {
+   "company": "TrustCert",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Vaulta",
+   "field": "description",
+   "value": "Vaulta designs, manufactures, sources, supplies, and monitors battery energy storage systems, with its Vaulta Inside platform using a patented, individually repairable and recyclable component architecture and its PlainView platform providing real-time monitoring. Vaulta sells these battery systems to commercial, industrial, and residential customers across Australia, including installers, wholesalers, and asset managers. Vaulta says its batteries are engineered in Brisbane and designed for Australian conditions, with a repair-focused casing design that makes them easier to maintain and recycle."
+  },
+  {
+   "company": "Vaulta",
+   "field": "founded_year",
+   "value": "2020"
+  },
+  {
+   "company": "Vaulta",
+   "field": "founder",
+   "value": "Dominic Spooner — Founder CEO"
+  },
+  {
+   "company": "Vaulta",
+   "field": "hq_city",
+   "value": "Brisbane"
+  },
+  {
+   "company": "Vaulta",
+   "field": "hq_country",
+   "value": "Australia"
+  },
+  {
+   "company": "Vaulta",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Walley",
+   "field": "description",
+   "value": "Walley is a payment solution offered by Norion Bank that lets merchants offer flexible payment methods, such as Swish, card, invoice and instalment options, for online and in-store purchases. Walley sells its payment solutions to large e-commerce merchants and retailers in the Nordics."
+  },
+  {
+   "company": "Walley",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Weezy",
+   "field": "description",
+   "value": "Weezy is a UK-based rapid grocery delivery service that sells groceries through an app for on-demand delivery to customers. Weezy delivers groceries to customers in London, Manchester, Brighton and Bristol."
+  },
+  {
+   "company": "Weezy",
+   "field": "founded_year",
+   "value": "2019"
+  },
+  {
+   "company": "Weezy",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "Weezy",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Weezy",
+   "field": "round",
+   "value": "Pre-Seed $1M · no date"
+  },
+  {
+   "company": "Weezy",
+   "field": "round",
+   "value": "Series A $20M · 2021-01-13 · lead Left Lane Capital"
+  },
+  {
+   "company": "Weezy",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  }
+ ],
+ "acceptance": []
+}

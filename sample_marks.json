@@ -1,0 +1,962 @@
+{
+ "webbank|competitor_declared|marcus": {
+  "company": "WebBank",
+  "field": "competitor_declared",
+  "value": "Marcus",
+  "verdict": "wrong",
+  "reason": "the rival comes from a sentence about Klarna",
+  "batch": 8
+ },
+ "ktomalek|tags|healthcareitadministration": {
+  "company": "KtoMaLek",
+  "field": "tags",
+  "value": "Healthcare IT & Administration",
+  "verdict": "wrong",
+  "reason": "a consumer drug search, not Healthcare IT",
+  "batch": 8
+ },
+ "kry|leader|henrikkennedyvpcorporateaffairs": {
+  "company": "Kry",
+  "field": "leader",
+  "value": "Henrik Kennedy — VP Corporate Affairs",
+  "verdict": "wrong",
+  "reason": "VP Corporate Affairs is not senior management",
+  "batch": 8
+ },
+ "lawhive|office|londonunitedkingdom": {
+  "company": "lawhive",
+  "field": "office",
+  "value": "London, United Kingdom",
+  "verdict": "wrong",
+  "reason": "a registered address is no office",
+  "batch": 8
+ },
+ "smartercontracts|hq_country|unitedkingdom": {
+  "company": "Smarter Contracts",
+  "field": "hq_country",
+  "value": "United Kingdom",
+  "verdict": "wrong",
+  "reason": "a registered address is no headquarters",
+  "batch": 8
+ },
+ "smartercontracts|hq_city|london": {
+  "company": "Smarter Contracts",
+  "field": "hq_city",
+  "value": "London",
+  "verdict": "wrong",
+  "reason": "a registered address is no headquarters",
+  "batch": 8
+ },
+ "datagateway|news|20191015datagatewaycoursecontentfeaturedingovernmentcioportalopendatacasestudy": {
+  "company": "DataGateway",
+  "field": "news",
+  "value": "2019-10-15 — DataGateway course content featured in Government CIO Portal open data case study",
+  "verdict": "wrong",
+  "reason": "the address says 20200714, not 2019-10-15",
+  "batch": 8
+ },
+ "smartercontracts|founded_year|2019": {
+  "company": "Smarter Contracts",
+  "field": "founded_year",
+  "value": "2019",
+  "verdict": "wrong",
+  "reason": "the site says 2018 and another source 2019",
+  "batch": 8
+ },
+ "findme|competitor_declared|concorrentes": {
+  "company": "FindMe",
+  "field": "competitor_declared",
+  "value": "Concorrentes",
+  "verdict": "wrong",
+  "reason": "a word, not a company",
+  "batch": 8
+ },
+ "findme|tags|industrialautomation": {
+  "company": "FindMe",
+  "field": "tags",
+  "value": "Industrial Automation",
+  "verdict": "wrong",
+  "reason": "security team management, not Industrial Automation",
+  "batch": 8
+ },
+ "zro|employee_range|51200": {
+  "company": "Zro",
+  "field": "employee_range",
+  "value": "51-200",
+  "verdict": "wrong",
+  "reason": "a plus 150 does not prove 51-200",
+  "batch": 8
+ },
+ "weezy|description|weezyisaukbasedrapidgrocerydeliveryservicethatsellsgroceriesthroughanappforondemanddeliverytocustomersweezydeliversgroceriestocustomersinlondonmanchesterbrighto": {
+  "company": "Weezy",
+  "field": "description",
+  "value": "Weezy is a UK-based rapid grocery delivery service that sells groceries through an app for on-demand delivery to customers. Weezy delivers groceries to customers in London, Manchester, Brighton and Bristol.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nominet|news|20250917nominetsdnsfundtosupportopensourceprojectsthatkeepusonline": {
+  "company": "Nominet",
+  "field": "news",
+  "value": "2025-09-17 — Nominet’s DNS Fund to support open source projects that keep us online",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|hq_country|unitedkingdom": {
+  "company": "Weezy",
+  "field": "hq_country",
+  "value": "United Kingdom",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "walley|description|walleyisapaymentsolutionofferedbynorionbankthatletsmerchantsofferflexiblepaymentmethodssuchasswishcardinvoiceandinstalmentoptionsforonlineandinstorepurchaseswal": {
+  "company": "Walley",
+  "field": "description",
+  "value": "Walley is a payment solution offered by Norion Bank that lets merchants offer flexible payment methods, such as Swish, card, invoice and instalment options, for online and in-store purchases. Walley sells its payment solutions to large e-commerce merchants and retailers in the Nordics.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|news|2021112310minutegrocerydeliverystartupgetirtobuyukrivalweezyasbuzzymarketentersconsolidation": {
+  "company": "Weezy",
+  "field": "news",
+  "value": "2021-11-23 — 10-minute grocery delivery start-up Getir to buy UK rival Weezy as buzzy market enters consolidation",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|round|preseed1mnodate": {
+  "company": "Weezy",
+  "field": "round",
+  "value": "Pre-Seed $1M · no date",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "xterio|news|20220831xterioraises40mseriesatocreatecrossplatformweb3games": {
+  "company": "Xterio",
+  "field": "news",
+  "value": "2022-08-31 — Xterio raises $40M Series A to create cross-platform Web3 games",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|news|20210114londons15minutegrocerydeliveryfirmweezyplotsukwideexpansion": {
+  "company": "Weezy",
+  "field": "news",
+  "value": "2021-01-14 — London’s 15-minute grocery delivery firm Weezy plots UK-wide expansion",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|news|20210113ukondemandsupermarketweezyraises20mseriesaledbynyc": {
+  "company": "Weezy",
+  "field": "news",
+  "value": "2021-01-13 — UK on-demand supermarket Weezy raises $20M Series A led by NYC",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "kry|hq_country|sweden": {
+  "company": "Kry",
+  "field": "hq_country",
+  "value": "Sweden",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendo|hq_city|riyadh": {
+  "company": "Lendo",
+  "field": "hq_city",
+  "value": "Riyadh",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "orizurutherapeutics|description|orizurutherapeuticsdevelopscelltherapyproductsandipscellrelatedtechnologiesincludingtheoztx410productprovidedforaninvestigatorinitiatedclinicaltrialthecompanysc": {
+  "company": "Orizuru Therapeutics",
+  "field": "description",
+  "value": "Orizuru Therapeutics develops cell therapy products and iPS cell-related technologies, including the OZTx-410 product provided for an investigator-initiated clinical trial. The company's cell therapy products are aimed at patients, including people with type 1 diabetes, in the field of regenerative medicine.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lulalend|round|seriesb35mnodateleadlightrock": {
+  "company": "Lulalend",
+  "field": "round",
+  "value": "Series B $35M · no date · lead Lightrock",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "datagateway|tags|aiinfrastructure": {
+  "company": "DataGateway",
+  "field": "tags",
+  "value": "AI Infrastructure",
+  "verdict": "wrong",
+  "reason": "the quote is menu text, not the verified description",
+  "batch": 8
+ },
+ "lulalend|description|lulaoffersalldigitalbusinessfundingincludingalulacashflowfacilitythatgivesfasteasyaccesstoworkingcapitalafixedtermfundingoptionandlulapayatradecreditproductthat": {
+  "company": "Lulalend",
+  "field": "description",
+  "value": "Lula offers all-digital business funding, including a Lula Cash Flow Facility that gives fast, easy access to working capital, a Fixed-Term Funding option, and Lulapay, a trade credit product that pays the business instantly while its customers get up to 6 months to pay. Lula sells its funding products to small and medium-sized enterprises (SMEs) in South Africa.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lulalend|news|20230201southafricandigitallenderlulalendtolaunchbankingproductoffthebackof35mseriesb": {
+  "company": "Lulalend",
+  "field": "news",
+  "value": "2023-02-01 — South African digital lender Lulalend to launch banking product off the back of $35M Series B",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "kry|sector|healthlifesciences": {
+  "company": "Kry",
+  "field": "sector",
+  "value": "Health & Life Sciences",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "isarinteractive|tags|gaming": {
+  "company": "Isar Interactive",
+  "field": "tags",
+  "value": "Gaming",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "bergsystem|tags|crm": {
+  "company": "Berg System",
+  "field": "tags",
+  "value": "CRM",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "bergsystem|news|20160614dwarazypomyslzanimrzuciszkorpodowodzitegohistoriapolskiejfirmybergsystem": {
+  "company": "Berg System",
+  "field": "news",
+  "value": "2016-06-14 — Dwa razy pomyśl, zanim \"rzucisz korpo\". Dowodzi tego historia polskiej firmy Berg System",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|sector|fintech": {
+  "company": "Lendbox",
+  "field": "sector",
+  "value": "Fintech",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "ionity|news|20201110hyundaiandkiajoinsionityrapidchargingevnetwork": {
+  "company": "Ionity",
+  "field": "news",
+  "value": "2020-11-10 — Hyundai and Kia Joins IONITY Rapid Charging EV Network",
+  "verdict": "correct",
+  "reason": "the official joining was 2020-11-05 (electrive); 11-10 is within 7 days",
+  "batch": 8
+ },
+ "lulalend|name_proposal|namelulaweformernameslulalendthesamecompanyrenamedforreviewnotapplied": {
+  "company": "Lulalend",
+  "field": "name_proposal",
+  "value": "name = \"Lula. We\", former_names += \"Lulalend\" — the same company renamed; for review, not applied",
+  "verdict": "wrong",
+  "reason": "a proposed name must be a clean brand name, not a fragment of a sentence",
+  "batch": 8
+ },
+ "lawhive|round|seriesa40m20241205": {
+  "company": "lawhive",
+  "field": "round",
+  "value": "Series A $40M · 2024-12-05",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "screamingfrog|founder|willhodsoncofounder": {
+  "company": "Screaming Frog",
+  "field": "founder",
+  "value": "Will Hodson — Co-founder",
+  "verdict": "wrong",
+  "reason": "a role at another company (Co-Founder – The Big Deal)",
+  "batch": 8
+ },
+ "ionity|description|ionitybuildsoperatesandexpandsanetworkofhighpowerultrafastevchargingstationsalonghighwaysin24europeancountriesofferingupto600kwchargingandsubscriptionplanswithr": {
+  "company": "Ionity",
+  "field": "description",
+  "value": "IONITY builds, operates and expands a network of high-power, ultra-fast EV charging stations along highways in 24 European countries, offering up to 600 kW charging and subscription plans with reduced kWh prices. Its charging stations are open to electric vehicles of any brand, serving drivers on holiday trips, daily commutes, highway journeys and city travel. IONITY states that it provides 100% renewable energy across its entire network.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|round|unknownamountnotdisclosed20181125leadivycapventures": {
+  "company": "Lendbox",
+  "field": "round",
+  "value": "Unknown amount not disclosed · 2018-11-25 · lead IvyCap Ventures",
+  "verdict": "wrong",
+  "reason": "a data platform's profile page is no source for a round",
+  "batch": 8
+ },
+ "lawhive|round|seriesb60m202602monthonly": {
+  "company": "lawhive",
+  "field": "round",
+  "value": "Series B $60M · 2026-02 (month only)",
+  "verdict": "wrong",
+  "reason": "the round type was taken from an address, not from a quote",
+  "batch": 8
+ },
+ "ionity|hq_country|germany": {
+  "company": "Ionity",
+  "field": "hq_country",
+  "value": "Germany",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lawhive|news|20260205lawhiveraises60mtoscaleainativeconsumerlawfirmacrosstheus": {
+  "company": "lawhive",
+  "field": "news",
+  "value": "2026-02-05 — Lawhive raises $60m to scale AI-native consumer law firm across the US",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendo|founder|mohamedjawabricofoundercoo": {
+  "company": "Lendo",
+  "field": "founder",
+  "value": "Mohamed Jawabri — Co-Founder & COO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|founder|dominicspoonerfounderceo": {
+  "company": "Vaulta",
+  "field": "founder",
+  "value": "Dominic Spooner — Founder CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "findme|founder|gabrielranyercofounderceo": {
+  "company": "FindMe",
+  "field": "founder",
+  "value": "Gabriel Ranyer — Co-founder & CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder|kristofvanbeverencofounderceo": {
+  "company": "Weezy",
+  "field": "founder",
+  "value": "Kristof Van Beveren — Co-Founder & CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "ionity|hq_city|munich": {
+  "company": "Ionity",
+  "field": "hq_city",
+  "value": "Munich",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "shyft|hq_city|miami": {
+  "company": "Shyft",
+  "field": "hq_city",
+  "value": "Miami",
+  "verdict": "wrong",
+  "reason": "a name several companies carry: the value does not come from the company's own site or a source naming its domain",
+  "batch": 8
+ },
+ "kry|hq_city|stockholm": {
+  "company": "Kry",
+  "field": "hq_city",
+  "value": "Stockholm",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder|alecdentcofoundercoo": {
+  "company": "Weezy",
+  "field": "founder",
+  "value": "Alec Dent — Co-Founder & COO",
+  "verdict": "wrong",
+  "reason": "a role (COO) that is not in the quote",
+  "batch": 8
+ },
+ "shyft|hq_country|unitedstates": {
+  "company": "Shyft",
+  "field": "hq_country",
+  "value": "United States",
+  "verdict": "wrong",
+  "reason": "a name several companies carry: the value does not come from the company's own site or a source naming its domain",
+  "batch": 8
+ },
+ "lendo|hq_country|saudiarabia": {
+  "company": "Lendo",
+  "field": "hq_country",
+  "value": "Saudi Arabia",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|incorporation_jurisdiction|poland": {
+  "company": "Senuto",
+  "field": "incorporation_jurisdiction",
+  "value": "Poland",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|acquired|statusacquiredacquiredbygetir20211123": {
+  "company": "Weezy",
+  "field": "acquired",
+  "value": "status = acquired · Acquired by Getir (2021-11-23)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|legal_name|senutospołkazograniczonaodpowiedzialnoscia": {
+  "company": "Senuto",
+  "field": "legal_name",
+  "value": "SENUTO SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "smartercontracts|founder|waynelloydfounderceo": {
+  "company": "Smarter Contracts",
+  "field": "founder",
+  "value": "Wayne Lloyd — Founder & CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|incorporation_date|20130605": {
+  "company": "Senuto",
+  "field": "incorporation_date",
+  "value": "2013-06-05",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "datagateway|news|20210923datagatewayspaymentsystemdemonstrationexperimentwithsatsudorahdblockchainhokkaido": {
+  "company": "DataGateway",
+  "field": "news",
+  "value": "2021-09-23 — DataGateway's payment system demonstration experiment with Satsudora HD (blockchain, Hokkaido)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|founding_country|poland": {
+  "company": "Senuto",
+  "field": "founding_country",
+  "value": "Poland",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "orizurutherapeutics|tags|biotechgenomics": {
+  "company": "Orizuru Therapeutics",
+  "field": "tags",
+  "value": "Biotech / Genomics",
+  "verdict": "wrong",
+  "reason": "a list of companies from another company's 10-K is no source",
+  "batch": 8
+ },
+ "ionity|leader|jeroenvantilburgchiefexecutiveofficer": {
+  "company": "Ionity",
+  "field": "leader",
+  "value": "Jeroen van Tilburg — Chief Executive Officer",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nominet|leader|carolynbedfordchieffinancialofficerandexecutivedirector": {
+  "company": "Nominet",
+  "field": "leader",
+  "value": "Carolyn Bedford — Chief Financial Officer and Executive Director",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|company_number|0000464809": {
+  "company": "Senuto",
+  "field": "company_number",
+  "value": "0000464809",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|registered_address|uldominikanska1302738warszawa": {
+  "company": "Senuto",
+  "field": "registered_address",
+  "value": "UL. DOMINIKAŃSKA 13, 02-738 WARSZAWA",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder_background|kristofvanbeverenpreviousroleproctergambleconsumergoods": {
+  "company": "Weezy",
+  "field": "founder_background",
+  "value": "Kristof Van Beveren: previous role — Procter & Gamble, consumer goods",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder_background|alecdentpreviousroleblablacarbusinessdevelopment": {
+  "company": "Weezy",
+  "field": "founder_background",
+  "value": "Alec Dent: previous role — BlaBlaCar, business development",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder_background|kristofvanbeverenpreviousrolemckinseycompanyconsumergoods": {
+  "company": "Weezy",
+  "field": "founder_background",
+  "value": "Kristof Van Beveren: previous role — McKinsey & Company, consumer goods",
+  "verdict": "wrong",
+  "reason": "a description in a sentence belongs to one employer, not to another named in it",
+  "batch": 8
+ },
+ "weezy|founder_background|alecdentpreviousroledroverheadofoperations": {
+  "company": "Weezy",
+  "field": "founder_background",
+  "value": "Alec Dent: previous role — Drover, head of operations",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "smartercontracts|headcount_history|15on20220116sitestated": {
+  "company": "Smarter Contracts",
+  "field": "headcount_history",
+  "value": "15 on 2022-01-16 (site_stated)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nominet|headcount_history|140on20170118sitestated": {
+  "company": "Nominet",
+  "field": "headcount_history",
+  "value": "140 on 2017-01-18 (site_stated)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nominet|headcount_history|150on20151014sitestated": {
+  "company": "Nominet",
+  "field": "headcount_history",
+  "value": "150 on 2015-10-14 (site_stated)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "screamingfrog|headcount_history|30on20261119sitestated": {
+  "company": "Screaming Frog",
+  "field": "headcount_history",
+  "value": "30 on 2026-11-19 (site_stated)",
+  "verdict": "wrong",
+  "reason": "a story or history page dated with the run day",
+  "batch": 8
+ },
+ "screamingfrog|headcount_history|4on20261119observedlowerbound": {
+  "company": "Screaming Frog",
+  "field": "headcount_history",
+  "value": "4+ on 2026-11-19 (observed, lower bound)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "zro|headcount_history|150on20261119sitestated": {
+  "company": "Zro",
+  "field": "headcount_history",
+  "value": "150 on 2026-11-19 (site_stated)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nominet|headcount_history|150on20160108sitestated": {
+  "company": "Nominet",
+  "field": "headcount_history",
+  "value": "150 on 2016-01-08 (site_stated)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|headcount_history|4on20261119observedlowerbound": {
+  "company": "Vaulta",
+  "field": "headcount_history",
+  "value": "4+ on 2026-11-19 (observed, lower bound)",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "zro|employee_count|150": {
+  "company": "Zro",
+  "field": "employee_count",
+  "value": "150",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lulalend|founder|trevorgoslingcofounderandceo": {
+  "company": "Lulalend",
+  "field": "founder",
+  "value": "Trevor Gosling — Co-founder and CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "kry|news|20210427krysecuresoverus300minvestmenttoaccelerateeuropeanexpansionplans": {
+  "company": "Kry",
+  "field": "news",
+  "value": "2021-04-27 — Kry secures over US$300m investment to accelerate European expansion plans",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "nordigen|round|debt08m20170907leadseedcamp": {
+  "company": "Nordigen",
+  "field": "round",
+  "value": "Debt $0.8M · 2017-09-07 · lead Seedcamp",
+  "verdict": "wrong",
+  "reason": "Debt without a source that says debt and a lead without led by",
+  "batch": 8
+ },
+ "vaulta|hq_country|australia": {
+  "company": "Vaulta",
+  "field": "hq_country",
+  "value": "Australia",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendo|description|lendoisashariahcompliantpeertopeerdigitallendingmarketplacethathelpsprefinanceoutstandinginvoicesforbusinesseslendoservessmallandmediumsizedenterprisesinsaudiar": {
+  "company": "Lendo",
+  "field": "description",
+  "value": "Lendo is a Shariah-compliant peer-to-peer digital lending marketplace that helps pre-finance outstanding invoices for businesses. Lendo serves small and medium-sized enterprises in Saudi Arabia that need working capital financing against their invoices.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "webbank|hq_country|unitedstates": {
+  "company": "WebBank",
+  "field": "hq_country",
+  "value": "United States",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "walley|leader|mikaelanstringeneralmanager": {
+  "company": "Walley",
+  "field": "leader",
+  "value": "Mikael Anstrin — General Manager",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|news|20230504batterytechstartupvaultagetsfirstinternationalinvestment": {
+  "company": "Vaulta",
+  "field": "news",
+  "value": "2023-05-04 — Battery tech startup Vaulta gets first international investment",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|founded_year|2013": {
+  "company": "Senuto",
+  "field": "founded_year",
+  "value": "2013",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "trustcert|news|20170706comodoandesafercertificatedivisiontrustcertpartnertoexpandcybersecuritysolutionsinbrazilcomodocloudnativecybersecurityplatform": {
+  "company": "TrustCert",
+  "field": "news",
+  "value": "2017-07-06 — Comodo and e-Safer Certificate Division TrustCert Partner to Expand Cybersecurity Solutions in Brazil - Comodo: Cloud Native Cyber Security Platform",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "trustcert|tags|datasecurity": {
+  "company": "TrustCert",
+  "field": "tags",
+  "value": "Data Security",
+  "verdict": "wrong",
+  "reason": "a technical specification not the verified description",
+  "batch": 8
+ },
+ "orizurutherapeutics|sector|healthlifesciences": {
+  "company": "Orizuru Therapeutics",
+  "field": "sector",
+  "value": "Health & Life Sciences",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "orizurutherapeutics|round|unknownamountnotdisclosed20210810": {
+  "company": "Orizuru Therapeutics",
+  "field": "round",
+  "value": "Unknown amount not disclosed · 2021-08-10",
+  "verdict": "wrong",
+  "reason": "no quote and the page announces a launch not funding",
+  "batch": 8
+ },
+ "weezy|news|20210914grocerystartupweezysaidtoworkwithevercoretoassesssale": {
+  "company": "Weezy",
+  "field": "news",
+  "value": "2021-09-14 — Grocery Startup Weezy Said to Work With Evercore to Assess Sale",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|tags|lending": {
+  "company": "Lendbox",
+  "field": "tags",
+  "value": "Lending",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "orizurutherapeutics|founded_year|2021": {
+  "company": "Orizuru Therapeutics",
+  "field": "founded_year",
+  "value": "2021",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "ionity|news|20201105hyundaikiaofficiallyjoinsionityhighpowercharging": {
+  "company": "Ionity",
+  "field": "news",
+  "value": "2020-11-05 — Hyundai-Kia officially joins Ionity high power charging",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "triskellinteractive|founded_year|2014": {
+  "company": "Triskell Interactive",
+  "field": "founded_year",
+  "value": "2014",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lulalend|tags|lendingpayments": {
+  "company": "Lulalend",
+  "field": "tags",
+  "value": "Lending, Payments",
+  "verdict": "wrong",
+  "reason": "a general sentence not the verified description",
+  "batch": 8
+ },
+ "lawhive|leader|jaimevanoerschieftechnologyofficer": {
+  "company": "lawhive",
+  "field": "leader",
+  "value": "Jaime Van Oers — Chief Technology Officer",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "triskellinteractive|sector|consumermedia": {
+  "company": "Triskell Interactive",
+  "field": "sector",
+  "value": "Consumer & Media",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|description|lendboxoffersapeertopeerlendingplatformthatconnectsindividualborrowerswithinvestorsanditalsooffersdebtconsolidationloansthatcanbeappliedforonlinelendboxservesin": {
+  "company": "Lendbox",
+  "field": "description",
+  "value": "Lendbox offers a peer-to-peer lending platform that connects individual borrowers with investors, and it also offers debt consolidation loans that can be applied for online. Lendbox serves individual borrowers who want to consolidate credit card dues and other debts, and individual investors who want to lend money through its platform.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "triskellinteractive|news|20230225historicalaccuracyingamedesignaninterviewwithtriskellinteractive": {
+  "company": "Triskell Interactive",
+  "field": "news",
+  "value": "2023-02-25 — Historical Accuracy In Game Design: An Interview With Triskell Interactive",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "senuto|hq_city|warsaw": {
+  "company": "Senuto",
+  "field": "hq_city",
+  "value": "Warsaw",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|founder|bhuvanrustagicofounderandcoo": {
+  "company": "Lendbox",
+  "field": "founder",
+  "value": "Bhuvan Rustagi — Co-Founder and COO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "datagateway|news|20200714datagatewaycoursecontentfeaturedingovernmentcioportalopendatacasestudy": {
+  "company": "DataGateway",
+  "field": "news",
+  "value": "2020-07-14 — DataGateway course content featured in Government CIO Portal open data case study",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|leader|kristofvanbeverencofounderceo": {
+  "company": "Weezy",
+  "field": "leader",
+  "value": "Kristof Van Beveren — Co-Founder & CEO",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "ionity|tags|energytech": {
+  "company": "Ionity",
+  "field": "tags",
+  "value": "EnergyTech",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founded_year|2019": {
+  "company": "Weezy",
+  "field": "founded_year",
+  "value": "2019",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|sector|ecommerceretail": {
+  "company": "Weezy",
+  "field": "sector",
+  "value": "E-commerce & Retail",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "triskellinteractive|description|triskellinteractivemakes2dvideogamesforpcsetinavictoriansteampunkuniversecalledlethis": {
+  "company": "Triskell Interactive",
+  "field": "description_what_only",
+  "value": "Triskell Interactive makes 2D video games for PC set in a Victorian steampunk universe called Lethis.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "bergsystem|sector|enterprisesoftware": {
+  "company": "Berg System",
+  "field": "sector",
+  "value": "Enterprise Software",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "weezy|founder|alecdentcofounder": {
+  "company": "Weezy",
+  "field": "founder",
+  "value": "Alec Dent — Co-Founder",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "orizurutherapeutics|news|20230824peptigrowthincandorizurutherapeuticsincenterintojointdevelopmentofnovelsyntheticpeptidebasedgrowthfactor": {
+  "company": "Orizuru Therapeutics",
+  "field": "news",
+  "value": "2023-08-24 — PeptiGrowth Inc. and Orizuru Therapeutics, Inc. Enter into Joint Development of Novel Synthetic Peptide Based Growth Factor",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "isarinteractive|description|isarinteractivesellscardgameappsforskatdoppelkopfandschafkopfinwhichtheplayercompetesagainstcomputeropponentswhoseplayingstrengthcanbeadjustedtheappsareaimedatc": {
+  "company": "Isar Interactive",
+  "field": "description",
+  "value": "Isar Interactive sells card game apps for Skat, Doppelkopf and Schafkopf, in which the player competes against computer opponents whose playing strength can be adjusted. The apps are aimed at card game players, from beginners who want to learn bidding and tactics to experienced Skat players.",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "ionity|sector|climateenergy": {
+  "company": "Ionity",
+  "field": "sector",
+  "value": "Climate & Energy",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lawhive|round|seed119mnodate": {
+  "company": "lawhive",
+  "field": "round",
+  "value": "Seed $11.9M · no date",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "triskellinteractive|tags|gaming": {
+  "company": "Triskell Interactive",
+  "field": "tags",
+  "value": "Gaming",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "lendbox|news|20181101ivycapventuresleadsrs6crpreseriesaroundinlendbox": {
+  "company": "Lendbox",
+  "field": "news",
+  "value": "2018-11-01 — IvyCap Ventures leads Rs 6 Cr pre-Series A round in Lendbox",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|founder|dominicspoonerfounder": {
+  "company": "Vaulta",
+  "field": "founder",
+  "value": "Dominic Spooner — Founder",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "webbank|hq_city|saltlakecity": {
+  "company": "WebBank",
+  "field": "hq_city",
+  "value": "Salt Lake City",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|hq_city|brisbane": {
+  "company": "Vaulta",
+  "field": "hq_city",
+  "value": "Brisbane",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "vaulta|tags|cleantech": {
+  "company": "Vaulta",
+  "field": "tags",
+  "value": "CleanTech",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ },
+ "intellicharge|tags|energytech": {
+  "company": "Intellicharge",
+  "field": "tags",
+  "value": "EnergyTech",
+  "verdict": "correct",
+  "reason": "",
+  "batch": 8
+ }
+}
