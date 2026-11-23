@@ -10,32 +10,44 @@
   }
  },
  "description": {
-  "audited": 8,
+  "audited": 10,
   "wrong": 0,
   "batches": {
    "8": {
     "audited": 8,
     "wrong": 0
-   }
-  }
- },
- "founder": {
-  "audited": 1,
-  "wrong": 0,
-  "batches": {
-   "8": {
-    "audited": 1,
+   },
+   "9": {
+    "audited": 2,
     "wrong": 0
    }
   }
  },
+ "founder": {
+  "audited": 7,
+  "wrong": 2,
+  "batches": {
+   "8": {
+    "audited": 1,
+    "wrong": 0
+   },
+   "9": {
+    "audited": 6,
+    "wrong": 2
+   }
+  }
+ },
  "sector": {
-  "audited": 10,
+  "audited": 19,
   "wrong": 1,
   "batches": {
    "8": {
     "audited": 10,
     "wrong": 1
+   },
+   "9": {
+    "audited": 9,
+    "wrong": 0
    }
   }
  },
@@ -50,32 +62,44 @@
   }
  },
  "founded_year": {
-  "audited": 2,
+  "audited": 4,
   "wrong": 0,
   "batches": {
    "8": {
+    "audited": 2,
+    "wrong": 0
+   },
+   "9": {
     "audited": 2,
     "wrong": 0
    }
   }
  },
  "hq_city": {
-  "audited": 1,
+  "audited": 2,
   "wrong": 0,
   "batches": {
    "8": {
+    "audited": 1,
+    "wrong": 0
+   },
+   "9": {
     "audited": 1,
     "wrong": 0
    }
   }
  },
  "round": {
-  "audited": 1,
-  "wrong": 0,
+  "audited": 6,
+  "wrong": 1,
   "batches": {
    "8": {
     "audited": 1,
     "wrong": 0
+   },
+   "9": {
+    "audited": 5,
+    "wrong": 1
    }
   }
  }
