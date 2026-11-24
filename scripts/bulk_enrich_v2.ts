@@ -48,6 +48,7 @@ import { pathToFileURL } from "url";
 import { initV1Context, supabase } from "./bulk_enrich_all.ts";
 import { collectCompany, V2_STARTUP_COLUMNS, V2_ROUND_COLUMNS, type V2StartupRow, type V2FundingRoundRow, type CollectResult } from "../lib/enrichment/collect.ts";
 import { saveCollected, loadCollected } from "../lib/enrichment/collectedStore.ts";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { writeCollected, BULK_THRESHOLDS } from "../lib/enrichment/writeCompany.ts";
 
 import { classifyTier, type TierRow, type TierRound } from "../lib/enrichment/queue.ts";
@@ -119,11 +120,8 @@ const MAX_CONSECUTIVE_ERRORS = Math.max(Number(process.env.MAX_CONSECUTIVE_ERROR
 const failedNames = new Set<string>();
 const ONLY = (process.env.ONLY ?? "").split(",").map((v) => v.trim().toLowerCase()).filter(Boolean);
 assertEnrichmentWritesAllowed("bulk_enrich_v2", !DRY_RUN, PILOT ? { fields: PILOT_FIELDS, companies: ONLY.length } : undefined);
-// The tracker is the gate (owner, 2026-11-05). A field is written only when it is open in
-// eval/field_review_tracker.csv — at least 20 values marked, at least 90% correct against the
-// current rules — in a pilot and in a wide run alike; PHASE1_PASSED does not lift it, and a field
-// with no marks is never written. A dry run shows what a wet run would write (the open fields);
-// ALL_FIELDS=true shows everything it found. FIELDS=news,competitor narrows any run to those fields.
+// Which fields are written: the core fields (lib/enrichment/tiers.ts), in a pilot and in a wide run alike. The old tracker — 20 values marked, 90% correct — is cancelled for good (owner, 2026-11-23); the owner's marks
+// still lock a value (markList below). A dry run shows what a wet run would write; ALL_FIELDS=true shows everything it found. FIELDS=news,competitor narrows any run to those fields.
 // A name that is not a field of the review is mapped when it is a plural or a short form (owner, round 10: FIELDS=…,city,country,founders,employees asked for no field at all, so batch 6
 // had no headquarters and no founders in its report), and named when it is not known.
 const FIELD_ALIASES: Record<string, string[]> = {
@@ -184,7 +182,7 @@ function heldRow(company: string, field: string): boolean {
 const OPEN_FIELDS: string[] = SHOW_ALL ? ASKED : ASKED.filter((f) => OPEN_NOW.includes(f));
 {
   const closed = ASKED.filter((f) => !OPEN_FIELDS.includes(f));
-  console.log(`🔓  ${DRY_RUN ? "Would be written" : "Open for writing"}: ${OPEN_FIELDS.join(", ") || "none"}${closed.length ? ` · closed (fewer than 20 marked or under 90%): ${closed.join(", ")} — npx tsx scripts/field_review_status.ts` : ""}`);
+  console.log(`✍️   ${DRY_RUN ? "Would be written" : "Written"} to startups: ${OPEN_FIELDS.join(", ") || "none"}${closed.length ? ` · not written to startups (Tier 3, candidate_values only): ${closed.join(", ")}` : ""}`);
   if (!DRY_RUN && !OPEN_FIELDS.length) { console.error("⛔  No field is open for writing — nothing to write."); process.exit(1); }
 }
 if (PILOT && ONLY.length === 0) { console.error("⛔  PILOT=true needs ONLY=<company ids> (scripts/pilot_sample.ts writes them)."); process.exit(1); }
@@ -326,6 +324,10 @@ function recordCost(
 }
 
 
+/** One attempt at one company (owner, 2026-11-23: 5 minutes, one retry). An attempt given up is marked cancelled; what it still holds stops at its next stage and writes and reports nothing. */
+const attemptStore = new AsyncLocalStorage<{ cancelled: boolean }>();
+const attemptCancelled = () => attemptStore.getStore()?.cancelled === true;
+
 async function processCompany(
   row: V2StartupRow,
   existingRounds: V2FundingRoundRow[],
@@ -341,6 +343,7 @@ async function processCompany(
     try {
       await enrichCompany(row, existingRounds, taxonomy, startupByDomain, summary, searchState);
     } catch (err) {
+      if (attemptCancelled()) return;   // an attempt that was given up: its end is no result of the company
       console.error(`    💥  Unhandled error processing "${row.name}": ${String(err)}`);
       summary.tally.error++; failedNames.add(row.name);
     }
@@ -392,6 +395,7 @@ async function enrichCompany(
     models: { enrich: ENRICH_MODEL, profile: PROFILE_MODEL, funding: FUNDING_MODEL, market: MARKET_MODEL },
     update: UPDATE, deepDive: DEEP_DIVE, techGate: TECH_GATE, articlesToRead: ARTICLES_TO_READ, verbose: VERBOSE,
     seen,
+    onStage: () => { if (attemptCancelled()) throw new Error("attempt given up"); },
     knownProvenanceUrls: async () => {
       const { data: prov } = await supabase.from("field_provenance").select("source_url").eq("startup_id", row.id).limit(2000);
       return ((prov ?? []) as Array<{ source_url: string | null }>).map((p) => p.source_url);
@@ -411,6 +415,7 @@ async function enrichCompany(
       return ((data ?? []) as Array<{ id: string; value: Omit<RoundHint, "source_url" | "id">; source_url: string | null }>).map((h) => ({ ...h.value, source_url: h.source_url, id: h.id }));
     },
   }, summary, searchState);
+  if (attemptCancelled()) return;   // given up while collecting: nothing is saved, written or reported
   if (process.env.SAVE_COLLECTED && !loaded) {
     try { saveCollected(process.env.SAVE_COLLECTED, row.id, collected, existingRounds); }
     catch (e) { console.warn(`    ⚠️  collected not saved for ${row.name}: ${String(e)} — this company cannot be written from the live run`); }
@@ -843,9 +848,9 @@ async function main() {
   let consecutiveErrors = 0;
   if (DRY_RUN) console.log("ℹ️  DRY_RUN: nothing is written, so the queue does not advance between dry runs — the same companies come first every time (use OFFSET=… or ONLY=… to look at others).\n");
 
-  // CONCURRENCY=5: five companies at once, each one's log gathered into one block, each held to COMPANY_TIMEOUT_MS (10 minutes) so a dead site cannot stall the run.
+  // CONCURRENCY=5: five companies at once, each one's log gathered into one block, each held to COMPANY_TIMEOUT_MS (5 minutes, one more try) so a dead site cannot stall the run.
   const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY ?? 1));
-  const COMPANY_TIMEOUT_MS = Number(process.env.COMPANY_TIMEOUT_MS ?? 600_000);
+  const COMPANY_TIMEOUT_MS = Number(process.env.COMPANY_TIMEOUT_MS ?? 300_000);
   if (CONCURRENCY > 1) installCompanyLog();
   installLineTap();   // after the gathering patch: every line is also kept for the company's gaps
   let next = 0, finished = 0, stopSystemic = false;
@@ -864,15 +869,28 @@ async function main() {
       running.add(row.name);
       const job = () => withCompany(row.name, () => processCompany(row, roundsByStartup.get(row.id) ?? [], taxonomy, startupByDomain, summary));
       let timedOut = false;
-      const timeout = new Promise<"timeout">((r) => setTimeout(() => r("timeout"), COMPANY_TIMEOUT_MS));
-      if (CONCURRENCY > 1) {
-        const g = gathered(job);
-        const first = await Promise.race([g, timeout]);
-        if (first === "timeout") { timedOut = true; console.log(`⏱️  ${row.name}: still running after ${COMPANY_TIMEOUT_MS / 60_000} min — given up (counted as an error); its work is abandoned.`); summary.tally.error++; failedNames.add(row.name); notEnrich(row, "error", "timeout", `the company took longer than ${COMPANY_TIMEOUT_MS / 60_000} minutes`); }
-        else { console.log(`┌── ${row.name}\n${first.lines.join("\n")}\n└── ${row.name} done`); if (first.error) { console.error(`💥  ${row.name}: ${String(first.error)}`); summary.tally.error++; failedNames.add(row.name); } }
-      } else {
-        const first = await Promise.race([job().then(() => "ok" as const), timeout]);
-        if (first === "timeout") { timedOut = true; console.log(`⏱️  ${row.name}: still running after ${COMPANY_TIMEOUT_MS / 60_000} min — given up (counted as an error).`); summary.tally.error++; failedNames.add(row.name); notEnrich(row, "error", "timeout", `the company took longer than ${COMPANY_TIMEOUT_MS / 60_000} minutes`); }
+      // 5 minutes per attempt, all calls included (each also has its own timeout); an attempt that is stopped is tried once more, and a second stop is the company's error.
+      for (let attemptNo = 1; ; attemptNo++) {
+        const token = { cancelled: false };
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const timeout = new Promise<"timeout">((r) => { timer = setTimeout(() => r("timeout"), COMPANY_TIMEOUT_MS); });
+        let stopped = false;
+        if (CONCURRENCY > 1) {
+          const g = attemptStore.run(token, () => gathered(job));
+          const first = await Promise.race([g, timeout]); clearTimeout(timer);
+          if (first === "timeout") stopped = true;
+          else { console.log(`┌── ${row.name}\n${first.lines.join("\n")}\n└── ${row.name} done`); if (first.error) { console.error(`💥  ${row.name}: ${String(first.error)}`); summary.tally.error++; failedNames.add(row.name); } }
+        } else {
+          const first = await Promise.race([attemptStore.run(token, () => job()).then(() => "ok" as const), timeout]); clearTimeout(timer);
+          if (first === "timeout") stopped = true;
+        }
+        if (!stopped) break;
+        token.cancelled = true;
+        if (attemptNo === 1) { console.log(`⏱️  ${row.name}: still running after ${COMPANY_TIMEOUT_MS / 60_000} min — stopped, tried once more.`); continue; }
+        timedOut = true;
+        console.log(`⏱️  ${row.name}: still running after ${COMPANY_TIMEOUT_MS / 60_000} min on the second try too — given up (counted as an error).`);
+        summary.tally.error++; failedNames.add(row.name); notEnrich(row, "error", "timeout", `the company took longer than ${COMPANY_TIMEOUT_MS / 60_000} minutes, twice`);
+        break;
       }
       running.delete(row.name); finished++;
       consecutiveErrors = failedNames.has(row.name) ? consecutiveErrors + 1 : 0;
