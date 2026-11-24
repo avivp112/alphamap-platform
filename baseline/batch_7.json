@@ -3,13 +3,8 @@
  "commit": "970930676fd899b51bd51743feee51b05dd063d9",
  "created_at": "2026-11-19T08:52:08.770Z",
  "companies": 50,
- "source": "the code at 970930676f, from the recordings",
+ "source": "the code at 970930676f, from the recordings; filtered to the values the database holds on 2026-11-24 (baseline_from_db.ts)",
  "values": [
-  {
-   "company": "Agrosmart",
-   "field": "description",
-   "value": "Agrosmart sells climate monitoring and irrigation management tools, along with agronomic intelligence, ESG indicator reporting, and risk management solutions, delivered through its BoosterAGRO, BoosterPRO and ESG Platform offerings. Its solutions are offered to producers and agro-industries in Latin America, and the company says it serves agribusiness in the field."
-  },
   {
    "company": "Agrosmart",
    "field": "news",
@@ -29,11 +24,6 @@
    "company": "Agrosmart",
    "field": "sector",
    "value": "Food & Agriculture"
-  },
-  {
-   "company": "Ardens Health Informatics",
-   "field": "description",
-   "value": "Ardens Health Informatics Ltd provides support and knowledge-base content for clinical software, including EMIS Web and SystmOne."
   },
   {
    "company": "Ardens Health Informatics",
@@ -62,11 +52,6 @@
   },
   {
    "company": "Azos",
-   "field": "description",
-   "value": "Azos is a Brazilian insurtech that sells life insurance online, with optional coverages for critical illness, total disability by accident and funeral assistance, plus a Guardian feature that lets a trusted person ensure the policy is triggered. Azos sells its life insurance to individuals across Brazil, including people who have financial dependents and want coverage without medical exams. Azos states that it is the only life insurance company in Brazil that performs a monthly check of its policyholders' CPF, and it contracts policies through digital purchase with approval in up to 1 business day."
-  },
-  {
-   "company": "Azos",
    "field": "founded_year",
    "value": "2021"
   },
@@ -87,11 +72,6 @@
   },
   {
    "company": "Contraktor",
-   "field": "description",
-   "value": "Contraktor sells a cloud-based contract lifecycle management platform, with AI agent and assistant infrastructure, for managing documents from drafting through signature and control. The platform is built for legal, commercial and operations teams in companies of all departments."
-  },
-  {
-   "company": "Contraktor",
    "field": "founded_year",
    "value": "2016"
   },
@@ -109,11 +89,6 @@
    "company": "Contraktor",
    "field": "tags",
    "value": "Legal & Compliance Software, AI Agents"
-  },
-  {
-   "company": "Debug Mail",
-   "field": "description",
-   "value": "Debug Mail is a fake SMTP server that captures and stores emails sent during testing instead of delivering them to real recipients, so they can be analyzed for errors. Developers use Debug Mail to test the outgoing emails of their applications and online stores, and its users include Microsoft, Disney, ORACLE, and IBM. Debug Mail allows multiple sharable mailboxes and lets team members share projects with colleagues."
   },
   {
    "company": "Debug Mail",
@@ -144,11 +119,6 @@
    "company": "Gousto",
    "field": "competitor_declared",
    "value": "HelloFresh"
-  },
-  {
-   "company": "Gousto",
-   "field": "description",
-   "value": "Gousto sells recipe boxes, delivering fresh ingredients and recipes for home cooking, including 10 minute meals and heat-and-eat meals."
   },
   {
    "company": "Gousto",
@@ -227,11 +197,6 @@
   },
   {
    "company": "Inipharm",
-   "field": "description",
-   "value": "Inipharm is a clinical-stage biopharmaceutical company that develops small-molecule inhibitors of HSD17B13, with its lead candidate INI-822 in clinical development. Inipharm's therapies are being developed to treat severe and fibrotic liver diseases, including MASH."
-  },
-  {
-   "company": "Inipharm",
    "field": "news",
    "value": "2018-11-29 — Jubilant Life arm inks pact to acquire Inipharm Inc for around USD 28.5 mn"
   },
@@ -287,23 +252,8 @@
   },
   {
    "company": "Kashat",
-   "field": "description",
-   "value": "Kashat is a mobile app that offers instant, small, short-term nano loans, which users apply for and withdraw through the app. Kashat serves the un- and underbanked population in Egypt, including micro business owners and freelancers."
-  },
-  {
-   "company": "Kashat",
    "field": "founded_year",
    "value": "2019"
-  },
-  {
-   "company": "Kashat",
-   "field": "founder",
-   "value": "Karim Nour — Co-founder & CEO"
-  },
-  {
-   "company": "Kashat",
-   "field": "founder",
-   "value": "Sumair Farooqui — Co-founder"
   },
   {
    "company": "Kashat",
@@ -339,11 +289,6 @@
    "company": "Kontent.ai",
    "field": "competitor_declared",
    "value": "Sitecore"
-  },
-  {
-   "company": "Kontent.ai",
-   "field": "description",
-   "value": "Kontent.ai provides a cloud-based content management system (CMS), delivered as a headless CMS through APIs. Kontent.ai sells its headless CMS to organizations that run digital experiences, including government organizations that need to meet legal and regulatory standards."
   },
   {
    "company": "Kontent.ai",
@@ -417,11 +362,6 @@
   },
   {
    "company": "Luvly",
-   "field": "description",
-   "value": "Luvly makes the Luvly O, a light urban electric vehicle built with a sandwich composite safety shell and energy absorbers, based on what the company calls slow formula racing tech. The Luvly O is offered as an alternative to multi-tonne cars for personal urban transport, aimed at people who want ethical and sustainable personal transport in cities. The company states that Luvly vehicles use a patented flatpack design that reduces the ecological impact of manufacture, transport, and assembly."
-  },
-  {
-   "company": "Luvly",
    "field": "founder",
    "value": "Björn Lindblom — Chairman & Co-founder"
   },
@@ -459,11 +399,6 @@
    "company": "Luvly",
    "field": "sector",
    "value": "Automotive & Mobility"
-  },
-  {
-   "company": "Mama Money",
-   "field": "description",
-   "value": "Mama Money offers a mobile app and WhatsApp service that facilitates online and cash-based international money transfers, along with the Mama Money Card and a Wallet for managing and saving money. Mama Money serves customers in South Africa who send money to family and loved ones back home."
   },
   {
    "company": "Mama Money",
@@ -514,11 +449,6 @@
    "company": "Netcash",
    "field": "acquired",
    "value": "Softline"
-  },
-  {
-   "company": "Netcash",
-   "field": "description",
-   "value": "Netcash is a third party payment provider whose client-centric payment services include Debit Orders, Salary and Creditor Payments, Billing, Payment Request, Scan to Pay, Retail Payments, Risk Reports and eCommerce solutions. Netcash specialises in payment and collection services for South African businesses and organisations."
   },
   {
    "company": "Netcash",
@@ -704,16 +634,6 @@
    "company": "Sikhona",
    "field": "news",
    "value": "2022-11-03 — Euronet's Ria Money Transfer announces acquisition of Sikhona"
-  },
-  {
-   "company": "Snupit",
-   "field": "description",
-   "value": "Snupit is an online marketplace where customers post a service request and compare quotes from local service professionals. Snupit serves customers in South Africa who need to hire local service professionals, such as human resource consultants, recruitment agencies and caterers."
-  },
-  {
-   "company": "Snupit",
-   "field": "sector",
-   "value": "E-commerce & Retail"
   },
   {
    "company": "Sycamore",
@@ -952,11 +872,6 @@
   },
   {
    "company": "Zanskar",
-   "field": "description",
-   "value": "Zanskar builds a model of the subsurface from field geology data to discover geothermal resources, then develops and operates the power plants that turn earth's natural heat into electricity."
-  },
-  {
-   "company": "Zanskar",
    "field": "hq_city",
    "value": "Salt Lake City"
   },
@@ -994,11 +909,6 @@
    "company": "Zanskar",
    "field": "sector",
    "value": "Climate & Energy"
-  },
-  {
-   "company": "Zul+",
-   "field": "description",
-   "value": "Zul+ is a digital app that brings together services for drivers, including vehicle tax and debt payments, the CRLV Digital document, the Zul+ toll tag, auto insurance, Zona Azul parking, and rodízio information."
   },
   {
    "company": "Zul+",

@@ -3,7 +3,7 @@
  "commit": "b7037891f903ecb56003bf6d0708129dc743ebdc",
  "created_at": "2026-11-19T09:09:54.277Z",
  "companies": 25,
- "source": "the code at b7037891f9, from the recordings",
+ "source": "the code at b7037891f9, from the recordings; filtered to the values the database holds on 2026-11-24 (baseline_from_db.ts)",
  "values": [
   {
    "company": "Choiz",
@@ -14,11 +14,6 @@
    "company": "Choiz",
    "field": "round",
    "value": "Seed $1.5M · 2022-07-23"
-  },
-  {
-   "company": "Conotoxia",
-   "field": "founder",
-   "value": "Marcin Pióro — Founder"
   },
   {
    "company": "Conotoxia",
@@ -37,11 +32,6 @@
   },
   {
    "company": "Dietly",
-   "field": "description",
-   "value": "Dietly is a marketplace and comparison platform where customers choose and order diet meal-box plans, combining SaaS, e-commerce, logistics and foodtech in one ecosystem."
-  },
-  {
-   "company": "Dietly",
    "field": "sector",
    "value": "E-commerce & Retail"
   },
@@ -52,11 +42,6 @@
   },
   {
    "company": "Humi",
-   "field": "description",
-   "value": "Humi, now part of Employment Hero, provides an all-in-one employment operating system that covers HR, payroll, hiring, benefits, and scheduling on one platform. It is built for Canadian small and medium-sized businesses."
-  },
-  {
-   "company": "Humi",
    "field": "employee_count",
    "value": "150"
   },
@@ -64,21 +49,6 @@
    "company": "Humi",
    "field": "employee_range",
    "value": "51-200"
-  },
-  {
-   "company": "Humi",
-   "field": "founded_year",
-   "value": "2016"
-  },
-  {
-   "company": "Humi",
-   "field": "hq_city",
-   "value": "Toronto"
-  },
-  {
-   "company": "Humi",
-   "field": "hq_country",
-   "value": "Canada"
   },
   {
    "company": "Humi",
@@ -114,21 +84,6 @@
    "company": "Mintifi",
    "field": "competitor_declared",
    "value": "Oxyzo"
-  },
-  {
-   "company": "Mintifi",
-   "field": "description",
-   "value": "Mintifi offers supply chain financing through its platform, including smart term loans for buying inventory, electronic invoicing and payment solutions, and APIs that integrate with ERP systems. Its financing and payment solutions are sold to enterprises and SMEs across corporate, distributor, and retailer networks in India, including the last mile of distribution."
-  },
-  {
-   "company": "Mintifi",
-   "field": "hq_city",
-   "value": "Mumbai"
-  },
-  {
-   "company": "Mintifi",
-   "field": "hq_country",
-   "value": "India"
   },
   {
    "company": "Mintifi",
@@ -177,21 +132,6 @@
   },
   {
    "company": "Sami",
-   "field": "description",
-   "value": "Sami sells a health plan with a personal doctor, as stated on its website. Sami serves individuals and companies, including MEI (individual micro-entrepreneurs with a CNPJ), who live in the capital and the Metropolitan Region of São Paulo."
-  },
-  {
-   "company": "Sami",
-   "field": "founder",
-   "value": "Andre Boff — Cofundador da Salú"
-  },
-  {
-   "company": "Sami",
-   "field": "sector",
-   "value": "Fintech"
-  },
-  {
-   "company": "Sami",
    "field": "tags",
    "value": "Insurance / Insurtech"
   },
@@ -217,11 +157,6 @@
   },
   {
    "company": "Six Degrees",
-   "field": "founder",
-   "value": "Alastair Mills — Founder"
-  },
-  {
-   "company": "Six Degrees",
    "field": "founder_background",
    "value": "Alastair Mills: previous role — SpiriTel PLC, led (former Penta portfolio company)"
   },
@@ -234,16 +169,6 @@
    "company": "Six Degrees",
    "field": "news",
    "value": "2015-06-17 — Charlesbank Capital Partners to acquire Six Degrees from Penta Capital - Six Degrees"
-  },
-  {
-   "company": "Six Degrees",
-   "field": "sector",
-   "value": "Enterprise Software"
-  },
-  {
-   "company": "STC",
-   "field": "description",
-   "value": "STC Bank is a digital bank that offers banking services and card management through a mobile app, and it has transformed from an e-wallet account into a digital bank account. STC Bank sells business banking solutions to companies that use its merchant portal to manage payments and employee salaries and to grow their business."
   },
   {
    "company": "STC",

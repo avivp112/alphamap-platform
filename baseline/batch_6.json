@@ -3,17 +3,12 @@
  "commit": "970930676fd899b51bd51743feee51b05dd063d9",
  "created_at": "2026-11-19T08:50:22.010Z",
  "companies": 25,
- "source": "the code at 970930676f, from the recordings",
+ "source": "the code at 970930676f, from the recordings; filtered to the values the database holds on 2026-11-24 (baseline_from_db.ts)",
  "values": [
   {
    "company": "Brighte",
    "field": "description",
    "value": "Brighte provides easy finance for solar systems, batteries and other home improvements, and it works with a network of trusted tradespeople. Brighte's finance is offered to Australian households that want to pay for solar, battery and energy-efficient home products."
-  },
-  {
-   "company": "Brighte",
-   "field": "founder",
-   "value": "Katherine McConnell"
   },
   {
    "company": "Brighte",
@@ -167,21 +162,6 @@
   },
   {
    "company": "Estimote",
-   "field": "founder",
-   "value": "Jakub Krzych — CEO & Co-Founder"
-  },
-  {
-   "company": "Estimote",
-   "field": "founder",
-   "value": "Lukasz Kostka — Co-Founder & CTO"
-  },
-  {
-   "company": "Estimote",
-   "field": "founder",
-   "value": "Steve Cheney — Co-Founder"
-  },
-  {
-   "company": "Estimote",
    "field": "news",
    "value": "2014-08-21 — This sticker is a beacon: Estimote launching tiny ‘Nearables’ sensors"
   },
@@ -287,11 +267,6 @@
   },
   {
    "company": "Kiwify",
-   "field": "description",
-   "value": "Kiwify is a platform where content creators sell online courses, with a customizable premium members area hosted on the platform and its own payment processor, KiwiPay. Its customers are content creators and info-product producers who sell online courses and other knowledge content to their students. Kiwify states that it hosts the online course and manages the members area at no extra cost, and that KiwiPay works without intermediaries that could refuse sales."
-  },
-  {
-   "company": "Kiwify",
    "field": "sector",
    "value": "Consumer & Media"
   },
@@ -302,18 +277,8 @@
   },
   {
    "company": "Mastertrust",
-   "field": "description",
-   "value": "Mastertrust is an online trading and investing platform that offers demat and trading accounts, the Agnik mobile trading app, the mt Quant strategy backtesting platform, and mutual fund investing. It serves investors and traders in India who buy and sell stocks, futures and options, and mutual funds."
-  },
-  {
-   "company": "Mastertrust",
    "field": "office",
    "value": "Gurugram, India"
-  },
-  {
-   "company": "Mastertrust",
-   "field": "sector",
-   "value": "Fintech"
   },
   {
    "company": "Mastertrust",
@@ -342,16 +307,6 @@
   },
   {
    "company": "Okra",
-   "field": "acquired",
-   "value": "2025-07-04"
-  },
-  {
-   "company": "Okra",
-   "field": "acquired",
-   "value": "closed"
-  },
-  {
-   "company": "Okra",
    "field": "news",
    "value": "2025-07-02 — Okra Co‑founder Fara Ashiru joins British startup following company"
   },
@@ -374,11 +329,6 @@
    "company": "Ripio",
    "field": "sector",
    "value": "Fintech"
-  },
-  {
-   "company": "Ruya",
-   "field": "founded_year",
-   "value": "2024"
   },
   {
    "company": "Ruya",
