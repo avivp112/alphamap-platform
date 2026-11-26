@@ -3939,7 +3939,7 @@ export function Startups() {
                   </div>
                 )}
                 {viewMode === "grid" || (uiV2 && isMobile) ? (
-                  <div className={`${workspace ? "flex-1 min-h-0 overflow-y-auto pb-1 " : ""}grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 transition-opacity duration-150 ${rowsLoading ? "opacity-40" : "opacity-100"}`}>
+                  <div className={`${workspace ? "flex-1 min-h-0 overflow-y-auto pb-1 auto-rows-max content-start " : ""}grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 transition-opacity duration-150 ${rowsLoading ? "opacity-40" : "opacity-100"}`}>
                     {rows.map((s, i) => (
                       <StartupCard key={s.id} startup={s} onSelect={() => setSelected(s)}
                         selected={selected.has(s.id)} onToggleSelect={(e) => toggleSelect(s, e)}
