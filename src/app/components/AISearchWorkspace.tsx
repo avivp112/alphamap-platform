@@ -10,6 +10,7 @@ import type { SemanticMatch } from "../../lib/semanticSearch";
 import { streamChatAnalyst, parseAnswerSegments, type ChatHistoryTurn } from "../../lib/chatAnalyst";
 import { cleanNarrative } from "../../../lib/enrichment/narrative";
 import { HomeStart } from "./home/HomeStart";
+import { useKeraContext } from "./home/useKeraContext";
 import { clearRecent, loadRecent, saveRecent } from "../../lib/recentQuestions";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -102,6 +103,7 @@ export function AISearchWorkspace({ redesign = false, initialQuery = null }: { r
   const { t } = useTranslation();
   const [recent, setRecent]         = useState<string[]>(() => loadRecent());
   const askedInitial = useRef(false);
+  const kera = useKeraContext(redesign);
   const [input, setInput]           = useState("");
   const [turns, setTurns]           = useState<Turn[]>([]);
   const [citeTarget, setCiteTarget] = useState<SemanticMatch | null>(null);
@@ -188,7 +190,7 @@ export function AISearchWorkspace({ redesign = false, initialQuery = null }: { r
     return (
       <>
         <HomeStart input={input} onInput={setInput} inputRef={inputRef} onAsk={sendMessage} sending={isSending}
-          recent={recent} onClearRecent={() => { clearRecent(); setRecent([]); }} />
+          recent={recent} onClearRecent={() => { clearRecent(); setRecent([]); }} kera={kera} />
         {citeTarget && <CitationModal match={citeTarget} onClose={() => setCiteTarget(null)} />}
       </>
     );
@@ -225,7 +227,7 @@ export function AISearchWorkspace({ redesign = false, initialQuery = null }: { r
         ) : (
           <div className="mx-auto flex max-w-2xl items-center justify-between">
             <div className="flex items-center gap-1.5 text-sm font-bold text-[#0F172A]">
-              <Sparkles className="h-4 w-4 text-[#7C8967]" />{t("aiSearch.aiAnalysis")}
+              <Sparkles className="h-4 w-4 text-[#7C8967]" />{redesign ? "Kera" : t("aiSearch.aiAnalysis")}
             </div>
             <button
               type="button"
@@ -256,6 +258,7 @@ export function AISearchWorkspace({ redesign = false, initialQuery = null }: { r
                     sourceCount={turn.matches.length}
                     citeMap={citeMap}
                     onCite={setCiteTarget}
+                    label={redesign ? "Kera" : undefined}
                   />
                   {turn.status === "error" && (
                     <StatePanel
@@ -357,8 +360,9 @@ export function AISearchWorkspace({ redesign = false, initialQuery = null }: { r
 
 // ── Grounded answer block ────────────────────────────────────────────────────
 function AnswerBlock({
-  answer, streaming, toolStatus, sourceCount, citeMap, onCite,
+  answer, streaming, toolStatus, sourceCount, citeMap, onCite, label,
 }: {
+  label?: string;
   answer: string;
   streaming: boolean;
   toolStatus?: string | null;
@@ -375,7 +379,7 @@ function AnswerBlock({
         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F172A]">
           <Sparkles className="h-3.5 w-3.5 text-white" />
         </div>
-        <h3 className="text-sm font-bold text-[#0F172A]">{t("aiSearch.aiAnalysis")}</h3>
+        <h3 className="text-sm font-bold text-[#0F172A]">{label ?? t("aiSearch.aiAnalysis")}</h3>
         {streaming && (
           <span className="flex items-center gap-1 text-[11px] font-medium text-gray-400">
             <Loader2 className="h-3 w-3 animate-spin" /> {toolStatus ?? "synthesizing…"}
