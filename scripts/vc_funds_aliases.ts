@@ -35,10 +35,18 @@ for (const q of queue) for (const a of q.merged.split(/\s;\s/).map((x) => x.trim
 
 const names = new Map<string, { raw: string; rounds: number; led: number; r24: number; r12: number }>();
 { const rows = table(P("NAMES")); for (const r of rows) names.set(k(r("name")), { raw: r("name"), rounds: +r("rounds") || 0, led: +r("rounds_led") || 0, r24: +r("rounds_24m") || 0, r12: +r("rounds_12m") || 0 }); }
-const onList = new Set<string>(); if (P("INPUT") && existsSync(P("INPUT"))) for (const r of table(P("INPUT"))) onList.add(k(r("name")));
+const listRec = new Map<string, { name: string; website: string; id: string }>();
+const onList = new Set<string>(); if (P("INPUT") && existsSync(P("INPUT"))) for (const r of table(P("INPUT"))) { onList.add(k(r("name"))); listRec.set(k(r("name")), { name: r("name"), website: r("website"), id: r("legacy_investor_id") }); }
 
 // ── resolve ────────────────────────────────────────────────────────────────────────────────────────────────────────
-const { merged, uncertain, contradictions } = resolveAliases(assignments);
+// Aviv, 2026-11-28: two names that point at each other are ONE entity = the existing list record; the display name is the current brand, the other name is an alias.
+const displayDecisions = P("DISPLAY") && existsSync(P("DISPLAY")) ? table(P("DISPLAY")).map((r) => ({ a: r("name_a"), b: r("name_b"), display: r("display_name"), note: r("note") })) : [];
+const decided = new Set<string>(); for (const d of displayDecisions) { decided.add(k(d.a)); decided.add(k(d.b)); }
+const resolved0 = resolveAliases(assignments.filter((a) => !(decided.has(k(a.alias)) && decided.has(k(a.target)))));
+const decidedAliases = displayDecisions.flatMap((d) => { const other = k(d.a) === k(d.display) ? d.b : d.a; return [{ alias: other, target: d.display, source: "aviv_display_decision", row: d.display, uncertain: false, note: d.note } as Assignment]; });
+const afterDecision = resolveAliases([...assignments.filter((a) => !(decided.has(k(a.alias)) && decided.has(k(a.target)))), ...decidedAliases]);
+const merged = afterDecision.merged, uncertain = afterDecision.uncertain, contradictions = afterDecision.contradictions;
+void resolved0;
 const notes = new Map<string, string>(); for (const a of assignments) if (a.note && !notes.has(k(a.alias))) notes.set(k(a.alias), a.note);
 const vehicle = (n: string) => /\bfund\b/i.test(n) || /\b(surge|scout|leaders)\b/i.test(n);   // "Peak XV" is a name, not "fund 15"
 const rowOf = new Map<string, Assignment>(); for (const a of assignments) if (!rowOf.has(k(a.alias))) rowOf.set(k(a.alias), a);
@@ -47,7 +55,7 @@ const hint = (note: string, alias: string, final: string) => (/שם קודם/.te
 const year = (note: string) => /20\d\d(?:-\d\d)?/.exec(note)?.[0] ?? "";
 const aliasRows = merged.map((m) => { const note = notes.get(k(m.alias)) ?? m.notes[0] ?? ""; return {
   alias_name: m.alias, alias_exact_key: k(m.alias), canonical: m.final, status: "draft_confirmed", basis: "aviv_decision", sources: m.sources.join("+"),
-  fund_vehicle_name: vehicle(m.alias) ? m.alias : "", name_change_hint: hint(note, m.alias, m.final), year_hint_from_note: hint(note, m.alias, m.final) ? year(note) : "", valid_to: "", alias_rounds_sum: names.get(k(m.alias))?.rounds ?? 0,
+  fund_vehicle_name: vehicle(m.alias) ? m.alias : "", name_change_hint: m.sources.includes("aviv_display_decision") ? "former_long_name_valid_to_to_confirm" : hint(note, m.alias, m.final), year_hint_from_note: hint(note, m.alias, m.final) ? year(note) : "", valid_to: "", alias_rounds_sum: names.get(k(m.alias))?.rounds ?? 0,
   alias_on_list_by_name: onList.has(k(m.alias)), canonical_on_list_by_name: onList.has(k(m.final)), note,
 }; }).sort((a, b) => a.canonical.localeCompare(b.canonical) || b.alias_rounds_sum - a.alias_rounds_sum);
 writeFileSync(`${OUT}/fund_name_aliases_draft.csv`, csv(aliasRows));
@@ -59,6 +67,20 @@ writeFileSync(`${OUT}/alias_contradictions.csv`, csv(contradictions.map((c) => (
 writeFileSync(`${OUT}/separate_pairs.csv`, csv(parsed.separate.map((s) => ({ canonical: s.a, other_entity: s.b, rounds_other: names.get(k(s.b))?.rounds ?? 0 }))));
 writeFileSync(`${OUT}/not_institution_and_split.csv`, csv([...new Set(parsed.notInstitution)].map((n) => ({ name: n, decision: "not_institution", rounds: names.get(k(n))?.rounds ?? 0 })).concat([...new Set(parsed.split)].map((n) => ({ name: n, decision: "split", rounds: names.get(k(n))?.rounds ?? 0 })))));
 
+// The entity is ALWAYS the existing list record (its id, its history); the display name is the current brand (the canonical of the decisions). If a list record's name differs from the
+// display name it is listed; if two list records map to one entity, or the current name is unclear, the list name stays and it is flagged for Aviv.
+const entKeys = new Set<string>([...merged.map((m) => k(m.final)), ...queue.map((q) => k(q.canonical))]);
+const link: Record<string, unknown>[] = [];
+for (const key of entKeys) {
+  const aliasKeys = merged.filter((m) => k(m.final) === key).map((m) => k(m.alias));
+  const hits = [...new Set([key, ...aliasKeys].filter((x) => listRec.has(x)))];
+  if (!hits.length) continue;
+  const display = merged.find((m) => k(m.final) === key)?.final ?? queue.find((q) => k(q.canonical) === key)?.canonical ?? listRec.get(hits[0])!.name;
+  const recs = hits.map((h) => listRec.get(h)!);
+  const flag = recs.length > 1 ? "TWO_LIST_RECORDS_FOR_ONE_ENTITY" : recs[0].name === display ? "" : "list_name_differs_display_is_current_brand";
+  link.push({ entity_display_name: display, list_record_name: recs.map((r2) => r2.name).join(" | "), list_record_id: recs.map((r2) => r2.id).join(" | "), website_from_list: recs.map((r2) => r2.website).join(" | "), flag, aliases_with_valid_to_to_confirm: recs.filter((r2) => r2.name !== display).map((r2) => r2.name).join(" | ") });
+}
+writeFileSync(`${OUT}/entity_list_link.csv`, csv(link));
 // class overrides: every name Aviv decided on is an institution unless he said otherwise; the five corrections he listed; Gaingels is a syndicate
 const inst = new Set<string>(["General Atlantic", "Goldman Sachs", "Thoma Bravo", "Warburg Pincus", "QED Investors", "SV Angel"]);
 for (const r of review) if (!/^not_institution/i.test(r.decision)) inst.add(r.name);
@@ -101,4 +123,5 @@ let ruleOk = 0, ruleBad: string[] = [];
 for (const q of queue.filter((x) => /^[123]_/.test(x.tier))) { if (tierOf(q.r24, q.r12) === q.tier || q.canonical === "Y Combinator") ruleOk++; else ruleBad.push(`${q.canonical} (${q.tier} vs ${tierOf(q.r24, q.r12)})`); }
 writeFileSync(`${OUT}/summary.json`, JSON.stringify({ aliases_draft: aliasRows.length, canonical_entities_with_aliases: new Set(aliasRows.map((a) => k(a.canonical))).size, uncertain: uncertain.length + parsed.check.length, contradictions: contradictions.length, separate_pairs: parsed.separate.length, not_institution: new Set(parsed.notInstitution).size, split: new Set(parsed.split).size, tier_rule_matches_queue: `${ruleOk}/${ruleOk + ruleBad.length}`, tier_rule_mismatches: ruleBad, tier_may_change: tierRows.filter((r) => r.would_change).map((r) => `${r.canonical}: ${r.tier_now} → ${r.tier_upper_bound}`) }, null, 1));
 console.log(readFileSync(`${OUT}/summary.json`, "utf8"));
+console.log(`entities linked to a list record: ${link.length} | flagged: ${link.filter((l) => l.flag).length}`);
 console.log("top 30 canonical (sum of names' rounds):"); for (const c of canonRows.slice(0, 30)) console.log(`  ${String(c.rounds_sum_with_aliases).padStart(4)}  own ${String(c.own_rounds).padStart(4)}  +${c.aliases} aliases  ${c.canonical}`);

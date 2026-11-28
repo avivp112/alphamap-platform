@@ -1,8 +1,8 @@
 {
- "aliases_draft": 186,
- "canonical_entities_with_aliases": 107,
+ "aliases_draft": 188,
+ "canonical_entities_with_aliases": 109,
  "uncertain": 25,
- "contradictions": 4,
+ "contradictions": 0,
  "separate_pairs": 49,
  "not_institution": 3,
  "split": 1,
