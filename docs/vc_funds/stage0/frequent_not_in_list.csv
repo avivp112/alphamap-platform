@@ -12,6 +12,7 @@ Intel Capital,institution_candidate,intel capital,40,21,32,2025-08-01,4,0,false
 Temasek,institution_candidate,temasek,37,21,34,2026-05-05,4,2,false
 GV,institution_candidate,gv,34,12,25,2026-05-05,5,4,false
 Coatue,institution_candidate,coatue,34,17,27,2026-06-04,4,1,false
+General Atlantic,institution_candidate,general atlantic,33,24,29,2026-07-08,5,4,false
 Google Ventures,institution_candidate,google ventures,33,18,29,2026-04-30,3,1,false
 Thrive Capital,institution_candidate,thrive capital,32,18,23,2026-06-26,9,6,false
 Craft Ventures,institution_candidate,craft ventures,32,13,26,2026-06-16,9,4,false
@@ -21,9 +22,11 @@ Peak XV Partners,institution_candidate,peak xv partners,28,11,22,2026-05-21,12,5
 Accel Partners,institution_candidate,accel partners,27,20,21,2025-09-16,1,0,false
 Nvidia,institution_candidate,nvidia,26,2,24,2026-06-15,13,7,false
 Lux Capital,institution_candidate,lux capital,26,11,22,2026-05-27,4,1,false
+Goldman Sachs,institution_candidate,goldman sachs,26,14,22,2025-11-01,2,0,false
 Breakthrough Energy Ventures,institution_candidate,breakthrough energy ventures,24,16,19,2024-09-10,0,0,false
 NEA,institution_candidate,nea,24,16,21,2026-03-11,2,2,false
 Tencent,institution_candidate,tencent,23,12,19,2026-02-01,2,1,false
+SV Angel,institution_candidate,sv angel,23,2,21,2025-11-12,4,0,false
 Ribbit Capital,institution_candidate,ribbit capital,23,8,19,2026-07-27,1,1,false
 Matrix Partners,institution_candidate,matrix partners,22,9,16,2026-02-01,3,2,false
 Creandum,institution_candidate,creandum,22,11,21,2026-04-01,4,2,false
@@ -42,14 +45,15 @@ Blume Ventures,institution_candidate,blume ventures,20,8,13,2026-02-13,4,1,false
 Citi Ventures,institution_candidate,citi ventures,19,1,14,2025-04-23,4,0,false
 YL Ventures,institution_candidate,yl ventures,19,12,12,2025-09-10,3,0,false
 Dell Technologies Capital,institution_candidate,dell technologies capital,19,4,14,2026-10-08,2,1,false
+Thoma Bravo,institution_candidate,thoma bravo,19,19,19,2025-08-21,2,0,false
 Elevation Capital,institution_candidate,elevation capital,18,11,12,2025-12-10,3,1,false
 Headline,institution_candidate,headline,18,9,13,2026-05-28,5,4,false
 DCVC,institution_candidate,dcvc,18,14,14,2026-01-13,3,2,false
 TLV Partners,institution_candidate,tlv partners,18,8,13,2025-01-01,1,0,false
 Bain Capital,institution_candidate,bain capital,18,11,16,2026-07-14,3,2,false
 Iconiq Growth,institution_candidate,iconiq growth,18,12,15,2025-10-22,4,0,false
+Warburg Pincus,institution_candidate,warburg pincus,17,15,16,2026-01-01,2,1,false
 Iconiq Capital,institution_candidate,iconiq capital,17,9,15,2026-02-17,2,1,false
-Gaingels,institution_candidate,gaingels,17,0,17,2026-07-21,4,1,false
 GIC,institution_candidate,gic,17,10,14,2026-07-01,4,2,false
 Blumberg Capital,institution_candidate,blumberg capital,17,4,11,2024-09-03,0,0,false
 Cisco Investments,institution_candidate,cisco investments,17,3,15,2025-04-28,2,0,false
@@ -74,6 +78,7 @@ Energy Impact Partners,institution_candidate,energy impact partners,15,8,12,2025
 Unusual Ventures,institution_candidate,unusual ventures,15,6,14,2025-12-01,3,2,false
 MassMutual Ventures,institution_candidate,massmutual ventures,14,6,11,2025-10-08,3,0,false
 Goodwater Capital,institution_candidate,goodwater capital,14,5,12,2026-02-03,4,1,false
+QED Investors,institution_candidate,qed investors,14,10,12,2025-03-25,1,0,false
 TA Associates,institution_candidate,ta associates,14,10,13,2025-11-21,1,0,false
 F-Prime Capital,institution_candidate,f prime capital,14,2,11,2025-01-22,1,0,false
 M Ventures,institution_candidate,m ventures,14,11,12,2026-01-01,2,2,false
@@ -131,8 +136,10 @@ Social Capital,institution_candidate,social capital,10,2,9,2021-10-18,0,0,false
 Norwest,institution_candidate,norwest,10,7,9,2025-10-21,3,0,false
 Sierra Ventures,institution_candidate,sierra ventures,10,7,10,2025-08-01,1,0,false
 Inovia Capital,institution_candidate,inovia capital,10,4,8,2025-11-13,2,0,false
+Sequoia India,institution_candidate,sequoia india,10,3,9,2023-01-03,0,0,false
 Sequoia,institution_candidate,sequoia,10,4,9,2026-04-29,1,1,false
 Francisco Partners,institution_candidate,francisco partners,10,10,10,2025-01-01,1,0,false
+BNP Paribas,institution_candidate,bnp paribas,10,4,10,2026-06-11,6,3,false
 Drive Capital,institution_candidate,drive capital,10,7,6,2026-04-22,1,1,false
 OTB Ventures,institution_candidate,otb ventures,10,1,5,2026-01-15,1,1,false
 Greenoaks,institution_candidate,greenoaks,10,3,7,2026-01-01,3,1,false
@@ -147,6 +154,7 @@ FJ Labs,institution_candidate,fj labs,10,2,9,2025-01-01,1,0,false
 Kalaari Capital,institution_candidate,kalaari capital,10,4,8,2024-01-01,0,0,false
 Amplify Partners,institution_candidate,amplify partners,10,2,7,2024-05-15,0,0,false
 Makers Fund,institution_candidate,makers fund,9,5,8,2022-09-22,0,0,false
+High-Tech Gründerfonds,institution_candidate,high tech grunderfonds,9,3,7,2024-09-01,0,0,false
 Andreessen Horowitz (a16z),institution_candidate,andreessen horowitz a16z,9,8,8,2024-01-01,0,0,false
 Matrix Partners India,institution_candidate,matrix partners india,9,4,8,2024-11-25,0,0,false
 Microsoft,institution_candidate,microsoft,9,1,9,2026-02-25,3,1,false
@@ -188,15 +196,18 @@ Bond,institution_candidate,bond,8,2,6,2024-01-01,0,0,false
 Neo,institution_candidate,neo,8,3,7,2026-04-01,5,1,false
 RA Capital Management,institution_candidate,ra capital management,8,2,8,2023-10-24,0,0,false
 AlleyCorp,institution_candidate,alleycorp,8,2,7,2026-07-02,3,2,false
+Entrepreneur First,institution_candidate,entrepreneur first,8,2,5,2024-03-01,0,0,false
 Radical Ventures,institution_candidate,radical ventures,8,7,8,2025-08-01,2,0,false
 Alpha Wave Global,institution_candidate,alpha wave global,8,4,7,2023-06-15,0,0,false
 Databricks,institution_candidate,databricks,8,2,7,2025-12-08,2,1,false
 Greenfield Partners,institution_candidate,greenfield partners,8,6,7,2025-07-16,4,0,false
 Paradigm,institution_candidate,paradigm,8,5,8,2026-01-27,2,2,false
 Sutter Hill Ventures,institution_candidate,sutter hill ventures,8,6,7,2026-04-27,2,1,false
+Silver Lake,institution_candidate,silver lake,8,5,6,2022-09-16,0,0,false
 Georgian,institution_candidate,georgian,8,5,5,2025-12-15,3,1,false
 Basis Set Ventures,institution_candidate,basis set ventures,8,3,6,2026-01-01,2,1,false
 Munich Re Ventures,institution_candidate,munich re ventures,8,3,8,2025-11-12,2,0,false
+Wells Fargo,institution_candidate,wells fargo,8,1,6,2026-01-28,2,2,false
 Shell Ventures,institution_candidate,shell ventures,8,2,6,2024-01-03,0,0,false
 Flint Capital,institution_candidate,flint capital,8,4,7,2024-06-26,0,0,false
 In-Q-Tel,institution_candidate,in q tel,8,0,8,2026-06-16,2,1,false
@@ -212,6 +223,7 @@ EQT,institution_candidate,eqt,8,6,8,2026-09-17,2,1,false
 Okta Ventures,institution_candidate,okta ventures,8,2,8,2025-12-01,1,1,false
 Paladin Capital Group,institution_candidate,paladin capital group,8,5,7,2023-07-13,0,0,false
 Riverwood Capital,institution_candidate,riverwood capital,8,8,8,2026-01-01,1,1,false
+Fifth Wall,institution_candidate,fifth wall,8,1,7,2023-10-01,0,0,false
 Qumra Capital,institution_candidate,qumra capital,8,4,7,2026-03-30,4,1,false
 Edison Partners,institution_candidate,edison partners,7,6,5,2024-05-29,0,0,false
 AlbionVC,institution_candidate,albionvc,7,6,6,2023-07-06,0,0,false
@@ -236,6 +248,7 @@ Sixth Street Growth,institution_candidate,sixth street growth,7,6,7,2025-12-09,4
 Caffeinated Capital,institution_candidate,caffeinated capital,7,1,7,2025-01-01,1,0,false
 Long Journey Ventures,institution_candidate,long journey ventures,7,0,5,2024-07-01,0,0,false
 Decibel Partners,institution_candidate,decibel partners,7,5,7,2026-06-16,2,1,false
+Entrepreneurs First,institution_candidate,entrepreneurs first,7,2,7,2025-09-24,2,0,false
 pi Ventures,institution_candidate,pi ventures,7,3,5,2024-01-08,0,0,false
 Amazon,institution_candidate,amazon,7,6,7,2025-12-08,1,1,false
 Stepstone Group,institution_candidate,stepstone group,7,1,7,2025-02-26,1,0,false
@@ -243,7 +256,6 @@ Vitruvian Partners,institution_candidate,vitruvian partners,7,5,6,2026-06-03,2,1
 Mastercard,institution_candidate,mastercard,7,3,7,2026-03-01,1,1,false
 Griffin Gaming Partners,institution_candidate,griffin gaming partners,7,5,7,2026-02-01,1,1,false
 Activate Capital,institution_candidate,activate capital,7,6,6,2025-06-01,1,0,false
-Climate Capital,institution_candidate,climate capital,7,0,4,2025-01-01,1,0,false
 Koch Disruptive Technologies,institution_candidate,koch disruptive technologies,7,5,6,2025-01-01,1,0,false
 Anthos Capital,institution_candidate,anthos capital,7,4,7,2023-05-23,0,0,false
 NextView Ventures,institution_candidate,nextview ventures,7,1,6,2024-08-08,0,0,false
@@ -262,6 +274,7 @@ Hetz Ventures,institution_candidate,hetz ventures,7,3,6,2026-08-05,4,2,false
 Uncorrelated Ventures,institution_candidate,uncorrelated ventures,7,3,6,2023-09-28,0,0,false
 Temasek Holdings,institution_candidate,temasek holdings,7,4,4,2024-01-01,0,0,false
 firstminute capital,institution_candidate,firstminute capital,7,0,6,2026-05-05,2,1,false
+South Park Commons,institution_candidate,south park commons,7,0,4,2025-02-26,1,0,false
 RTP Global,institution_candidate,rtp global,7,4,6,2026-01-01,1,1,false
 PeakSpan Capital,institution_candidate,peakspan capital,7,5,6,2025-10-09,1,0,false
 CPP Investments,institution_candidate,cpp investments,7,2,7,2025-01-05,3,0,false
@@ -284,8 +297,10 @@ Portage Ventures,institution_candidate,portage ventures,6,4,6,2026-07-14,1,1,fal
 European Investment Bank,institution_candidate,european investment bank,6,3,6,2025-12-11,1,1,false
 Viking Global Investors,institution_candidate,viking global investors,6,5,4,2024-01-01,0,0,false
 Canapi Ventures,institution_candidate,canapi ventures,6,3,5,2025-01-01,1,0,false
+Point Nine,institution_candidate,point nine,6,2,4,2026-04-01,2,1,false
 FirstMark,institution_candidate,firstmark,6,2,4,2022-02-02,0,0,false
 Astanor Ventures,institution_candidate,astanor ventures,6,3,4,2024-11-03,0,0,false
+Franklin Templeton,institution_candidate,franklin templeton,6,2,6,2025-04-03,1,0,false
 Felix Capital,institution_candidate,felix capital,6,2,5,2026-04-01,1,1,false
 Visa,institution_candidate,visa,6,3,6,2024-12-01,1,0,false
 Plug and Play Tech Center,institution_candidate,plug and play tech center,6,1,6,2025-06-11,1,0,false
@@ -306,6 +321,7 @@ Sanofi Ventures,institution_candidate,sanofi ventures,6,2,6,2023-12-05,0,0,false
 Hustle Fund,institution_candidate,hustle fund,6,0,6,2023-08-14,0,0,false
 Omidyar Network,institution_candidate,omidyar network,6,0,4,2021-10-12,0,0,false
 Stripe,institution_candidate,stripe,6,4,4,2026-06-04,2,1,false
+Illuminate Financial,institution_candidate,illuminate financial,6,2,4,2025-10-22,2,0,false
 Lightbox,institution_candidate,lightbox,6,3,5,2022-01-06,0,0,false
 Washington Harbour Partners,institution_candidate,washington harbour partners,6,2,5,2026-06-05,5,3,false
 Greenoaks Capital,institution_candidate,greenoaks capital,6,2,5,2025-03-13,2,0,false
@@ -317,26 +333,33 @@ Wipro Ventures,institution_candidate,wipro ventures,6,0,5,2024-01-01,0,0,false
 Smash Capital,institution_candidate,smash capital,6,0,4,2026-06-11,2,2,false
 Sofina,institution_candidate,sofina,6,5,6,2026-05-01,2,1,false
 SE Ventures,institution_candidate,se ventures,6,4,5,2025-06-17,1,0,false
+Ibex Investors,institution_candidate,ibex investors,6,2,5,2024-03-25,0,0,false
 Wellington Management,institution_candidate,wellington management,6,5,6,2024-01-01,0,0,false
 M12 - Microsoft's Venture Fund,institution_candidate,m12 microsoft s venture fund,6,2,5,2025-03-01,1,0,false
+Naval Ravikant,institution_candidate,naval ravikant,6,0,4,2023-04-01,0,0,false
 Ridge Ventures,institution_candidate,ridge ventures,6,3,6,2024-12-01,2,0,false
 Better Tomorrow Ventures,institution_candidate,better tomorrow ventures,6,1,4,2025-04-23,2,0,false
 Lightspeed Ventures,institution_candidate,lightspeed ventures,6,4,6,2024-09-01,0,0,false
 Better Capital,institution_candidate,better capital,6,1,5,2023-11-08,0,0,false
+Morgan Stanley,institution_candidate,morgan stanley,6,3,6,2026-09-02,2,1,false
 OMERS Growth Equity,institution_candidate,omers growth equity,6,5,5,2022-09-01,0,0,false
 Afore Capital,institution_candidate,afore capital,6,2,5,2025-08-21,1,0,false
 Mizmaa Ventures,institution_candidate,mizmaa ventures,6,2,4,2025-11-24,2,0,false
 Montage Ventures,institution_candidate,montage ventures,6,1,4,2024-10-16,0,0,false
 Motive Partners,institution_candidate,motive partners,6,2,6,2026-01-01,2,1,false
+One Peak,institution_candidate,one peak,6,6,6,2026-08-14,5,4,false
 Storm Ventures,institution_candidate,storm ventures,6,3,5,2025-01-30,1,0,false
 Euclidean Capital,institution_candidate,euclidean capital,6,0,5,2024-01-01,0,0,false
 US National Science Foundation,institution_candidate,us national science foundation,6,3,4,2024-01-01,0,0,false
+Grow London,institution_candidate,grow london,6,0,6,2024-02-06,0,0,false
 Inner Loop Capital,institution_candidate,inner loop capital,6,1,4,2023-09-01,0,0,false
 Boehringer Ingelheim Venture Fund,institution_candidate,boehringer ingelheim venture fund,6,2,4,2024-03-14,0,0,false
+Draper Esprit,institution_candidate,draper esprit,6,5,6,2021-05-20,0,0,false
 Cota Capital,institution_candidate,cota capital,6,3,5,2025-12-10,3,2,false
 Forward Partners,institution_candidate,forward partners,6,2,3,2022-04-19,0,0,false
 Credo Ventures,institution_candidate,credo ventures,6,4,6,2024-01-22,0,0,false
 3one4 Capital,institution_candidate,3one4 capital,6,1,4,2024-12-01,1,0,false
+First In,institution_candidate,first in,6,4,4,2026-04-22,3,1,false
 Amity Ventures,institution_candidate,amity ventures,5,3,4,2025-02-10,1,0,false
 Section 32,institution_candidate,section 32,5,1,4,2024-07-31,0,0,false
 Maor Investments,institution_candidate,maor investments,5,3,5,2025-10-16,2,0,false
@@ -366,6 +389,7 @@ Pfizer Ventures,institution_candidate,pfizer ventures,5,2,5,2025-10-02,1,0,false
 Picture Capital,institution_candidate,picture capital,5,0,5,2026-05-12,4,3,false
 Air Street Capital,institution_candidate,air street capital,5,0,2,2026-04-01,2,1,false
 Activant Capital,institution_candidate,activant capital,5,3,4,2026-01-29,2,1,false
+Zürcher Kantonalbank,institution_candidate,zurcher kantonalbank,5,1,2,2024-10-16,0,0,false
 Norrsken VC,institution_candidate,norrsken vc,5,2,4,2024-02-01,0,0,false
 Amino Collective,institution_candidate,amino collective,5,0,5,2025-12-11,2,1,false
 Engine Ventures,institution_candidate,engine ventures,5,4,3,2025-10-01,1,0,false
@@ -398,7 +422,9 @@ Arctern Ventures,institution_candidate,arctern ventures,5,1,4,2025-11-13,2,0,fal
 Charlesbank Capital Partners,institution_candidate,charlesbank capital partners,5,3,5,2025-01-01,1,0,false
 Bonfire Ventures,institution_candidate,bonfire ventures,5,1,5,2024-08-01,0,0,false
 Rainfall Ventures,institution_candidate,rainfall ventures,5,0,5,2025-01-01,1,0,false
+Flagship Pioneering,institution_candidate,flagship pioneering,5,5,2,2021-10-01,0,0,false
 Flare Capital,institution_candidate,flare capital,5,2,3,2025-03-20,1,0,false
+Eight Roads,institution_candidate,eight roads,5,1,4,2025-07-31,2,0,false
 Origin Ventures,institution_candidate,origin ventures,5,3,4,2024-08-01,0,0,false
 Cowboy Ventures,institution_candidate,cowboy ventures,5,1,3,2023-01-01,0,0,false
 EIC Fund,institution_candidate,eic fund,5,2,5,2025-06-01,2,0,false
@@ -412,6 +438,7 @@ Resolute Ventures,institution_candidate,resolute ventures,5,2,4,2020-11-12,0,0,f
 CoinFund,institution_candidate,coinfund,5,3,5,2025-07-01,1,0,false
 bp ventures,institution_candidate,bp ventures,5,3,3,2024-07-01,0,0,false
 Morningside Ventures,institution_candidate,morningside ventures,5,3,2,2023-02-07,0,0,false
+Innovate UK,institution_candidate,innovate uk,5,2,5,2022-08-02,0,0,false
 Zero Prime Ventures,institution_candidate,zero prime ventures,5,1,3,2025-04-08,1,0,false
 Crosspoint Capital Partners,institution_candidate,crosspoint capital partners,5,3,5,2026-06-16,1,1,false
 Aramco Ventures,institution_candidate,aramco ventures,5,2,5,2026-05-01,2,2,false
@@ -439,8 +466,10 @@ SVB Capital,institution_candidate,svb capital,5,3,3,2022-06-01,0,0,false
 Labcorp,institution_candidate,labcorp,5,2,3,2024-03-11,0,0,false
 Dimension Capital,institution_candidate,dimension capital,5,0,2,2023-02-06,0,0,false
 GreatPoint Ventures,institution_candidate,greatpoint ventures,5,4,4,2025-01-30,1,0,false
+Peak XV,institution_candidate,peak xv,5,1,4,2026-07-16,4,3,false
 IBM Ventures,institution_candidate,ibm ventures,5,0,4,2025-05-07,1,0,false
 24haymarket,institution_candidate,24haymarket,5,3,4,2024-01-01,0,0,false
+BTG Pactual,institution_candidate,btg pactual,5,1,5,2026-07-01,2,1,false
 Bling Capital,institution_candidate,bling capital,5,1,5,2025-09-04,1,0,false
 Leaps by Bayer,institution_candidate,leaps by bayer,5,4,5,2023-03-16,0,0,false
 a16z crypto,institution_candidate,a16z crypto,5,3,4,2026-01-01,1,1,false

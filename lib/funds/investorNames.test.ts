@@ -42,7 +42,12 @@ describe("hints", () => {
     expect(looksLikePerson("Y Combinator")).toBe(false);
     expect(looksLikePerson("Kleiner Perkins")).toBe(true);   // a known false positive: the script only applies the hint to rare names not on the list
   });
-  it("angel groups", () => { expect(looksLikeAngelGroup("Tel Aviv Angels")).toBe(true); expect(looksLikeAngelGroup("Accel")).toBe(false); });
+  it("angel groups", () => { expect(looksLikeAngelGroup("Tel Aviv Angels")).toBe(true); expect(looksLikeAngelGroup("Accel")).toBe(false); expect(looksLikeAngelGroup("SV Angel")).toBe(false); expect(looksLikeAngelGroup("The Games Syndicate")).toBe(true); });
+  it("organisations the first version took for people (12 of 20 in the sample)", () => {
+    for (const n of ["Cognition Foundry", "High Alpha", "Current Yield", "Coca-Cola HBC", "Newton Biocapital", "Natural Resources Canada", "Insulet Corporation", "The Engine", "Good Friends", "Mirae Asset", "Aristocrat Leisure", "Cohen Circle", "Sagard NewGen", "Cox Farms", "Pamtrima Aviation AB", "Galia Gestion", "Positivo Tecnologia"]) expect(looksLikePerson(n)).toBe(false);
+  });
+  it("people are still people", () => { for (const n of ["Evan Cheng", "Fabian Axthelm", "Dave Tisch", "Navin Honagudi", "Christine Herron", "Laurent Asscher", "Stanley Druckenmiller", "Marijn Dekkers", "Bill Gates", "Jack Altman", "Mark Cuban"]) expect(looksLikePerson(n)).toBe(true); });
+  it("firms named like people are not people", () => { for (const n of ["General Atlantic", "Goldman Sachs", "Thoma Bravo", "Warburg Pincus", "QED Investors"]) expect(looksLikePerson(n)).toBe(false); });
 });
 
 describe("hostOf", () => {

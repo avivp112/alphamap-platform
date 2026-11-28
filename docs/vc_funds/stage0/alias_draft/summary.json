@@ -1,0 +1,16 @@
+{
+ "aliases_draft": 186,
+ "canonical_entities_with_aliases": 107,
+ "uncertain": 25,
+ "contradictions": 4,
+ "separate_pairs": 49,
+ "not_institution": 3,
+ "split": 1,
+ "tier_rule_matches_queue": "235/235",
+ "tier_rule_mismatches": [],
+ "tier_may_change": [
+  "DCVC: 2_full_next → 1_full_now",
+  "Wing Venture Capital: 2_full_next → 1_full_now",
+  "F-Prime Capital: 3_full_later_inactive → 2_full_next"
+ ]
+}

@@ -65,16 +65,34 @@ export function splitLeadInvestors(s: string | null | undefined): string[] {
 
 const ORG_WORDS = new Set(["capital", "ventures", "venture", "partners", "fund", "funds", "group", "holdings", "labs", "lab", "studio", "studios", "management", "investments", "investment", "equity", "growth",
   "technologies", "technology", "tech", "bank", "foundation", "institute", "university", "corp", "inc", "ltd", "llc", "lp", "company", "co", "ai", "vc", "angels", "angel", "network", "collective", "combinator",
-  "catalyst", "accelerator", "advisors", "associates", "family", "office", "trust", "society", "innovation", "innovations", "digital", "health", "global", "international", "invest", "syndicate", "seed", "round", "square", "ventures"]);
-/** A name that looks like a private person ("Jane Smith"). Only a HINT: firms named after people (Kleiner Perkins, Andreessen Horowitz) match it too, so the script applies it only to rarely-seen names not on Aviv's list. */
+  "catalyst", "accelerator", "advisors", "associates", "family", "office", "trust", "society", "innovation", "innovations", "digital", "health", "global", "international", "invest", "syndicate", "seed", "round", "square", "ventures",
+  // words firms are named with but people rarely carry (2026-11-28: "General Atlantic", "Goldman Sachs", "Thoma Bravo", "Warburg Pincus", "QED Investors" were taken for people)
+  "atlantic", "sachs", "bravo", "pincus", "investors", "investor", "hill", "lake", "rock", "stone", "ridge", "peak", "bridge", "gate", "harbor", "harbour", "oak", "pine", "river", "street", "tree", "wave", "wing", "star", "sun", "moon", "sky", "blue", "green", "red", "black", "silver", "iron", "north", "south", "east", "west", "central", "pacific", "first", "advisory", "securities", "bancorp", "trust", "partnership"]);
+import { readFileSync } from "fs";
+import wordListPath from "word-list";
+const ENGLISH_WORDS: Set<string> = (() => { try { return new Set(readFileSync(wordListPath, "utf8").split("\n").map((w) => w.trim().toLowerCase()).filter(Boolean)); } catch { return new Set<string>(); } })();
+/** First names that are also dictionary words ("Bill", "Mark", "Jack" …): they do not make a name an organisation. */
+const WORDLIKE_FIRST_NAMES = new Set(["bill", "mark", "jack", "frank", "will", "grace", "rich", "rose", "max", "ben", "sam", "tim", "tom", "jim", "ron", "don", "ray", "pat", "art", "rob", "bob", "nick", "rick", "hank", "hunter", "chase", "drew", "jordan", "jon", "dan", "dave", "ken", "lee", "mike", "paul", "peter", "john", "james", "joe", "ian", "eric", "gary", "gene", "glen", "guy", "jay", "joy", "june", "kim", "lance", "lars", "mary", "ned", "otto", "pete", "phil", "ralph", "ross", "roy", "sean", "seth", "stan", "ted", "todd", "troy", "walt", "wade", "wayne", "carl", "cole", "dean", "earl", "gail", "hugh", "jane", "jean", "joan", "karl", "kate", "kurt", "luke", "mack", "nate", "neil", "owen", "sara", "sue", "tara", "van", "vince"]);
+const ORG_SUBSTRINGS = /capital|ventur|invest|fund|holding|bio|tech|labs?$|group|partner|asset|manag|bank|trust|corp|compan|foundation|institut|universit|ministr|government|council|agency|authorit|network|angels|collective|studio|equity|advis|consult|systems|software|digital|health|energy|media|games|financ|aviation|farms?$|gestion|startup|tecnolog|hospital|clinic|pharma|motors|industr|logistic|airline|law$|legal|climate|renewable|marine|cars?$|motor/i;
+/**
+ * A name that looks like a private person ("Jane Smith"). Only a HINT. Precision measured on Aviv's review (2026-11-28): the first version called 12 of 20 sampled "individuals" institutions
+ * (Cognition Foundry, High Alpha, Coca-Cola HBC …), so: no all-caps token, no organisation substring, no leading "The", and the FIRST name must not be a plain English word (unless it is a known word-like first name).
+ * Firms named after people (Kleiner Perkins) still match; the script applies the hint only to rarely-seen names that are not on Aviv's list.
+ */
 export function looksLikePerson(raw: string): boolean {
   const toks = raw.trim().split(/\s+/);
   if (toks.length < 2 || toks.length > 3) return false;
   if (!toks.every((t) => /^\p{Lu}[\p{L}'’.\-]*$/u.test(t))) return false;
-  return !toks.some((t) => ORG_WORDS.has(t.toLowerCase().replace(/\./g, "")));
+  if (toks.some((t) => /^\p{Lu}{3,}$/u.test(t.replace(/[.\-]/g, "")) || (t.length >= 2 && /^\p{Lu}{2}$/u.test(t)) || /[a-z][A-Z]/.test(t))) return false;   // HBC, IBM, "AB", "AG", "NewGen"
+  if (/^the$/i.test(toks[0])) return false;
+  if (toks.some((t) => ORG_WORDS.has(t.toLowerCase().replace(/\./g, "")) || ORG_SUBSTRINGS.test(t))) return false;
+  const first = toks[0].toLowerCase().replace(/[.']/g, "");
+  if (ENGLISH_WORDS.has(first) && !WORDLIKE_FIRST_NAMES.has(first)) return false;
+  return true;
 }
 /** Angel networks / syndicates are out of scope for now (owner, 2026-11-26). */
-export const looksLikeAngelGroup = (raw: string): boolean => /\b(angels?|angel (network|group|investors?)|syndicate|business angels)\b/i.test(raw);
+/** "SV Angel" is a seed fund, not a network: only the plural, "angel network/group/investors/syndicate/club" and "business angels" count. */
+export const looksLikeAngelGroup = (raw: string): boolean => /\bangels\b|\bangel (network|group|investors?|syndicate|club)\b|\bsyndicate\b|\bbusiness angels?\b/i.test(raw);
 
 export interface Cluster { loose_key: string; exact_keys: string[] }
 

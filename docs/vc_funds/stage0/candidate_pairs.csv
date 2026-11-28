@@ -1035,6 +1035,7 @@ Maple Capital,Maple Investment Partners,same_loose_key,2,1
 Adobe,Adobe Ventures,same_loose_key,1,2
 SEB Greentech VC,SEB Greentech Venture Capital,same_loose_key,1,2
 Factorial Capital,Factorial Funds,same_loose_key,2,1
+ARC Angel Fund,Archangel Ventures,typo,1,2
 Liquidity Group,Litquidity Ventures,typo,2,1
 Stone Mill Ventures,StoneMill Ventures,typo,2,1
 Twenty Two Ventures,TwentyTwo VC,typo,2,1
@@ -1146,6 +1147,7 @@ Circle,Circle & Co Ventures,token_prefix,1,1
 Impact,Impact First Investments,token_prefix,1,1
 STIC Investment,STIC Investments,same_loose_key,1,1
 Base Partners,Base Ventures,same_loose_key,1,1
+Angel Bridge,Angel Bridge VC,same_loose_key,1,1
 Disruptive,Disruptive Technology Ventures,token_prefix,1,1
 O.G.,O.G. Venture Partners,same_loose_key,1,1
 O.G.,O.G. VenturePartners,token_prefix,1,1
@@ -1338,6 +1340,7 @@ AMP,AMP PBC,token_prefix,1,1
 Anchor Capital,Anchor Capital Group,same_loose_key,1,1
 AnGes,Anges Québec,token_prefix,1,1
 Anthropic,Anthropic's Anthology Fund,token_prefix,1,1
+Arc,ARC Angel Fund,token_prefix,1,1
 ArcelorMittal,ArcelorMittal XCarb,token_prefix,1,1
 ARIA Fund,Aria Group,same_loose_key,1,1
 ArtofIn,Artofin Venture Capital,same_loose_key,1,1

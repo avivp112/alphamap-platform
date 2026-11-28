@@ -1,0 +1,201 @@
+﻿rank,name,class,rounds,rounds_led,rounds_24m,last_round,on_list_by_name,candidate_same_entity,decision,candidate_decisions,note
+1,Insight Partners,institution_candidate,152,105,21,2026-07-01,true,Insight Venture Partners [13] (same_loose_key) ; Insight Venture Management [1] (same_loose_key),separate,Insight Venture Partners → same ; Insight Venture Management → same,שם קודם של Insight Partners
+2,Y Combinator,institution_candidate,143,52,34,2026-10-27,false,YC Combinator [1] (typo),separate,YC Combinator → same,
+3,Sequoia Capital,institution_candidate,139,85,28,2026-08-01,true,Sequoia Capital India [13] (token_prefix) ; Sequoia [10] (same_loose_key) ; Sequoia Capital China [4] (token_prefix) ; Sequoia Capital Global Equities [3] (token_prefix) ; Sequoia Capital Southeast Asia [2] (token_prefix) ; Sequoia Capital India's Surge [2] (token_prefix) ; Sequoia Capital India (Surge) [1] (token_prefix),separate,Sequoia → same ; Sequoia Capital India → same: Peak XV Partners ; Sequoia Capital China → separate (היום HongShan) ; Sequoia Capital Global Equities → same ; Sequoia Capital Southeast Asia → same: Peak XV Partners ; Sequoia Capital India's Surge → same: Peak XV Partners ; Sequoia Capital India (Surge) → same: Peak XV Partners,"ההודית וה-SEA נפרדו ב-2023-24 ל-Peak XV, הסינית ל-HongShan"
+4,Andreessen Horowitz,institution_candidate,137,93,21,2026-09-19,true,Andreessen Horowitz (a16z) [9] (token_prefix) ; Andreesen Horowitz [1] (typo),separate,Andreessen Horowitz (a16z) → same ; Andreesen Horowitz → same,
+5,Accel,institution_candidate,132,92,24,2026-07-15,true,Accel Partners [27] (same_loose_key) ; Accel-KKR [5] (token_prefix) ; Accel Leaders Fund [2] (token_prefix) ; Accel Global Growth Fund [1] (token_prefix) ; Accel India [1] (token_prefix) ; Accel Solutions [1] (token_prefix) ; Accel Solutions Group [1] (token_prefix) ; Accel Ventures [1] (same_loose_key),separate,Accel Partners → same ; Accel-KKR → separate ; Accel Leaders Fund → same ; Accel Global Growth Fund → same ; Accel India → same ; Accel Solutions → separate ; Accel Solutions Group → separate ; Accel Ventures → לבדוק,Accel-KKR היא קרן PE נפרדת; Leaders/Global Growth הם קרנות-בנות
+6,General Catalyst,institution_candidate,96,60,23,2026-05-27,true,General Catalyst Partners [4] (same_loose_key),separate,General Catalyst Partners → same,
+7,Lightspeed Venture Partners,institution_candidate,92,52,11,2026-05-14,true,Lightspeed [21] (same_loose_key) ; Lightspeed Ventures [6] (same_loose_key) ; Lightspeed Partners [1] (same_loose_key) ; Lightspeed Venture [1] (same_loose_key) ; Lightspeed Venture Partners Scout Fund [1] (token_prefix) ; LVP [1] (initialism),separate,Lightspeed → same ; Lightspeed Ventures → same ; Lightspeed Partners → same ; Lightspeed Venture → same ; Lightspeed Venture Partners Scout Fund → same ; LVP → לבדוק,
+8,Bessemer Venture Partners,institution_candidate,86,51,18,2026-06-01,false,Bessemer Ventures [4] (same_loose_key),separate,Bessemer Ventures → same,
+9,Khosla Ventures,institution_candidate,77,41,17,2026-10-08,true,,separate,,
+10,Index Ventures,institution_candidate,73,38,9,2026-07-27,true,Index [1] (same_loose_key) ; Index Partners [1] (same_loose_key),separate,Index → לבדוק ; Index Partners → לבדוק,שתי החלופות עם סבב אחד; עדיף לא לאחד בלי אימות
+11,Tiger Global,institution_candidate,60,36,8,2026-01-28,false,Tiger Global Management [46] (same_loose_key),separate,Tiger Global Management → same,
+12,Menlo Ventures,institution_candidate,53,33,7,2025-12-02,true,,separate,,
+13,Softbank Vision Fund 2,institution_candidate,48,38,4,2026-02-25,false,SoftBank [16] (token_prefix) ; SoftBank Vision Fund [9] (token_prefix) ; SoftBank Vision Fund II [2] (typo),same: SoftBank Vision Fund,SoftBank → same: SoftBank Group (לבדוק) ; SoftBank Vision Fund → same: SoftBank Vision Fund ; SoftBank Vision Fund II → same: SoftBank Vision Fund,קרן-בת (SVF2); לשמור את שם הקרן ברמת ההשקעה
+14,Salesforce Ventures,institution_candidate,47,11,11,2026-10-08,false,Salesforce [6] (same_loose_key),separate,Salesforce → same,לבדוק: השקעה ישירה של התאגיד בדרך כלל דרך Salesforce Ventures
+15,Bain Capital Ventures,institution_candidate,46,23,4,2025-11-19,false,Bain Capital [18] (same_loose_key),separate,Bain Capital → separate,BCV היא זרוע ה-VC; Bain Capital היא קבוצת ה-PE
+16,Battery Ventures,institution_candidate,46,24,8,2026-06-10,true,,separate,,
+17,Tiger Global Management,institution_candidate,46,33,0,2024-03-27,false,Tiger Global [60] (same_loose_key),same: Tiger Global,,
+18,Spark Capital,institution_candidate,43,18,6,2026-02-26,false,,separate,,
+19,Intel Capital,institution_candidate,40,21,4,2025-08-01,false,Intel [4] (same_loose_key),separate,Intel → same,
+20,8VC,institution_candidate,39,13,7,2026-06-10,false,,separate,,
+21,First Round Capital,institution_candidate,38,17,3,2025-10-22,true,First Round [2] (same_loose_key),separate,First Round → same,
+22,Kleiner Perkins,institution_candidate,37,16,10,2026-04-29,true,Kleiner Perkins Caufield & Byers [1] (token_prefix) ; Kleiner Perkins Caulfield Beyers [1] (token_prefix),separate,Kleiner Perkins Caufield & Byers → same ; Kleiner Perkins Caulfield Beyers → same,שם קודם
+23,Temasek,institution_candidate,37,21,4,2026-05-05,false,Temasek Holdings [7] (same_loose_key),separate,Temasek Holdings → same,
+24,IVP,institution_candidate,35,14,7,2026-03-05,true,Insight Venture Partners [13] (initialism) ; Insignia Ventures Partners [5] (initialism) ; Institutional Venture Partners [3] (initialism) ; IVP (Insight Venture Partners) [1] (token_prefix) ; Interactive Venture Partners [1] (initialism) ; Indaco Venture Partners [1] (initialism),separate,Insight Venture Partners → separate (שייך ל-Insight Partners) ; Insignia Ventures Partners → separate ; Institutional Venture Partners → same ; IVP (Insight Venture Partners) → same: Insight Partners ; Interactive Venture Partners → separate ; Indaco Venture Partners → separate,IVP = Institutional Venture Partners. מלכודת ראשי תיבות
+25,GV,institution_candidate,34,12,5,2026-05-05,false,GV (Google Ventures) [9] (token_prefix) ; GV (formerly Google Ventures) [1] (token_prefix),separate,GV (Google Ventures) → same ; GV (formerly Google Ventures) → same,שם קנוני: GV
+26,CRV,institution_candidate,34,10,8,2026-07-15,true,Charles River Ventures [1] (initialism),separate,Charles River Ventures → same,שם קודם
+27,True Ventures,institution_candidate,34,14,1,2025-06-11,true,True Capital Management [1] (same_loose_key) ; True Equity [1] (same_loose_key),separate,True Capital Management → separate ; True Equity → separate,
+28,Coatue,institution_candidate,34,17,4,2026-06-04,false,Coatue Management [13] (same_loose_key),separate,Coatue Management → same,
+29,GGV Capital,institution_candidate,33,21,1,2025-01-01,true,,separate,,"ב-2024 התפצלה ל-Notable Capital (ארה""ב) ול-Granite Asia. לשמור כישות היסטורית"
+30,General Atlantic,possible_individual,33,24,5,2026-07-08,false,,separate,,"ה-class שגוי: מוסד PE/Growth, לא אדם"
+31,Google Ventures,institution_candidate,33,18,3,2026-04-30,false,Google [21] (same_loose_key) ; GV (Google Ventures) [9] (parenthetical_alias) ; GV (formerly Google Ventures) [1] (parenthetical_alias),same: GV,Google → separate,
+32,Thrive Capital,institution_candidate,32,18,9,2026-06-26,false,Thrive [2] (same_loose_key),separate,Thrive → same,לבדוק את Thrive (2 סבבים)
+33,Craft Ventures,institution_candidate,32,13,9,2026-06-16,false,,separate,,
+34,Founders Fund,institution_candidate,32,13,9,2026-06-15,true,,separate,,
+35,Union Square Ventures,institution_candidate,31,16,3,2026-07-01,false,,separate,,
+36,Sapphire Ventures,institution_candidate,30,21,4,2025-10-01,false,Sapphire [1] (same_loose_key),separate,Sapphire → same,
+37,New Enterprise Associates,institution_candidate,30,18,1,2025-01-01,true,NEA [24] (initialism) ; New Enterprise Associates (NEA) [5] (token_prefix) ; New Enterprise Associates (NEA) and SR One [1] (token_prefix),separate,NEA → same ; New Enterprise Associates (NEA) → same ; New Enterprise Associates (NEA) and SR One → פיצול: שני משקיעים,באג פרסור: שני משקיעים בשם אחד
+38,Redpoint Ventures,institution_candidate,29,17,4,2025-12-16,true,Redpoint [6] (same_loose_key),separate,Redpoint → same,
+39,Greycroft,institution_candidate,29,10,5,2026-01-01,true,Greycroft Partners [3] (same_loose_key),separate,Greycroft Partners → same,
+40,Scale Venture Partners,institution_candidate,29,22,6,2026-07-01,true,Scale Capital [1] (same_loose_key),separate,Scale Capital → separate,
+41,Foundation Capital,institution_candidate,28,10,4,2025-09-12,true,Foundation Holdings [1] (same_loose_key),separate,Foundation Holdings → separate,
+42,Peak XV Partners,institution_candidate,28,11,12,2026-05-21,false,Peak XV [5] (same_loose_key) ; Peak [1] (token_prefix),separate,Peak XV → same ; Peak → לבדוק,קנוני גם ל-Sequoia Capital India/SEA/Surge
+43,Accel Partners,institution_candidate,27,20,1,2025-09-16,false,Accel [132] (same_loose_key) ; Accel Ventures [1] (same_loose_key),same: Accel,,
+44,Emergence Capital,institution_candidate,26,13,3,2026-09-16,true,Emergence [1] (same_loose_key) ; Emergence Equity Management [1] (same_loose_key),separate,Emergence → same ; Emergence Equity Management → separate,
+45,Nvidia,institution_candidate,26,2,13,2026-06-15,false,NVIDIA NVentures [1] (token_prefix) ; Nvidia Ventures [1] (same_loose_key) ; N Ventures (NVIDIA) [1] (parenthetical_alias),separate,NVIDIA NVentures → same: NVentures ; Nvidia Ventures → same: NVentures ; N Ventures (NVIDIA) → same: NVentures,NVIDIA (התאגיד) ו-NVentures (זרוע ה-VC) כשתי ישויות עם קשר parent
+46,Lux Capital,institution_candidate,26,11,4,2026-05-27,false,LUX [1] (same_loose_key),separate,LUX → same,
+47,Goldman Sachs,possible_individual,26,14,2,2025-11-01,false,Goldman Sachs Asset Management [16] (token_prefix) ; Goldman Sachs Alternatives [4] (token_prefix) ; Goldman Sachs Investment Partners [2] (same_loose_key) ; Goldman Sachs Alternatives (Growth Equity) [1] (token_prefix) ; Goldman Sachs Growth Equity [1] (token_prefix) ; Goldman Sachs Urban Investment Group [1] (token_prefix),separate,Goldman Sachs Asset Management → separate ; Goldman Sachs Alternatives → same: Goldman Sachs Asset Management ; Goldman Sachs Investment Partners → separate ; Goldman Sachs Alternatives (Growth Equity) → same: Goldman Sachs Asset Management ; Goldman Sachs Growth Equity → same: Goldman Sachs Asset Management ; Goldman Sachs Urban Investment Group → separate,"ה-class שגוי. Goldman Sachs כ-parent, הזרועות כישויות"
+48,Benchmark,institution_candidate,26,15,4,2026-06-26,true,Benchmark Capital [7] (same_loose_key) ; Benchmark Capital Holdings [1] (same_loose_key),separate,Benchmark Capital → same ; Benchmark Capital Holdings → לבדוק,
+49,Balderton Capital,institution_candidate,25,13,4,2026-02-25,true,Balderton [1] (same_loose_key),separate,Balderton → same,
+50,Eight Roads Ventures,institution_candidate,25,13,1,2025-12-29,true,Eight Roads [5] (same_loose_key) ; Eight Road Ventures [2] (typo) ; Eight Roads Ventures India [1] (token_prefix),separate,Eight Roads → same ; Eight Road Ventures → same ; Eight Roads Ventures India → same,
+51,Breakthrough Energy Ventures,institution_candidate,24,16,0,2024-09-10,false,Breakthrough Energy [1] (same_loose_key),separate,Breakthrough Energy → same,לבדוק: Breakthrough Energy הוא הארגון-האם
+52,NEA,institution_candidate,24,16,2,2026-03-11,false,New Enterprise Associates [30] (initialism) ; New Enterprise Associates (NEA) [5] (parenthetical_alias),same: New Enterprise Associates,,
+53,Tencent,institution_candidate,23,12,2,2026-02-01,false,Tencent Holdings [5] (same_loose_key),separate,Tencent Holdings → same,
+54,SV Angel,angel_group,23,2,4,2025-11-12,false,,separate,,"ה-class שגוי: SV Angel היא קרן seed עם קרנות, לא סינדיקט אנג'לים"
+55,Ribbit Capital,institution_candidate,23,8,1,2026-07-27,false,Ribbit [1] (same_loose_key),separate,Ribbit → same,
+56,Matrix Partners,institution_candidate,22,9,3,2026-02-01,false,Matrix Partners India [9] (token_prefix) ; Matrix [4] (same_loose_key) ; Matrix Capital Management [2] (same_loose_key) ; Matrix Partners China [1] (token_prefix),separate,Matrix Partners India → separate (היום Z47) ; Matrix → לבדוק ; Matrix Capital Management → separate ; Matrix Partners China → separate,Matrix Capital Management היא קרן גידור
+57,Creandum,institution_candidate,22,11,4,2026-04-01,false,,separate,,
+58,Nexus Venture Partners,institution_candidate,22,11,2,2025-12-29,false,Nexus [2] (same_loose_key),separate,Nexus → לבדוק,
+59,Alumni Ventures,institution_candidate,21,2,8,2026-06-11,false,,separate,,
+60,Entrée Capital,institution_candidate,21,7,2,2025-05-12,false,,separate,,
+61,Atomico,institution_candidate,21,13,2,2025-12-01,true,,separate,,
+62,Coinbase Ventures,institution_candidate,21,3,6,2026-06-11,false,Coinbase [2] (same_loose_key),separate,Coinbase → same,
+63,Summit Partners,institution_candidate,21,18,3,2026-06-24,true,,separate,,
+64,Global Founders Capital,institution_candidate,21,11,0,2023-11-14,true,Global Founders [1] (same_loose_key) ; GFC [1] (initialism),separate,Global Founders → same ; GFC → לבדוק,
+65,Google,institution_candidate,21,10,5,2026-06-22,false,Google Ventures [33] (same_loose_key) ; Google Accelerator [6] (token_prefix) ; Google for Startups [2] (token_prefix) ; Google (via executives) [1] (token_prefix) ; Google AI Future Fund [1] (token_prefix) ; Google DeepMind [1] (token_prefix) ; Google for Startups Accelerator: Black Founders [1] (token_prefix),separate,Google Ventures → separate (שייך ל-GV) ; Google Accelerator → same: Google for Startups ; Google for Startups → separate ; Google (via executives) → not_institution ; Google AI Future Fund → same ; Google DeepMind → separate ; Google for Startups Accelerator: Black Founders → same: Google for Startups,"Google התאגיד כ-parent של GV, Gradient ו-Google for Startups"
+66,Felicis Ventures,institution_candidate,21,10,4,2026-06-16,false,Felicis [9] (same_loose_key),separate,Felicis → same,
+67,Lightspeed,institution_candidate,21,9,4,2026-01-29,false,Lightspeed Venture Partners [92] (same_loose_key) ; Lightspeed Ventures [6] (same_loose_key) ; Lightspeed India Partners [3] (token_prefix) ; Lightspeed India [1] (token_prefix) ; Lightspeed Partners [1] (same_loose_key) ; Lightspeed Venture [1] (same_loose_key) ; Lightspeed Venture Partners Scout Fund [1] (token_prefix),same: Lightspeed Venture Partners,Lightspeed India Partners → same: Lightspeed Venture Partners ; Lightspeed India → same: Lightspeed Venture Partners,
+68,SignalFire,institution_candidate,21,9,1,2025-01-29,true,,separate,,
+69,Vista Equity Partners,institution_candidate,20,18,2,2026-09-16,false,Vista [1] (same_loose_key) ; Vista Venture Partners [1] (same_loose_key),separate,Vista → לבדוק ; Vista Venture Partners → separate,
+70,BlackRock,institution_candidate,20,15,4,2026-01-15,false,BlackRock Private Equity Partners [2] (token_prefix) ; BlackRock Alternatives [1] (token_prefix) ; BlackRock Funds [1] (same_loose_key) ; BlackRock LTPC [1] (token_prefix),separate,BlackRock Private Equity Partners → same ; BlackRock Alternatives → same ; BlackRock Funds → same ; BlackRock LTPC → same,זרועות של BlackRock
+71,KKR,institution_candidate,20,18,3,2026-05-04,false,Kohlberg Kravis Roberts (KKR) [3] (parenthetical_alias) ; KKR (Kohlberg Kravis Roberts & Co.) [1] (token_prefix) ; KKR & Co. [1] (same_loose_key),separate,Kohlberg Kravis Roberts (KKR) → same ; KKR (Kohlberg Kravis Roberts & Co.) → same ; KKR & Co. → same,
+72,Shasta Ventures,institution_candidate,20,11,0,2024-05-16,true,,separate,,
+73,EQT Ventures,institution_candidate,20,11,0,2024-11-25,false,EQT [8] (same_loose_key) ; EQT Partners [2] (same_loose_key),separate,EQT → separate ; EQT Partners → same: EQT,EQT Ventures היא זרוע ה-VC של EQT
+74,Blume Ventures,institution_candidate,20,8,4,2026-02-13,false,Blume Equity [2] (same_loose_key),separate,Blume Equity → separate,"Blume Equity היא קרן אקלים בריטית, לא קשורה"
+75,Citi Ventures,institution_candidate,19,1,4,2025-04-23,false,Citi [3] (same_loose_key),separate,Citi → same,
+76,Norwest Venture Partners,institution_candidate,19,9,3,2026-03-23,true,Norwest [10] (same_loose_key) ; Norwest Venture [1] (same_loose_key),separate,Norwest → same ; Norwest Venture → same,
+77,YL Ventures,institution_candidate,19,12,3,2025-09-10,false,,separate,,
+78,NFX,institution_candidate,19,6,5,2026-03-30,true,Gigi Levy-Weiss (NFX) [1] (parenthetical_alias),separate,Gigi Levy-Weiss (NFX) → same,שם של שותף; להעביר את ההשקעה ל-NFX
+79,Initialized Capital,institution_candidate,19,3,3,2025-10-09,true,Initialized [1] (same_loose_key),separate,Initialized → same,
+80,Dell Technologies Capital,institution_candidate,19,4,2,2026-10-08,false,Dell [3] (token_prefix) ; Dell Technologies [1] (same_loose_key),separate,Dell → same ; Dell Technologies → same,
+81,Thoma Bravo,possible_individual,19,19,2,2025-08-21,false,,separate,,ה-class שגוי: קרן PE
+82,Elevation Capital,institution_candidate,18,11,3,2025-12-10,false,,separate,,
+83,Headline,institution_candidate,18,9,5,2026-05-28,false,Headline Asia [1] (token_prefix),separate,Headline Asia → same,
+84,B Capital Group,institution_candidate,18,8,1,2025-03-04,true,B Capital [6] (same_loose_key) ; B Capital Partners [1] (same_loose_key),separate,B Capital → same ; B Capital Partners → לבדוק,
+85,DCVC,institution_candidate,18,14,3,2026-01-13,false,DCVC (Data Collective) [1] (token_prefix) ; DCVC Bio [1] (token_prefix),separate,DCVC (Data Collective) → same ; DCVC Bio → same,
+86,TLV Partners,institution_candidate,18,8,1,2025-01-01,false,,separate,,
+87,Bain Capital,institution_candidate,18,11,3,2026-07-14,false,Bain Capital Ventures [46] (same_loose_key) ; Bain Capital Crypto [5] (token_prefix) ; Bain Capital Tech Opportunities [3] (token_prefix) ; Bain Capital Life Sciences [2] (token_prefix) ; Bain Capital Credit [1] (token_prefix) ; Bain Capital Private Equity [1] (token_prefix),separate,Bain Capital Ventures → separate ; Bain Capital Crypto → same ; Bain Capital Tech Opportunities → same ; Bain Capital Life Sciences → same ; Bain Capital Credit → same ; Bain Capital Private Equity → same,קבוצת ה-PE; BCV נפרדת
+88,Iconiq Growth,institution_candidate,18,12,4,2025-10-22,false,ICONIQ [1] (token_prefix),same: Iconiq Capital,ICONIQ → same: Iconiq Capital,ICONIQ Growth היא זרוע של ICONIQ
+89,Warburg Pincus,possible_individual,17,15,2,2026-01-01,false,,separate,,ה-class שגוי: קרן PE
+90,Iconiq Capital,institution_candidate,17,9,2,2026-02-17,false,ICONIQ [1] (same_loose_key),separate,ICONIQ → same,
+91,Gaingels,institution_candidate,17,0,4,2026-07-21,false,,not_institution,,"סינדיקט אנג'לים, מוחרג לפי ההחלטה"
+92,GIC,institution_candidate,17,10,4,2026-07-01,false,GIC Private [1] (token_prefix) ; GIC Private Equity [1] (token_prefix),separate,GIC Private → same ; GIC Private Equity → same,
+93,Blumberg Capital,institution_candidate,17,4,0,2024-09-03,false,,separate,,
+94,Cisco Investments,institution_candidate,17,3,2,2025-04-28,false,Cisco [2] (same_loose_key),separate,Cisco → same,
+95,Canaan Partners,institution_candidate,17,10,4,2026-07-01,false,Canaan [8] (same_loose_key),separate,Canaan → same,
+96,Team8,institution_candidate,17,8,7,2026-07-01,true,Team8 Capital [5] (same_loose_key) ; Team8 Enterprise [1] (token_prefix),separate,Team8 Capital → same ; Team8 Enterprise → same,
+97,ARCH Venture Partners,institution_candidate,17,10,0,2023-03-18,false,AVP [2] (initialism) ; ARCH Venture [1] (same_loose_key),separate,AVP → separate ; ARCH Venture → same,AVP הוא בדרך כלל AXA Venture Partners
+98,BoxGroup,institution_candidate,16,1,4,2026-04-29,true,,separate,,
+99,Greylock,institution_candidate,16,11,1,2025-06-25,false,Greylock Partners [15] (same_loose_key),separate,Greylock Partners → same,שם קנוני: Greylock
+100,Qualcomm Ventures,institution_candidate,16,5,4,2026-02-25,false,Qualcomm [4] (same_loose_key),separate,Qualcomm → same,
+101,Lowercarbon Capital,institution_candidate,16,4,1,2026-02-03,false,,separate,,
+102,Mayfield Fund,institution_candidate,16,13,0,2024-08-01,true,Mayfield [12] (same_loose_key),same: Mayfield,,
+103,Costanoa Ventures,institution_candidate,16,6,2,2025-02-12,false,,separate,,
+104,Point72 Ventures,institution_candidate,16,6,2,2026-04-07,false,Point72 [1] (same_loose_key),separate,Point72 → same,
+105,Forgepoint Capital,institution_candidate,16,4,4,2026-02-03,false,Forgepoint Capital International [1] (token_prefix),separate,Forgepoint Capital International → same,
+106,Wing Venture Capital,institution_candidate,16,5,3,2025-11-26,false,Wing VC [2] (same_loose_key) ; Wing Ventures [1] (same_loose_key),separate,Wing VC → same ; Wing Ventures → same,
+107,SoftBank,institution_candidate,16,9,1,2025-07-24,false,Softbank Vision Fund 2 [48] (token_prefix) ; SoftBank Vision Fund [9] (token_prefix) ; SoftBank Group [9] (same_loose_key) ; SoftBank Ventures Asia [5] (token_prefix) ; SoftBank Latin America Fund [5] (token_prefix) ; SoftBank Investment Advisers [3] (same_loose_key) ; SoftBank Capital [2] (same_loose_key) ; SoftBank Vision Fund II [2] (token_prefix) ; SoftBank Latin America Ventures [1] (token_prefix) ; SoftBank Ventures [1] (same_loose_key) ; SoftBank Ventures Korea [1] (token_prefix),same: SoftBank Group,Softbank Vision Fund 2 → same: SoftBank Vision Fund ; SoftBank Vision Fund → separate ; SoftBank Group → separate ; SoftBank Ventures Asia → separate ; SoftBank Latin America Fund → same: SoftBank Vision Fund ; SoftBank Investment Advisers → same: SoftBank Vision Fund ; SoftBank Capital → separate ; SoftBank Vision Fund II → same: SoftBank Vision Fund ; SoftBank Latin America Ventures → same: SoftBank Vision Fund ; SoftBank Ventures → לבדוק ; SoftBank Ventures Korea → same: SoftBank Ventures Asia,לבדוק: 'SoftBank' בעיתונות מתייחס לעיתים קרובות ל-SVF
+108,Goldman Sachs Asset Management,institution_candidate,16,11,3,2025-03-20,false,Goldman Sachs [26] (token_prefix),separate,Goldman Sachs → separate,
+109,Techstars,institution_candidate,16,4,0,2024-01-01,false,Techstart [1] (typo) ; TechStart Ventures [1] (typo),separate,Techstart → separate ; TechStart Ventures → separate,לא שגיאות כתיב: TechStart Ventures היא קרן אחרת
+110,TCV,institution_candidate,16,11,5,2026-06-09,false,Technology Crossover Ventures (TCV) [3] (parenthetical_alias) ; Technology Crossover Ventures [1] (initialism),separate,Technology Crossover Ventures (TCV) → same ; Technology Crossover Ventures → same,
+111,Octopus Ventures,institution_candidate,15,9,2,2026-01-29,true,,separate,,
+112,Ballistic Ventures,institution_candidate,15,6,7,2026-03-23,false,,separate,,
+113,Ten Eleven Ventures,institution_candidate,15,7,2,2026-09-02,false,TenEleven Ventures [2] (typo) ; TenEleven [1] (typo),separate,TenEleven Ventures → same ; TenEleven → same,
+114,Greylock Partners,institution_candidate,15,8,4,2026-07-15,true,Greylock [16] (same_loose_key),same: Greylock,,
+115,Bpifrance,institution_candidate,15,2,1,2025-12-05,false,Bpifrance Digital Venture [3] (token_prefix) ; Bpifrance Large Venture [2] (token_prefix) ; BPI France [2] (typo),separate,Bpifrance Digital Venture → same ; Bpifrance Large Venture → same ; BPI France → same,
+116,OurCrowd,institution_candidate,15,6,0,2024-07-17,true,,separate,,
+117,Addition,institution_candidate,15,10,3,2026-01-01,false,Addition Ventures [1] (same_loose_key),separate,Addition Ventures → לבדוק,
+118,Energy Impact Partners,institution_candidate,15,8,2,2025-06-01,false,,separate,,
+119,Blackbird Ventures,institution_candidate,15,9,2,2026-02-13,true,Blackbird [5] (same_loose_key) ; Blackbird Ventures Australia [2] (token_prefix),separate,Blackbird → same ; Blackbird Ventures Australia → same,
+120,Unusual Ventures,institution_candidate,15,6,3,2025-12-01,false,,separate,,
+121,MassMutual Ventures,institution_candidate,14,6,3,2025-10-08,false,,separate,,
+122,Goodwater Capital,institution_candidate,14,5,4,2026-02-03,false,,separate,,
+123,QED Investors,possible_individual,14,10,1,2025-03-25,false,,separate,,ה-class שגוי: קרן VC
+124,Homebrew,institution_candidate,14,2,1,2025-06-05,true,,separate,,
+125,Seedcamp,institution_candidate,14,4,0,2023-01-10,true,,separate,,
+126,FirstMark Capital,institution_candidate,14,7,2,2026-03-17,true,FirstMark [6] (same_loose_key),separate,FirstMark → same,
+127,TA Associates,institution_candidate,14,10,1,2025-11-21,false,TA Associates Management [1] (same_loose_key),separate,TA Associates Management → same,
+128,Highland Europe,institution_candidate,14,9,4,2026-08-27,true,Highland Capital Partners Europe [1] (same_loose_key),separate,Highland Capital Partners Europe → same,שם קודם
+129,F-Prime Capital,institution_candidate,14,2,1,2025-01-22,false,F-Prime [3] (same_loose_key) ; F-Prime Capital Partners [1] (same_loose_key),separate,F-Prime → same ; F-Prime Capital Partners → same,
+130,M Ventures,institution_candidate,14,11,2,2026-01-01,false,M Venture Partners [2] (same_loose_key) ; M-Fund [2] (same_loose_key) ; M-Fund VC [2] (same_loose_key),separate,M Venture Partners → separate ; M-Fund → separate ; M-Fund VC → separate,M Ventures היא בדרך כלל זרוע ה-CVC של Merck KGaA
+131,K1 Investment Management,institution_candidate,13,12,1,2026-03-01,false,,separate,,
+132,Comcast Ventures,institution_candidate,13,5,1,2026-06-15,false,,separate,,
+133,Molten Ventures,institution_candidate,13,5,0,2024-03-19,false,,separate,,שם קודם: Draper Esprit
+134,Sequoia Capital India,institution_candidate,13,7,0,2022-02-15,false,Sequoia Capital [139] (token_prefix) ; Sequoia India [10] (same_loose_key) ; Sequoia [10] (token_prefix) ; Sequoia Capital India's Surge [2] (token_prefix) ; Sequoia Capital India (Surge) [1] (token_prefix),same: Peak XV Partners,Sequoia India → same: Peak XV Partners,שינוי שם/פיצול 2023
+135,Venrock,institution_candidate,13,5,0,2024-10-10,true,Venrock Healthcare Capital Partners [1] (token_prefix),separate,Venrock Healthcare Capital Partners → same,
+136,Partech,institution_candidate,13,2,0,2024-01-01,true,Partech Capital Partners [1] (same_loose_key) ; Partech Partners [1] (same_loose_key) ; Partech Ventures [1] (same_loose_key),separate,Partech Capital Partners → same ; Partech Partners → same ; Partech Ventures → same,
+137,Chiratae Ventures,institution_candidate,13,6,0,2023-07-01,false,,separate,,
+138,Nyca Partners,institution_candidate,13,5,3,2025-09-17,false,NyCa Investment Partners [1] (same_loose_key),separate,NyCa Investment Partners → same,
+139,M12,institution_candidate,13,4,6,2026-09-02,false,M12 - Microsoft's Venture Fund [6] (token_prefix) ; M12 (Microsoft Venture Fund) [2] (token_prefix) ; M12 (Microsoft Ventures) [1] (token_prefix),separate,M12 - Microsoft's Venture Fund → same ; M12 (Microsoft Venture Fund) → same ; M12 (Microsoft Ventures) → same,
+140,Susa Ventures,institution_candidate,13,4,1,2026-01-29,false,,separate,,
+141,Alven,institution_candidate,13,7,0,2024-05-15,true,Alven Capital [1] (same_loose_key),separate,Alven Capital → same,
+142,Breyer Capital,institution_candidate,13,5,2,2025-04-04,false,,separate,,
+143,LocalGlobe,institution_candidate,13,6,2,2026-02-13,true,Local Globe [3] (typo),separate,Local Globe → same,
+144,MMC Ventures,institution_candidate,13,6,3,2026-05-01,true,,separate,,
+145,Insight Venture Partners,institution_candidate,13,12,0,2023-01-01,false,Insight Partners [152] (same_loose_key) ; IVP [35] (initialism) ; Insight Venture Management [1] (same_loose_key) ; IVP (Insight Venture Partners) [1] (parenthetical_alias),same: Insight Partners,,
+146,March Capital,institution_candidate,13,7,1,2026-01-01,false,March Capital Partners [1] (same_loose_key),separate,March Capital Partners → same,
+147,SYN Ventures,institution_candidate,13,9,3,2025-04-28,false,,separate,,
+148,Coatue Management,institution_candidate,13,11,2,2026-03-24,false,Coatue [34] (same_loose_key),same: Coatue,,
+149,Fin Capital,institution_candidate,12,3,1,2025-01-01,false,,separate,,
+150,Vertex Ventures,institution_candidate,12,4,1,2025-11-18,false,Vertex Ventures Israel [8] (token_prefix) ; Vertex Ventures Southeast Asia & India [2] (token_prefix) ; Vertex Ventures US [2] (token_prefix),separate,Vertex Ventures Israel → separate ; Vertex Ventures Southeast Asia & India → separate ; Vertex Ventures US → separate,רשת של קרנות עצמאיות תחת Vertex Holdings; לא לאחד
+151,Antler,institution_candidate,12,5,3,2026-06-01,false,Antler Australia [1] (token_prefix) ; Antler Elevate [1] (token_prefix),separate,Antler Australia → same ; Antler Elevate → same,
+152,500 Startups,institution_candidate,12,1,0,2022-02-02,false,500 Startups Canada [1] (token_prefix) ; 500 Startups Japan [1] (token_prefix),separate,500 Startups Canada → same ; 500 Startups Japan → same,היום 500 Global
+153,Cathay Innovation,institution_candidate,12,8,1,2025-01-14,true,,separate,,
+154,Mayfield,institution_candidate,12,3,3,2026-01-01,false,Mayfield Fund [16] (same_loose_key) ; Mayfield India [2] (token_prefix),separate,Mayfield Fund → same ; Mayfield India → לבדוק,שם קנוני: Mayfield
+155,Zeev Ventures,institution_candidate,12,8,3,2026-02-01,false,,separate,,
+156,Glilot Capital Partners,institution_candidate,12,6,4,2026-07-01,true,Glilot Capital [11] (same_loose_key) ; Glilot+ [2] (same_loose_key),separate,Glilot Capital → same ; Glilot+ → same,Glilot+ היא קרן-בת
+157,Point Nine Capital,institution_candidate,12,5,0,2022-10-05,true,Point Nine [6] (same_loose_key) ; PNC [3] (initialism),separate,Point Nine → same ; PNC → separate,PNC הוא בנק
+158,Beenext,institution_candidate,12,2,3,2026-01-01,true,BEENEXT Capital [1] (same_loose_key),separate,BEENEXT Capital → same,
+159,Blackstone,institution_candidate,12,11,4,2026-07-02,false,Blackstone Growth [3] (token_prefix) ; Blackstone Infrastructure Partners [2] (token_prefix) ; Blackstone Credit [1] (token_prefix) ; Blackstone GV [1] (token_prefix),separate,Blackstone Growth → same ; Blackstone Infrastructure Partners → same ; Blackstone Credit → same ; Blackstone GV → לבדוק,
+160,Cyberstarts,institution_candidate,12,3,4,2026-03-20,false,Cyberstarts VC [1] (same_loose_key),separate,Cyberstarts VC → same,
+161,Alexandria Venture Investments,institution_candidate,12,3,1,2026-04-27,false,,separate,,
+162,Valar Ventures,institution_candidate,12,8,1,2025-06-05,false,Valar [1] (same_loose_key),separate,Valar → same,
+163,Evolution Equity Partners,institution_candidate,12,10,4,2025-11-12,false,Evolution [1] (same_loose_key) ; Evolution VC [1] (same_loose_key) ; Evolution VC Partners [1] (same_loose_key),separate,Evolution → לבדוק ; Evolution VC → לבדוק ; Evolution VC Partners → לבדוק,Evolution VC Partners עשויה להיות קרן אחרת
+164,Kindred Ventures,institution_candidate,12,5,3,2026-06-18,false,Kindred Capital [10] (same_loose_key) ; Kindred Capital VC [1] (same_loose_key),separate,Kindred Capital → separate ; Kindred Capital VC → separate,Kindred Capital היא קרן בריטית אחרת
+165,Westbridge Capital,institution_candidate,12,6,4,2026-01-01,false,WestBridge Capital Partners [2] (same_loose_key),separate,WestBridge Capital Partners → same,
+166,TTV Capital,institution_candidate,12,2,2,2026-06-01,false,,separate,,
+167,Pitango Venture Capital,institution_candidate,11,4,0,2023-01-24,false,Pitango [5] (same_loose_key) ; Pitango VC [1] (same_loose_key),separate,Pitango → same ; Pitango VC → same,
+168,Valor Equity Partners,institution_candidate,11,8,2,2026-02-05,false,Valor Capital Group [6] (same_loose_key) ; Valor Ventures [3] (same_loose_key) ; Valor Capital [1] (same_loose_key),separate,Valor Capital Group → separate ; Valor Ventures → separate ; Valor Capital → לבדוק,שלוש קרנות שונות
+169,Snowflake Ventures,institution_candidate,11,2,5,2025-12-18,false,Snowflake [1] (same_loose_key),separate,Snowflake → same,
+170,Gradient Ventures,institution_candidate,11,5,3,2026-10-27,false,Gradient [1] (same_loose_key),separate,Gradient → לבדוק,זרוע AI של Google
+171,Endeavor Catalyst,institution_candidate,11,1,3,2026-10-08,false,,separate,,
+172,Notion Capital,institution_candidate,11,6,0,2024-01-01,true,,separate,,
+173,SOSV,institution_candidate,11,5,1,2025-09-23,false,SOSV/HAX [1] (token_prefix),separate,SOSV/HAX → same,
+174,Prosus Ventures,institution_candidate,11,6,1,2025-02-01,false,Prosus [2] (same_loose_key),separate,Prosus → same,
+175,ClearSky,institution_candidate,11,7,0,2022-06-29,false,ClearSky Security [2] (token_prefix),separate,ClearSky Security → same,
+176,Target Global,institution_candidate,11,7,1,2025-07-08,true,,separate,,
+177,Mosaic Ventures,institution_candidate,11,4,1,2026-06-10,false,Mosaic Capital [2] (same_loose_key) ; Mosaic [1] (same_loose_key),separate,Mosaic Capital → separate ; Mosaic → לבדוק,
+178,Uncork Capital,institution_candidate,11,3,4,2026-04-01,true,,separate,,
+179,Draper Associates,institution_candidate,11,4,4,2026-02-25,false,Draper [2] (token_prefix),separate,Draper → לבדוק,יש כמה קרנות Draper שונות
+180,Premji Invest,institution_candidate,11,5,1,2025-10-13,false,Premji Invest (US) [1] (token_prefix),separate,Premji Invest (US) → same,
+181,Polaris Partners,institution_candidate,11,5,1,2026-03-12,true,Polaris Ventures [2] (same_loose_key),separate,Polaris Ventures → לבדוק,
+182,PayPal Ventures,institution_candidate,11,3,0,2024-01-01,false,PayPal [3] (same_loose_key),separate,PayPal → same,
+183,Aleph,institution_candidate,11,3,2,2025-01-15,false,Aleph VC [2] (same_loose_key) ; Aleph Venture Capital [1] (same_loose_key),separate,Aleph VC → same ; Aleph Venture Capital → same,
+184,F2 Venture Capital,institution_candidate,11,2,3,2025-05-07,true,F2 Capital [1] (same_loose_key),separate,F2 Capital → same,שם קודם
+185,Speedinvest,institution_candidate,11,5,2,2026-07-09,true,,separate,,
+186,Glilot Capital,institution_candidate,11,3,2,2026-01-28,false,Glilot Capital Partners [12] (same_loose_key) ; Glilot+ [2] (same_loose_key),same: Glilot Capital Partners,,
+187,HV Capital,institution_candidate,10,7,2,2025-04-01,true,,separate,,
+188,Hanaco Ventures,institution_candidate,10,4,1,2026-07-15,false,,separate,,
+189,TPG,institution_candidate,10,7,2,2026-03-24,false,TPG Rise Climate [3] (token_prefix) ; TPG Capital [2] (same_loose_key) ; TPG Growth [2] (token_prefix) ; TPG Rise Fund [2] (token_prefix) ; TPG's The Rise Fund [2] (token_prefix) ; TPG Biotech [1] (token_prefix) ; TPG Rise [1] (token_prefix) ; TPG Sourcing Advisors [1] (token_prefix) ; The Rise Fund (TPG) [1] (parenthetical_alias),separate,TPG Rise Climate → same ; TPG Capital → same ; TPG Growth → same ; TPG Rise Fund → same ; TPG's The Rise Fund → same ; TPG Biotech → same ; TPG Rise → same ; TPG Sourcing Advisors → same ; The Rise Fund (TPG) → same,קרנות-בנות
+190,Acrew Capital,institution_candidate,10,5,1,2026-01-01,false,Acrew [1] (same_loose_key),separate,Acrew → same,
+191,Capital One Ventures,institution_candidate,10,2,2,2025-04-01,false,Capital [1] (token_prefix),separate,Capital → not_institution,'Capital' הוא שארית פרסור
+192,Permira,institution_candidate,10,8,0,2024-10-01,false,Permira Growth Opportunities [1] (token_prefix),separate,Permira Growth Opportunities → same,
+193,IQ Capital,institution_candidate,10,6,1,2026-03-12,true,IQ Ventures [1] (same_loose_key),separate,IQ Ventures → separate,
+194,Toyota Ventures,institution_candidate,10,5,2,2026-05-01,false,Toyota [2] (same_loose_key),separate,Toyota → same,
+195,Casdin Capital,institution_candidate,10,3,1,2025-01-05,false,,separate,,
+196,PSG,institution_candidate,10,9,0,2024-10-01,false,PSG Equity [4] (same_loose_key),separate,PSG Equity → same,
+197,U.S. Venture Partners,institution_candidate,10,6,1,2025-11-18,false,,separate,,
+198,Social Capital,institution_candidate,10,2,0,2021-10-18,false,,separate,,
+199,Village Global,institution_candidate,10,3,1,2025-08-28,true,,separate,,
+200,Norwest,institution_candidate,10,7,3,2025-10-21,false,Norwest Venture Partners [19] (same_loose_key) ; Norwest Venture [1] (same_loose_key),same: Norwest Venture Partners,,

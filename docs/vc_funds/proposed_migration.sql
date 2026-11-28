@@ -12,7 +12,7 @@
 --
 -- Rollback (only new tables; run only after approval):
 --   DROP TABLE fund_metrics, fund_waitlist, fund_filing_links, fund_events, fund_investments, fund_performance, fund_lps,
---              fund_people, fund_vehicles, fund_name_aliases, fund_firms, fund_provenance CASCADE;   -- views drop with them
+--              fund_people, fund_vehicles, fund_alias_candidates, fund_name_decisions, fund_name_aliases, fund_firms, fund_provenance CASCADE;   -- views drop with them
 -- =============================================================================
 
 -- ── Provenance: one row per accepted value, for any fund entity ─────────────────────────────────
@@ -66,19 +66,57 @@ CREATE TABLE IF NOT EXISTS fund_firms (
   accepts_pitches    boolean, pitch_url text,           -- a pitch form / general address the firm publishes
   team_size          integer,
   legacy_investor_id uuid REFERENCES investors (id) ON DELETE SET NULL,
+  -- A corporation and its investment arm are LINKED, never merged (Google ← GV, Gradient Ventures; NVIDIA ← NVentures; Goldman Sachs ← Goldman Sachs Asset Management;
+  -- Bain Capital ← Bain Capital Ventures; EQT ← EQT Ventures; SoftBank Group ← SoftBank Vision Fund; Microsoft ← M12; Temasek ← each Vertex region).
+  parent_id          uuid REFERENCES fund_firms (id) ON DELETE SET NULL,
+  parent_relation    text CHECK (parent_relation IN ('investment_arm','subsidiary','regional_branch')),
   created_at         timestamptz NOT NULL DEFAULT now(),
-  updated_at         timestamptz NOT NULL DEFAULT now()
+  updated_at         timestamptz NOT NULL DEFAULT now(),
+  CHECK (parent_id IS NULL OR parent_id <> id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_fund_firms_domain ON fund_firms (website_domain) WHERE website_domain IS NOT NULL;
 
--- Names seen in rounds / press, resolved to a firm only through a decided link (conservative merge: see lib/funds/investorNames.ts).
+-- Names seen in rounds / press → ONE canonical firm, only through a decision of Aviv (conservative merge: lib/funds/investorNames.ts, lib/funds/aliasDecisions.ts).
+-- Merged automatically: nothing but legal suffixes. same_loose_key / typo / token_prefix / initialism only PROPOSE candidates.
+-- A fund vehicle merges into its management company ("Softbank Vision Fund 2" → "SoftBank Vision Fund"); the original name is kept on the investment (fund_investments.fund_vehicle_name).
+-- A renamed firm keeps its old name as an alias with valid_to (Sequoia Capital India → Peak XV Partners): historical rounds stay linked to the canonical firm and the name as written is kept.
 CREATE TABLE IF NOT EXISTS fund_name_aliases (
-  alias_exact_key text NOT NULL,                        -- exact_key: legal suffixes removed, nothing else
-  firm_id         uuid NOT NULL REFERENCES fund_firms (id) ON DELETE CASCADE,
-  status          text NOT NULL CHECK (status IN ('candidate','confirmed','rejected')),
-  basis           text NOT NULL CHECK (basis IN ('exact_name','domain','full_name_and_city','aviv_decision')),
-  decided_at      timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (alias_exact_key, firm_id)
+  alias_exact_key   text NOT NULL,                      -- exact_key: legal suffixes removed, nothing else
+  alias_name        text NOT NULL,                      -- the name as it appears in rounds
+  firm_id           uuid NOT NULL REFERENCES fund_firms (id) ON DELETE CASCADE,
+  status            text NOT NULL CHECK (status IN ('confirmed','rejected')),
+  basis             text NOT NULL CHECK (basis IN ('exact_name','domain','full_name_and_city','aviv_decision')),
+  source            text,                               -- 'review_top_decided' | 'queue_removed_on_list' | 'queue_prioritized'
+  is_former_name    boolean NOT NULL DEFAULT false,
+  valid_from        date,
+  valid_to          date,                               -- when the name stopped being used, ONLY when known; the year in a note is kept in valid_to_note, never invented as a date
+  valid_to_note     text,
+  fund_vehicle_name text,                               -- set when the alias is a fund of the firm
+  note              text,
+  decided_at        timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (alias_exact_key, firm_id),
+  CHECK (valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from)
+);
+
+-- Pairs Aviv marked "לבדוק" (24 + 1) and every machine candidate not yet decided: NOT merged, kept apart until verified.
+CREATE TABLE IF NOT EXISTS fund_alias_candidates (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name_a      text NOT NULL, name_b text NOT NULL,
+  reason      text NOT NULL,                            -- same_loose_key | token_prefix | typo | initialism | parenthetical_alias | fund_of_firm | aviv_check
+  status      text NOT NULL DEFAULT 'open' CHECK (status IN ('open','same','separate')),
+  note        text,
+  UNIQUE (name_a, name_b)
+);
+
+-- The saved classification decisions (like techOverrides): a name Aviv decided is never re-decided by a heuristic.
+CREATE TABLE IF NOT EXISTS fund_name_decisions (
+  name_key    text PRIMARY KEY,                         -- exact_key
+  name        text NOT NULL,
+  decision    text NOT NULL CHECK (decision IN ('institution','not_institution','individual','angel_group','placeholder','split')),
+  split_into  text[],                                   -- for 'split': the investors the name holds ("New Enterprise Associates (NEA) and SR One")
+  decided_by  text NOT NULL DEFAULT 'aviv',
+  note        text,
+  decided_at  timestamptz NOT NULL DEFAULT now()
 );
 
 -- ── Level 2: the vehicles ──────────────────────────────────────────────────────────────────────
@@ -153,6 +191,7 @@ CREATE TABLE IF NOT EXISTS fund_investments (
   firm_id           uuid REFERENCES fund_firms (id) ON DELETE CASCADE,
   fund_id           uuid REFERENCES fund_vehicles (id) ON DELETE CASCADE,
   investor_name_raw text NOT NULL,                      -- as written in the round / on the portfolio page
+  fund_vehicle_name text,                               -- the original fund name when the name was a fund of the firm (needed for "the investor closed a fund")
   investor_key      text NOT NULL,                      -- exact_key of that name
   resolution_status text NOT NULL DEFAULT 'unresolved' CHECK (resolution_status IN ('resolved','candidate','unresolved')),
   startup_id        uuid REFERENCES startups (id) ON DELETE CASCADE,        -- NULL while on the waitlist
@@ -225,7 +264,7 @@ CREATE INDEX IF NOT EXISTS idx_fund_metrics_firm ON fund_metrics (firm_id, metri
 
 -- ── Access: service role only; nothing is readable from the site ───────────────────────────────
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['fund_provenance','fund_firms','fund_name_aliases','fund_vehicles','fund_filing_links','fund_people','fund_lps','fund_performance','fund_investments','fund_waitlist','fund_events','fund_metrics'] LOOP
+  FOREACH t IN ARRAY ARRAY['fund_provenance','fund_firms','fund_name_aliases','fund_alias_candidates','fund_name_decisions','fund_vehicles','fund_filing_links','fund_people','fund_lps','fund_performance','fund_investments','fund_waitlist','fund_events','fund_metrics'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('REVOKE ALL ON %I FROM anon, authenticated', t);
     EXECUTE format('GRANT ALL ON %I TO service_role', t);

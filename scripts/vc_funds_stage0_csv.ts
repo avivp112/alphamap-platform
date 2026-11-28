@@ -45,7 +45,12 @@ const names: N[] = nb.map((r) => ({ raw: r[na("name")]?.trim() ?? "", rounds: +r
 const listKeys = new Map<string, { name: string; website: string }>();
 if (INPUT && existsSync(INPUT)) { const { b, at } = table(INPUT); for (const r of b) listKeys.set(investorKey(r[at("name")] ?? "").exact_key, { name: r[at("name")], website: r[at("website")] }); }
 
+const OVERRIDES = process.env.OVERRIDES && existsSync(process.env.OVERRIDES) ? JSON.parse(readFileSync(process.env.OVERRIDES, "utf8")) as { institution: string[]; not_institution: string[] } : { institution: [], not_institution: [] };
+const instKeys = new Set(OVERRIDES.institution.map((x) => investorKey(x).exact_key)), outKeys = new Set(OVERRIDES.not_institution.map((x) => investorKey(x).exact_key));
 const classOf = (n: N): string => {
+  const key = investorKey(n.raw).exact_key;
+  if (outKeys.has(key)) return "not_institution";       // Aviv's decision wins over every heuristic
+  if (instKeys.has(key)) return "institution_candidate";
   if (looksLikePlaceholder(n.raw)) return "placeholder";
   if (looksLikeAngelGroup(n.raw)) return "angel_group";
   if (listKeys.has(investorKey(n.raw).exact_key) || !looksLikePerson(n.raw)) return "institution_candidate";
