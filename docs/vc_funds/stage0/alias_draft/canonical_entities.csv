@@ -56,6 +56,7 @@ Coinbase Ventures,1,23,21,false,minimal_only,cvc,Coinbase
 Dell Technologies Capital,2,23,19,false,minimal_only,cvc,Dell | Dell Technologies
 Team8,2,23,17,true,,,Team8 Capital | Team8 Enterprise
 500 Global,3,23,9,false,minimal_only,accelerator,500 Startups | 500 Startups Canada | 500 Startups Japan
+Pitango,5,23,5,true,,,Pitango Venture Capital | Pitango First | TDJ Pitango Ventures | Pitango HealthTech | Pitango VC
 Matrix Partners,0,22,22,false,2_full_next,vc,
 Creandum,0,22,22,false,1_full_now,vc,
 Nexus Venture Partners,0,22,22,false,2_full_next,vc,
@@ -89,7 +90,6 @@ Blackstone,3,18,12,false,minimal_only,pe_growth_crossover,Blackstone Growth | Bl
 Blumberg Capital,0,17,17,false,3_full_later_inactive,vc,
 Point72 Ventures,1,17,16,false,minimal_only,cvc,Point72
 Forgepoint Capital,1,17,16,false,1_full_now,vc,Forgepoint Capital International
-Pitango Venture Capital,2,17,11,false,3_full_later_inactive,vc,Pitango | Pitango VC
 Lowercarbon Capital,0,16,16,false,3_full_later_inactive,vc,
 Costanoa Ventures,0,16,16,false,2_full_next,vc,
 Techstars,0,16,16,false,minimal_only,accelerator,
@@ -377,6 +377,7 @@ NGP Capital,0,5,5,false,3_full_later_inactive,vc,
 Prelude Ventures,0,5,5,false,3_full_later_inactive,vc,
 Venture Guides,0,5,5,false,check_identity,check,
 Prime Movers Lab,0,5,5,false,3_full_later_inactive,vc,
+Ventech,0,5,5,true,,,
 AMD,0,5,5,false,minimal_only,corporate,
 InfoEdge Ventures,0,5,5,false,3_full_later_inactive,vc,
 ING,0,5,5,false,minimal_only,sovereign_gov_bank,

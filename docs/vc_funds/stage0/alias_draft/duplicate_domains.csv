@@ -1,0 +1,5 @@
+﻿domain,list_records,status,entity
+targetglobal.vc,Target Ventures (Stuttgart) [32fe2a69] + Target Global [7a7f02cf],"NEEDS_AVIV: same domain, different names — one of the websites in the list may be wrong",
+nvcc.co.jp,Nagoya University Venture Capital (NUVC) [4168837a] + Nippon Venture Capital Co (NVCC) [9379a451],"NEEDS_AVIV: same domain, different names — one of the websites in the list may be wrong",
+headline.com,Headline Asia [4cc84ddf] + Headline Israel [d4c39631],merged_into_one_entity,Headline
+ventechvc.com,Ventech [8e5525bb] + Ventech DACH [d02fd797],merged_into_one_entity,Ventech

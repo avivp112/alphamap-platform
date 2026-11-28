@@ -29,6 +29,8 @@ const k = (s: string) => investorKey(s).exact_key;
 const review = table(P("REVIEW")).map((r) => ({ name: r("name"), decision: r("decision"), candidate_decisions: r("candidate_decisions"), note: r("note") }));
 const parsed = parseReview(review);
 const assignments: Assignment[] = [...parsed.assignments];
+const vehicleNames = new Set<string>();
+if (P("DOMAIN") && existsSync(P("DOMAIN"))) for (const r of table(P("DOMAIN"))) { assignments.push({ alias: r("alias"), target: r("canonical"), source: "aviv_domain_decision", row: r("canonical"), uncertain: false, note: r("note") }); if (r("vehicle")) vehicleNames.add(k(r("alias"))); }
 for (const r of table(P("REMOVED"))) assignments.push({ alias: r("name"), target: r("merge_into_on_list"), source: "queue_removed_on_list", row: r("name"), uncertain: false, note: "" });
 const queue = table(P("QUEUE")).map((r) => ({ tier: r("tier"), canonical: r("canonical_name"), type: r("type"), rounds: +r("rounds"), led: +r("rounds_led"), r24: +r("rounds_24m"), r12: +r("rounds_12m"), merged: r("merged_aliases") }));
 for (const q of queue) for (const a of q.merged.split(/\s;\s/).map((x) => x.trim()).filter(Boolean)) assignments.push({ alias: a, target: q.canonical, source: "queue_prioritized", row: q.canonical, uncertain: false, note: "" });
@@ -48,7 +50,7 @@ const afterDecision = resolveAliases([...assignments.filter((a) => !(decided.has
 const merged = afterDecision.merged, uncertain = afterDecision.uncertain, contradictions = afterDecision.contradictions;
 void resolved0;
 const notes = new Map<string, string>(); for (const a of assignments) if (a.note && !notes.has(k(a.alias))) notes.set(k(a.alias), a.note);
-const vehicle = (n: string) => /\bfund\b/i.test(n) || /\b(surge|scout|leaders)\b/i.test(n);   // "Peak XV" is a name, not "fund 15"
+const vehicle = (n: string) => vehicleNames.has(k(n)) || /\bfund\b/i.test(n) || /\b(surge|scout|leaders)\b/i.test(n);   // "Peak XV" is a name, not "fund 15"
 const rowOf = new Map<string, Assignment>(); for (const a of assignments) if (!rowOf.has(k(a.alias))) rowOf.set(k(a.alias), a);
 /** A name-change hint only where the note says "שם קודם", or where the alias goes somewhere OTHER than the row it sits on (Sequoia Capital India → Peak XV). */
 const hint = (note: string, alias: string, final: string) => (/שם קודם/.test(note) || (/נפרדו|שינוי שם|פיצול|היום/.test(note) && rowOf.get(k(alias)) && k(rowOf.get(k(alias))!.row) !== k(final)) ? "name_change" : "");
@@ -81,6 +83,12 @@ for (const key of entKeys) {
   link.push({ entity_display_name: display, list_record_name: recs.map((r2) => r2.name).join(" | "), list_record_id: recs.map((r2) => r2.id).join(" | "), website_from_list: recs.map((r2) => r2.website).join(" | "), flag, aliases_with_valid_to_to_confirm: recs.filter((r2) => r2.name !== display).map((r2) => r2.name).join(" | ") });
 }
 writeFileSync(`${OUT}/entity_list_link.csv`, csv(link));
+// one domain = one entity (Aviv, 2026-11-28); independent regional funds with their OWN domain stay separate (Vertex). Pairs of list records that share a domain:
+const hostOf2 = (u: string) => u.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+const byHost = new Map<string, Array<{ name: string; id: string }>>();
+if (P("INPUT") && existsSync(P("INPUT"))) for (const r of table(P("INPUT"))) { const h = hostOf2(r("website")); if (!h) continue; byHost.set(h, [...(byHost.get(h) ?? []), { name: r("name"), id: r("legacy_investor_id") }]); }
+const mergedKeys = new Map(merged.map((m) => [k(m.alias), m.final]));
+writeFileSync(`${OUT}/duplicate_domains.csv`, csv([...byHost].filter(([, v]) => v.length > 1).map(([h, v]) => { const finals = new Set(v.map((x) => k(mergedKeys.get(k(x.name)) ?? x.name))); return { domain: h, list_records: v.map((x) => `${x.name} [${x.id.slice(0, 8)}]`).join(" + "), status: finals.size === 1 ? "merged_into_one_entity" : "NEEDS_AVIV: same domain, different names — one of the websites in the list may be wrong", entity: finals.size === 1 ? (mergedKeys.get(k(v[0].name)) ?? v[0].name) : "" }; })));
 // class overrides: every name Aviv decided on is an institution unless he said otherwise; the five corrections he listed; Gaingels is a syndicate
 const inst = new Set<string>(["General Atlantic", "Goldman Sachs", "Thoma Bravo", "Warburg Pincus", "QED Investors", "SV Angel"]);
 for (const r of review) if (!/^not_institution/i.test(r.decision)) inst.add(r.name);

@@ -1,0 +1,10 @@
+alias,canonical,vehicle,note
+Headline Asia,Headline,,"Aviv 2026-11-28: same domain (headline.com) = one entity; regional name = alias"
+Headline Israel,Headline,,"Aviv 2026-11-28: same domain (headline.com) = one entity; regional name = alias"
+Pitango First,Pitango,Y,"Aviv 2026-11-28: all Pitango funds are one entity; the fund name is kept in fund_vehicle"
+Pitango HealthTech,Pitango,Y,"Aviv 2026-11-28: all Pitango funds are one entity; the fund name is kept in fund_vehicle"
+Pitango Growth,Pitango,Y,"Aviv 2026-11-28 (name not seen in rounds yet)"
+Pitango VC,Pitango,,"Aviv 2026-11-28"
+TDJ Pitango Ventures,Pitango,,"Aviv 2026-11-28: all Pitango funds = Pitango (an older name of the firm; valid_to to confirm)"
+Antler Australia,Antler,,"Aviv 2026-11-28: regional name = alias of Antler"
+Ventech DACH,Ventech,,"Applied from Aviv's rule (same domain ventechvc.com = one entity, regional name = alias); not named by him, say if wrong"

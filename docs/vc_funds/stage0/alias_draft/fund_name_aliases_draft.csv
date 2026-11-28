@@ -15,7 +15,7 @@ Andreessen Horowitz (a16z),andreessen horowitz a16z,Andreessen Horowitz,draft_co
 a16z,a16z,Andreessen Horowitz,draft_confirmed,aviv_decision,queue_removed_on_list,,,,,9,false,true,
 a16z crypto,a16z crypto,Andreessen Horowitz,draft_confirmed,aviv_decision,queue_removed_on_list,,,,,5,false,true,
 Andreesen Horowitz,andreesen horowitz,Andreessen Horowitz,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,true,
-Antler Australia,antler australia,Antler,draft_confirmed,aviv_decision,review_top_decided,,,,,1,true,false,
+Antler Australia,antler australia,Antler,draft_confirmed,aviv_decision,review_top_decided+aviv_domain_decision,,,,,1,true,false,Aviv 2026-11-28: regional name = alias of Antler
 Antler Elevate,antler elevate,Antler,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
 ARCH Venture,arch venture,ARCH Venture Partners,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,AVP הוא בדרך כלל AXA Venture Partners
 B Capital,b capital,B Capital Group,draft_confirmed,aviv_decision,review_top_decided+queue_removed_on_list,,,,,6,false,true,
@@ -85,7 +85,8 @@ Google Ventures,google ventures,GV,draft_confirmed,aviv_decision,review_top_deci
 GV (Google Ventures),gv google ventures,GV,draft_confirmed,aviv_decision,review_top_decided,,,,,9,true,false,שם קנוני: GV
 GV (formerly Google Ventures),gv formerly google ventures,GV,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,שם קנוני: GV
 e.ventures,e ventures,Headline,draft_confirmed,aviv_decision,queue_prioritized,,,,,9,false,false,
-Headline Asia,headline asia,Headline,draft_confirmed,aviv_decision,review_top_decided,,,,,1,true,false,
+Headline Asia,headline asia,Headline,draft_confirmed,aviv_decision,review_top_decided+aviv_domain_decision,,,,,1,true,false,Aviv 2026-11-28: same domain (headline.com) = one entity; regional name = alias
+Headline Israel,headline israel,Headline,draft_confirmed,aviv_decision,aviv_domain_decision,,,,,0,true,false,Aviv 2026-11-28: same domain (headline.com) = one entity; regional name = alias
 Highland Capital Partners Europe,highland capital partners europe,Highland Europe,draft_confirmed,aviv_decision,review_top_decided,,name_change,,,1,false,true,שם קודם
 Iconiq Growth,iconiq growth,Iconiq Capital,draft_confirmed,aviv_decision,review_top_decided+queue_prioritized,,,,,18,false,false,ICONIQ Growth היא זרוע של ICONIQ
 ICONIQ,iconiq,Iconiq Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,ICONIQ Growth היא זרוע של ICONIQ
@@ -136,8 +137,12 @@ Sequoia Capital Southeast Asia,sequoia capital southeast asia,Peak XV Partners,d
 Sequoia Capital India's Surge,sequoia capital india s surge,Peak XV Partners,draft_confirmed,aviv_decision,review_top_decided,Sequoia Capital India's Surge,name_change,2023-24,,2,false,false,"ההודית וה-SEA נפרדו ב-2023-24 ל-Peak XV, הסינית ל-HongShan"
 Sequoia Capital India (Surge),sequoia capital india surge,Peak XV Partners,draft_confirmed,aviv_decision,review_top_decided,Sequoia Capital India (Surge),name_change,2023-24,,1,false,false,"ההודית וה-SEA נפרדו ב-2023-24 ל-Peak XV, הסינית ל-HongShan"
 Permira Growth Opportunities,permira growth opportunities,Permira,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
-Pitango,pitango,Pitango Venture Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,5,true,false,
-Pitango VC,pitango vc,Pitango Venture Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
+Pitango Venture Capital,pitango venture capital,Pitango,draft_confirmed,aviv_decision,aviv_display_decision,,former_long_name_valid_to_to_confirm,,,11,false,true,"Aviv 2026-11-28: one domain = one entity; all Pitango funds are one entity 'Pitango', the fund name goes to fund_vehicle"
+Pitango First,pitango first,Pitango,draft_confirmed,aviv_decision,aviv_domain_decision,Pitango First,,,,3,false,true,Aviv 2026-11-28: all Pitango funds are one entity; the fund name is kept in fund_vehicle
+TDJ Pitango Ventures,tdj pitango ventures,Pitango,draft_confirmed,aviv_decision,aviv_domain_decision,,,,,2,false,true,Aviv 2026-11-28: all Pitango funds = Pitango (an older name of the firm; valid_to to confirm)
+Pitango VC,pitango vc,Pitango,draft_confirmed,aviv_decision,review_top_decided+aviv_domain_decision,,,,,1,false,true,Aviv 2026-11-28
+Pitango HealthTech,pitango healthtech,Pitango,draft_confirmed,aviv_decision,aviv_domain_decision,Pitango HealthTech,,,,1,false,true,Aviv 2026-11-28: all Pitango funds are one entity; the fund name is kept in fund_vehicle
+Pitango Growth,pitango growth,Pitango,draft_confirmed,aviv_decision,aviv_domain_decision,Pitango Growth,,,,0,false,true,Aviv 2026-11-28 (name not seen in rounds yet)
 Plug and Play Tech Center,plug and play tech center,Plug and Play,draft_confirmed,aviv_decision,queue_prioritized,,,,,6,false,false,
 Point Nine,point nine,Point Nine Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,6,false,true,PNC הוא בנק
 Point72,point72,Point72 Ventures,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
@@ -182,6 +187,7 @@ TPG Sourcing Advisors,tpg sourcing advisors,TPG,draft_confirmed,aviv_decision,re
 The Rise Fund (TPG),the rise fund tpg,TPG,draft_confirmed,aviv_decision,review_top_decided,The Rise Fund (TPG),,,,1,false,false,קרנות-בנות
 Valar,valar,Valar Ventures,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
 Venrock Healthcare Capital Partners,venrock healthcare capital partners,Venrock,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,true,
+Ventech DACH,ventech dach,Ventech,draft_confirmed,aviv_decision,aviv_domain_decision,,,,,0,true,true,"Applied from Aviv's rule (same domain ventechvc.com = one entity, regional name = alias); not named by him, say if wrong"
 WestBridge Capital Partners,westbridge capital partners,Westbridge Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,2,false,false,
 Wing VC,wing vc,Wing Venture Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,2,false,false,
 Wing Ventures,wing ventures,Wing Venture Capital,draft_confirmed,aviv_decision,review_top_decided,,,,,1,false,false,
