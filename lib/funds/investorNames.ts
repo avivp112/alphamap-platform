@@ -96,7 +96,7 @@ const PLACEHOLDER = [
   /\b(group of investors|investor group|names? (not|redacted)|names redacted|not individually disclosed|not disclosed)\b/i,
   /^(angels|angel investors?|family (&|and) friends|1 more|1 investor|customers?)$/i,
   /^(series [a-z]\+? expansion|senior notes issuance|insolvency administration|community investment round|public shareholders)$/i,
-  /\binvestors?$/i,                                   // "Silicon Valley investors", "Ohio investors", "London-based investors"
+  /\binvestors$/,                                    // lower-case only: "Silicon Valley investors", "Ohio investors" — NOT "QED Investors", "Viking Global Investors"
 ];
 export const looksLikePlaceholder = (raw: string): boolean => PLACEHOLDER.some((re) => re.test(raw.trim()));
 
@@ -144,12 +144,15 @@ export function candidatePairs(names: PairInput[]): CandidatePair[] {
       if (l.k.exact_key.startsWith(s.k.exact_key + " ")) add(x, y, "token_prefix");
     }
   }
-  // typos: compare across everything with the same length band and first letter
-  const long = uniq.filter((r) => r.k.exact_key.length >= 8).sort((a, b) => a.k.exact_key.length - b.k.exact_key.length);
+  // typos: on the DISTINCTIVE part (loose key) only — "Thrive Capital" / "Tribe Capital" and "Volition" / "Volution" are different firms.
+  // One letter apart needs 9+ letters; two letters apart needs 16+ ("Softbank Vision Fund 2" / "… II").
+  const long = uniq.filter((r) => r.k.loose_key.length >= 9).sort((a, b) => a.k.loose_key.length - b.k.loose_key.length);
   for (let i = 0; i < long.length; i++) for (let j = i + 1; j < long.length; j++) {
-    if (long[j].k.exact_key.length - long[i].k.exact_key.length > 2) break;
-    if (long[i].k.exact_key[0] !== long[j].k.exact_key[0]) continue;
-    if (levenshtein(long[i].k.exact_key, long[j].k.exact_key, 2) <= 2) add(long[i], long[j], "typo");
+    const x = long[i].k.loose_key, y = long[j].k.loose_key;
+    if (y.length - x.length > 2) break;
+    if (x[0] !== y[0] || x === y) continue;
+    const d = levenshtein(x, y, 2);
+    if (d === 1 || (d === 2 && x.length >= 16)) add(long[i], long[j], "typo");
   }
   // parenthetical aliases: "A (B)" ↔ A, B
   for (const r of uniq) {

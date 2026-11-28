@@ -36,8 +36,10 @@ const table = (path: string) => { const [h, ...b] = parse(readFileSync(path, "ut
 
 const { b: nb, at: na } = table(NAMES);
 const today = new Date().toISOString().slice(0, 10);
+/** The export may write dates as dd/mm/yyyy (the SQL Editor's CSV does) or yyyy-mm-dd: both become yyyy-mm-dd; anything else is "". */
+const isoDate = (s: string): string => { const t = (s ?? "").trim(); const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t); if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : ""; };
 interface N { raw: string; rounds: number; startups: number; led: number; last: string; r24: number; r12: number }
-const names: N[] = nb.map((r) => ({ raw: r[na("name")]?.trim() ?? "", rounds: +r[na("rounds")] || 0, startups: +r[na("startups")] || 0, led: +r[na("rounds_led")] || 0, last: r[na("last_round")] ?? "", r24: +r[na("rounds_24m")] || 0, r12: +r[na("rounds_12m")] || 0 })).filter((n) => n.raw);
+const names: N[] = nb.map((r) => ({ raw: r[na("name")]?.trim() ?? "", rounds: +r[na("rounds")] || 0, startups: +r[na("startups")] || 0, led: +r[na("rounds_led")] || 0, last: isoDate(r[na("last_round")] ?? ""), r24: +r[na("rounds_24m")] || 0, r12: +r[na("rounds_12m")] || 0 })).filter((n) => n.raw);
 
 // the list of Aviv (name-only estimate)
 const listKeys = new Map<string, { name: string; website: string }>();

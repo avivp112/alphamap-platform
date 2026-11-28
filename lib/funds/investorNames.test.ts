@@ -57,8 +57,8 @@ describe("ambiguousClusters", () => {
 });
 
 describe("looksLikePlaceholder", () => {
-  it.each(["<UNKNOWN>", "Unknown", "The <UNKNOWN>", "undisclosed", "Not disclosed", "existing investors", "Angel investors", "13 other investors from HOMMA round", "Silicon Valley investors", "Series A expansion", "Group of investors"])("%s", (x) => expect(looksLikePlaceholder(x)).toBe(true));
-  it.each(["Accel", "Index Ventures", "Investcorp", "Insight Partners", "Alumni Ventures", "Y Combinator"])("not %s", (x) => expect(looksLikePlaceholder(x)).toBe(false));
+  it.each(["<UNKNOWN>", "Unknown", "The <UNKNOWN>", "undisclosed", "Not disclosed", "existing investors", "Angel investors", "13 other investors from HOMMA round", "Silicon Valley investors", "Ohio investors", "Series A expansion", "Group of investors"])("%s", (x) => expect(looksLikePlaceholder(x)).toBe(true));
+  it.each(["Accel", "Index Ventures", "Investcorp", "Insight Partners", "Alumni Ventures", "Y Combinator", "QED Investors", "Viking Global Investors", "Ibex Investors"])("not %s", (x) => expect(looksLikePlaceholder(x)).toBe(false));
 });
 
 describe("candidatePairs", () => {
@@ -75,6 +75,13 @@ describe("candidatePairs", () => {
     expect(has("a16z", "Andreessen Horowitz (a16z)", "parenthetical_alias")).toBe(true);
     expect(has("Insight Venture Partners", "IVP", "initialism")).toBe(true);
     expect(has("Sequoia Capital", "Sequoia Capital Fund VII")).toBe(true);
+  });
+  it("does not call different firms typos of each other", () => {
+    const p2 = candidatePairs([["Thrive Capital", 32], ["Tribe Capital", 10], ["Volition Capital", 4], ["Volution Capital", 1], ["Intel Capital", 40], ["Inven Capital", 2], ["Softbank Vision Fund 2", 48], ["SoftBank Vision Fund II", 9]].map(([raw, rounds]) => ({ raw: raw as string, rounds: rounds as number })));
+    const bad = (a: string, b: string) => p2.some((p) => p.reason === "typo" && ((p.a === a && p.b === b) || (p.a === b && p.b === a)));
+    expect(bad("Thrive Capital", "Tribe Capital")).toBe(false);
+    expect(bad("Volition Capital", "Volution Capital")).toBe(false);
+    expect(bad("Intel Capital", "Inven Capital")).toBe(false);
   });
   it("lists Index Ventures / Index Capital as a CANDIDATE pair for a human; nothing here merges", () => {
     expect(has("Index Ventures", "Index Capital", "same_loose_key")).toBe(true);
