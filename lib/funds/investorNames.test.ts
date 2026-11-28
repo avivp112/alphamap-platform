@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { investorKey, hostOf, ambiguousClusters, splitLeadInvestors, looksLikePerson, looksLikeAngelGroup } from "./investorNames.ts";
+import { investorKey, hostOf, ambiguousClusters, splitLeadInvestors, looksLikePerson, looksLikeAngelGroup, looksLikePlaceholder, candidatePairs } from "./investorNames.ts";
 
 describe("investorKey — conservative", () => {
   it("keeps Index / Index Ventures / Index Capital as three different exact keys", () => {
@@ -53,5 +53,31 @@ describe("hostOf", () => {
 describe("ambiguousClusters", () => {
   it("reports shared loose keys only", () => {
     expect(ambiguousClusters(["Index", "Index Ventures", "Accel"].map(investorKey))).toEqual([{ loose_key: "index", exact_keys: ["index", "index ventures"] }]);
+  });
+});
+
+describe("looksLikePlaceholder", () => {
+  it.each(["<UNKNOWN>", "Unknown", "The <UNKNOWN>", "undisclosed", "Not disclosed", "existing investors", "Angel investors", "13 other investors from HOMMA round", "Silicon Valley investors", "Series A expansion", "Group of investors"])("%s", (x) => expect(looksLikePlaceholder(x)).toBe(true));
+  it.each(["Accel", "Index Ventures", "Investcorp", "Insight Partners", "Alumni Ventures", "Y Combinator"])("not %s", (x) => expect(looksLikePlaceholder(x)).toBe(false));
+});
+
+describe("candidatePairs", () => {
+  const pairs = candidatePairs([
+    ["Accel", 132], ["Accel Partners", 27], ["Accel India", 1], ["Andreessen Horowitz", 137], ["Andreesen Horowitz", 1], ["Andreessen Horowitz (a16z)", 9], ["a16z", 9],
+    ["Insight Venture Partners", 13], ["IVP", 35], ["Index Ventures", 73], ["Index Capital", 2], ["Sequoia Capital", 139], ["Sequoia Capital Fund VII", 2],
+  ].map(([raw, rounds]) => ({ raw: raw as string, rounds: rounds as number })));
+  const has = (a: string, b: string, reason?: string) => pairs.some((p) => ((p.a === a && p.b === b) || (p.a === b && p.b === a)) && (!reason || p.reason === reason));
+  it("finds the obvious candidates", () => {
+    expect(has("Accel", "Accel Partners")).toBe(true);
+    expect(has("Accel", "Accel India", "token_prefix")).toBe(true);
+    expect(has("Andreessen Horowitz", "Andreesen Horowitz", "typo")).toBe(true);
+    expect(has("Andreessen Horowitz", "Andreessen Horowitz (a16z)")).toBe(true);   // found as a token prefix first; the pair is what matters
+    expect(has("a16z", "Andreessen Horowitz (a16z)", "parenthetical_alias")).toBe(true);
+    expect(has("Insight Venture Partners", "IVP", "initialism")).toBe(true);
+    expect(has("Sequoia Capital", "Sequoia Capital Fund VII")).toBe(true);
+  });
+  it("lists Index Ventures / Index Capital as a CANDIDATE pair for a human; nothing here merges", () => {
+    expect(has("Index Ventures", "Index Capital", "same_loose_key")).toBe(true);
+    expect(investorKey("Index Ventures").exact_key).not.toBe(investorKey("Index Capital").exact_key);
   });
 });

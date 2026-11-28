@@ -84,3 +84,87 @@ export function ambiguousClusters(keys: Iterable<InvestorKey>): Cluster[] {
   for (const k of keys) { if (!by.has(k.loose_key)) by.set(k.loose_key, new Set()); by.get(k.loose_key)!.add(k.exact_key); }
   return [...by].filter(([, s]) => s.size > 1).map(([loose_key, s]) => ({ loose_key, exact_keys: [...s].sort() })).sort((a, b) => b.exact_keys.length - a.exact_keys.length);
 }
+
+// ── Stage 0 additions (owner, 2026-11-28; from the first export of names in rounds) ─────────────────────────────
+
+/** Strings that are not an investor at all: "<UNKNOWN>" (the #1 "investor", 165 rounds, 164 as lead), "undisclosed", "existing investors", "13 other investors from HOMMA round" … */
+const PLACEHOLDER = [
+  /^(the )?<?unknown>?$/i,
+  /^(n\/a|none|other|others|unconfirmed|undisclosed|not (disclosed|specified|available|known)|not applicable)$/i,
+  /\b(existing|other|private|individual|multiple|various|several|undisclosed|unnamed|anonymous|institutional|strategic|new|current|prior|local|angel|business angel|high[- ]net[- ]worth|public|founding)\s+(investors?|angels?|shareholders?|backers?)\b/i,
+  /^\d+\s+(other\s+|more\s+)?(investors?|angels?|companies|strategic)/i,
+  /\b(group of investors|investor group|names? (not|redacted)|names redacted|not individually disclosed|not disclosed)\b/i,
+  /^(angels|angel investors?|family (&|and) friends|1 more|1 investor|customers?)$/i,
+  /^(series [a-z]\+? expansion|senior notes issuance|insolvency administration|community investment round|public shareholders)$/i,
+  /\binvestors?$/i,                                   // "Silicon Valley investors", "Ohio investors", "London-based investors"
+];
+export const looksLikePlaceholder = (raw: string): boolean => PLACEHOLDER.some((re) => re.test(raw.trim()));
+
+const levenshtein = (a: string, b: string, max: number): number => {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let rowMin = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); rowMin = Math.min(rowMin, cur[j]); }
+    if (rowMin > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+};
+
+export interface PairInput { raw: string; rounds: number }
+export interface CandidatePair { a: string; b: string; reason: "same_loose_key" | "token_prefix" | "parenthetical_alias" | "initialism" | "typo" | "fund_of_firm"; rounds_a: number; rounds_b: number }
+
+/**
+ * CANDIDATE pairs for the manual pass over the most frequent names. Never merged automatically (owner, 2026-11-26).
+ * Reasons: same loose key (Accel / Accel Partners); one name is a token prefix of the other (Sequoia Capital / Sequoia Capital India);
+ * "Andreessen Horowitz (a16z)" ↔ its two halves; an initialism ("IVP" ↔ "Insight Venture Partners"); a one-or-two letter typo ("Andreesen" / "Andreessen");
+ * a fund vehicle and its candidate parent ("… Fund VII" ↔ "…").
+ */
+export function candidatePairs(names: PairInput[]): CandidatePair[] {
+  const rows = names.map((n) => ({ ...n, k: investorKey(n.raw) }));
+  const byExact = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) { const cur = byExact.get(r.k.exact_key); if (!cur || r.rounds > cur.rounds) byExact.set(r.k.exact_key, r); }
+  const out = new Map<string, CandidatePair>();
+  const add = (x: (typeof rows)[number], y: (typeof rows)[number], reason: CandidatePair["reason"]) => {
+    if (x.k.exact_key === y.k.exact_key) return;
+    const [p, q] = x.k.exact_key < y.k.exact_key ? [x, y] : [y, x];
+    const id = `${p.k.exact_key}|${q.k.exact_key}`;
+    if (!out.has(id)) out.set(id, { a: p.raw, b: q.raw, reason, rounds_a: p.rounds, rounds_b: q.rounds });
+  };
+  const uniq = [...byExact.values()];
+  // same loose key / token prefix / typo — inside a bucket of the first token
+  const byFirst = new Map<string, typeof uniq>();
+  for (const r of uniq) { const t = r.k.exact_key.split(" ")[0]; if (!byFirst.has(t)) byFirst.set(t, []); byFirst.get(t)!.push(r); }
+  for (const group of byFirst.values()) {
+    for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+      const x = group[i], y = group[j];
+      if (x.k.loose_key === y.k.loose_key) { add(x, y, "same_loose_key"); continue; }
+      const [s, l] = x.k.exact_key.length <= y.k.exact_key.length ? [x, y] : [y, x];
+      if (l.k.exact_key.startsWith(s.k.exact_key + " ")) add(x, y, "token_prefix");
+    }
+  }
+  // typos: compare across everything with the same length band and first letter
+  const long = uniq.filter((r) => r.k.exact_key.length >= 8).sort((a, b) => a.k.exact_key.length - b.k.exact_key.length);
+  for (let i = 0; i < long.length; i++) for (let j = i + 1; j < long.length; j++) {
+    if (long[j].k.exact_key.length - long[i].k.exact_key.length > 2) break;
+    if (long[i].k.exact_key[0] !== long[j].k.exact_key[0]) continue;
+    if (levenshtein(long[i].k.exact_key, long[j].k.exact_key, 2) <= 2) add(long[i], long[j], "typo");
+  }
+  // parenthetical aliases: "A (B)" ↔ A, B
+  for (const r of uniq) {
+    const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(r.raw);
+    if (!m) continue;
+    for (const part of [m[1], m[2].replace(/^(formerly|now|aka)\s+/i, "")]) {
+      const hit = byExact.get(investorKey(part).exact_key);
+      if (hit) add(r, hit, "parenthetical_alias");
+    }
+  }
+  // initialisms (3+ words): "insight venture partners" → ivp
+  const byInitials = new Map<string, typeof uniq>();
+  for (const r of uniq) { const w = r.k.exact_key.split(" "); if (w.length >= 3) { const ini = w.map((t) => t[0]).join(""); if (!byInitials.has(ini)) byInitials.set(ini, []); byInitials.get(ini)!.push(r); } }
+  for (const r of uniq) for (const hit of byInitials.get(r.k.exact_key.replace(/\s/g, "")) ?? []) add(r, hit, "initialism");
+  // a fund vehicle and its candidate parent
+  for (const r of uniq) if (r.k.firm_candidate_key) { const hit = byExact.get(r.k.firm_candidate_key); if (hit) add(r, hit, "fund_of_firm"); }
+  return [...out.values()].sort((a, b) => b.rounds_a + b.rounds_b - (a.rounds_a + a.rounds_b));
+}
