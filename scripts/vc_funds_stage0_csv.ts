@@ -14,7 +14,7 @@
  *   data_flags.csv         future dates, placeholder "leads", names that are really several names
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
-import { investorKey, candidatePairs, looksLikePerson, looksLikeAngelGroup, looksLikePlaceholder } from "../lib/funds/investorNames.ts";
+import { investorKey, candidatePairs, looksLikePerson, looksLikeAngelGroup, looksLikePlaceholder, genericDescription } from "../lib/funds/investorNames.ts";
 
 const NAMES = process.env.NAMES, INPUT = process.env.INPUT;
 if (!NAMES || !existsSync(NAMES)) { console.error("NAMES=<names.csv> is required (the export of Query A)."); process.exit(2); }
@@ -51,15 +51,16 @@ const classOf = (n: N): string => {
   const key = investorKey(n.raw).exact_key;
   if (outKeys.has(key)) return "not_institution";       // Aviv's decision wins over every heuristic
   if (instKeys.has(key)) return "institution_candidate";
+  if (genericDescription(n.raw).generic) return "generic_description";   // links to no entity; a number in parentheses is kept as information
   if (looksLikePlaceholder(n.raw)) return "placeholder";
   if (looksLikeAngelGroup(n.raw)) return "angel_group";
   if (listKeys.has(investorKey(n.raw).exact_key) || !looksLikePerson(n.raw)) return "institution_candidate";
   return n.rounds <= RARE ? "individual" : "possible_individual";
 };
-const classified = names.map((n) => ({ name: n.raw, class: classOf(n), exact_key: investorKey(n.raw).exact_key, rounds: n.rounds, rounds_led: n.led, startups: n.startups, last_round: n.last, rounds_24m: n.r24, rounds_12m: n.r12, on_list_by_name: listKeys.has(investorKey(n.raw).exact_key) })).sort((a, b) => b.rounds - a.rounds);
+const classified = names.map((n) => ({ name: n.raw, class: classOf(n), generic_count: genericDescription(n.raw).count ?? "", exact_key: investorKey(n.raw).exact_key, rounds: n.rounds, rounds_led: n.led, startups: n.startups, last_round: n.last, rounds_24m: n.r24, rounds_12m: n.r12, on_list_by_name: listKeys.has(investorKey(n.raw).exact_key) })).sort((a, b) => b.rounds - a.rounds);
 writeFileSync(`${OUT}/names_classified.csv`, csv(classified));
 
-const pool = classified.filter((c) => c.class !== "placeholder" && c.class !== "angel_group")   // individuals too: "Andreesen Horowitz" looks like a person but is a typo of a firm.slice(0, PAIR_POOL);
+const pool = classified.filter((c) => c.class !== "placeholder" && c.class !== "angel_group" && c.class !== "generic_description").slice(0, PAIR_POOL);   // individuals stay in the pool: "Andreesen Horowitz" looks like a person but is a typo of a firm
 const pairs = candidatePairs(pool.map((p) => ({ raw: p.name, rounds: p.rounds })));
 writeFileSync(`${OUT}/candidate_pairs.csv`, csv(pairs));
 

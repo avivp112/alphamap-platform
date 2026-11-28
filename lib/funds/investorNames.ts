@@ -67,13 +67,15 @@ const ORG_WORDS = new Set(["capital", "ventures", "venture", "partners", "fund",
   "technologies", "technology", "tech", "bank", "foundation", "institute", "university", "corp", "inc", "ltd", "llc", "lp", "company", "co", "ai", "vc", "angels", "angel", "network", "collective", "combinator",
   "catalyst", "accelerator", "advisors", "associates", "family", "office", "trust", "society", "innovation", "innovations", "digital", "health", "global", "international", "invest", "syndicate", "seed", "round", "square", "ventures",
   // words firms are named with but people rarely carry (2026-11-28: "General Atlantic", "Goldman Sachs", "Thoma Bravo", "Warburg Pincus", "QED Investors" were taken for people)
-  "atlantic", "sachs", "bravo", "pincus", "investors", "investor", "hill", "lake", "rock", "stone", "ridge", "peak", "bridge", "gate", "harbor", "harbour", "oak", "pine", "river", "street", "tree", "wave", "wing", "star", "sun", "moon", "sky", "blue", "green", "red", "black", "silver", "iron", "north", "south", "east", "west", "central", "pacific", "first", "advisory", "securities", "bancorp", "trust", "partnership"]);
+  "atlantic", "sachs", "bravo", "pincus", "investors", "investor", "hill", "lake", "rock", "stone", "ridge", "peak", "bridge", "gate", "harbor", "harbour", "oak", "pine", "river", "street", "tree", "wave", "wing", "star", "sun", "moon", "sky", "blue", "green", "red", "black", "silver", "iron", "north", "south", "east", "west", "central", "pacific", "first", "advisory", "securities", "bancorp", "trust", "partnership",
+  // added 2026-11-28 after Aviv's review of the sample (Grupo Ribera, Newtree Impact, Thiel Fellowship, European Union, Bullinger Enterprises …)
+  "grupo", "enterprises", "impact", "fellowship", "union", "ltda", "sa", "gmbh", "ag", "council", "ministry", "agency", "foundation", "network", "fund", "holdings", "group"]);
 import { readFileSync } from "fs";
 import wordListPath from "word-list";
 const ENGLISH_WORDS: Set<string> = (() => { try { return new Set(readFileSync(wordListPath, "utf8").split("\n").map((w) => w.trim().toLowerCase()).filter(Boolean)); } catch { return new Set<string>(); } })();
 /** First names that are also dictionary words ("Bill", "Mark", "Jack" …): they do not make a name an organisation. */
 const WORDLIKE_FIRST_NAMES = new Set(["bill", "mark", "jack", "frank", "will", "grace", "rich", "rose", "max", "ben", "sam", "tim", "tom", "jim", "ron", "don", "ray", "pat", "art", "rob", "bob", "nick", "rick", "hank", "hunter", "chase", "drew", "jordan", "jon", "dan", "dave", "ken", "lee", "mike", "paul", "peter", "john", "james", "joe", "ian", "eric", "gary", "gene", "glen", "guy", "jay", "joy", "june", "kim", "lance", "lars", "mary", "ned", "otto", "pete", "phil", "ralph", "ross", "roy", "sean", "seth", "stan", "ted", "todd", "troy", "walt", "wade", "wayne", "carl", "cole", "dean", "earl", "gail", "hugh", "jane", "jean", "joan", "karl", "kate", "kurt", "luke", "mack", "nate", "neil", "owen", "sara", "sue", "tara", "van", "vince"]);
-const ORG_SUBSTRINGS = /capital|ventur|invest|fund|holding|bio|tech|labs?$|group|partner|asset|manag|bank|trust|corp|compan|foundation|institut|universit|ministr|government|council|agency|authorit|network|angels|collective|studio|equity|advis|consult|systems|software|digital|health|energy|media|games|financ|aviation|farms?$|gestion|startup|tecnolog|hospital|clinic|pharma|motors|industr|logistic|airline|law$|legal|climate|renewable|marine|cars?$|motor/i;
+const ORG_SUBSTRINGS = /capital|ventur|invest|fund|holding|bio|tech|labs?$|group|partner|asset|manag|bank|trust|corp|compan|foundation|institut|universit|ministr|government|council|agency|authorit|network|angels|collective|studio|equity|advis|consult|systems|software|digital|health|energy|media|games|financ|aviation|farms?$|gestion|startup|tecnolog|hospital|clinic|pharma|motors|industr|logistic|airline|law$|legal|climate|renewable|marine|cars?$|motor|farma|saude|salud|sant[eé]$/i;
 /**
  * A name that looks like a private person ("Jane Smith"). Only a HINT. Precision measured on Aviv's review (2026-11-28): the first version called 12 of 20 sampled "individuals" institutions
  * (Cognition Foundry, High Alpha, Coca-Cola HBC …), so: no all-caps token, no organisation substring, no leading "The", and the FIRST name must not be a plain English word (unless it is a known word-like first name).
@@ -89,6 +91,11 @@ export function looksLikePerson(raw: string): boolean {
   const first = toks[0].toLowerCase().replace(/[.']/g, "");
   if (ENGLISH_WORDS.has(first) && !WORDLIKE_FIRST_NAMES.has(first)) return false;
   return true;
+}
+/** "Business angels", "Business angels (6)": a generic description of who invested, not an entity; it links to nothing. The number in the parentheses is kept as information only. */
+export function genericDescription(raw: string): { generic: boolean; count: number | null } {
+  const m = /^business angels?(?:\s*\((\d+)\))?$/i.exec(raw.trim());
+  return m ? { generic: true, count: m[1] ? Number(m[1]) : null } : { generic: false, count: null };
 }
 /** Angel networks / syndicates are out of scope for now (owner, 2026-11-26). */
 /** "SV Angel" is a seed fund, not a network: only the plural, "angel network/group/investors/syndicate/club" and "business angels" count. */

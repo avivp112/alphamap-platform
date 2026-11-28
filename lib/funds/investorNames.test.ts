@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { investorKey, hostOf, ambiguousClusters, splitLeadInvestors, looksLikePerson, looksLikeAngelGroup, looksLikePlaceholder, candidatePairs } from "./investorNames.ts";
+import { genericDescription, investorKey, hostOf, ambiguousClusters, splitLeadInvestors, looksLikePerson, looksLikeAngelGroup, looksLikePlaceholder, candidatePairs } from "./investorNames.ts";
 
 describe("investorKey — conservative", () => {
   it("keeps Index / Index Ventures / Index Capital as three different exact keys", () => {
@@ -91,5 +91,19 @@ describe("candidatePairs", () => {
   it("lists Index Ventures / Index Capital as a CANDIDATE pair for a human; nothing here merges", () => {
     expect(has("Index Ventures", "Index Capital", "same_loose_key")).toBe(true);
     expect(investorKey("Index Ventures").exact_key).not.toBe(investorKey("Index Capital").exact_key);
+  });
+});
+
+describe("review of 2026-11-28", () => {
+  it("the six organisations Aviv found among the sampled individuals are not people", () => {
+    for (const n of ["Grupo Ribera", "Newtree Impact", "Farmabase Saude Animal", "Thiel Fellowship", "European Union", "Bullinger Enterprises"]) expect(looksLikePerson(n)).toBe(false);
+  });
+  it("his 14 correct people are still people", () => {
+    for (const n of ["Maynard Webb", "Ratmir Timashev", "Seth Goldstein", "Diogo Mónica", "Grace Cassy", "Wang Xiaochuan", "Christine Herron", "Shervin Pishevar", "Yuval Tal", "Ben Ling", "Trevor Wright", "Gaurav Juneja", "Xiaoyin Zhang"]) expect(looksLikePerson(n)).toBe(true);
+  });
+  it("Business angels is a generic description, the number is information only", () => {
+    expect(genericDescription("Business angels")).toEqual({ generic: true, count: null });
+    expect(genericDescription("Business angels (6)")).toEqual({ generic: true, count: 6 });
+    expect(genericDescription("Tel Aviv Angels").generic).toBe(false);
   });
 });
