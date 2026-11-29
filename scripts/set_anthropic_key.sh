@@ -2,10 +2,10 @@
 # scripts/set_anthropic_key.sh — paste a new ANTHROPIC_API_KEY into the terminal without it being shown, checked against Anthropic BEFORE it is saved to ~/keys.sh.
 #   bash scripts/set_anthropic_key.sh
 # The key is read silently (it never appears on screen or in the shell history), cleaned of spaces, quotes and line breaks, must look like an Anthropic key, and must be accepted by the
-# API. Only then is ~/keys.sh changed: a dated backup is kept next to it, only the ANTHROPIC_API_KEY line is replaced (or added), and the file is made readable by you alone.
+# API. Only then is ~/.finance_keys changed: a dated backup is kept next to it, only the ANTHROPIC_API_KEY line is replaced (or added), and the file is made readable by you alone.
 # KEYS_FILE=... changes the file; SKIP_CHECK=1 skips the call to the API (for tests).
 set -u
-FILE="${KEYS_FILE:-$HOME/keys.sh}"
+FILE="${KEYS_FILE:-$HOME/.finance_keys}"
 
 printf 'Paste the new Anthropic API key (nothing will be shown), then press Enter: '
 IFS= read -rs KEY
