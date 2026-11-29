@@ -7,15 +7,15 @@ import { readPageCached, looksLikeRealContent, type FetchedPage, type SearchProv
 import { promptText } from "../enrichment/pageText.ts";
 
 export type PageKind = "home" | "about" | "team" | "portfolio" | "news" | "strategy" | "contact" | "funds" | "other";
-export const FIRM_PATHS = ["", "/about", "/about-us", "/team", "/people", "/our-team", "/portfolio", "/companies", "/investments", "/our-companies", "/strategy", "/approach", "/funds", "/news", "/contact"];
+export const FIRM_PATHS = ["", "/about", "/about-us", "/info", "/team", "/people", "/our-team", "/portfolio", "/companies", "/investments", "/our-companies", "/strategy", "/approach", "/funds", "/news", "/contact"];
 
 export function kindOfPath(url: string): PageKind {
   let p = ""; try { p = new URL(url).pathname.toLowerCase(); } catch { p = url.toLowerCase(); }
   if (p === "" || p === "/") return "home";
   if (/\b(team|people|partners|our-people|leadership|who-we-are)\b/.test(p)) return "team";
   if (/\b(portfolio|companies|investments|our-companies|founders|alumni|exits)\b/.test(p)) return "portfolio";
-  if (/\b(about|firm|story|who-we|mission)\b/.test(p)) return "about";
-  if (/\b(strategy|approach|thesis|focus|how-we|what-we)\b/.test(p)) return "strategy";
+  if (/\b(about|info|firm|story|who-we|mission)\b/.test(p)) return "about";
+  if (/\b(strategy|approach|thesis|focus|how-we|what-we|incubations?|programs?)\b/.test(p)) return "strategy";
   if (/\b(news|press|insights|updates|announcements|media)\b/.test(p)) return "news";
   if (/\b(funds?|fund-[ivx0-9]+)\b/.test(p)) return "funds";
   if (/\b(contact|offices|locations)\b/.test(p)) return "contact";

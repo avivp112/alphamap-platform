@@ -9,3 +9,12 @@ describe("links", () => {
   it("keeps same-domain links only", () => { const l = linksFromText(home, "https://www.acme.vc"); expect(l).toContain("https://www.acme.vc/team"); expect(l).toContain("https://www.acme.vc/portfolio"); expect(l).toContain("https://acme.vc/about"); expect(l.some((u) => u.includes("linkedin"))).toBe(false); });
   it("picks pages in the order the extraction needs (team, portfolio, about …)", () => expect(pickFirmLinks(home, "https://www.acme.vc").map(kindOfPath).slice(0, 3)).toEqual(["team", "portfolio", "about"]));
 });
+
+describe("small sites (Thrive's sitemap: /info, /incubations, /contact)", () => {
+  it("classifies them", async () => {
+    const { kindOfPath } = await import("./firmPages.ts");
+    expect(kindOfPath("https://www.thrivecap.com/info")).toBe("about");
+    expect(kindOfPath("https://www.thrivecap.com/incubations")).toBe("strategy");
+    expect(kindOfPath("https://www.thrivecap.com/contact")).toBe("contact");
+  });
+});
