@@ -5,8 +5,10 @@
 - Schema: `supabase/migrations/20261210000000_funds_schema.sql` (+ rollback). Tested on Postgres 16; **applied by Aviv in Supabase on 2026-11-29**.
 - Tier-1 websites: 37 given by Aviv, 37/37 confirmed (32 by the automatic check, 5 by hand).
 
+**Built (2026-11-29/30), dry run only, offline-tested (117 tests):** the firm-level enrichment — `lib/funds/{firmPages,firmExtract,firmRun,firmReport,partners}.ts` and `scripts/funds_enrich.ts`. It imports v2's modules (evidence, sources, recorder, translate, searchProviders) and edits none of them. Estimate for the 37 tier-1 firms: about $0.09–0.25 (Haiku 5.5, pages read free). Nothing is written to the database; the report is `cache/funds_runs/<label>/firms_report_dry.csv`.
+
 **Waiting**
-- Merge of **GitLab `main`** (not the GitHub v2 branch: the GitHub copy lags; GitLab main already holds the v2 modules and is 345 commits ahead of GitHub main) into `claude/vc-funds`, from Cloud Shell; checked beforehand with `git merge-tree`: no conflicts, no path collisions, latest migration on main is 20261206 < 20261210. Then push to GitLab and open the MR into `main`.
+- ~~Merge of **GitLab `main`** (not the GitHub v2 branch: the GitHub copy lags; GitLab main already holds the v2 modules and is 345 commits ahead of GitHub main) into `claude/vc-funds`, from Cloud Shell; checked beforehand with `git merge-tree`: no conflicts, no path collisions, latest migration on main is 20261206 < 20261210. Then push to GitLab and open the MR into `main`.
 - Two pairs that share a domain but are different firms: Target Ventures (Stuttgart) / Target Global; Nagoya University VC / Nippon VC.
 - Pitango, Antler Australia, Headline Asia as list records of existing entities: confirmed.
 - Funds enrichment code (extract, verify, write to `fund_provenance`) — after the merge.

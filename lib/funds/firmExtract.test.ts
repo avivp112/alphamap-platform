@@ -1,0 +1,95 @@
+import { describe, it, expect } from "vitest";
+import { buildLabeledSources, type RawSearchResult } from "../enrichment/sources.ts";
+import { processFirmExtractionResponse, buildFirmExtractionRequest } from "./firmExtract.ts";
+
+const raw = (url: string, content: string): RawSearchResult => ({ url, content, provider: "jina", query_label: "website" });
+const HOME = `Acme Ventures is a venture capital firm headquartered in London, United Kingdom. We invest in pre-seed and seed stage companies across Europe in fintech and climate. Founded in 2012, we manage over $500M as of June 2025. Typical cheques range from $500K to $3M. Pitch us at pitch@acme.vc.`;
+const TEAM = `Our team\nJane Smith — Managing Partner. Former founder of Payly.\nBob Lee — Venture Partner\nCarol Ng — Principal\nDana — Partner\nEve Adams — Operating Partner`;
+const PORT = `Portfolio\nCurrent\n![Payly logo](payly.png)\nZenith Robotics\nExits\nOldCo\nAnother Exit`;
+const sources = buildLabeledSources([raw("https://acme.vc/", HOME), raw("https://acme.vc/team", TEAM), raw("https://acme.vc/portfolio", PORT)], "acme.vc");
+const firm = { name: "Acme Ventures", website: "https://acme.vc", given_type: "vc" };
+const W = (n: number) => `W${n}`;
+
+describe("processFirmExtractionResponse", () => {
+  const input = {
+    investor_type: { value: "vc", source_id: W(1), evidence_quote: "Acme Ventures is a venture capital firm headquartered in London, United Kingdom." },
+    description: { value: "x", source_id: W(1), evidence_quote: "Acme Ventures is a venture capital firm headquartered in London, United Kingdom." },
+    headquarters: { city: "London", country: "United Kingdom", source_id: W(1), evidence_quote: "Acme Ventures is a venture capital firm headquartered in London, United Kingdom." },
+    founded_year: { value: 2012, source_id: W(1), evidence_quote: "Founded in 2012, we manage over $500M as of June 2025." },
+    stages: { value: ["Pre-Seed", "Seed", "Series A"], source_id: W(1), evidence_quote: "We invest in pre-seed and seed stage companies across Europe in fintech and climate." },
+    sectors: { value: ["fintech", "climate", "biotech"], source_id: W(1), evidence_quote: "We invest in pre-seed and seed stage companies across Europe in fintech and climate." },
+    check_size: { value: "$500K to $3M", source_id: W(1), evidence_quote: "Typical cheques range from $500K to $3M." },
+    aum: { value: "over $500M", as_of: "2025-06", source_id: W(1), evidence_quote: "Founded in 2012, we manage over $500M as of June 2025." },
+    accepts_pitches: { pitch_url: "pitch@acme.vc", source_id: W(1), evidence_quote: "Pitch us at pitch@acme.vc." },
+    partners: [
+      { full_name: "Jane Smith", title: "Managing Partner", background: "Former founder of Payly", source_id: W(2), evidence_quote: "Jane Smith — Managing Partner. Former founder of Payly." },
+      { full_name: "Bob Lee", title: "Venture Partner", source_id: W(2), evidence_quote: "Bob Lee — Venture Partner" },
+      { full_name: "Carol Ng", title: "Principal", source_id: W(2), evidence_quote: "Carol Ng — Principal" },
+      { full_name: "Dana", title: "Partner", source_id: W(2), evidence_quote: "Dana — Partner" },
+      { full_name: "Eve Adams", title: "Operating Partner", source_id: W(2), evidence_quote: "Eve Adams — Operating Partner" },
+      { full_name: "Zed Invented", title: "Managing Partner", source_id: W(2), evidence_quote: "Zed Invented — Managing Partner" },
+    ],
+    portfolio: [
+      { company_name: "Payly", section: "current", source_id: W(3) }, { company_name: "Zenith Robotics", section: "current", source_id: W(3) },
+      { company_name: "OldCo", section: "exits", source_id: W(3) }, { company_name: "Invented Corp", section: "current", source_id: W(3) },
+    ],
+  };
+  const r = processFirmExtractionResponse(input, sources, firm);
+  const got = (f: string) => r.accepted.find((a) => a.field === f);
+  const dropped = (f: string, v?: string) => r.dropped.find((d) => d.field === f && (!v || d.value.includes(v)));
+
+  it("accepts the stated facts with their quote and source", () => {
+    expect(got("investor_type")?.value).toBe("vc"); expect(got("headquarters")?.value).toBe("London, United Kingdom"); expect(got("founded_year")?.value).toBe("2012"); expect(got("check_size")?.value).toBe("$500K to $3M");
+    expect(got("headquarters")?.source_url).toBe("https://acme.vc/"); expect(got("headquarters")?.source_type).toBe("company_site");
+  });
+  it("description is the quote itself, not the model's wording", () => expect(got("description")?.value).toBe(input.description.evidence_quote));
+  it("a stage the quote does not name is dropped (Series A)", () => { expect(got("stages")?.value).toBe("Pre-Seed | Seed"); expect(dropped("stages", "Series A")?.reason).toBe("stage_not_in_quote"); });
+  it("a sector not in the quote is dropped (biotech)", () => { expect(got("sectors")?.value).toBe("fintech | climate"); expect(dropped("sectors", "biotech")?.reason).toBe("item_not_in_quote"); });
+  it("AUM is kept as written, with the date the source gives", () => { expect(got("aum")?.value).toBe("over $500M"); expect(got("aum")?.extra?.as_of).toBeTruthy(); expect(got("aum")?.extra?.as_of).toMatch(/2025/); });
+  it("a generic pitch address is kept", () => expect(got("accepts_pitches")?.value).toBe("pitch@acme.vc"));
+  it("partners: full names, titles as written, only Partner-level counted", () => {
+    const p = Object.fromEntries(r.partners.map((x) => [x.full_name, x]));
+    expect(p["Jane Smith"]).toMatchObject({ role_class: "partner", counted: true, background: "Former founder of Payly" });
+    expect(p["Bob Lee"]).toMatchObject({ role_class: "venture_partner", counted: false });
+    expect(p["Carol Ng"]).toMatchObject({ role_class: "other", counted: false });
+    expect(p["Eve Adams"]).toMatchObject({ role_class: "operating_partner", counted: false });
+    expect(dropped("partners", "Dana")?.reason).toBe("not_a_full_name");
+    expect(dropped("partners", "Zed Invented")?.reason).toBe("quote_not_in_source");
+  });
+  it("portfolio: separated into active / exited by the site's own headings; an invented company is dropped", () => {
+    const c = Object.fromEntries(r.portfolio.map((x) => [x.company_name, x.status]));
+    expect(c).toMatchObject({ Payly: "active", "Zenith Robotics": "active", OldCo: "exited" });
+    expect(dropped("portfolio", "Invented Corp")?.reason).toBe("name_not_on_the_page");
+  });
+});
+
+describe("rules", () => {
+  const base = (patch: object) => processFirmExtractionResponse(patch, sources, { name: "Acme Ventures", website: "https://acme.vc" });
+  it("HQ with a city only and no explicit statement is dropped", () => {
+    const s2 = buildLabeledSources([raw("https://acme.vc/", "Our office is on Fleet Street in London. We back founders.")], "acme.vc");
+    const r = processFirmExtractionResponse({ headquarters: { city: "London", country: "United Kingdom", source_id: "W1", evidence_quote: "Our office is on Fleet Street in London." } }, s2, { name: "Acme Ventures", website: "https://acme.vc" });
+    expect(r.accepted).toHaveLength(0); expect(r.dropped[0].reason).toBe("two_parts_or_explicit_statement_required");
+  });
+  it("a value without a quote is dropped", () => expect(base({ check_size: { value: "$1M", source_id: "W1", evidence_quote: "" } }).dropped[0].reason).toBe("no_source_or_quote"));
+  it("an invented quote is dropped", () => expect(base({ check_size: { value: "$9M", source_id: "W1", evidence_quote: "We write cheques of $9M in every deal." } }).dropped[0].reason).toBe("evidence_mismatch"));
+  it("a quote about another firm on a third-party page is dropped (subject)", () => {
+    const s3 = buildLabeledSources([{ url: "https://techblog.example/post", content: "Rival Capital was founded in 2005 in Paris.", provider: "serper", query_label: "x" }], "acme.vc");
+    const r = processFirmExtractionResponse({ founded_year: { value: 2005, source_id: "S1", evidence_quote: "Rival Capital was founded in 2005 in Paris." } }, s3, { name: "Acme Ventures", website: "https://acme.vc" });
+    expect(r.dropped[0].reason).toBe("subject_not_the_firm");
+  });
+  it("an investor type that differs from Aviv's is flagged, not changed", () => {
+    const r = processFirmExtractionResponse({ investor_type: { value: "pe", source_id: "W1", evidence_quote: "Acme Ventures is a venture capital firm headquartered in London." } }, sources, { name: "Acme Ventures", website: "https://acme.vc", given_type: "vc" });
+    expect(r.dropped[0].reason).toBe("quote_does_not_say_it");
+    const r2 = processFirmExtractionResponse({ investor_type: { value: "vc", source_id: "W1", evidence_quote: "Acme Ventures is a venture capital firm headquartered in London, United Kingdom." } }, sources, { name: "Acme Ventures", website: "https://acme.vc", given_type: "cvc" });
+    expect(r2.flags[0]).toMatch(/type_differs/);
+  });
+  it("a portfolio page without headings is all 'listed_in_portfolio'", () => {
+    const s4 = buildLabeledSources([raw("https://acme.vc/portfolio", "Our companies\nPayly\nZenith Robotics")], "acme.vc");
+    const r = processFirmExtractionResponse({ portfolio: [{ company_name: "Payly", section: "unspecified", source_id: "W1" }, { company_name: "Zenith Robotics", section: "unspecified", source_id: "W1" }] }, s4, { name: "Acme Ventures", website: "https://acme.vc" });
+    expect(r.portfolio.map((p) => p.status)).toEqual(["listed_in_portfolio", "listed_in_portfolio"]); expect(r.flags[0]).toMatch(/not_separated/);
+  });
+  it("the request forces the tool and carries the sources", () => {
+    const req = buildFirmExtractionRequest({ name: "Acme Ventures", website: "https://acme.vc" }, sources, "claude-haiku-5-5") as any;
+    expect(req.tool_choice).toEqual({ type: "tool", name: "save_firm_extraction" }); expect(req.messages[0].content).toContain("[W2] https://acme.vc/team"); expect(req.temperature).toBeUndefined();
+  });
+});

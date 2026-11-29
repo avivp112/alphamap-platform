@@ -1,0 +1,146 @@
+/**
+ * lib/funds/firmExtract.ts — one extraction call for a fund (firm level, stage 2), v2's pattern: pure build / process functions (tested offline) and a thin API wrapper.
+ * Every value cites a source id (W1…) and a verbatim quote; code verifies the quote against the page (translated first when the page is not English) and the value against the quote.
+ * Rules enforced here: no value without a quote · the firm is the sentence's subject (own site: the structure of the site is enough) · HQ needs city AND country in the quote, or an explicit
+ * "headquartered in / based in" · AUM as written, with the source's date, never today's · partners: full names only, titles as written, only Partner / General / Managing / Founding counted
+ * (partners.ts) · a portfolio page is active / exited only when the site separates them, otherwise "listed in portfolio".
+ */
+import type Anthropic from "@anthropic-ai/sdk";
+import { requestFor } from "../enrichment/models.ts";
+import { sanitizeModelOutput, ensureArray } from "../enrichment/sanitize.ts";
+import { verifyEvidence, quoteMatchesSource, normalizeForMatch, dateInSentence, type EvidenceSource } from "../enrichment/evidence.ts";
+import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/sources.ts";
+import { sentenceNamesCompany } from "../enrichment/subject.ts";
+import { quotePair } from "../enrichment/translate.ts";
+import { partnerClass, isFullName, type RoleClass } from "./partners.ts";
+
+export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
+export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
+const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed: /\bseed\b/i, "Series A": /series a\b|\bA round\b/i, "Series B": /series b\b/i, "Series C+": /series [c-z]\b|late[- ]stage/i, Growth: /\bgrowth\b|expansion/i };
+const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, family_office: /family office/i, other: /./ };
+const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
+const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated)/i;
+
+export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
+export interface Dropped { field: string; value: string; reason: string }
+export interface PartnerOut { full_name: string; title: string; role_class: RoleClass; counted: boolean; background: string; source_id: string; source_url: string; quote: string }
+export interface PortfolioOut { company_name: string; section: string; status: "listed_in_portfolio" | "active" | "exited"; source_id: string; source_url: string }
+export interface FirmExtraction { accepted: Accepted[]; dropped: Dropped[]; partners: PartnerOut[]; portfolio: PortfolioOut[]; flags: string[] }
+export interface FirmInput { name: string; website: string; given_type?: string }
+
+const claim = (value: Record<string, unknown>) => ({ type: "object", properties: { value, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["value", "source_id", "evidence_quote"] });
+
+export function firmExtractionTool() {
+  return {
+    name: "save_firm_extraction",
+    description: "Save what the firm's own pages state about the firm. Omit a field that no source states. Never infer.",
+    input_schema: {
+      type: "object",
+      properties: {
+        investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
+        description: claim({ type: "string", description: "One or two sentences copied word for word from a page that say what the firm is (value and evidence_quote are the same text)." }),
+        thesis: claim({ type: "string", description: "The investment focus the firm states, copied word for word (value and evidence_quote are the same text)." }),
+        headquarters: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
+        founded_year: claim({ type: "integer" }),
+        stages: claim({ type: "array", items: { type: "string", enum: [...STAGES] } }),
+        sectors: claim({ type: "array", items: { type: "string" } }),
+        geographies: claim({ type: "array", items: { type: "string" } }),
+        check_size: claim({ type: "string", description: "As written, e.g. \"$500K–$3M\"." }),
+        aum: { type: "object", properties: { value: { type: "string", description: "As written, e.g. \"over $1B\"." }, as_of: { type: "string", description: "The date the SOURCE gives for it (YYYY or YYYY-MM-DD), or empty." }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["value", "source_id", "evidence_quote"] },
+        accepts_pitches: { type: "object", properties: { pitch_url: { type: "string", description: "The address of a pitch form or the general email the firm publishes." }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["pitch_url", "source_id", "evidence_quote"] },
+        partners: { type: "array", description: "Everyone the team page lists, title exactly as written.", items: { type: "object", properties: { full_name: { type: "string" }, title: { type: "string" }, background: { type: "string", description: "Only what the page says, e.g. \"former founder of X\"." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the name and the title." } }, required: ["full_name", "title", "source_id", "evidence_quote"] } },
+        portfolio: { type: "array", description: "Every company the portfolio page shows (also logos: use the alt text, file name or link).", items: { type: "object", properties: { company_name: { type: "string" }, section: { type: "string", enum: ["portfolio", "current", "exits", "alumni", "unspecified"], description: "The heading it sits under; unspecified when the page has no such separation." }, source_id: { type: "string" } }, required: ["company_name", "section", "source_id"] } },
+      },
+    },
+  };
+}
+
+export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSource[], model: string) {
+  const system = [
+    `You read the pages of ONE investment firm — ${firm.name} (${firm.website}) — and record only what they state about the firm itself.`,
+    "RULES. (1) Every value cites a source_id and an evidence_quote copied WORD FOR WORD from that source. No quote, no value. Do not paraphrase, do not translate a quote.",
+    "(2) The firm must be the subject. A quote about a portfolio company, a partner's past employer or another firm is not evidence about the firm.",
+    "(3) Omit anything the sources do not state. Do not infer a stage from a check size, a sector from a company, a city from a phone number.",
+    "(4) headquarters: give city AND country, and quote the line that says where the firm is (\"headquartered in\", \"based in\", an office address with its country).",
+    "(5) aum, check_size: copy the figure exactly as written (\"over $1B\"); as_of is the date THE SOURCE gives, never today's date; leave it empty when none.",
+    "(6) partners: every person the team page lists as part of the investing team, with the title exactly as written. Full names only; skip a person shown with a first name only.",
+    "(7) portfolio: every company shown. section is the heading it sits under (Exits, Alumni, Current …); unspecified when the page has no headings. Names only as the page shows them.",
+    "(8) Pages in other languages are provided with an English translation after '[English translation]'; quote the English text.",
+  ].join("\n");
+  const user = `SOURCES\n${formatSourcesForPrompt(sources)}\n\nCall save_firm_extraction.`;
+  return requestFor({ max_tokens: 6000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
+}
+
+const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
+const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & LabeledSource> => Object.fromEntries(sources.map((s) => [s.source_id, s]));
+const tokens = (s: string) => normalizeForMatch(s);
+
+export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput): FirmExtraction {
+  const raw = (sanitizeModelOutput(rawInput) ?? {}) as Record<string, any>;
+  const map = bySrc(sources);
+  const out: FirmExtraction = { accepted: [], dropped: [], partners: [], portfolio: [], flags: [] };
+  const drop = (field: string, value: unknown, reason: string) => out.dropped.push({ field, value: typeof value === "string" ? value.slice(0, 120) : JSON.stringify(value)?.slice(0, 120) ?? "", reason });
+  const subjectOk = (quote: string, src: LabeledSource) => src.source_type === "company_site" || sentenceNamesCompany(quote, firm.name);
+  const accept = (field: string, value: string, c: { source_id: string; evidence_quote: string }, extra?: Record<string, string>) => {
+    const src = map[c.source_id]; const q = quotePair(c.evidence_quote, src);
+    out.accepted.push({ field, value, source_id: c.source_id, source_url: src.url, source_type: src.source_type, quote: c.evidence_quote, quote_original: q.original, quote_translated: q.translated, extra });
+  };
+  /** The shared gate: the source exists, the quote is in it, the subject is the firm. Returns the source or drops. */
+  const gate = (field: string, value: unknown, c: any, needValueInQuote = true): LabeledSource | null => {
+    if (!c || typeof c !== "object" || !str(c.source_id) || !str(c.evidence_quote)) { drop(field, value, "no_source_or_quote"); return null; }
+    const v = verifyEvidence({ field, value: str(typeof value === "boolean" ? "" : value) || "x", source_id: c.source_id, evidence_quote: c.evidence_quote }, map);
+    const reason = !v.verified && !(v.drop_reason === "value_not_in_quote" && !needValueInQuote) ? v.drop_reason : undefined;
+    if (reason) { drop(field, value, reason); return null; }
+    const src = map[c.source_id];
+    if (!subjectOk(c.evidence_quote, src)) { drop(field, value, "subject_not_the_firm"); return null; }
+    return src;
+  };
+
+  // investor type: a hint compared with Aviv's type, never written over it
+  if (raw.investor_type) { const t = str(raw.investor_type.value); if (!(INVESTOR_TYPES as readonly string[]).includes(t)) drop("investor_type", t, "unknown_type"); else if (!TYPE_WORDS[t].test(str(raw.investor_type.evidence_quote))) drop("investor_type", t, "quote_does_not_say_it"); else if (gate("investor_type", t, raw.investor_type, false)) { accept("investor_type", t, raw.investor_type); if (firm.given_type && firm.given_type !== t) out.flags.push(`type_differs: Aviv says ${firm.given_type}, the site says ${t} — shown to Aviv, not changed`); } }
+  // description / thesis: extractive — the value IS the quote
+  for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
+  // headquarters: city + country in the quote, or an explicit statement
+  if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);
+    if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country");
+    else if (gate("headquarters", city, h)) { const hasCountry = tokens(q).includes(tokens(country)) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)); if (!hasCountry && !HQ_EXPLICIT.test(q)) drop("headquarters", `${city}, ${country}`, "two_parts_or_explicit_statement_required"); else accept("headquarters", `${city}, ${country}`, h, { city, country }); } }
+  // founded year
+  if (raw.founded_year) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
+  // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
+  if (raw.stages) { const q = str(raw.stages.evidence_quote); const ok = ensureArray<string>(raw.stages.value).filter((s) => (STAGES as readonly string[]).includes(s) && STAGE_WORDS[s].test(q)); ensureArray<string>(raw.stages.value).filter((s) => !ok.includes(s)).forEach((s) => drop("stages", s, "stage_not_in_quote")); if (ok.length && gate("stages", ok.join(", "), raw.stages, false)) accept("stages", ok.join(" | "), raw.stages); }
+  for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const ok = items.filter((s) => tokens(q).includes(tokens(s))); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
+  // check size, AUM (as written; the date only from the source)
+  if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
+  if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }
+  // pitch form / general address (a url that must be on the page)
+  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !src.content.includes(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|contact|pitch|pitches|submit|deals|dealflow|ideas|team|invest|office)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) accept("accepts_pitches", u, raw.accepts_pitches); }
+  // partners
+  const seen = new Set<string>();
+  for (const p of ensureArray<any>(raw.partners)) {
+    const name = str(p.full_name), title = str(p.title), q = str(p.evidence_quote), src = map[str(p.source_id)];
+    if (!isFullName(name)) { drop("partners", name, "not_a_full_name"); continue; }
+    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partners", name, "quote_not_in_source"); continue; }
+    if (!tokens(q).includes(tokens(name))) { drop("partners", name, "name_not_in_quote"); continue; }
+    if (!title || !tokens(q).includes(tokens(title))) { drop("partners", name, "title_not_in_quote"); continue; }
+    if (seen.has(tokens(name))) continue; seen.add(tokens(name));
+    const role = partnerClass(title);
+    out.partners.push({ full_name: name, title, role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });
+  }
+  // portfolio: the name must be on the page; active / exited only when the site separates them
+  const items = ensureArray<any>(raw.portfolio).map((p) => ({ name: str(p.company_name), section: str(p.section) || "unspecified", sid: str(p.source_id) })).filter((p) => p.name && p.name.length <= 60 && !/https?:/.test(p.name));
+  const exitish = (s: string) => s === "exits" || s === "alumni", activeish = (s: string) => s === "portfolio" || s === "current";
+  const separated = items.some((i) => exitish(i.section)) && items.some((i) => activeish(i.section));
+  const seenC = new Set<string>();
+  for (const i of items) { const src = map[i.sid]; if (!src) { drop("portfolio", i.name, "source_not_found"); continue; } if (!tokens(src.content).includes(tokens(i.name))) { drop("portfolio", i.name, "name_not_on_the_page"); continue; } if (seenC.has(tokens(i.name))) continue; seenC.add(tokens(i.name));
+    out.portfolio.push({ company_name: i.name, section: i.section, status: separated ? (exitish(i.section) ? "exited" : "active") : "listed_in_portfolio", source_id: src.source_id, source_url: src.url }); }
+  if (items.length && !separated) out.flags.push("portfolio_not_separated_into_active_and_exited: all rows are listed_in_portfolio with the scan date");
+  return out;
+}
+
+/** The thin API wrapper (not unit-tested: it needs a key). */
+export async function extractFirm(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[]): Promise<{ result: FirmExtraction; usage: { inputTokens: number; outputTokens: number; cacheWriteTokens?: number; cacheReadTokens?: number }; stopReason: string | null }> {
+  const res = await client.messages.create(buildFirmExtractionRequest(firm, sources, model) as any) as Anthropic.Message;
+  const tool = res.content.find((b) => b.type === "tool_use") as { input?: unknown } | undefined;
+  const u = res.usage as any;
+  return { result: processFirmExtractionResponse(tool?.input ?? {}, sources, firm), usage: { inputTokens: u.input_tokens ?? 0, outputTokens: u.output_tokens ?? 0, cacheWriteTokens: u.cache_creation_input_tokens ?? 0, cacheReadTokens: u.cache_read_input_tokens ?? 0 }, stopReason: res.stop_reason };
+}
