@@ -53,8 +53,8 @@ describe("processFirmExtractionResponse", () => {
     expect(p["Bob Lee"]).toMatchObject({ role_class: "venture_partner", counted: false });
     expect(p["Carol Ng"]).toMatchObject({ role_class: "other", counted: false });
     expect(p["Eve Adams"]).toMatchObject({ role_class: "operating_partner", counted: false });
-    expect(dropped("partners", "Dana")?.reason).toBe("not_a_full_name");
-    expect(dropped("partners", "Zed Invented")?.reason).toBe("quote_not_in_source");
+    expect(dropped("partner", "Dana")?.reason).toBe("not_a_full_name");
+    expect(dropped("partner", "Zed Invented")?.reason).toBe("quote_not_in_source");
   });
   it("portfolio: separated into active / exited by the site's own headings; an invented company is dropped", () => {
     const c = Object.fromEntries(r.portfolio.map((x) => [x.company_name, x.status]));

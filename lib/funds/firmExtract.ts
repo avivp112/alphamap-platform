@@ -120,10 +120,10 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   const seen = new Set<string>();
   for (const p of ensureArray<any>(raw.partners)) {
     const name = str(p.full_name), title = str(p.title), q = str(p.evidence_quote), src = map[str(p.source_id)];
-    if (!isFullName(name)) { drop("partners", name, "not_a_full_name"); continue; }
-    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partners", name, "quote_not_in_source"); continue; }
-    if (!tokens(q).includes(tokens(name))) { drop("partners", name, "name_not_in_quote"); continue; }
-    if (!title || !tokens(q).includes(tokens(title))) { drop("partners", name, "title_not_in_quote"); continue; }
+    if (!isFullName(name)) { drop("partner", name, "not_a_full_name"); continue; }
+    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partner", name, "quote_not_in_source"); continue; }
+    if (!tokens(q).includes(tokens(name))) { drop("partner", name, "name_not_in_quote"); continue; }
+    if (!title || !tokens(q).includes(tokens(title))) { drop("partner", name, "title_not_in_quote"); continue; }
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
     const role = partnerClass(title);
     out.partners.push({ full_name: name, title, role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });

@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/**
+ * scripts/funds_report_analyze.ts — reads a finished dry run and prints the numbers needed to judge it (read-only, no network, no key):
+ *   RUN=tier1 npx tsx scripts/funds_report_analyze.ts           → cache/funds_runs/tier1/{firms_report_dry.csv,pages_read.csv}
+ * Prints: pages read per firm · rejection reasons per field with 3 examples · 20 partners with title, quote and source · portfolio status mix · flags by kind · firms not enriched and why.
+ */
+import { readFileSync, existsSync } from "fs";
+const dir = `cache/funds_runs/${process.env.RUN ?? "tier1"}`;
+const parse = (t: string): Record<string, string>[] => { const out: string[][] = []; let row: string[] = [], f = "", q = false; t = t.replace(/^﻿/, "");
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(Boolean)) out.push(row); row = []; } else f += c; }
+  if (f || row.length) { row.push(f); if (row.some(Boolean)) out.push(row); }
+  const [h, ...b] = out; return b.map((r) => Object.fromEntries(h.map((k, i) => [k, r[i] ?? ""]))); };
+const rows = parse(readFileSync(`${dir}/firms_report_dry.csv`, "utf8"));
+const pages = existsSync(`${dir}/pages_read.csv`) ? parse(readFileSync(`${dir}/pages_read.csv`, "utf8")) : [];
+const cut = (s: string, n = 110) => (s.length > n ? s.slice(0, n - 1) + "…" : s).replace(/\s+/g, " ");
+
+console.log("== 1. pages read per firm (kinds)");
+const byFirm = new Map<string, string[]>(); for (const p of pages) byFirm.set(p.firm, [...(byFirm.get(p.firm) ?? []), p.kind]);
+for (const [f, k] of byFirm) console.log(`${f}: ${k.length} · ${[...new Set(k)].join(",")}`);
+const counts = [...byFirm.values()].map((k) => k.length); if (counts.length) console.log(`   median ${[...counts].sort((a, b) => a - b)[Math.floor(counts.length / 2)]} pages, firms with ≤2 pages: ${counts.filter((c) => c <= 2).length}`);
+
+console.log("\n== 2. rejections: field · reason · count · 3 examples (firm: value)");
+const rej = new Map<string, Record<string, string>[]>(); for (const r of rows.filter((r) => r.status === "rejected")) rej.set(`${r.field} · ${r.reason}`, [...(rej.get(`${r.field} · ${r.reason}`) ?? []), r]);
+for (const [k, v] of [...rej].sort((a, b) => b[1].length - a[1].length)) console.log(`${k} · ${v.length}\n   ${v.slice(0, 3).map((r) => `${r.firm}: ${cut(r.value, 50)}`).join("  |  ")}`);
+
+console.log("\n== 3. 20 accepted partners spread over firms (name — title · quote · source)");
+const partners = rows.filter((r) => r.field === "partner" && r.status === "accepted"), step = Math.max(1, Math.floor(partners.length / 20));
+for (let i = 0; i < partners.length && i < step * 20; i += step) { const r = partners[i]; console.log(`${r.id} ${r.firm}: ${cut(r.value, 70)} · "${cut(r.quote, 60)}" · ${r.source_url} · ${r.role_class}/${r.extra}`); }
+const cls = new Map<string, number>(); for (const r of partners) cls.set(r.role_class, (cls.get(r.role_class) ?? 0) + 1); console.log(`   role classes: ${[...cls].map(([k, v]) => `${k} ${v}`).join(", ")}`);
+
+console.log("\n== 4. portfolio status mix");
+const st = new Map<string, number>(); for (const r of rows.filter((r) => r.field === "portfolio" && r.status === "accepted")) { const s = (/status=([^;]+)/.exec(r.extra) ?? [])[1] ?? "?"; st.set(s, (st.get(s) ?? 0) + 1); }
+console.log([...st].map(([k, v]) => `${k} ${v}`).join(", "));
+
+console.log("\n== 5. flags by kind");
+const fl = new Map<string, number>(); for (const r of rows.filter((r) => r.status === "flag")) { const k = r.reason.split(":")[0].slice(0, 80); fl.set(k, (fl.get(k) ?? 0) + 1); }
+for (const [k, v] of [...fl].sort((a, b) => b[1] - a[1])) console.log(`${v} × ${k}`);
+
+console.log("\n== 6. not enriched");
+for (const r of rows.filter((r) => r.status === "not_enriched")) console.log(`${r.firm}: ${cut(r.reason, 200)}`);
+
+console.log("\n== 7. accepted per firm (fields other than partner/portfolio) — firms with the fewest");
+const per = new Map<string, Set<string>>(); for (const r of rows.filter((r) => r.status === "accepted" && r.field !== "partner" && r.field !== "portfolio")) per.set(r.firm, (per.get(r.firm) ?? new Set()).add(r.field));
+for (const f of byFirm.keys()) if (!per.has(f)) per.set(f, new Set());
+console.log([...per].sort((a, b) => a[1].size - b[1].size).slice(0, 10).map(([f, s]) => `${f}: ${s.size}`).join(" · "));
