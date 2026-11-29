@@ -65,6 +65,8 @@ export async function fetchFirmPages(website: string, state: SearchProviderState
   if (!homeOk) return pages;
   const home = pages[0];
   for (const u of pickFirmLinks(home.content, root)) await add(u);
+  // a home page that is a bare shell (script-built sites) links to nothing: the sitemap, when there is one, lists the pages
+  if (home.content.length < 1500) { try { const sm = await readPageCached(`${root}/sitemap.xml`, state); if (sm) for (const u of pickFirmLinks(sm.text, root)) await add(u); } catch { /* no sitemap: the guessed paths below still run */ } }
   for (const path of FIRM_PATHS.slice(1)) { if (misses >= 5 || pages.length >= max) break; const have = pages.some((p) => kindOfPath(p.url) === kindOfPath(root + path)); if (have) continue; (await add(root + path)) ? (misses = 0) : misses++; }
   return pages;
 }

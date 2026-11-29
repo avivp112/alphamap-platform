@@ -8,6 +8,7 @@ export type RoleClass = "partner" | "venture_partner" | "operating_partner" | "e
 export function partnerClass(title: string): RoleClass {
   const t = (title ?? "").toLowerCase().replace(/[^a-z0-9&/\-\s]/g, " ").replace(/\s+/g, " ").trim();
   if (!t) return "other";
+  if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";                  // "Partner Emeritus" is not a working partner
   if (/\bventure partner\b/.test(t)) return "venture_partner";
   if (/\boperating partner\b/.test(t)) return "operating_partner";
   if (/\bentrepreneur[- ]in[- ]residence\b|\beir\b/.test(t)) return "eir";

@@ -9,3 +9,7 @@ describe("isFullName", () => {
   it("full names", () => { expect(isFullName("Jane Smith")).toBe(true); expect(isFullName("Jane Q. Smith")).toBe(true); expect(isFullName("Dr. Jane Smith")).toBe(true); });
   it("not full names", () => { for (const n of ["Jane", "J. S.", "jane@x.com", "", "Team 8"]) expect(isFullName(n)).toBe(false); });
 });
+
+describe("partnerClass: not working partners", () => {
+  it.each(["Partner Emeritus", "Emerita Partner", "Retired Partner", "Honorary Partner", "Former General Partner"])("%s is not counted", (t) => expect(partnerClass(t)).toBe("other"));
+});
