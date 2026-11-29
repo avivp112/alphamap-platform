@@ -23,6 +23,7 @@ import { extractFirm, type FirmInput } from "../lib/funds/firmExtract.ts";
 import { runFirm, type FirmRun } from "../lib/funds/firmRun.ts";
 import { reportRows, toCsv, estimateCostUsd, summarize } from "../lib/funds/firmReport.ts";
 import { slugOf } from "../lib/funds/domain.ts";
+import { kindOfPath } from "../lib/funds/firmPages.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
 const MODEL = E("FUNDS_MODEL", "claude-haiku-5-5"), MAX_COST = Number(E("MAX_COST", "2")), CONC = Math.max(1, Number(E("CONCURRENCY", "2")));
@@ -47,7 +48,7 @@ if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
 
 const est = estimateCostUsd(firms.length, MODEL);
-console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(2)} ($${est.perFirm.toFixed(4)} a firm, assumes ~45K characters of pages and ~2K tokens out; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
+console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(est.total < 0.1 ? 3 : 2)} ($${est.perFirm.toFixed(4)} a firm, assumes ~45K characters of pages and ~2K tokens out; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
 if (E("ESTIMATE") === "1") process.exit(0);
 if (E("GO") !== "1") { console.log("Nothing run. Add GO=1 to spend (or REPLAY=1 GO=1 to re-run from the recordings)."); process.exit(0); }
 if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_API_KEY is not set."); process.exit(2); }
@@ -55,6 +56,16 @@ if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_A
 (async () => {
   installFetchTimeout(); installHttpRecorder();
   const client = wrapAnthropic(new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: Number(E("MODEL_TIMEOUT_MS", "120000")), maxRetries: 2 }));
+  // The key is checked ONCE, before any page is read: a wrong key must not walk through the whole list (a 1-token call, a fraction of a cent).
+  if (!E("REPLAY")) {
+    try { await client.messages.create({ model: MODEL, max_tokens: 1, messages: [{ role: "user", content: "ok" }] }); }
+    catch (e) {
+      const m = String((e as Error).message ?? e);
+      console.error(`\n⛔ The model call failed before any firm was read: ${m.slice(0, 200)}`);
+      console.error(/401|authentication|x-api-key/i.test(m) ? "ANTHROPIC_API_KEY is rejected (revoked, rotated or mistyped). Fix it in keys.sh, run source ~/start.sh again and retry. Nothing was spent." : "Check the model name (FUNDS_MODEL) and the account's credit.");
+      process.exit(3);
+    }
+  }
   const label = E("LABEL", `run_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "")}`);
   const dir = `cache/funds_runs/${label}`; mkdirSync(dir, { recursive: true });
   const runs: FirmRun[] = new Array(firms.length); let next = 0, cost = 0, stopped = false;
@@ -66,7 +77,8 @@ if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_A
     try {
       runs[i] = await runFirm(firm, {
         fetchPages: (w) => fetchFirmPages(w, state),
-        translate: (s) => translateItems(s as never, client, MODEL, 4, console.log),
+        // a list of company names is not a text to translate, and neither is a thin page
+        translate: (s) => translateItems(s.filter((x) => kindOfPath(x.url) !== "portfolio" && x.content.split(/\s+/).length > 80) as never, client, MODEL, 4, console.log),
         extract: (f, s) => extractFirm(client, MODEL, f, s),
       });
       if (runs[i].usage) cost += callCostUsd(MODEL, runs[i].usage!);
