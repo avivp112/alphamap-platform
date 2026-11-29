@@ -6,7 +6,7 @@
 - Tier-1 websites: 37 given by Aviv, 37/37 confirmed (32 by the automatic check, 5 by hand).
 
 **Waiting**
-- Merge of the v2 branch into `claude/vc-funds` (needs Aviv's git push; the Claude container may not run it).
+- Merge of **GitLab `main`** (not the GitHub v2 branch: the GitHub copy lags; GitLab main already holds the v2 modules and is 345 commits ahead of GitHub main) into `claude/vc-funds`, from Cloud Shell; checked beforehand with `git merge-tree`: no conflicts, no path collisions, latest migration on main is 20261206 < 20261210. Then push to GitLab and open the MR into `main`.
 - Two pairs that share a domain but are different firms: Target Ventures (Stuttgart) / Target Global; Nagoya University VC / Nippon VC.
 - Pitango, Antler Australia, Headline Asia as list records of existing entities: confirmed.
 - Funds enrichment code (extract, verify, write to `fund_provenance`) — after the merge.
