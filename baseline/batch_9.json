@@ -1,0 +1,4490 @@
+{
+ "batch": 9,
+ "commit": "20f397077c58a8f9e89024597819119dcc67201d",
+ "created_at": "2026-11-21T10:25:36.554Z",
+ "companies": 385,
+ "source": "wet run fd17e815-c224-47b9-ae5e-217e094a8dfd",
+ "values": [
+  {
+   "company": "1E Therapeutics",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "365Scores",
+   "field": "round",
+   "value": "Unknown $5.5M · 2014-09-30"
+  },
+  {
+   "company": "365Scores",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "A Security",
+   "field": "founder",
+   "value": "Omer Gal — Founder"
+  },
+  {
+   "company": "A Security",
+   "field": "founder",
+   "value": "Yossi Torati — Founder"
+  },
+  {
+   "company": "A Security",
+   "field": "founder",
+   "value": "Yuval Itzchakov — Founder"
+  },
+  {
+   "company": "A Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Act Security",
+   "field": "founder",
+   "value": "Ilai Fallach — Founder"
+  },
+  {
+   "company": "Act Security",
+   "field": "founder",
+   "value": "Stephan Goldberg — CPO, Co-Founder"
+  },
+  {
+   "company": "Act Security",
+   "field": "founder",
+   "value": "Stephen Goldberg — Founder"
+  },
+  {
+   "company": "Act Security",
+   "field": "founder",
+   "value": "Yehonatan Langer — Co-founder"
+  },
+  {
+   "company": "Act Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Acunetix",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "AdMaven",
+   "field": "founder",
+   "value": "Itai Efrati — Co-Founder & Co-CEO"
+  },
+  {
+   "company": "Airbus Defence and Space",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Alchemy",
+   "field": "round",
+   "value": "Series A filled: {\"amount_raised\":8200000,\"lead_investor\":\"Mosaic\"}"
+  },
+  {
+   "company": "Alchemy",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Aligned",
+   "field": "founder",
+   "value": "Gal Aga — CEO & Co-Founder"
+  },
+  {
+   "company": "Aligned",
+   "field": "founder",
+   "value": "Gal Deitsch — CPO & Co-Founder"
+  },
+  {
+   "company": "Aligned",
+   "field": "founder",
+   "value": "Yotam Sela — CTO & Co-Founder"
+  },
+  {
+   "company": "Aligned",
+   "field": "round",
+   "value": "Unknown $8M · 2025-01-30"
+  },
+  {
+   "company": "Aligned",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Alloy Automation",
+   "field": "founder",
+   "value": "Gregg Mojica — CTO & Co-Founder"
+  },
+  {
+   "company": "Alloy Automation",
+   "field": "round",
+   "value": "Unknown $20M · 2022-02 (month only)"
+  },
+  {
+   "company": "Alloy Automation",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "AltiGator",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Altruistiq",
+   "field": "founder",
+   "value": "Saif Hameed — Founder & CEO"
+  },
+  {
+   "company": "Altruistiq",
+   "field": "founder",
+   "value": "Saif Hamid — Founder"
+  },
+  {
+   "company": "Altruistiq",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Amazing Marvin",
+   "field": "founder",
+   "value": "Christina Willner — Founder"
+  },
+  {
+   "company": "Angaza",
+   "field": "round",
+   "value": "Series B $10.5M · no date"
+  },
+  {
+   "company": "Ankar",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Ankorstore",
+   "field": "round",
+   "value": "Unknown $100M · 2021-05-17"
+  },
+  {
+   "company": "anyLogistix",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Aperio",
+   "field": "description",
+   "value": "Aperio sells digital pathology technology, including the Aperio GT Elite digital pathology scanner for scanning slides, along with software for managing and accessing the resulting images. Aperio's digital pathology products are sold to pathologists, laboratory professionals and IT teams in clinical and laboratory settings, supported by implementations worldwide."
+  },
+  {
+   "company": "Aperio",
+   "field": "round",
+   "value": "Unknown $4.5M · 2018 (year only)"
+  },
+  {
+   "company": "Aperio",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Apono",
+   "field": "description",
+   "value": "Apono sells a cloud-native privileged access management platform that grants just-in-time access to humans, machines, and AI agents. Apono's platform is sold to enterprises operating in modern cloud environments, including security, IAM, and DevOps teams. The platform creates roles dynamically, based on what is needed and when it is needed, in the native policy language of AWS, Azure, GCP, Kubernetes, and databases."
+  },
+  {
+   "company": "Apono",
+   "field": "founder",
+   "value": "Ofir Stein — CTO & Co-Founder"
+  },
+  {
+   "company": "Apono",
+   "field": "founder",
+   "value": "Rom Carmel — CEO & Co-Founder"
+  },
+  {
+   "company": "Apono",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Apono",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Aporia",
+   "field": "round",
+   "value": "Series A $25M · 2022-02 (month only)"
+  },
+  {
+   "company": "Aporia",
+   "field": "round",
+   "value": "Unknown $5M · 2021-04 (month only)"
+  },
+  {
+   "company": "Arco",
+   "field": "description",
+   "value": "Arco sells digital solutions for data recognition and processing, document management, e-invoicing and procure-to-pay, which scan and recognise all types of files and convert the data into structured data that can be integrated into business processes. Arco sells its solutions to companies in sectors such as government, financial services and insurance, construction, healthcare, retail, and telecom and utilities."
+  },
+  {
+   "company": "Arco",
+   "field": "founded_year",
+   "value": "1993"
+  },
+  {
+   "company": "Arco",
+   "field": "founder",
+   "value": "Martin Hider — Co-founder"
+  },
+  {
+   "company": "Arco",
+   "field": "founder",
+   "value": "Paul Van Coillie — Founder & CEO"
+  },
+  {
+   "company": "Arco",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Arena",
+   "field": "round",
+   "value": "Seed $100M · 2025-05-21"
+  },
+  {
+   "company": "Arena",
+   "field": "round",
+   "value": "Series B $200M · 2026-10-08"
+  },
+  {
+   "company": "Arena",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Artdink",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Aurora Labs",
+   "field": "founder",
+   "value": "Board Member — Founder"
+  },
+  {
+   "company": "Aurora Labs",
+   "field": "founder",
+   "value": "Ori Lederman — Co-founder & COO"
+  },
+  {
+   "company": "Aurora Labs",
+   "field": "founder",
+   "value": "Zohar Fox — Co-founder & CEO"
+  },
+  {
+   "company": "Aurora Labs",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Aurora Solar",
+   "field": "round",
+   "value": "Series A filled: {\"amount_raised\":20000000,\"lead_investor\":\"Energize Ventures\"}"
+  },
+  {
+   "company": "Aurora Solar",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Australian Flow Batteries",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Autofleet",
+   "field": "founder",
+   "value": "Paul Suhey — COO and Co-Founder"
+  },
+  {
+   "company": "Autofleet",
+   "field": "round",
+   "value": "Series B filled: {\"lead_investor\":\"Keyframe Capital\"}"
+  },
+  {
+   "company": "Backbase",
+   "field": "founder",
+   "value": "North America — Founder"
+  },
+  {
+   "company": "Backbase",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Bannerflow",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Basis Technologies",
+   "field": "founder",
+   "value": "Albert Thompson — Founder"
+  },
+  {
+   "company": "Basis Technologies",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "BBT.live",
+   "field": "founder",
+   "value": "Almog Duek — Co-Founder & VP Product"
+  },
+  {
+   "company": "BBT.live",
+   "field": "founder",
+   "value": "David Hay — Co-founder"
+  },
+  {
+   "company": "BBT.live",
+   "field": "round",
+   "value": "Unknown $6.8M · 2022-06-16"
+  },
+  {
+   "company": "BigaBid",
+   "field": "round",
+   "value": "Seed $3M · 2016-08 (month only)"
+  },
+  {
+   "company": "BigaBid",
+   "field": "round",
+   "value": "Series A $25M · 2025-02-04"
+  },
+  {
+   "company": "BigaBid",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "BioTwin",
+   "field": "founder",
+   "value": "Louis-Philippe Noel — Co-Founder & Chief Executive Officer"
+  },
+  {
+   "company": "BioTwin",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "BirdsEyeView",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "BloodScan Biotech",
+   "field": "founder",
+   "value": "Eric Lin — CEO & Co-Founder"
+  },
+  {
+   "company": "BloodScan Biotech",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Bloom Security",
+   "field": "founder",
+   "value": "Itai Keren — Founder"
+  },
+  {
+   "company": "Bloom Security",
+   "field": "round",
+   "value": "Seed $20M · 2026-07 (month only) · lead Glilot Capital Partners"
+  },
+  {
+   "company": "Bloom Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Bright Data",
+   "field": "description",
+   "value": "Bright Data sells web data infrastructure, including web scraping, search, page unblocking, and browser automation, along with ready-made datasets and scrapers. Its customers are organizations across nearly every industry that need public web data, and the company says it supports the public data needs of 50,000+ organizations."
+  },
+  {
+   "company": "Bright Data",
+   "field": "founded_year",
+   "value": "2014"
+  },
+  {
+   "company": "Bright Data",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "BrightHR",
+   "field": "founder",
+   "value": "Peter Done — CEO and Founder"
+  },
+  {
+   "company": "Buildium",
+   "field": "sector",
+   "value": "Real Estate"
+  },
+  {
+   "company": "CallMiner",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Capsule",
+   "field": "round",
+   "value": "Series A $20M · 2017-05 (month only)"
+  },
+  {
+   "company": "Capsule",
+   "field": "round",
+   "value": "Series C $200M · 2019-09 (month only) · lead TCV"
+  },
+  {
+   "company": "Capsule",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Carbonfact",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "CashDirector",
+   "field": "description",
+   "value": "CashDirector provides a daily digital business assistant with a cloud-based ecosystem of tailored financial products and services, which automates daily finance administration such as invoicing, cash flow management, and expense tracking through one unified dashboard. CashDirector sells its platform to banks and financial institutions, which offer it to small businesses as their clients. The platform is offered as a private label solution that can be adapted to the regulations and requirements of local markets."
+  },
+  {
+   "company": "CashDirector",
+   "field": "hq_city",
+   "value": "Warsaw"
+  },
+  {
+   "company": "CashDirector",
+   "field": "hq_country",
+   "value": "Poland"
+  },
+  {
+   "company": "CashDirector",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "CData",
+   "field": "round",
+   "value": "Growth filled: {\"valuation\":800000000,\"is_valuation_estimated\":false}"
+  },
+  {
+   "company": "CData",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Certinia",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Charm Therapeutics",
+   "field": "founder",
+   "value": "Clinical Advisory Board — Co-founders"
+  },
+  {
+   "company": "Charm Therapeutics",
+   "field": "founder",
+   "value": "David Baker — Co-Founder"
+  },
+  {
+   "company": "Charm Therapeutics",
+   "field": "round",
+   "value": "Series B filled: {\"lead_investor\":\"New Enterprise Associates (NEA) and SR One\"}"
+  },
+  {
+   "company": "CIMPLRX",
+   "field": "description",
+   "value": "CIMPLRX sells CEEK-CURE, an Explainable Artificial Intelligence (XAI) platform that predicts drug candidates, explains results, and visualizes the drug development process. The platform is used in drug discovery, where users choose models, make predictions on drug datasets, and analyze compound and target relationships."
+  },
+  {
+   "company": "CIMPLRX",
+   "field": "round",
+   "value": "Unknown $4.4M · 2020 (year only)"
+  },
+  {
+   "company": "CIMPLRX",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "CivDrone",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "ClaimSorted",
+   "field": "round",
+   "value": "Pre-Seed $3M · 2024-10-11"
+  },
+  {
+   "company": "ClearSky Cyber",
+   "field": "founder",
+   "value": "Boaz Dolev — CEO & Founder"
+  },
+  {
+   "company": "Clexio Biosciences",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Clodura",
+   "field": "founder",
+   "value": "Final URL — https://www.clodura.ai/atlas/use-cases/founders/"
+  },
+  {
+   "company": "Clodura",
+   "field": "founder",
+   "value": "Kapil Khangaonkar — Founder and CEO"
+  },
+  {
+   "company": "Clodura",
+   "field": "founder",
+   "value": "Launch Outbound — Founder"
+  },
+  {
+   "company": "Clodura",
+   "field": "founder",
+   "value": "Move Fast Without Guessing — Founder"
+  },
+  {
+   "company": "Clodura",
+   "field": "founder",
+   "value": "Really Feels Like — Founder"
+  },
+  {
+   "company": "Clodura",
+   "field": "round",
+   "value": "Series A $2M · no date"
+  },
+  {
+   "company": "Clodura",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "CloudEagle",
+   "field": "founder",
+   "value": "Tanuj Choudhry — Co-founder & COO"
+  },
+  {
+   "company": "CloudEagle",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Clue",
+   "field": "round",
+   "value": "Series A $7M · 2015-10 (month only) · lead Union Square Ventures"
+  },
+  {
+   "company": "Clutch Security",
+   "field": "round",
+   "value": "Series A filled: {\"valuation\":85000000,\"is_valuation_estimated\":null}"
+  },
+  {
+   "company": "Clutch Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "CodeSignal",
+   "field": "round",
+   "value": "Unknown $50M · 2021-09 (month only)"
+  },
+  {
+   "company": "Cognifiber",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Common Sense Machines",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "ComplyCube",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Conductor Quantum",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Connective Health",
+   "field": "description",
+   "value": "Connective Health provides real-time, complete patient records, using AI to analyze data and create summaries, and delivers clean, structured FHIR bundles that feed analytics and trigger workflows based on new clinical information. Connective Health's technology is used by at-risk primary and specialty care providers as well as accountable care organizations to drive better health outcomes at a lower cost."
+  },
+  {
+   "company": "Connective Health",
+   "field": "founder",
+   "value": "Chris DiBlasi — Co-Founder, Head of Product"
+  },
+  {
+   "company": "Connective Health",
+   "field": "founder",
+   "value": "Joe Athman — Co-Founder, CTO"
+  },
+  {
+   "company": "Connective Health",
+   "field": "founder",
+   "value": "Ryan Hess — Co-Founder, CEO"
+  },
+  {
+   "company": "Connective Health",
+   "field": "hq_city",
+   "value": "Boston"
+  },
+  {
+   "company": "Connective Health",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Connective Health",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Construct 3",
+   "field": "founder",
+   "value": "Ashley Gullen — Founder"
+  },
+  {
+   "company": "Construct 3",
+   "field": "founder",
+   "value": "Thomas Gullen — Founder"
+  },
+  {
+   "company": "Copilot.cx",
+   "field": "description",
+   "value": "Copilot.cx provides a B2B Software as a Service platform, and its STAR product is a smart device app platform that gives a brand one app for the devices it sells, even when they run on different IoT systems. Copilot.cx sells to consumer electronics brands and connected product makers that want their own smart device app, their own customer data, and campaigns that keep buyers engaged after the sale. The company describes its offering as giving brands their own app, their own customer data, and post-sale campaigns, rather than relying on a shared marketplace."
+  },
+  {
+   "company": "Copilot.cx",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "CorPower Ocean",
+   "field": "founder",
+   "value": "Rahul Shendure — Co-Founder and Board Chair"
+  },
+  {
+   "company": "Corrata",
+   "field": "founder",
+   "value": "Colm Healy — Co-Founder"
+  },
+  {
+   "company": "Corrata",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Countly",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Credible Data",
+   "field": "founder",
+   "value": "Kyle Nesbit — CEO & Founder"
+  },
+  {
+   "company": "Credible Data",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "CrediMax",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Cuebiq",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Cyata",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "CyberOwl",
+   "field": "founder",
+   "value": "Russell Kempley — Co-founder"
+  },
+  {
+   "company": "Datafold",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Dataminr",
+   "field": "founder",
+   "value": "Dave DeWalt — Founder"
+  },
+  {
+   "company": "Dataminr",
+   "field": "founder",
+   "value": "Jeff Kinsey — Co-Founder and Chief Technology Officer"
+  },
+  {
+   "company": "Dataminr",
+   "field": "founder",
+   "value": "Ted Bailey — Founder and CEO, Chairman of the Board"
+  },
+  {
+   "company": "Dataminr",
+   "field": "round",
+   "value": "Unknown $318M · 2026-08-26"
+  },
+  {
+   "company": "Dataminr",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "DeePathology",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Deliverect",
+   "field": "founder",
+   "value": "Jan Hollez — Co-Founder & CTO"
+  },
+  {
+   "company": "Deliverect",
+   "field": "founder",
+   "value": "Jelte Vrijhoef — Co-Founder & CPO"
+  },
+  {
+   "company": "Deliverect",
+   "field": "founder",
+   "value": "Jérôme Laredo — Co-Founder & President"
+  },
+  {
+   "company": "Deliverect",
+   "field": "founder",
+   "value": "Yelte Vrijhof — Co-founder"
+  },
+  {
+   "company": "Deliverect",
+   "field": "founder",
+   "value": "Zhong Xu — Co-Founder & CEO"
+  },
+  {
+   "company": "Deliverect",
+   "field": "round",
+   "value": "Series C filled: {\"lead_investor\":\"DST Global Partners and Redpoint Ventures\"}"
+  },
+  {
+   "company": "Deliverect",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "Dialpad",
+   "field": "founder",
+   "value": "Brian Peterson — Co-Founder & CTO"
+  },
+  {
+   "company": "Dialpad",
+   "field": "founder",
+   "value": "Hyunduk Ahn — Founder"
+  },
+  {
+   "company": "Dialpad",
+   "field": "round",
+   "value": "Series E filled: {\"valuation\":1200000000,\"is_valuation_estimated\":null,\"announcement_date_precision\":\"day\"}"
+  },
+  {
+   "company": "Dialpad",
+   "field": "round",
+   "value": "Unknown $170M · 2021-12-16"
+  },
+  {
+   "company": "Dialpad",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "DiffBlue",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Digits",
+   "field": "round",
+   "value": "Series B filled: {\"amount_raised\":22000000}"
+  },
+  {
+   "company": "Diraq",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Docupace",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Doppel",
+   "field": "founder",
+   "value": "Oscar Winner Michael Sugar — Founder"
+  },
+  {
+   "company": "Doppel",
+   "field": "round",
+   "value": "Series B filled: {\"valuation\":205000000,\"is_valuation_estimated\":false,\"lead_investor\":\"Bessemer Venture Partners\"}"
+  },
+  {
+   "company": "Doppel",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "DriveLock",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Droom",
+   "field": "founder",
+   "value": "News Highlights — Founder"
+  },
+  {
+   "company": "Droom",
+   "field": "round",
+   "value": "Series C $20M · no date · lead Integrated Asset Management"
+  },
+  {
+   "company": "Droom",
+   "field": "round",
+   "value": "Series D $30M · 2018-05-17 · lead Toyota Tsusho Corporation"
+  },
+  {
+   "company": "Droom",
+   "field": "round",
+   "value": "Series E $30M · 2018-10 (month only)"
+  },
+  {
+   "company": "Droom",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Eatron Technologies",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Ebury",
+   "field": "founder",
+   "value": "Salvador García — Co-Founder"
+  },
+  {
+   "company": "Ebury",
+   "field": "round",
+   "value": "Unknown $83M · 2015-11 (month only)"
+  },
+  {
+   "company": "Ebury",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "ECOncrete",
+   "field": "founder",
+   "value": "Ido Sella Ph.D — Founder"
+  },
+  {
+   "company": "ECOncrete",
+   "field": "founder",
+   "value": "Shimrit Perkol-Finkel Ph.D. — Founder"
+  },
+  {
+   "company": "ECOncrete",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "EENUEE",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Eggtronic",
+   "field": "round",
+   "value": "Series A $10M · 2020-08-11"
+  },
+  {
+   "company": "Eggtronic",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Electra EV",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Element Labs",
+   "field": "founder",
+   "value": "Avigdor Willenz"
+  },
+  {
+   "company": "Element Labs",
+   "field": "founder",
+   "value": "David Dahan"
+  },
+  {
+   "company": "Element Labs",
+   "field": "founder",
+   "value": "Ran Halutz"
+  },
+  {
+   "company": "Element Labs",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Embie",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "EmpiRx Health",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "EncompaaS",
+   "field": "description",
+   "value": "EncompaaS provides an information management platform that uses AI to find, enrich, and organise structured, unstructured, and semi-structured data, and to automate extracting data from complex documents. EncompaaS sells its platform to highly regulated enterprises and government organisations that need to govern and manage their data for compliance and privacy."
+  },
+  {
+   "company": "EncompaaS",
+   "field": "hq_city",
+   "value": "Sydney"
+  },
+  {
+   "company": "EncompaaS",
+   "field": "hq_country",
+   "value": "Australia"
+  },
+  {
+   "company": "EncompaaS",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Enveda",
+   "field": "round",
+   "value": "Series A $51M · no date · lead Lux Capital"
+  },
+  {
+   "company": "Enveda",
+   "field": "round",
+   "value": "Series B $55M · 2024-06-17"
+  },
+  {
+   "company": "Enveda",
+   "field": "round",
+   "value": "Series D $150M · 2025-09-04"
+  },
+  {
+   "company": "Enveda",
+   "field": "round",
+   "value": "Unknown $311M · 2026-09-23"
+  },
+  {
+   "company": "Enveda",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Ermetic",
+   "field": "founder",
+   "value": "Shai Morag — Co-Founder and CEO"
+  },
+  {
+   "company": "Ermetic",
+   "field": "round",
+   "value": "Unknown $70M · 2021-12-15"
+  },
+  {
+   "company": "Ermetic",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Etiq AI",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Eudia",
+   "field": "founder",
+   "value": "Ashish Agrawal — Co-founder"
+  },
+  {
+   "company": "Eudia",
+   "field": "hq_city",
+   "value": "Palo Alto"
+  },
+  {
+   "company": "Eudia",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Evidation",
+   "field": "founder",
+   "value": "Luca Foschini — Co-founder"
+  },
+  {
+   "company": "Evidation",
+   "field": "round",
+   "value": "Series C filled: {\"amount_raised\":30000000,\"announcement_date\":\"2018-08-01\",\"announcement_date_precision\":\"day\",\"lead_investor\":\"SV Health Investors\"}"
+  },
+  {
+   "company": "Evidation",
+   "field": "round",
+   "value": "Unknown $45M · 2020-07"
+  },
+  {
+   "company": "Evidation",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "EvidenceCare",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Exoscale",
+   "field": "founder",
+   "value": "Antoine Coetsier — Co-founder, COO"
+  },
+  {
+   "company": "Exporo",
+   "field": "founder",
+   "value": "Dazu Simon Brunke — Mitgründer und CEO von Exporo, nach der Preisverleihung:"
+  },
+  {
+   "company": "Exporo",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Fetcherr",
+   "field": "round",
+   "value": "Series C $42M · 2025-09-25 · lead Salesforce Ventures"
+  },
+  {
+   "company": "Fetcherr",
+   "field": "round",
+   "value": "Unknown $12.5M · 2023-04-07"
+  },
+  {
+   "company": "Fetcherr",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Fictiv",
+   "field": "founder",
+   "value": "Nate Evans — Co-founder"
+  },
+  {
+   "company": "Fictiv",
+   "field": "round",
+   "value": "Series C filled: {\"amount_raised\":33000000,\"announcement_date\":\"2018-03-05\",\"announcement_date_precision\":\"day\"}"
+  },
+  {
+   "company": "Fictiv",
+   "field": "round",
+   "value": "Unknown $35M · 2021-02 (month only) · lead 40 North Ventures"
+  },
+  {
+   "company": "FinThrive",
+   "field": "description",
+   "value": "FinThrive is a healthcare revenue cycle management company that uses AI to grow revenue, cut cost to collect, prevent denials and improve patient experience through its FinThrive Fusion platform. FinThrive sells its revenue cycle management software-as-a-service to healthcare providers, and three out of five U.S. hospitals and health systems trust it to transform their financial performance."
+  },
+  {
+   "company": "FinThrive",
+   "field": "round",
+   "value": "Debt $155M · no date"
+  },
+  {
+   "company": "FinThrive",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Fireworks",
+   "field": "founder",
+   "value": "Dmytro Dzhulgakov — Co-Founder & CTO"
+  },
+  {
+   "company": "Fireworks",
+   "field": "founder",
+   "value": "Dmytro Ivchenko — Co-Founder"
+  },
+  {
+   "company": "Fireworks",
+   "field": "founder",
+   "value": "James Reed — Co-Founder"
+  },
+  {
+   "company": "Fireworks",
+   "field": "founder",
+   "value": "Pawel Garbacki — Co-Founder"
+  },
+  {
+   "company": "Fireworks",
+   "field": "round",
+   "value": "Series B filled: {\"valuation\":552000000,\"is_valuation_estimated\":false,\"lead_investor\":\"Sequoia\"}"
+  },
+  {
+   "company": "Fireworks",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "First Light Fusion",
+   "field": "founder",
+   "value": "Nick Hawker — Founder"
+  },
+  {
+   "company": "First Light Fusion",
+   "field": "founder",
+   "value": "WHY WE EXIST — To power a world worth inheriting – that’s why First Light Fusion was founded in"
+  },
+  {
+   "company": "First Light Fusion",
+   "field": "founder",
+   "value": "Yiannis Ventikos — Founder"
+  },
+  {
+   "company": "Firstbase",
+   "field": "round",
+   "value": "Series A $13M · no date · lead David Ulevitch at A16Z"
+  },
+  {
+   "company": "Firstbase",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Fixie",
+   "field": "founder",
+   "value": "Justin Uberti — Co-Founder & CTO"
+  },
+  {
+   "company": "Fixie",
+   "field": "founder",
+   "value": "Zach Koch — Co-Founder, Chief Executive Officer"
+  },
+  {
+   "company": "Fixie",
+   "field": "round",
+   "value": "Pre-Seed $5M · 2023-03 (month only)"
+  },
+  {
+   "company": "Fixie",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Flexiple",
+   "field": "founder",
+   "value": "Suvansh Bansal — Co-Founder, COO"
+  },
+  {
+   "company": "Flexiple",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Flink",
+   "field": "round",
+   "value": "Growth $100M · 2026-03-03"
+  },
+  {
+   "company": "Flink",
+   "field": "round",
+   "value": "Unknown $150M · 2024-09-16"
+  },
+  {
+   "company": "Flock Safety",
+   "field": "round",
+   "value": "Unknown $275M · 2025-03-13 · lead Andreessen Horowitz"
+  },
+  {
+   "company": "Flyability",
+   "field": "round",
+   "value": "Series A $4.3M · 2016-07-01"
+  },
+  {
+   "company": "Flyability",
+   "field": "round",
+   "value": "Series B $11M · no date"
+  },
+  {
+   "company": "Flyability",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Forto",
+   "field": "founder",
+   "value": "Erik Muttersbach — CTO and Co-Founder"
+  },
+  {
+   "company": "Forto",
+   "field": "founder",
+   "value": "Fabian Heilemann — Co-Founder"
+  },
+  {
+   "company": "Forto",
+   "field": "founder",
+   "value": "Ferry Heilemann — Co-Founder"
+  },
+  {
+   "company": "Fraugster",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"Earlybird\"}"
+  },
+  {
+   "company": "Fraugster",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Fullscript",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "FundThrough",
+   "field": "founder",
+   "value": "Steven Uster — Co-Founder & CEO"
+  },
+  {
+   "company": "FundThrough",
+   "field": "round",
+   "value": "Series B $25M · 2025-05-08 · lead Klister Credit Corp."
+  },
+  {
+   "company": "FundThrough",
+   "field": "round",
+   "value": "Unknown $9M · 2018-06-19"
+  },
+  {
+   "company": "FundThrough",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Funtactix",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Futura Genetics",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Future Meat Technologies (Believer Meats)",
+   "field": "founder",
+   "value": "Yaakov Nahmias — Co-founder"
+  },
+  {
+   "company": "Future Meat Technologies (Believer Meats)",
+   "field": "round",
+   "value": "Series B $347M · 2021-12-20"
+  },
+  {
+   "company": "Gastrofix",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Gett",
+   "field": "founder",
+   "value": "Dave Waiser — Co-founder"
+  },
+  {
+   "company": "Gett",
+   "field": "round",
+   "value": "Unknown $115M · 2021-01-12"
+  },
+  {
+   "company": "Gett",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "founded_year",
+   "value": "2009"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "hq_city",
+   "value": "Berlin"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "hq_country",
+   "value": "Germany"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "round",
+   "value": "Series A $14M · 2013-01-07"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "round",
+   "value": "Series C $50M · 2015-11 (month only)"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "round",
+   "value": "Unknown $484M · 2019-05 (month only)"
+  },
+  {
+   "company": "GetYourGuide",
+   "field": "round",
+   "value": "Unknown $75M · 2017-11-02"
+  },
+  {
+   "company": "Glass Health",
+   "field": "round",
+   "value": "Unknown $5M · 2023-09-19"
+  },
+  {
+   "company": "Glass Health",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Glooko",
+   "field": "round",
+   "value": "Unknown $100M · no date"
+  },
+  {
+   "company": "Glooko",
+   "field": "round",
+   "value": "Unknown $30M · 2021-03-16"
+  },
+  {
+   "company": "Glooko",
+   "field": "round",
+   "value": "Unknown $35M · no date"
+  },
+  {
+   "company": "Glooko",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "GoCardless",
+   "field": "founder",
+   "value": "Victor Trokoudes — Founder and CEO"
+  },
+  {
+   "company": "GoCardless",
+   "field": "round",
+   "value": "Unknown $7M · 2014-01 (month only)"
+  },
+  {
+   "company": "GoCardless",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "GoDutch",
+   "field": "founder",
+   "value": "CCO SAFENED.com — Co-founder"
+  },
+  {
+   "company": "GoDutch",
+   "field": "founder",
+   "value": "Matias Tesolin — Co-founder"
+  },
+  {
+   "company": "GoDutch",
+   "field": "founder",
+   "value": "Poopy Cat — Founder"
+  },
+  {
+   "company": "GoDutch",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Gringo",
+   "field": "description",
+   "value": "Gringo is a Super App for vehicle owners that lets users check vehicle plates for free and pay vehicle debts such as IPVA, fines and licensing, along with digital CRLV, CNH access, tolls and vehicle credit."
+  },
+  {
+   "company": "Gringo",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Groundcover",
+   "field": "round",
+   "value": "Series A $20M · no date"
+  },
+  {
+   "company": "Groundcover",
+   "field": "round",
+   "value": "Series B $35M · 2025-04-10 · lead Zeev Ventures"
+  },
+  {
+   "company": "Groundcover",
+   "field": "round",
+   "value": "Series C $100M · 2026-08-14 · lead One Peak"
+  },
+  {
+   "company": "Groundcover",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "GrowthBook",
+   "field": "founder",
+   "value": "Graham McNicoll — Co-Founder & CEO"
+  },
+  {
+   "company": "Hailo",
+   "field": "founder",
+   "value": "Andrew G. Jewell — Founder"
+  },
+  {
+   "company": "Hailo",
+   "field": "founder",
+   "value": "AUTOMATA NEXUS — Founder"
+  },
+  {
+   "company": "Hailo",
+   "field": "founder",
+   "value": "Aviram Shmueli — Co-founder"
+  },
+  {
+   "company": "Hailo",
+   "field": "round",
+   "value": "Unknown $120M · 2024-04-02"
+  },
+  {
+   "company": "Hailo",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "hc1",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "HealthPlix",
+   "field": "founder",
+   "value": "Sandeep Gudibanda — Co-Founder & CEO"
+  },
+  {
+   "company": "HealthPlix",
+   "field": "round",
+   "value": "Series A $3M · 2018-07-31"
+  },
+  {
+   "company": "HealthPlix",
+   "field": "round",
+   "value": "Series B $13.5M · 2021-03-31"
+  },
+  {
+   "company": "HealthPlix",
+   "field": "round",
+   "value": "Series C $22M · 2023-03-15"
+  },
+  {
+   "company": "HealthPlix",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Healthy.io",
+   "field": "founder",
+   "value": "Ron Zohar — Co-Founder, CEO"
+  },
+  {
+   "company": "Healthy.io",
+   "field": "round",
+   "value": "Series B filled: {\"lead_investor\":\"Alef\"}"
+  },
+  {
+   "company": "Healthy.io",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Hedera Dx",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Hi Marley",
+   "field": "founder",
+   "value": "Intentional Culture — Creating a great workplace culture was intentional and one of the reasons Hi Mar"
+  },
+  {
+   "company": "Hi Marley",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "HoneyBook",
+   "field": "founder",
+   "value": "Oz Alon — CEO & Co-Founder"
+  },
+  {
+   "company": "HoneyBook",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Hunters",
+   "field": "founder",
+   "value": "Tomer Kazaz — Founder"
+  },
+  {
+   "company": "Hunters",
+   "field": "founder",
+   "value": "Uri May — Founder"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "founder",
+   "value": "Tomer Kazaz — CTO & Co-Founder"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "founder",
+   "value": "Uri May — CEO & Co-Founder"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"YL Ventures\"}"
+  },
+  {
+   "company": "Hunters.ai",
+   "field": "round",
+   "value": "Series A $15M · 2020-06-30"
+  },
+  {
+   "company": "Hush Security",
+   "field": "description",
+   "value": "Hush Security sells a platform that governs the identities of AI agents and machines, including secrets, service accounts, and non-human identities, and replaces static secrets with short-lived, least-privilege, just-in-time access. Its customers are enterprise security teams that run coding assistants, enterprise AI agents, and self-hosted agents across their sensitive systems."
+  },
+  {
+   "company": "Hush Security",
+   "field": "founder",
+   "value": "Alon Horowitz — Founder"
+  },
+  {
+   "company": "Hush Security",
+   "field": "founder",
+   "value": "Chen Nisnkorn — Founder"
+  },
+  {
+   "company": "Hush Security",
+   "field": "founder",
+   "value": "Micha Rave — Founder and CEO"
+  },
+  {
+   "company": "Hush Security",
+   "field": "founder",
+   "value": "Shmulik Ladkani — Founder and CTO"
+  },
+  {
+   "company": "Hush Security",
+   "field": "hq_city",
+   "value": "Tel Aviv"
+  },
+  {
+   "company": "Hush Security",
+   "field": "hq_country",
+   "value": "Israel"
+  },
+  {
+   "company": "Hush Security",
+   "field": "round",
+   "value": "Unknown $11M · 2025-09-10"
+  },
+  {
+   "company": "Hush Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Huwise",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Hylight",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "HypeAuditor",
+   "field": "founder",
+   "value": "Engin Yurdakul — Founder"
+  },
+  {
+   "company": "HypeAuditor",
+   "field": "founder",
+   "value": "Marketing Section Manager — Founder"
+  },
+  {
+   "company": "HypeAuditor",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "I Peace",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Ibex Medical Analytics",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "ICsec",
+   "field": "description",
+   "value": "ICsec S.A. provides cybersecurity solutions for industrial networks, including the SCADvance XP system that monitors OT/ICS networks and uses machine learning and proprietary AI algorithms to detect anomalies. The company sells its industrial cybersecurity solutions to industrial clients, including the chemical industry. The company states that it operates the SCADvance XP LAB, where clients can test cybersecurity solutions, and that it is independent of manufacturers and suppliers of ICS control systems."
+  },
+  {
+   "company": "ICsec",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "IguanaBee",
+   "field": "description",
+   "value": "IguanaBee is a videogame development studio that creates games for multiple platforms, devices and gadgets, using different frameworks and engines."
+  },
+  {
+   "company": "IguanaBee",
+   "field": "founded_year",
+   "value": "2011"
+  },
+  {
+   "company": "IguanaBee",
+   "field": "hq_city",
+   "value": "Santiago"
+  },
+  {
+   "company": "IguanaBee",
+   "field": "hq_country",
+   "value": "Chile"
+  },
+  {
+   "company": "IguanaBee",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Imagindairy",
+   "field": "sector",
+   "value": "Food & Agriculture"
+  },
+  {
+   "company": "Inbolt",
+   "field": "description",
+   "value": "Inbolt sells a generalist AI model and hardware-agnostic software layer, combined with 3D vision, that lets industrial robots perceive their environment and adjust their control loops in real time. Inbolt's customers are manufacturers in industries including automotive, electronics, and data centres, and its clients include Bosch, Beko, Flex, Ford, Stellantis, and Toyota. The system can be deployed on both new and existing production lines and runs natively on robot platforms including FANUC, ABB, KUKA, Yaskawa, Comau, and Universal Robots, so manufacturers can upgrade automation without replacing installed equipment."
+  },
+  {
+   "company": "Inbolt",
+   "field": "founder",
+   "value": "Albane Dersy — Co-Founder & COO"
+  },
+  {
+   "company": "Inbolt",
+   "field": "founder",
+   "value": "Louis Dumas — Co-Founder & CTO"
+  },
+  {
+   "company": "Inbolt",
+   "field": "founder",
+   "value": "Rudy Cohen — Co-Founder & CEO"
+  },
+  {
+   "company": "Inbolt",
+   "field": "hq_city",
+   "value": "Paris"
+  },
+  {
+   "company": "Inbolt",
+   "field": "hq_country",
+   "value": "France"
+  },
+  {
+   "company": "Inbolt",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "InfiniGrow",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Infisical",
+   "field": "round",
+   "value": "Series B $40M · 2026-10-27"
+  },
+  {
+   "company": "Infisical",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Infravision",
+   "field": "description",
+   "value": "Infravision builds and monitors power grids using drones, with its TX system used as a construction method for power infrastructure. Its aerial robotics work is aimed at the power grid and power infrastructure field."
+  },
+  {
+   "company": "Infravision",
+   "field": "round",
+   "value": "Unknown $23M · 2023-09-27"
+  },
+  {
+   "company": "Infravision",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Insuranks",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Jifiti",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Jokr",
+   "field": "description",
+   "value": "Jokr sells groceries through an instant delivery app, where customers order groceries and favorite products from its online supermarket and receive them at their door. Jokr sells to consumers who want to order groceries for delivery within minutes or on a scheduled day. Jokr says its prices are the same as those of the local supermarket and that it offers over 10,000 different products."
+  },
+  {
+   "company": "Jokr",
+   "field": "round",
+   "value": "Unknown $170M · 2021-07 (month only) · lead GGV Capital"
+  },
+  {
+   "company": "Jokr",
+   "field": "round",
+   "value": "Unknown $50M · 2023-02 (month only) · lead G Squared"
+  },
+  {
+   "company": "Jokr",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "Judy Security",
+   "field": "description",
+   "value": "Judy Security sells a cloud-based cybersecurity platform that includes email protection, multi-factor authentication, threat monitoring and remediation by its Blue Team, and cybersecurity awareness training. Judy Security sells its platform to managed service providers (MSPs), which use it to protect their clients' data, and to small and midsize businesses (SMBs)."
+  },
+  {
+   "company": "Judy Security",
+   "field": "founder",
+   "value": "Raffaele Mautone — CEO & Co-Founder"
+  },
+  {
+   "company": "Judy Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Juno Journey",
+   "field": "founder",
+   "value": "Jonathan Korach — Co-founder"
+  },
+  {
+   "company": "Juno Journey",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Juro",
+   "field": "founder",
+   "value": "Pavel Kovalevich — Co-founder"
+  },
+  {
+   "company": "Juro",
+   "field": "round",
+   "value": "Unknown $0.75M · 2017-01 (month only)"
+  },
+  {
+   "company": "Kando",
+   "field": "founder",
+   "value": "Ari Goldfarb — Founder, Chief Executive Officer"
+  },
+  {
+   "company": "Kando",
+   "field": "founder",
+   "value": "Zohar Scheinin — Co-founder"
+  },
+  {
+   "company": "Kando",
+   "field": "round",
+   "value": "Series A $10M · 2018 (year only)"
+  },
+  {
+   "company": "Kando",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Kaspr",
+   "field": "description",
+   "value": "Kaspr is a LinkedIn Chrome Extension and web app that gives users access to B2B contact data, including phone numbers and email addresses, in seconds. Kaspr is a prospecting tool for SMBs, individual contributors, and smaller sales teams."
+  },
+  {
+   "company": "Kaspr",
+   "field": "founder",
+   "value": "Allan Benguigui — Founder"
+  },
+  {
+   "company": "Kaspr",
+   "field": "founder",
+   "value": "Christian Neff — Founder @"
+  },
+  {
+   "company": "Kaspr",
+   "field": "founder",
+   "value": "Jérémy Bendayan — Co-founder"
+  },
+  {
+   "company": "Kaspr",
+   "field": "hq_city",
+   "value": "Paris"
+  },
+  {
+   "company": "Kaspr",
+   "field": "hq_country",
+   "value": "France"
+  },
+  {
+   "company": "Kaspr",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "KELA",
+   "field": "founder",
+   "value": "David Carmiel — CEO & Co-Founder"
+  },
+  {
+   "company": "KELA",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Keragon",
+   "field": "description",
+   "value": "Keragon is a HIPAA-compliant, no-code healthcare automation platform that lets users build and test workflows visually, and it runs AI agents for tasks such as intake, outreach, and follow-up. Keragon is sold to healthcare organizations and healthcare professionals, including clinics, multi-location practices, and healthtech companies."
+  },
+  {
+   "company": "Keragon",
+   "field": "founder",
+   "value": "George Eracleous — CPO & Co-Founder"
+  },
+  {
+   "company": "Keragon",
+   "field": "founder",
+   "value": "George Makkoulis — COO & Co-Founder"
+  },
+  {
+   "company": "Keragon",
+   "field": "founder",
+   "value": "Our Story — Founder"
+  },
+  {
+   "company": "Keragon",
+   "field": "founder",
+   "value": "Panos Papageorgiou — CTO & Co-Founder"
+  },
+  {
+   "company": "Keragon",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Klimate",
+   "field": "founder",
+   "value": "Mads Emil Dalsgaard — CEO & Co-Founder"
+  },
+  {
+   "company": "Klimate",
+   "field": "founder",
+   "value": "Simon Bager — Co-founder"
+  },
+  {
+   "company": "Klimate",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Kolena",
+   "field": "description",
+   "value": "Kolena is an AI document automation platform that uses AI agents to extract, validate, and analyze information from document-heavy workflows. Kolena's platform is sold to insurance carriers, brokers, and MGAs, as well as to real estate, consumer banking, and lending organizations. Kolena presents its AI as transparent and reliable, with cited evidence attached to each review of a loan file."
+  },
+  {
+   "company": "Kolena",
+   "field": "founder",
+   "value": "Mohamed Elgendy — Co-Founder & CEO"
+  },
+  {
+   "company": "Kolena",
+   "field": "hq_city",
+   "value": "San Francisco"
+  },
+  {
+   "company": "Kolena",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Kolena",
+   "field": "round",
+   "value": "Unknown $15M · 2023-09-26"
+  },
+  {
+   "company": "Kolena",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Komainu",
+   "field": "description",
+   "value": "Komainu provides secure, connected digital asset custody and infrastructure that lets clients enter, operate and grow in the digital asset ecosystem, including custody, custodial staking and collateral management. Komainu is purpose-built for financial institutions and serves institutional investors."
+  },
+  {
+   "company": "Komainu",
+   "field": "founded_year",
+   "value": "2018"
+  },
+  {
+   "company": "Komainu",
+   "field": "round",
+   "value": "Series A $25M · no date"
+  },
+  {
+   "company": "Komainu",
+   "field": "round",
+   "value": "Series B $75M · 2025-01-16"
+  },
+  {
+   "company": "Komainu",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Kyash",
+   "field": "round",
+   "value": "Series B $14M · no date"
+  },
+  {
+   "company": "Kyash",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Kyriba",
+   "field": "founder",
+   "value": "Jean-Luc Robert — Founder"
+  },
+  {
+   "company": "Kyriba",
+   "field": "round",
+   "value": "Growth $160M · no date · lead Bridgepoint"
+  },
+  {
+   "company": "Kyriba",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Lasso Security",
+   "field": "founder",
+   "value": "Lior Ziv — CTO & Co Founder"
+  },
+  {
+   "company": "Lasso Security",
+   "field": "founder",
+   "value": "Ophir Dror — CPO & Co Founder"
+  },
+  {
+   "company": "Lasso Security",
+   "field": "founder",
+   "value": "Yuval Abadi — COO & Co Founder"
+  },
+  {
+   "company": "Lasso Security",
+   "field": "round",
+   "value": "Series A $30M · 2026-09-03"
+  },
+  {
+   "company": "LawGeex",
+   "field": "round",
+   "value": "Series A $7M · 2017-03-07"
+  },
+  {
+   "company": "LawGeex",
+   "field": "round",
+   "value": "Unknown $12M · 2018-04-17 · lead Aleph"
+  },
+  {
+   "company": "LawGeex",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "LayerX",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Legartis",
+   "field": "founder",
+   "value": "Legal Research Your Answers — Well Founded"
+  },
+  {
+   "company": "Legartis",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Lineaje",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Linear",
+   "field": "description",
+   "value": "Linear provides a purpose-built system for product development where teams and agents work together in a shared, structured environment to plan, build, and ship products. Linear is sold to software companies and their product teams, with more than 50,000 companies using it to plan, build, and ship their products. Linear is designed for workflows shared by humans and agents, from drafting PRDs to pushing PRs."
+  },
+  {
+   "company": "Linear",
+   "field": "founded_year",
+   "value": "2019"
+  },
+  {
+   "company": "Linear",
+   "field": "founder",
+   "value": "Karri Saarinen — Co-founder & CEO"
+  },
+  {
+   "company": "Linear",
+   "field": "round",
+   "value": "Seed $4.2M · 2019-04 (month only)"
+  },
+  {
+   "company": "Linear",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Linguix",
+   "field": "description",
+   "value": "Linguix sells an AI-based writing assistant, offered as a browser extension and web editor, that checks grammar, spelling and punctuation in six languages and suggests rewrites and style improvements. Linguix is sold to businesses and teams, including marketing, sales, HR and customer support departments, that need clear and consistent written communication."
+  },
+  {
+   "company": "Linguix",
+   "field": "founder",
+   "value": "Alex Lashkov — Co-Founder, CEO"
+  },
+  {
+   "company": "Linguix",
+   "field": "founder",
+   "value": "Anna Addoms — Founder"
+  },
+  {
+   "company": "Linguix",
+   "field": "round",
+   "value": "Pre-Seed $1M · 2022-02-08 · lead Grishin Robotics and Antler New York"
+  },
+  {
+   "company": "Linguix",
+   "field": "round",
+   "value": "Unknown $0.35M · 2019-12-11"
+  },
+  {
+   "company": "Linguix",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Litmaps",
+   "field": "description",
+   "value": "Litmaps is a literature review tool that finds relevant academic papers from a catalogue of over 270 million papers using the citation network, and displays them in visual, dynamic maps. Litmaps is used by researchers, students, and professionals across 150 countries, as well as by institutions such as universities, libraries, and R&D teams."
+  },
+  {
+   "company": "Litmaps",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Lovart",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "MagicCube",
+   "field": "round",
+   "value": "Seed filled: {\"amount_raised\":2200000}"
+  },
+  {
+   "company": "MagicCube",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Malpedia",
+   "field": "description",
+   "value": "Malpedia is a free malware resource offered by Fraunhofer FKIE that provides a library of malware family entries, threat actor profiles, references, samples and YARA signatures. Its stated purpose is to provide analysts with a resource for rapid identification and actionable context when investigating malware."
+  },
+  {
+   "company": "Malpedia",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Mango Materials",
+   "field": "description",
+   "value": "Mango Materials, a renewable bioproducts company in the San Francisco Bay Area, has invented a proprietary platform that delivers optimally-formulated, biodegradable polyhydroxyalkanoate (PHA) pellets made from methane. The pellets are designed to incorporate into any supply chain, serving manufacturers that use plastic materials."
+  },
+  {
+   "company": "Mango Materials",
+   "field": "founder",
+   "value": "Molly Morse — Founder and CEO"
+  },
+  {
+   "company": "Mango Materials",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "ManoMano",
+   "field": "round",
+   "value": "Unknown $355M · 2021-07-05"
+  },
+  {
+   "company": "Membrion",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Membrion",
+   "field": "founder",
+   "value": "Greg Newbloom — Founder & Chief Executive Officer"
+  },
+  {
+   "company": "Membrion",
+   "field": "hq_city",
+   "value": "Seattle"
+  },
+  {
+   "company": "Membrion",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Membrion",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"Bellingham Angel Investors\"}"
+  },
+  {
+   "company": "Membrion",
+   "field": "round",
+   "value": "Series B $7M · no date"
+  },
+  {
+   "company": "Membrion",
+   "field": "round",
+   "value": "Unknown $20M · 2025-10-09"
+  },
+  {
+   "company": "Meshy",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Metacore Games",
+   "field": "round",
+   "value": "Debt $180M · no date"
+  },
+  {
+   "company": "Metacore Games",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "MetaMask",
+   "field": "round",
+   "value": "Series D filled: {\"lead_investor\":\"ParaFi Capital\"}"
+  },
+  {
+   "company": "MetaMask",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Micro-Leads Medical",
+   "field": "description",
+   "value": "Micro-Leads sells a closed-loop therapeutic platform with high-resolution, minimally-invasive devices for reading and writing into the nervous system, including its Programmable Electrode and neurostimulator hardware and software. The platform is used for high-resolution spinal cord stimulation, peripheral nerve stimulation, and brain computer interfaces, and is limited by federal law to clinical use."
+  },
+  {
+   "company": "Micro-Leads Medical",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Miggo Security",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"YL Ventures\"}"
+  },
+  {
+   "company": "Miggo Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Mindbody",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "MinerEye",
+   "field": "founder",
+   "value": "Gideon Barak — Chairman of the board and Co-Founder"
+  },
+  {
+   "company": "MinerEye",
+   "field": "founder",
+   "value": "Yaniv Avidan — CEO and Co-Founder"
+  },
+  {
+   "company": "MinerEye",
+   "field": "round",
+   "value": "Unknown $2.5M · 2018-12-20"
+  },
+  {
+   "company": "MinerEye",
+   "field": "round",
+   "value": "Unknown $3.6M · 2018-05 (month only)"
+  },
+  {
+   "company": "MinerEye",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Mixmax",
+   "field": "round",
+   "value": "Unknown $10.35M · 2018-02-06"
+  },
+  {
+   "company": "Mixmax",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Mobilint",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Modern",
+   "field": "description",
+   "value": "Modern Health sells an employee mental health care platform that combines technology and human support, giving each employee access to a full spectrum of care in a single platform. Its Adaptive Care Model offers support that flexes to meet both clinical and subclinical needs, and its provider network spans 200+ countries and territories and 80+ languages."
+  },
+  {
+   "company": "Modern",
+   "field": "founder",
+   "value": "Alyson Watson — Founder & CEO"
+  },
+  {
+   "company": "Modern",
+   "field": "hq_city",
+   "value": "San Francisco"
+  },
+  {
+   "company": "Modern",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Modern",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Modern Treasury",
+   "field": "round",
+   "value": "Series C $85M · 2021-10 (month only)"
+  },
+  {
+   "company": "Modern Treasury",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Moment Energy",
+   "field": "round",
+   "value": "Seed $3.5M · 2021-11 (month only) · lead Version One Ventures"
+  },
+  {
+   "company": "Moment Energy",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "MyndYou",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "NANO Corp",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Napier",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Neema",
+   "field": "founder",
+   "value": "Moshe Kimhi — CEO & Founder"
+  },
+  {
+   "company": "Neema",
+   "field": "founder",
+   "value": "Yuval Giveon — CTO & Co-Founder"
+  },
+  {
+   "company": "Neema",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "NetBird",
+   "field": "founder",
+   "value": "Maycon Santos — CTO & Co-founder"
+  },
+  {
+   "company": "NetBird",
+   "field": "founder",
+   "value": "Mikhail Bragin — CEO & Co-founder"
+  },
+  {
+   "company": "NetBird",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Neural Concept",
+   "field": "founder",
+   "value": "Jonathan Donier — Co-founder"
+  },
+  {
+   "company": "Neural Concept",
+   "field": "founder",
+   "value": "Théophile Allard — CTO & Co-founder"
+  },
+  {
+   "company": "Neural Concept",
+   "field": "founder",
+   "value": "Thomas von Tschammer — Co-founder"
+  },
+  {
+   "company": "NeuReality",
+   "field": "founder",
+   "value": "Tzvika Shmueli — Co-founder"
+  },
+  {
+   "company": "NeuReality",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Neustark",
+   "field": "round",
+   "value": "Debt $69M · no date"
+  },
+  {
+   "company": "Neustark",
+   "field": "round",
+   "value": "Unknown $69M · 2024-06-25"
+  },
+  {
+   "company": "Neustark",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "nference",
+   "field": "founder",
+   "value": "Murali Aravamudan — Co-Founder & Chief Executive Officer"
+  },
+  {
+   "company": "nference",
+   "field": "founder",
+   "value": "Venky Soundararajan — Co-founder"
+  },
+  {
+   "company": "nference",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Nitrogen",
+   "field": "description",
+   "value": "Nitrogen sells a connected suite of AI advisor software, including the Risk Number, a risk-scoring product built to help advisors align client investments with each client's risk tolerance. Its products are sold to financial advisors and wealth management firms of every size."
+  },
+  {
+   "company": "Nitrogen",
+   "field": "founder",
+   "value": "Aaron Klein — Founder"
+  },
+  {
+   "company": "Nitrogen",
+   "field": "founder",
+   "value": "Final URL — Founder"
+  },
+  {
+   "company": "Nitrogen",
+   "field": "round",
+   "value": "Growth $20M · 2016-10-31"
+  },
+  {
+   "company": "Nitrogen",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "NoBroker",
+   "field": "founder",
+   "value": "Akhil Gupta — Co-Founder & CTO"
+  },
+  {
+   "company": "NoBroker",
+   "field": "founder",
+   "value": "Amit Kumar Agarwal — Founder & CEO"
+  },
+  {
+   "company": "NoBroker",
+   "field": "founder",
+   "value": "Saurabh Garg — Co-founder"
+  },
+  {
+   "company": "NoBroker",
+   "field": "sector",
+   "value": "Real Estate"
+  },
+  {
+   "company": "Noma Security",
+   "field": "founder",
+   "value": "Alon Tron — Co-Founder & CTO"
+  },
+  {
+   "company": "Noma Security",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Novadip Biosciences",
+   "field": "description",
+   "value": "Novadip Biosciences develops regenerative tissue products, based on its founder's scientific discoveries, that are designed to accelerate healing of large bone defects, bone non-union and spine fusion in a single treatment. Its treatments are aimed at patients with critical size bone defects, trauma, spinal problems, or the rare congenital condition Congenital Pseudarthrosis of Tibia (CPT)."
+  },
+  {
+   "company": "Novadip Biosciences",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Novadip Biosciences",
+   "field": "founder",
+   "value": "Denis Dufrane — CEO & Co-Founder"
+  },
+  {
+   "company": "Novadip Biosciences",
+   "field": "founder",
+   "value": "Pr. Denis Dufrane — Founder"
+  },
+  {
+   "company": "Novadip Biosciences",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "NTA Energy Solutions",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Nuro",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Obrela",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Oh BiBi",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Opal Security",
+   "field": "founder",
+   "value": "Umaimah Khan — Co-Founder & CEO"
+  },
+  {
+   "company": "Opal Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Orangescrum",
+   "field": "description",
+   "value": "Orangescrum is an agile project management platform, available in the cloud or self-hosted, with tasks, Kanban, Gantt charts, sprints, and time tracking. Orangescrum includes unlimited users on every paid plan and does not charge per seat."
+  },
+  {
+   "company": "Orangescrum",
+   "field": "founder",
+   "value": "Ankit Dudhwewala — Founder"
+  },
+  {
+   "company": "Orangescrum",
+   "field": "founder",
+   "value": "CN Cherri N.Co — Founder"
+  },
+  {
+   "company": "Orangescrum",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Oshi",
+   "field": "sector",
+   "value": "Food & Agriculture"
+  },
+  {
+   "company": "Oso",
+   "field": "founder",
+   "value": "Nick Kucharski — Co-Founder & CTO"
+  },
+  {
+   "company": "Oso",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "OvuSense",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Own Company",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "PayFit",
+   "field": "founder",
+   "value": "Final URL — https://payfit.com/founders/"
+  },
+  {
+   "company": "PayFit",
+   "field": "founder",
+   "value": "Luke Mackey — Co-founder"
+  },
+  {
+   "company": "Payscale",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "PharmCADD",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Pi Health",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Pi-Cardia",
+   "field": "founder",
+   "value": "Erez Golan — Founder"
+  },
+  {
+   "company": "Pi-Cardia",
+   "field": "founder",
+   "value": "Eyal Kolka — Founder"
+  },
+  {
+   "company": "Pi-Cardia",
+   "field": "round",
+   "value": "Other $80M · 2026-09-01"
+  },
+  {
+   "company": "Pi-Cardia",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Play Perfect",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Pledge",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Portnox",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Preply",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Pristyn Care",
+   "field": "founder",
+   "value": "Harshsimarbir Singh — Founder"
+  },
+  {
+   "company": "Pristyn Care",
+   "field": "round",
+   "value": "Series B $12M · 2019-12-18"
+  },
+  {
+   "company": "Pristyn Care",
+   "field": "round",
+   "value": "Series D $53M · 2021-04-20"
+  },
+  {
+   "company": "Pristyn Care",
+   "field": "round",
+   "value": "Series E $96M · 2021-12-17"
+  },
+  {
+   "company": "Pristyn Care",
+   "field": "round",
+   "value": "Unknown $4M · 2025-07-23"
+  },
+  {
+   "company": "Probely",
+   "field": "founded_year",
+   "value": "2015"
+  },
+  {
+   "company": "Probely",
+   "field": "hq_city",
+   "value": "Boston"
+  },
+  {
+   "company": "Probely",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Product Alliance",
+   "field": "description",
+   "value": "Product Alliance offers structured product management interview preparation, including courses, mock interview examples, frameworks, and interview question guides and cheat sheets. It is built for people preparing for product manager roles at tech companies such as Google, Amazon, Meta, and Microsoft."
+  },
+  {
+   "company": "Product Alliance",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Profit.co",
+   "field": "description",
+   "value": "Profit.co is AI-powered OKR software that connects strategy, performance, projects, and engagement in one platform so every team can execute goals and track results. Profit.co offers role-based solutions for stakeholders such as CEOs and executives, and its platform is used by teams across organizations to manage goals and tasks."
+  },
+  {
+   "company": "Profit.co",
+   "field": "founded_year",
+   "value": "2018"
+  },
+  {
+   "company": "Profit.co",
+   "field": "founder",
+   "value": "Bastin Gerald — Founder & CEO"
+  },
+  {
+   "company": "Profit.co",
+   "field": "founder",
+   "value": "Final URL — https://www.profit.co/founders-teams/"
+  },
+  {
+   "company": "Profit.co",
+   "field": "hq_city",
+   "value": "Fremont"
+  },
+  {
+   "company": "Profit.co",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Profit.co",
+   "field": "round",
+   "value": "Unknown $11M · 2023-01 (month only)"
+  },
+  {
+   "company": "Profit.co",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "PromptArmor",
+   "field": "description",
+   "value": "PromptArmor sells AI risk intelligence software that monitors a customer's portfolio of third-party AI vendors, tools, and connectors and alerts the customer when their risk changes."
+  },
+  {
+   "company": "PromptArmor",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Protex AI",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Provenir",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Provi",
+   "field": "description",
+   "value": "Provi offers student financing, with technology for payments, grade management and more, to transform access to education. Provi serves Higher Education Institutions, and its products are offered to their students."
+  },
+  {
+   "company": "Provi",
+   "field": "round",
+   "value": "Series B $25M · 2021-02-01"
+  },
+  {
+   "company": "Provi",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Proxima",
+   "field": "founder",
+   "value": "Francesco Sciortino — Co-founder"
+  },
+  {
+   "company": "Proxima",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "PteroDynamics",
+   "field": "round",
+   "value": "Seed $7.5M · 2023-02-28"
+  },
+  {
+   "company": "PteroDynamics",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "PVML",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Qedma",
+   "field": "founder",
+   "value": "Dekel Persi — Co-founder"
+  },
+  {
+   "company": "Qedma",
+   "field": "round",
+   "value": "Series A $26M · 2025-07-03 · lead Glilot Capital Partners"
+  },
+  {
+   "company": "Qedma",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Qnami",
+   "field": "founder",
+   "value": "Alexander Stark — Co-founder"
+  },
+  {
+   "company": "Qnami",
+   "field": "founder",
+   "value": "Felipe Favaro — CTO, Co-Founder"
+  },
+  {
+   "company": "Qnami",
+   "field": "founder",
+   "value": "Patrick Maletinsky — Co-founder"
+  },
+  {
+   "company": "Qnami",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Quantum Art",
+   "field": "founder",
+   "value": "Amit Ben Kish — CTO & Co-founder"
+  },
+  {
+   "company": "Quantum Art",
+   "field": "founder",
+   "value": "Roee Ozeri — Co-founder"
+  },
+  {
+   "company": "Quantum Art",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"Bedford Ridge Capital\"}"
+  },
+  {
+   "company": "Quantum Art",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Qure.ai",
+   "field": "description",
+   "value": "Qure.ai is a health tech company whose deep learning and artificial intelligence solutions help identify and manage diseases such as lung cancer, tuberculosis, pediatric TB and stroke. Its solutions support clinicians and care teams, and also serve the pharmaceutical and medical device industries. The company states that its solutions are backed by multiple FDA clearances."
+  },
+  {
+   "company": "Qure.ai",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Qure.ai",
+   "field": "founder",
+   "value": "Prashant Warier — Co-founder and CEO"
+  },
+  {
+   "company": "Qure.ai",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Rad Security",
+   "field": "description",
+   "value": "RAD Security sells an AI-driven security investigation and response platform that connects a company's existing security tools, investigates findings with AI workers, and provides a full evidence chain for every finding. RAD Security sells its platform to enterprise security and engineering teams working on cloud, runtime, and AI workloads."
+  },
+  {
+   "company": "Rad Security",
+   "field": "founded_year",
+   "value": "2021"
+  },
+  {
+   "company": "Rad Security",
+   "field": "founder",
+   "value": "Brooke Motta — CEO & Co-Founder"
+  },
+  {
+   "company": "Rad Security",
+   "field": "founder",
+   "value": "Jimmy Mesta — CTO & Co-Founder"
+  },
+  {
+   "company": "Rad Security",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Rafael Advanced Defense Systems",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Raicol Crystals",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Rainforest QA",
+   "field": "description",
+   "value": "Rainforest QA sells an AI-powered, no-code testing platform that helps teams protect critical user flows, generate maintainable tests, and understand results, with tests that adapt automatically as the user interface changes. Its customers are SaaS and software teams, including growing startups and product teams, that want to release software quickly without a large QA organization. The platform offers self-healing tests and visibility into what was tested, what failed, and why."
+  },
+  {
+   "company": "Rainforest QA",
+   "field": "founded_year",
+   "value": "2012"
+  },
+  {
+   "company": "Rainforest QA",
+   "field": "round",
+   "value": "Series B $25M · no date"
+  },
+  {
+   "company": "Rainforest QA",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Rarecells",
+   "field": "founder",
+   "value": "Patrizia Paterlini — CEO, Founder & President"
+  },
+  {
+   "company": "Rarecells",
+   "field": "round",
+   "value": "Series A $13M · 2021-12-09"
+  },
+  {
+   "company": "Rarecells",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Ravio",
+   "field": "description",
+   "value": "Ravio is a compensation platform that provides real-time benchmark data on salaries, equity and benefits and tools for building fair pay structures. Ravio's customers are global tech companies, including startups and scale-ups that use its benchmarking data to make pay decisions."
+  },
+  {
+   "company": "Ravio",
+   "field": "founder",
+   "value": "Merten Wulfert — Co-CEO & Co-Founder"
+  },
+  {
+   "company": "Ravio",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "Ravio",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Ravio",
+   "field": "round",
+   "value": "Seed $10M · 2022-04-27"
+  },
+  {
+   "company": "Ravio",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "RCDevs",
+   "field": "description",
+   "value": "RCDevs sells IAM and MFA solutions, including the OpenOTP Security Suite, which is a comprehensive IAM solution that is AD/LDAP native by design, and the RCDevs Directory Server, a custom OpenLDAP directory implementation. RCDevs offers its IAM solutions to small businesses and large enterprises, and its solutions help European organizations comply with NIS2 requirements. The OpenOTP MFA solution can run air-gapped, and in one German deployment the identities and authentication data remained within the customer's environment."
+  },
+  {
+   "company": "RCDevs",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Readpeak",
+   "field": "description",
+   "value": "Readpeak is a programmatic native advertising platform. Readpeak connects brands and agencies with 1,500+ premium publishers across 14 markets."
+  },
+  {
+   "company": "Readpeak",
+   "field": "founded_year",
+   "value": "2014"
+  },
+  {
+   "company": "Readpeak",
+   "field": "hq_city",
+   "value": "Helsinki"
+  },
+  {
+   "company": "Readpeak",
+   "field": "hq_country",
+   "value": "Finland"
+  },
+  {
+   "company": "Readpeak",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Readymag",
+   "field": "description",
+   "value": "Readymag is a design tool for creating websites, landing pages, portfolios, magazines, editorials, and presentations. Readymag is used by designers, freelancers, and creative teams, including audiovisual production clients who create treatments for commercials and music videos."
+  },
+  {
+   "company": "Readymag",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Red Access",
+   "field": "round",
+   "value": "Series A $17M · 2025-09-10"
+  },
+  {
+   "company": "Red Access",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Regie.ai",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Remarkable",
+   "field": "description",
+   "value": "reMarkable makes the reMarkable paper tablet, a digital paper device, along with the software and accessories that go with it."
+  },
+  {
+   "company": "Remarkable",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Remarkable",
+   "field": "hq_city",
+   "value": "Oslo"
+  },
+  {
+   "company": "Remarkable",
+   "field": "hq_country",
+   "value": "Norway"
+  },
+  {
+   "company": "Remarkable",
+   "field": "round",
+   "value": "Series A $15M · 2019-10-08 · lead Spark Capital"
+  },
+  {
+   "company": "Remarkable",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Remedio",
+   "field": "founder",
+   "value": "Gilad Raz — Co-Founder & VP Technology"
+  },
+  {
+   "company": "Remedio",
+   "field": "round",
+   "value": "Series A filled: {\"valuation\":300000000,\"is_valuation_estimated\":false}"
+  },
+  {
+   "company": "Remedio",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Rephrase.ai",
+   "field": "founder",
+   "value": "Ashray Malhotra's LinkedIn — Co-founder"
+  },
+  {
+   "company": "Rephrase.ai",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"Lightspeed Ventures\"}"
+  },
+  {
+   "company": "Retro Biosciences",
+   "field": "description",
+   "value": "Retro Biosciences develops therapies that target aging biology, using cell replacement and tissue rejuvenation with small molecules, gene therapy, and AI-designed proteins. The company's furthest-along program, a drug designed to improve autophagy, is in a Phase 1 trial."
+  },
+  {
+   "company": "Retro Biosciences",
+   "field": "round",
+   "value": "Unknown $1000M · 2025-01 (month only)"
+  },
+  {
+   "company": "Retro Biosciences",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Reveall",
+   "field": "founded_year",
+   "value": "2021"
+  },
+  {
+   "company": "Reveall",
+   "field": "hq_city",
+   "value": "Amsterdam"
+  },
+  {
+   "company": "Reveall",
+   "field": "hq_country",
+   "value": "Netherlands"
+  },
+  {
+   "company": "Reverb",
+   "field": "description",
+   "value": "Reverb is an online marketplace where people buy and sell new, used, and vintage musical instruments and music gear. Its customers are musicians and music gear buyers and sellers around the world."
+  },
+  {
+   "company": "Reverb",
+   "field": "founder",
+   "value": "David Kalt — Founder"
+  },
+  {
+   "company": "Reverb",
+   "field": "round",
+   "value": "Series A $2.3M · no date"
+  },
+  {
+   "company": "Reverb",
+   "field": "round",
+   "value": "Series B $25M · 2015-12-04 · lead Summit Partners"
+  },
+  {
+   "company": "Reverb",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "RevSure.AI",
+   "field": "founder",
+   "value": "Deepinder Singh Dhingra — Founder & CEO"
+  },
+  {
+   "company": "Rhebo",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Ridecell",
+   "field": "round",
+   "value": "Series C $45M · 2020-12-02"
+  },
+  {
+   "company": "Ridecell",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "ROOK",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Root Evidence",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "RUAS",
+   "field": "founded_year",
+   "value": "2012"
+  },
+  {
+   "company": "RUAS",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Rubicon Carbon",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Rutilea",
+   "field": "description",
+   "value": "RUTILEA provides not only AI application development but also the server environment that runs AI, data utilization infrastructure, and closed-network operating environments as a single integrated offering. RUTILEA's closed and isolated environments are used by organizations that handle confidential information, customer information, and internal know-how when they apply generative AI to their business. RUTILEA supplies the computing infrastructure that runs AI alongside its AI models and services, rather than software alone."
+  },
+  {
+   "company": "Rutilea",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Sailthru",
+   "field": "description",
+   "value": "Sailthru is a cross-channel platform that deploys email, SMS, mobile push, in-app, and web campaigns and uses AI and machine learning to build unified customer profiles and personalized messages. Sailthru is built for media, publishing, and retail brands."
+  },
+  {
+   "company": "Sailthru",
+   "field": "round",
+   "value": "Series C $20M · 2014-01"
+  },
+  {
+   "company": "Sailthru",
+   "field": "round",
+   "value": "Unknown $1M · 2010-07 (month only)"
+  },
+  {
+   "company": "Sailthru",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Salesboom",
+   "field": "description",
+   "value": "Salesboom offers a fully web-based, enterprise cloud CRM platform that unifies sales, service and marketing with AI automation, accessible across devices. Salesboom's CRM platform is sold to businesses of many sizes and industries in many countries, helping them expand and grow their sales, marketing and customer service."
+  },
+  {
+   "company": "Salesboom",
+   "field": "founder",
+   "value": "Rami Hamodah — President & Co-Founder"
+  },
+  {
+   "company": "Salesboom",
+   "field": "founder",
+   "value": "Troy Muise — CEO & Co-Founder"
+  },
+  {
+   "company": "Salesboom",
+   "field": "hq_city",
+   "value": "Halifax"
+  },
+  {
+   "company": "Salesboom",
+   "field": "hq_country",
+   "value": "Canada"
+  },
+  {
+   "company": "Salesboom",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Satori",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "SCAND",
+   "field": "description",
+   "value": "SCAND designs and develops custom software solutions, offering full-cycle software development of custom business solutions along with dedicated developers and staff augmentation. SCAND works with businesses that need custom software solutions, partnering with them to deliver software development outsourcing."
+  },
+  {
+   "company": "SCAND",
+   "field": "founded_year",
+   "value": "2000"
+  },
+  {
+   "company": "SCAND",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "SCG Cell Therapy",
+   "field": "description",
+   "value": "SCG Cell Therapy is a clinical-stage biotechnology company that develops novel immunotherapies, including the SCG101 autologous HBsAg-specific T-cell receptor-engineered T cell (TCR-T) therapy, for infectious diseases and their associated cancers. The company's immunotherapies are aimed at patients with pathogenic infections and associated cancers, such as hepatitis B-related hepatocellular carcinoma."
+  },
+  {
+   "company": "SCG Cell Therapy",
+   "field": "hq_city",
+   "value": "Singapore"
+  },
+  {
+   "company": "SCG Cell Therapy",
+   "field": "hq_country",
+   "value": "Singapore"
+  },
+  {
+   "company": "SCG Cell Therapy",
+   "field": "round",
+   "value": "Unknown $8.1M · 2023-04 (month only)"
+  },
+  {
+   "company": "SCG Cell Therapy",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Scylos",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Second Nature",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"Signals Venture Capital\"}"
+  },
+  {
+   "company": "Senseera",
+   "field": "round",
+   "value": "Seed $7.1M · 2025-01-07 · lead Lightspeed Venture Partners"
+  },
+  {
+   "company": "Senseera",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Seraphic",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "ServiceUp",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "description",
+   "value": "Sharethrough sells the Sharethrough Ad Platform, which uses proprietary technology to enhance standard ad formats and curate inventory across channels. Its advertiser solutions are sold to brands and agencies, and its publisher technology is offered to publishers who want to drive more revenue and ad performance. The company states that its ad enhancements are research-backed, with claimed results of 91% more likely to pay attention and 14% more likely to comprehend."
+  },
+  {
+   "company": "Sharethrough",
+   "field": "founder",
+   "value": "Dan Greenberg — Co-founder and CEO"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "founder",
+   "value": "Robert Fan — Co-founder and CTO"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "round",
+   "value": "Seed $1M · 2008-07-01"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "round",
+   "value": "Series A $5M · 2010-10-18 · lead North Bridge Venture Partners"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "round",
+   "value": "Unknown $5M · no date"
+  },
+  {
+   "company": "Sharethrough",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "description",
+   "value": "Shengshu Technology develops general world models that aim to unify the digital world and the physical world, and it offers the Vidu world generation model and the Motubrain world action model for the digital and physical worlds respectively. The Vidu API Open Platform serves customers in fields such as general internet, advertising, e-commerce, culture and tourism, comic drama, short drama, film and TV drama, and education."
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "founded_year",
+   "value": "2023"
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "hq_city",
+   "value": "Beijing"
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "hq_country",
+   "value": "China"
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "round",
+   "value": "Series A $600M · no date"
+  },
+  {
+   "company": "Shengshu Technology",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Sherpany",
+   "field": "description",
+   "value": "Sherpany provides executive and board meeting software that helps organisations manage meetings for their Boards of Directors and executive teams. Its software is designed to support Boards of Directors, executive leadership teams, and committees in highly regulated industries."
+  },
+  {
+   "company": "Sherpany",
+   "field": "founded_year",
+   "value": "2011"
+  },
+  {
+   "company": "Sherpany",
+   "field": "hq_city",
+   "value": "Zurich"
+  },
+  {
+   "company": "Sherpany",
+   "field": "hq_country",
+   "value": "Switzerland"
+  },
+  {
+   "company": "Sherpany",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Shumei",
+   "field": "founder",
+   "value": "Ren Lifeng — Founder"
+  },
+  {
+   "company": "Shumei",
+   "field": "round",
+   "value": "Series A $10M · no date"
+  },
+  {
+   "company": "Shumei",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "SiPearl",
+   "field": "founder",
+   "value": "Philippe Notton — CEO and Founder of SiPearl"
+  },
+  {
+   "company": "SiPearl",
+   "field": "founder",
+   "value": "Wayne Liang — Co-founder"
+  },
+  {
+   "company": "SiPearl",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"Arm\"}"
+  },
+  {
+   "company": "SiPearl",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "SiPhox Health",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Skylock",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Sloyd",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Smartville",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Snowpack",
+   "field": "founder",
+   "value": "Baptiste Polvé — Co-founder & CTO"
+  },
+  {
+   "company": "Snowpack",
+   "field": "founder",
+   "value": "Sébastien Groyer — Founder"
+  },
+  {
+   "company": "Snowpack",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "description",
+   "value": "SoLo Funds is a community banking platform that offers lending, borrowing, banking and intelligence in one place."
+  },
+  {
+   "company": "Solo Funds",
+   "field": "founded_year",
+   "value": "2018"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "founder",
+   "value": "Rodney Williams — Co-Founder & President"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "founder",
+   "value": "Travis Holoway — Co-Founder & CEO"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "round",
+   "value": "Seed $2M · no date"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "round",
+   "value": "Series A $10M · 2021-02-10"
+  },
+  {
+   "company": "Solo Funds",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Solstice",
+   "field": "round",
+   "value": "Unknown $3.1M · 2021-01-15"
+  },
+  {
+   "company": "Solstice",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Solutum",
+   "field": "description",
+   "value": "Solutum Technologies Ltd. develops a proprietary sustainable material that can be recycled, composted, or fully biodegraded in soil and water without leaving microplastics or toxic residues. Solutum offers its material to packaging manufacturers as a replacement for flexible plastic packaging. Solutum's film is stated to deliver mechanical performance comparable to plastic while using fewer materials."
+  },
+  {
+   "company": "Solutum",
+   "field": "founder",
+   "value": "Sharon Barak — Founder and President"
+  },
+  {
+   "company": "Solutum",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Sophie's Bionutrients",
+   "field": "founder",
+   "value": "Eugene Wang — Co-Founder & CEO"
+  },
+  {
+   "company": "Sophie's Bionutrients",
+   "field": "sector",
+   "value": "Food & Agriculture"
+  },
+  {
+   "company": "Space Forge",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"NATO Innovation Fund\"}"
+  },
+  {
+   "company": "Space Forge",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Spaceship",
+   "field": "description",
+   "value": "Spaceship is an investing app that lets people invest their money through its investment and super accounts, including the Spaceship Voyager investment app. Spaceship is aimed at Australians who want to invest their money and grow their wealth in their future."
+  },
+  {
+   "company": "Spaceship",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Spaceship",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "SpearUAV",
+   "field": "founder",
+   "value": "Gadi Kuperman — Founder & CTO"
+  },
+  {
+   "company": "SpearUAV",
+   "field": "round",
+   "value": "Series B filled: {\"amount_raised\":17000000}"
+  },
+  {
+   "company": "Speedata",
+   "field": "round",
+   "value": "Series B filled: {\"amount_raised\":44000000,\"lead_investor\":\"Walden Catalyst Ventures\"}"
+  },
+  {
+   "company": "Speedata",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Splash",
+   "field": "description",
+   "value": "Splash Financial operates an online lending marketplace where users browse loan offers from lenders, including personal loans, home equity lines of credit (HELOCs), and student loan refinancing. Its customers are consumers who want to borrow money for personal, home improvement, or student loan refinancing needs."
+  },
+  {
+   "company": "Splash",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Splash",
+   "field": "founder",
+   "value": "Steven Muszynski — Founder & CEO"
+  },
+  {
+   "company": "Splash",
+   "field": "round",
+   "value": "Series C $70M · 2025-09-17"
+  },
+  {
+   "company": "Splash",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Stardust App",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Stigg",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"Unusual Ventures\"}"
+  },
+  {
+   "company": "Stigg",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "StoreDot",
+   "field": "round",
+   "value": "Series C filled: {\"amount_raised\":60000000,\"valuation\":440000000,\"is_valuation_estimated\":null}"
+  },
+  {
+   "company": "StoreDot",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "STYL Solutions",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Supersonic Studios",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Surge AI",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "SVOLT",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "SweGan",
+   "field": "round",
+   "value": "Series B filled: {\"lead_investor\":\"Thisbe AB\"}"
+  },
+  {
+   "company": "SweGan",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Swift Engineering",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "TabTale",
+   "field": "founder",
+   "value": "Nir Bejerano"
+  },
+  {
+   "company": "TabTale",
+   "field": "founder",
+   "value": "Oran Kushnir"
+  },
+  {
+   "company": "TabTale",
+   "field": "founder",
+   "value": "Sagi Schliesser — CEO & Co-Founder"
+  },
+  {
+   "company": "TabTale",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Tailor Brands",
+   "field": "description",
+   "value": "Tailor Brands is an all-in-one online platform that helps you form your LLC and stay compliant with guided tools and AI-powered support. Tailor Brands helps entrepreneurs start and run their business in one easy-to-use dashboard."
+  },
+  {
+   "company": "Tailor Brands",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "TailorMed",
+   "field": "round",
+   "value": "Series A filled: {\"lead_investor\":\"Providence Ventures\"}"
+  },
+  {
+   "company": "TailorMed",
+   "field": "round",
+   "value": "Unknown $12.5M · 2024-11-21 · lead Poalim Tech"
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "description",
+   "value": "Talkin' Things designs and manufactures UHF RFID tags and inlays, including standard and personalized tags, and offers custom tag designs from over 100 antenna designs. The company sells its RFID tags to business customers and integrators who need tags for their projects and products, such as those in tracking and inventory management."
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "founded_year",
+   "value": "2014"
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "hq_city",
+   "value": "Warsaw"
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "hq_country",
+   "value": "Poland"
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "round",
+   "value": "Unknown $20M · 2022-05-11"
+  },
+  {
+   "company": "Talkin' Things",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Taskworld",
+   "field": "description",
+   "value": "Taskworld is a cloud-based project management software that lets teams manage projects and tasks, with task comments, @mentions, file sharing directly on tasks, and live dashboards that show real-time updates on task completion, delays, and team engagement. Taskworld is sold to large enterprises and hospitality groups, such as Accor and Dusit, that use it to coordinate global projects and connect teams across hundreds of departments."
+  },
+  {
+   "company": "Taskworld",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Taskworld",
+   "field": "founder",
+   "value": "Fred Mouawad"
+  },
+  {
+   "company": "Taskworld",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Tavus",
+   "field": "round",
+   "value": "Seed $6.1M · no date"
+  },
+  {
+   "company": "Tavus",
+   "field": "round",
+   "value": "Series A $18M · 2024-03-12 · lead Scale Venture Partners"
+  },
+  {
+   "company": "Tavus",
+   "field": "round",
+   "value": "Unknown $40M · 2025-11-11"
+  },
+  {
+   "company": "Tavus",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Telepatia AI",
+   "field": "description",
+   "value": "Telepatia is an AI scribe that writes clinical notes while the doctor sees the patient, taking the administrative work off the doctor's hands. Its institutional plan is sold to clinics, hospitals and networks of offices, and its individual plan is sold to independent physicians."
+  },
+  {
+   "company": "Telepatia AI",
+   "field": "founded_year",
+   "value": "2025"
+  },
+  {
+   "company": "Telepatia AI",
+   "field": "founder",
+   "value": "Nicolas Abad — Co-Founder & CEO"
+  },
+  {
+   "company": "Telepatia AI",
+   "field": "round",
+   "value": "Unknown $42M · 2026-07-09"
+  },
+  {
+   "company": "Telepatia AI",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Teralytics",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "TestEvolve",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "TestEvolve",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Tianrang Intelligence",
+   "field": "round",
+   "value": "Series A $26M · 2018-08-06"
+  },
+  {
+   "company": "Tianrang Intelligence",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Timely AI",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Tines",
+   "field": "round",
+   "value": "Series B filled: {\"lead_investor\":\"Addition\"}"
+  },
+  {
+   "company": "Tines",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "TipRanks",
+   "field": "description",
+   "value": "TipRanks is a comprehensive research tool that helps investors make better, data-driven investment decisions."
+  },
+  {
+   "company": "TipRanks",
+   "field": "founded_year",
+   "value": "2012"
+  },
+  {
+   "company": "TipRanks",
+   "field": "founder",
+   "value": "Gilad Gat — Co-Founder & CTO"
+  },
+  {
+   "company": "TipRanks",
+   "field": "founder",
+   "value": "Uri Gruenbaum — Co-Founder & CEO"
+  },
+  {
+   "company": "TipRanks",
+   "field": "hq_city",
+   "value": "Tel Aviv"
+  },
+  {
+   "company": "TipRanks",
+   "field": "hq_country",
+   "value": "Israel"
+  },
+  {
+   "company": "TipRanks",
+   "field": "round",
+   "value": "Unknown $77M · 2021-04 (month only)"
+  },
+  {
+   "company": "TipRanks",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Tomo",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "description",
+   "value": "Tomorrow offers a modern, intuitive current account for everyday life, with a free Visa card, smart features, a full overview of expenses and personal support, and part of the money in the account finances sustainable projects such as renewable energy, social infrastructure and affordable housing. Tomorrow's current account is offered to individual customers who want their everyday banking to match their values, and it is run through a mobile app. Tomorrow states that not a cent of the account money is invested in fossil fuels or weapons."
+  },
+  {
+   "company": "Tomorrow",
+   "field": "founded_year",
+   "value": "2017"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "founder",
+   "value": "Inas Nureldin — Co-Founder & Co-Managing Director"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "founder",
+   "value": "Michael Schweikart — Co-Founder"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "hq_city",
+   "value": "Berlin"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "hq_country",
+   "value": "Germany"
+  },
+  {
+   "company": "Tomorrow",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "TourRadar",
+   "field": "description",
+   "value": "TourRadar is an online platform that lets customers book multi-day tours and organized adventures offered by tour operators. Its customers are travelers who book multi-day tours and organized adventures, including customers in the DACH region who can book tours in German."
+  },
+  {
+   "company": "TourRadar",
+   "field": "founder",
+   "value": "Shawn Pittman — Co-Founder"
+  },
+  {
+   "company": "TourRadar",
+   "field": "founder",
+   "value": "Travis Pittman — Co-Founder & CEO"
+  },
+  {
+   "company": "TourRadar",
+   "field": "round",
+   "value": "Series C $50M · 2018-06-29 · lead TCV"
+  },
+  {
+   "company": "TourRadar",
+   "field": "round",
+   "value": "Unknown $10M · 2017-10-24"
+  },
+  {
+   "company": "TourRadar",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Tpay",
+   "field": "description",
+   "value": "Tpay is an online payments operator that offers fast online transfers, SMS micropayments, credit card processing and other payment services. Tpay offers its payment gateway to businesses that sell online and in-store, including e-commerce store owners. Tpay states that it has no hidden fees and no long contracts, and that it pays out commission every month."
+  },
+  {
+   "company": "Tpay",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Travelier",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Trucker Path",
+   "field": "round",
+   "value": "Unknown $30M · 2017-06 (month only)"
+  },
+  {
+   "company": "Trucker Path",
+   "field": "sector",
+   "value": "Automotive & Mobility"
+  },
+  {
+   "company": "TrustLogix",
+   "field": "round",
+   "value": "Seed filled: {\"lead_investor\":\"WestWave Capital\"}"
+  },
+  {
+   "company": "TrustLogix",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Twill",
+   "field": "description",
+   "value": "Twill sells a unified digital care platform that delivers digital-led chronic condition support and personalized care tools to people. Twill sells its platform to employers, health plans, and pharma companies."
+  },
+  {
+   "company": "Twill",
+   "field": "founder",
+   "value": "Ofer Leidner — Co-Founder"
+  },
+  {
+   "company": "Twill",
+   "field": "founder",
+   "value": "Tomer Ben-Kiki — Co-Founder & Chief Executive Officer"
+  },
+  {
+   "company": "Twill",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Tymit",
+   "field": "description",
+   "value": "Tymit provides white-labelled instalment credit solutions, and its Tymit card lets customers plan their spending and see the true total cost of a transaction before spreading payments. Tymit sells its instalment credit solutions to financial institutions and merchants."
+  },
+  {
+   "company": "Tymit",
+   "field": "founded_year",
+   "value": "2017"
+  },
+  {
+   "company": "Tymit",
+   "field": "founder",
+   "value": "Martin Magnone — Co-Founder & CEO"
+  },
+  {
+   "company": "Tymit",
+   "field": "hq_city",
+   "value": "London"
+  },
+  {
+   "company": "Tymit",
+   "field": "hq_country",
+   "value": "United Kingdom"
+  },
+  {
+   "company": "Tymit",
+   "field": "round",
+   "value": "Unknown $26M · 2022-10-26"
+  },
+  {
+   "company": "Tymit",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Umiles",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Ursa Major",
+   "field": "sector",
+   "value": "Industrial & Manufacturing"
+  },
+  {
+   "company": "Usersnap",
+   "field": "description",
+   "value": "Usersnap is a product evidence platform that combines surveys, visual feedback and AI insights, and keeps each insight linked to the feedback behind it. Usersnap sells its platform to enterprise product teams."
+  },
+  {
+   "company": "Usersnap",
+   "field": "founder",
+   "value": "David Tintner — Founder"
+  },
+  {
+   "company": "Usersnap",
+   "field": "founder",
+   "value": "Sagi Shrieber — Founder"
+  },
+  {
+   "company": "Usersnap",
+   "field": "sector",
+   "value": "SaaS & Dev Tools"
+  },
+  {
+   "company": "Valora",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Varthana",
+   "field": "description",
+   "value": "Varthana provides term loans to schools for capacity expansion, growth and improvement. Varthana lends to private schools in India, particularly affordable schools serving low- and middle-income families."
+  },
+  {
+   "company": "Varthana",
+   "field": "hq_city",
+   "value": "Bengaluru"
+  },
+  {
+   "company": "Varthana",
+   "field": "hq_country",
+   "value": "India"
+  },
+  {
+   "company": "Varthana",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Vectorious",
+   "field": "round",
+   "value": "Unknown $9.5M · 2018-03 (month only)"
+  },
+  {
+   "company": "Vectorious",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Vega",
+   "field": "round",
+   "value": "Unknown $65M · 2025-09-16"
+  },
+  {
+   "company": "Vega",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "description",
+   "value": "Virtual Internships runs remote work-experience programs that match interns with guaranteed internships in their chosen career field, using AI to make the match. The programs serve universities, students, and companies that want to hire interns or give their students access to internships, across many industries and regions. The company states that it guarantees a remote internship in the chosen industry and region."
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "founder",
+   "value": "Daniel Nivern — CEO & Co-Founder"
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "founder",
+   "value": "Ed Holroyd Pearce — Co-Founder & President"
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "founder",
+   "value": "Edward Holroyd Pearce — Co-Founder"
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "round",
+   "value": "Series A $14.3M · 2022-09-15"
+  },
+  {
+   "company": "Virtual Internships",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Vodeno",
+   "field": "company_number",
+   "value": "0000728418"
+  },
+  {
+   "company": "Vodeno",
+   "field": "description",
+   "value": "Vodeno combines a fully API-based, cloud-native platform with access to a full banking licence through its partnership with Aion Bank, and it offers Banking-as-a-Service solutions such as cards, payments, lending, savings accounts and a white-label mobile app. Vodeno serves both non-financial companies that want to offer financial services without becoming regulated entities, and regulated and non-regulated companies that embed financial products into their offering."
+  },
+  {
+   "company": "Vodeno",
+   "field": "founded_year",
+   "value": "2018"
+  },
+  {
+   "company": "Vodeno",
+   "field": "hq_city",
+   "value": "Warsaw"
+  },
+  {
+   "company": "Vodeno",
+   "field": "hq_country",
+   "value": "Poland"
+  },
+  {
+   "company": "Vodeno",
+   "field": "incorporation_date",
+   "value": "2018-04-19"
+  },
+  {
+   "company": "Vodeno",
+   "field": "incorporation_jurisdiction",
+   "value": "Poland"
+  },
+  {
+   "company": "Vodeno",
+   "field": "legal_name",
+   "value": "VODENO SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+  },
+  {
+   "company": "Vodeno",
+   "field": "registered_address",
+   "value": "UL. DOBRA 40, 00-344 WARSZAWA"
+  },
+  {
+   "company": "Vodeno",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Voyantis",
+   "field": "founder",
+   "value": "Eran Friendinger — Founder"
+  },
+  {
+   "company": "Voyantis",
+   "field": "round",
+   "value": "Unknown $41M · 2025-02-11"
+  },
+  {
+   "company": "WayToGrow",
+   "field": "description",
+   "value": "WayToGrow provides advertising management tools that offer ad placement optimization, A/B testing, ad inventory management, real-time performance tracking, and reporting and analytics. WayToGrow's tools are sold to publishers who want to monetize their websites and digital content through advertising."
+  },
+  {
+   "company": "WayToGrow",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "webAI",
+   "field": "sector",
+   "value": "AI & ML"
+  },
+  {
+   "company": "Webhose",
+   "field": "founder",
+   "value": "Yaron Mor — Founder"
+  },
+  {
+   "company": "Webhose",
+   "field": "hq_city",
+   "value": "Bnei Brak"
+  },
+  {
+   "company": "Webhose",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Wellnite",
+   "field": "description",
+   "value": "Wellnite provides online mental healthcare through personalized therapy and medication support, along with a mental health platform that includes mood tracking and progress tools. Wellnite's services are offered to individuals seeking mental health care, including support with anxiety, depression, and relationship issues, and its provider network is available to insurance members."
+  },
+  {
+   "company": "Wellnite",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Workzone",
+   "field": "description",
+   "value": "Workzone sells project management software that helps teams plan, track, and collaborate on their work, with human support and an AI work assistant named Wally. Its customers are teams in marketing, operations, and across departments at organizations such as universities, healthcare, financial institutions, manufacturers, nonprofits, real estate, and services firms. Workzone includes guided onboarding and project management coaching with its software, and its support is provided by people."
+  },
+  {
+   "company": "Workzone",
+   "field": "founder",
+   "value": "Rick Mosenkis — Founder & CEO"
+  },
+  {
+   "company": "Workzone",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "xFarm",
+   "field": "description",
+   "value": "xFarm sells a farm management software, a digital platform that combines field activities, reports, sensor and satellite data, and agronomic models to help farmers make decisions. The platform is sold to farmers and agribusiness companies, and also to agricultural machinery manufacturers that use it to view supply chain data."
+  },
+  {
+   "company": "xFarm",
+   "field": "sector",
+   "value": "Food & Agriculture"
+  },
+  {
+   "company": "YesWeHack",
+   "field": "description",
+   "value": "YesWeHack sells an API-integrated Offensive Security and Exposure Management platform that finds exposed assets and turns security testing into evidence, backed by a Bug Bounty community of ethical hackers. Its customers are organisations of all sizes that want their security tested by ethical hackers, including large enterprises in sectors such as media, software, consumer goods and cosmetics."
+  },
+  {
+   "company": "YesWeHack",
+   "field": "founded_year",
+   "value": "2015"
+  },
+  {
+   "company": "YesWeHack",
+   "field": "hq_city",
+   "value": "Paris"
+  },
+  {
+   "company": "YesWeHack",
+   "field": "hq_country",
+   "value": "France"
+  },
+  {
+   "company": "YesWeHack",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "YourDost",
+   "field": "description",
+   "value": "YourDOST sells evidence-based wellness solutions, offering 24/7 access to certified experts such as psychologists, counsellors, nutritionists, and psychiatrists in over 20 Indian languages, with personalized programs featuring gamified and interactive experiences. YourDOST sells its wellness solutions to organizations that want to build resilient and thriving teams, including workplaces and campuses."
+  },
+  {
+   "company": "YourDost",
+   "field": "founder",
+   "value": "Puneet Manjua — Co-founder"
+  },
+  {
+   "company": "YourDost",
+   "field": "founder",
+   "value": "Richa Singh — Co-Founder & CEO"
+  },
+  {
+   "company": "YourDost",
+   "field": "hq_city",
+   "value": "Bangalore"
+  },
+  {
+   "company": "YourDost",
+   "field": "hq_country",
+   "value": "India"
+  },
+  {
+   "company": "YourDost",
+   "field": "round",
+   "value": "Seed $0.4M · 2015-09 (month only)"
+  },
+  {
+   "company": "YourDost",
+   "field": "round",
+   "value": "Series A $1.2M · 2016-06-27 · lead SAIF Partners"
+  },
+  {
+   "company": "YourDost",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Yousign",
+   "field": "description",
+   "value": "Youtrust (formerly Yousign) is a digital trust platform that provides electronic signature, identity and document verification, and electronic seal services. Its solutions are sold to SMEs and mid-sized businesses, including highly regulated sectors such as insurance, finance, and human resources. All data is hosted and processed in Europe, and the platform is designed to comply with eIDAS."
+  },
+  {
+   "company": "Yousign",
+   "field": "founded_year",
+   "value": "2013"
+  },
+  {
+   "company": "Yousign",
+   "field": "founder",
+   "value": "Luc Pallavidino — Co-founder"
+  },
+  {
+   "company": "Yousign",
+   "field": "sector",
+   "value": "Cybersecurity"
+  },
+  {
+   "company": "Zeni",
+   "field": "description",
+   "value": "Zeni sells AI bookkeeping and AI accounting software, which pairs an AI Accountant and an AI CFO with expert review to close books on time. Zeni's products are sold to startups, and its AI Accountant and AI CFO serve startup finance operations and accounting. Zeni's AI categorizes transactions as they happen, so its dashboard reflects current activity rather than last quarter."
+  },
+  {
+   "company": "Zeni",
+   "field": "founder",
+   "value": "Snehal Shinde — CPO & Co-Founder"
+  },
+  {
+   "company": "Zeni",
+   "field": "round",
+   "value": "Series B $34M · 2021-08-04"
+  },
+  {
+   "company": "Zeni",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Zuma",
+   "field": "description",
+   "value": "Zuma sells Kelsey, an AI assistant that handles resident enquiries, scheduling, payment reminders, and move-out tasks for property management teams. Zuma sells its AI assistant to multifamily property management companies."
+  },
+  {
+   "company": "Zuma",
+   "field": "founder",
+   "value": "Kendrick Bradley"
+  },
+  {
+   "company": "Zuma",
+   "field": "founder",
+   "value": "Shiv Gettu — CEO & Cofounder"
+  },
+  {
+   "company": "Zuma",
+   "field": "round",
+   "value": "Unknown $6.7M · 2021-11-19"
+  },
+  {
+   "company": "Zuma",
+   "field": "sector",
+   "value": "Real Estate"
+  }
+ ],
+ "acceptance": []
+}

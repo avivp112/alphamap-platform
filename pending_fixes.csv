@@ -1,0 +1,42 @@
+﻿batch,company,field,value,reason,created,status
+8,Lulalend,tags,Lending,"report_lint: tags ""Lending"" is in the report and breaks a rule: its quote and address do not name the company",2026-11-19,open
+8,KtoMaLek,tags,Healthcare IT & Administration,"a consumer drug search, not Healthcare IT",2026-11-19,open
+8,Kry,leader,Henrik Kennedy — VP Corporate Affairs,VP Corporate Affairs is not senior management,2026-11-19,open
+8,lawhive,office,"London, United Kingdom",a registered address is no office,2026-11-19,open
+8,Smarter Contracts,hq_country,United Kingdom,a registered address is no headquarters,2026-11-19,open
+8,Smarter Contracts,hq_city,London,a registered address is no headquarters,2026-11-19,open
+8,DataGateway,news,2019-10-15 — DataGateway course content featured in Government CIO Portal open data case study,"the address says 20200714, not 2019-10-15",2026-11-19,open
+8,FindMe,tags,Industrial Automation,"security team management, not Industrial Automation",2026-11-19,open
+8,DataGateway,tags,AI Infrastructure,wrong in the sample check,2026-11-19,open
+8,Orizuru Therapeutics,tags,Biotech / Genomics,wrong in the sample check,2026-11-19,open
+8,Screaming Frog,headcount_history,30 on 2026-11-19 (site_stated),wrong in the sample check,2026-11-19,open
+8,Screaming Frog,founder,Will Hodson — Co-founder,a role at another company (Co-Founder – The Big Deal),2026-11-19,open
+8,Shyft,hq_city,Miami,a name several companies carry: the value does not come from the company's own site or a source naming its domain,2026-11-19,open
+8,Weezy,founder,Alec Dent — Co-Founder & COO,a role (COO) that is not in the quote,2026-11-19,open
+8,Shyft,hq_country,United States,a name several companies carry: the value does not come from the company's own site or a source naming its domain,2026-11-19,open
+8,Lendbox,round,Unknown amount not disclosed · 2018-11-25 · lead IvyCap Ventures,a data platform's profile page is no source for a round,2026-11-19,open
+8,lawhive,round,Series B $60M · 2026-02 (month only),"the round type was taken from an address, not from a quote",2026-11-19,open
+8,Nordigen,round,Debt $0.8M · 2017-09-07 · lead Seedcamp,Debt without a source that says debt and a lead without led by,2026-11-19,open
+8,Orizuru Therapeutics,round,Unknown amount not disclosed · 2021-08-10,no quote and the page announces a launch not funding,2026-11-19,open
+8,TrustCert,tags,Data Security,a technical specification not the verified description,2026-11-19,open
+8,Lulalend,tags,"Lending, Payments",a general sentence not the verified description,2026-11-19,open
+8,Smarter Contracts,founded_year,2019,the site says 2018 and another source 2019,2026-11-19,open
+8,FindMe,sector,Industrial & Manufacturing,audit: wrong in the audit,2026-11-19,open
+9,Buildium,founder,Buildium Co — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Buildium,founder,Publishes Lessons — Co-founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Bumper,founder,Bumper Co — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,CodeSignal,founder,CodeSignal Co — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Clutch Security,founder,Company News — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Conductor Quantum,founder,Conductor Quantum — Inc. founders@conductorquantum.com.,acceptance: founder name is not a person's name,2026-11-21,open
+9,Credit Benchmark,founder,Credit Benchmark — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Credit Benchmark,founder,Executive Chairman — Co-founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Nuro,founder,"Company Nuro — Founded in 2016, Nuro is a pioneer in AI-first autonomy, revolutionizing mobilit",acceptance: founder name is not a person's name,2026-11-21,open
+9,Regie.ai,founder,For Founders — Founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Travelier,founder,Travelier BookawayGroup — Co-founder,acceptance: founder name is not a person's name,2026-11-21,open
+9,Bloom Security,founder,Itai Keren — Founder,audit: founder name not in the quote,2026-11-23,open
+9,MinerEye,round,Unknown $2.5M · 2018-12-20,audit: a grant is not a funding round,2026-11-23,open
+9,Usersnap,founder,Sagi Shrieber — Founder,audit: founders of another blog quoted in a Usersnap post,2026-11-23,open
+9,Dataminr,round,Unknown $318M · 2026-08-26,audit: a government contract is not a funding round,2026-11-23,open
+9,Deliverect,founder,Jelte Vrijhoef — Co-Founder & CPO,audit: role mismatch the quote says CTO,2026-11-23,open
+9,Deliverect,founder,Jérôme Laredo — Co-Founder & President,audit: role mismatch the quote says CPO,2026-11-23,open
+9,CorPower Ocean,founder,Rahul Shendure — Co-Founder and Board Chair,audit: co-founder of Oscilla from an Oscilla SEC filing,2026-11-23,open

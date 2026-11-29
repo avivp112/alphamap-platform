@@ -9,6 +9,9 @@ import { CompanyLogo } from "./CompanyLogo";
 import type { SemanticMatch } from "../../lib/semanticSearch";
 import { streamChatAnalyst, parseAnswerSegments, type ChatHistoryTurn } from "../../lib/chatAnalyst";
 import { cleanNarrative } from "../../../lib/enrichment/narrative";
+import { HomeStart } from "./home/HomeStart";
+import { useKeraContext } from "./home/useKeraContext";
+import { clearRecent, loadRecent, saveRecent } from "../../lib/recentQuestions";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AISearchWorkspace — the multi-turn AlphaMap AI Analyst on the Market
@@ -96,8 +99,11 @@ function useKeyboardInset(): number {
   return inset;
 }
 
-export function AISearchWorkspace() {
+export function AISearchWorkspace({ redesign = false, initialQuery = null }: { redesign?: boolean; initialQuery?: string | null }) {
   const { t } = useTranslation();
+  const [recent, setRecent]         = useState<string[]>(() => loadRecent());
+  const askedInitial = useRef(false);
+  const kera = useKeraContext(redesign);
   const [input, setInput]           = useState("");
   const [turns, setTurns]           = useState<Turn[]>([]);
   const [citeTarget, setCiteTarget] = useState<SemanticMatch | null>(null);
@@ -135,6 +141,7 @@ export function AISearchWorkspace() {
     abortRef.current?.abort();
     const ac = new AbortController();
     abortRef.current = ac;
+    setRecent(saveRecent(text));
 
     const history: ChatHistoryTurn[] = [
       ...turns.map((t) => ({ role: t.role, content: t.content })),
@@ -163,6 +170,11 @@ export function AISearchWorkspace() {
     });
   }, [turns, updateLastTurn]);
 
+  // Ctrl+K "Ask AlphaMap" arrives as /dashboard?q=...: ask it once.
+  useEffect(() => {
+    if (initialQuery && !askedInitial.current) { askedInitial.current = true; sendMessage(initialQuery); }
+  }, [initialQuery, sendMessage]);
+
   const newConversation = () => {
     abortRef.current?.abort();
     setTurns([]);
@@ -173,6 +185,16 @@ export function AISearchWorkspace() {
 
   const isSending = turns.length > 0 && turns[turns.length - 1].status === "streaming";
   const hasConversation = turns.length > 0;
+
+  if (redesign && !hasConversation) {
+    return (
+      <>
+        <HomeStart input={input} onInput={setInput} inputRef={inputRef} onAsk={sendMessage} sending={isSending}
+          recent={recent} onClearRecent={() => { clearRecent(); setRecent([]); }} kera={kera} />
+        {citeTarget && <CitationModal match={citeTarget} onClose={() => setCiteTarget(null)} />}
+      </>
+    );
+  }
 
   return (
     <section className="relative overflow-hidden rounded-[10px] border border-gray-100 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
@@ -205,7 +227,7 @@ export function AISearchWorkspace() {
         ) : (
           <div className="mx-auto flex max-w-2xl items-center justify-between">
             <div className="flex items-center gap-1.5 text-sm font-bold text-[#0F172A]">
-              <Sparkles className="h-4 w-4 text-[#7C8967]" />{t("aiSearch.aiAnalysis")}
+              <Sparkles className="h-4 w-4 text-[#7C8967]" />{redesign ? "Kera" : t("aiSearch.aiAnalysis")}
             </div>
             <button
               type="button"
@@ -236,6 +258,7 @@ export function AISearchWorkspace() {
                     sourceCount={turn.matches.length}
                     citeMap={citeMap}
                     onCite={setCiteTarget}
+                    label={redesign ? "Kera" : undefined}
                   />
                   {turn.status === "error" && (
                     <StatePanel
@@ -337,8 +360,9 @@ export function AISearchWorkspace() {
 
 // ── Grounded answer block ────────────────────────────────────────────────────
 function AnswerBlock({
-  answer, streaming, toolStatus, sourceCount, citeMap, onCite,
+  answer, streaming, toolStatus, sourceCount, citeMap, onCite, label,
 }: {
+  label?: string;
   answer: string;
   streaming: boolean;
   toolStatus?: string | null;
@@ -355,7 +379,7 @@ function AnswerBlock({
         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F172A]">
           <Sparkles className="h-3.5 w-3.5 text-white" />
         </div>
-        <h3 className="text-sm font-bold text-[#0F172A]">{t("aiSearch.aiAnalysis")}</h3>
+        <h3 className="text-sm font-bold text-[#0F172A]">{label ?? t("aiSearch.aiAnalysis")}</h3>
         {streaming && (
           <span className="flex items-center gap-1 text-[11px] font-medium text-gray-400">
             <Loader2 className="h-3 w-3 animate-spin" /> {toolStatus ?? "synthesizing…"}

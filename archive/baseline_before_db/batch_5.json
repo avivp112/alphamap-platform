@@ -1,0 +1,516 @@
+{
+ "batch": 5,
+ "commit": "b7037891f903ecb56003bf6d0708129dc743ebdc",
+ "created_at": "2026-11-19T09:09:54.277Z",
+ "companies": 25,
+ "source": "the code at b7037891f9, from the recordings",
+ "values": [
+  {
+   "company": "Choiz",
+   "field": "news",
+   "value": "2022-07-23 — Argentina’s Choiz Raises USD $1.5M Seed Round"
+  },
+  {
+   "company": "Choiz",
+   "field": "round",
+   "value": "Seed $1.5M · 2022-07-23"
+  },
+  {
+   "company": "Conotoxia",
+   "field": "founder",
+   "value": "Marcin Pióro — Founder"
+  },
+  {
+   "company": "Conotoxia",
+   "field": "news",
+   "value": "2024-10-09 — Cinkciarz.pl Declares War on Polish Banks: Plans to Sue 8 for 5 Billion Zlotys"
+  },
+  {
+   "company": "Conotoxia",
+   "field": "news",
+   "value": "2025-10-19 — CySEC fines Conotoxia for non-compliance with AML directive"
+  },
+  {
+   "company": "Conotoxia",
+   "field": "news",
+   "value": "2026-06-05 — CySEC Withdraws CFD Provider Conotoxia Ltd Licence After Around One-Year Suspension"
+  },
+  {
+   "company": "Dietly",
+   "field": "description",
+   "value": "Dietly is a marketplace and comparison platform where customers choose and order diet meal-box plans, combining SaaS, e-commerce, logistics and foodtech in one ecosystem."
+  },
+  {
+   "company": "Dietly",
+   "field": "sector",
+   "value": "E-commerce & Retail"
+  },
+  {
+   "company": "Dietly",
+   "field": "tags",
+   "value": "Marketplaces"
+  },
+  {
+   "company": "Humi",
+   "field": "description",
+   "value": "Humi, now part of Employment Hero, provides an all-in-one employment operating system that covers HR, payroll, hiring, benefits, and scheduling on one platform. It is built for Canadian small and medium-sized businesses."
+  },
+  {
+   "company": "Humi",
+   "field": "employee_count",
+   "value": "150"
+  },
+  {
+   "company": "Humi",
+   "field": "employee_range",
+   "value": "51-200"
+  },
+  {
+   "company": "Humi",
+   "field": "founded_year",
+   "value": "2016"
+  },
+  {
+   "company": "Humi",
+   "field": "hq_city",
+   "value": "Toronto"
+  },
+  {
+   "company": "Humi",
+   "field": "hq_country",
+   "value": "Canada"
+  },
+  {
+   "company": "Humi",
+   "field": "news",
+   "value": "2020-06-23 — Humi raises $15 million Series A to further develop HR, payroll software"
+  },
+  {
+   "company": "Humi",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Humi",
+   "field": "tags",
+   "value": "HR Tech"
+  },
+  {
+   "company": "Mintifi",
+   "field": "competitor_declared",
+   "value": "InCred"
+  },
+  {
+   "company": "Mintifi",
+   "field": "competitor_declared",
+   "value": "Kinara"
+  },
+  {
+   "company": "Mintifi",
+   "field": "competitor_declared",
+   "value": "KredX"
+  },
+  {
+   "company": "Mintifi",
+   "field": "competitor_declared",
+   "value": "Oxyzo"
+  },
+  {
+   "company": "Mintifi",
+   "field": "description",
+   "value": "Mintifi offers supply chain financing through its platform, including smart term loans for buying inventory, electronic invoicing and payment solutions, and APIs that integrate with ERP systems. Its financing and payment solutions are sold to enterprises and SMEs across corporate, distributor, and retailer networks in India, including the last mile of distribution."
+  },
+  {
+   "company": "Mintifi",
+   "field": "hq_city",
+   "value": "Mumbai"
+  },
+  {
+   "company": "Mintifi",
+   "field": "hq_country",
+   "value": "India"
+  },
+  {
+   "company": "Mintifi",
+   "field": "news",
+   "value": "2023-03-09 — Supply chain financing company Mintifi scores $110m Series D"
+  },
+  {
+   "company": "Mintifi",
+   "field": "news",
+   "value": "2024-12-10 — Mintifi raises $180 million in funding, valuation soars to $850 million"
+  },
+  {
+   "company": "Mintifi",
+   "field": "news",
+   "value": "2025-09-12 — Mintifi’s FY25 Profit Surges 56% To INR 145 Cr"
+  },
+  {
+   "company": "Mintifi",
+   "field": "round",
+   "value": "Series D $110M · 2023-03-09"
+  },
+  {
+   "company": "Mintifi",
+   "field": "round",
+   "value": "Unknown $180M · 2024-12-10"
+  },
+  {
+   "company": "Mintifi",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Paradox AI",
+   "field": "description",
+   "value": "Paradox sells conversational hiring software that automates recruiting tasks such as screening, interview scheduling, and onboarding. Its AI assistant is used by global clients hiring for frontline high-volume hourly and high-skilled professional roles."
+  },
+  {
+   "company": "Paradox AI",
+   "field": "news",
+   "value": "2021-12-27 — On a Mission to Build the Next Generation of HR and Recruiting Software through Conversational AI, Paradox Raises $200M Series C"
+  },
+  {
+   "company": "Paradox AI",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Sami",
+   "field": "description",
+   "value": "Sami sells a health plan with a personal doctor, as stated on its website. Sami serves individuals and companies, including MEI (individual micro-entrepreneurs with a CNPJ), who live in the capital and the Metropolitan Region of São Paulo."
+  },
+  {
+   "company": "Sami",
+   "field": "founder",
+   "value": "Andre Boff — Cofundador da Salú"
+  },
+  {
+   "company": "Sami",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Sami",
+   "field": "tags",
+   "value": "Insurance / Insurtech"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "description",
+   "value": "Six Degrees is a cloud managed service provider that offers core, hybrid cloud, cyber security and modern work capabilities. Six Degrees' capabilities are described on its website for organisations seeking hybrid cloud, cyber security and modern work services."
+  },
+  {
+   "company": "Six Degrees",
+   "field": "employee_count",
+   "value": "450"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "employee_range",
+   "value": "201-500"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "founded_year",
+   "value": "2011"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "founder",
+   "value": "Alastair Mills — Founder"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "founder_background",
+   "value": "Alastair Mills: previous role — SpiriTel PLC, led (former Penta portfolio company)"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "leader",
+   "value": "Vince DeLuca — CEO"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "news",
+   "value": "2015-06-17 — Charlesbank Capital Partners to acquire Six Degrees from Penta Capital - Six Degrees"
+  },
+  {
+   "company": "Six Degrees",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "STC",
+   "field": "description",
+   "value": "STC Bank is a digital bank that offers banking services and card management through a mobile app, and it has transformed from an e-wallet account into a digital bank account. STC Bank sells business banking solutions to companies that use its merchant portal to manage payments and employee salaries and to grow their business."
+  },
+  {
+   "company": "STC",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "STC",
+   "field": "tags",
+   "value": "Banking / Neobanking"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "no_run_date_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_tag_pages_any",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_cookie_tag",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "acquired_only_from_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_rounds",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_url_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_description",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_sector",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "round_type_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_non_sentence_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "leader_role_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_customer_page_founded",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "memory_rows_pass_rules",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_competitors",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "hq_quote_is_address_or_declaration",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored_paths",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_yahoo_republish",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_paid_distribution",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_product_review_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_job_ad_tags",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "paradox_founded",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "paradox_series_c",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "no_tag_pages",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "medipass_guide",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "six_degrees_founder_once",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "six_degrees_background_once",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "choiz_no_lead",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "mintifi_lending",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "humi_acquired",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "medipass_acquired",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "six_degrees_acquired",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "dietly_acquired",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "not_enriched_mototech",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "not_enriched_nooma",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "not_enriched_plott",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "dietly_sector",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "paradox_tags_not_workday",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "medipass_not_ron",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_name_proposal_when_acquired",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "no_name_proposal_medipass",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "conotoxia_collapse",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "conotoxia_licence",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "six_degrees_no_crawl_date",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "paradox_series_c_headline",
+   "severity": "error",
+   "pass": false
+  },
+  {
+   "id": "paradox_acquired",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "medipass_brand",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "humi_series_b",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "mintifi_180",
+   "severity": "gap",
+   "pass": true
+  },
+  {
+   "id": "mintifi_series_d_dated",
+   "severity": "gap",
+   "pass": true
+  },
+  {
+   "id": "mintifi_no_undated_d",
+   "severity": "error",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "batch": 6,
+ "commit": "970930676fd899b51bd51743feee51b05dd063d9",
+ "created_at": "2026-11-19T08:50:22.010Z",
+ "companies": 25,
+ "source": "the code at 970930676f, from the recordings; filtered to the values the database holds on 2026-11-24 (baseline_from_db.ts)",
+ "values": [
+  {
+   "company": "Brighte",
+   "field": "description",
+   "value": "Brighte provides easy finance for solar systems, batteries and other home improvements, and it works with a network of trusted tradespeople. Brighte's finance is offered to Australian households that want to pay for solar, battery and energy-efficient home products."
+  },
+  {
+   "company": "Brighte",
+   "field": "founder_background",
+   "value": "Katherine McConnell: previous role — Macquarie Bank, senior manager"
+  },
+  {
+   "company": "Brighte",
+   "field": "hq_city",
+   "value": "Sydney"
+  },
+  {
+   "company": "Brighte",
+   "field": "hq_country",
+   "value": "Australia"
+  },
+  {
+   "company": "Brighte",
+   "field": "leader",
+   "value": "Gavin Dennis — Chief Financial Officer"
+  },
+  {
+   "company": "Brighte",
+   "field": "leader",
+   "value": "Katherine McConnell — Founder & CEO"
+  },
+  {
+   "company": "Brighte",
+   "field": "news",
+   "value": "2017-09-05 — Sydney energy-financing startup Brighte raises $4 million in round led by Atlassian co-founder Mike Cannon-Brookes"
+  },
+  {
+   "company": "Brighte",
+   "field": "news",
+   "value": "2020-10-27 — Strong demand for Brighte"
+  },
+  {
+   "company": "Brighte",
+   "field": "news",
+   "value": "2025-11-04 — Brighte secures $40m CEFC funding for home energy push"
+  },
+  {
+   "company": "Brighte",
+   "field": "round",
+   "value": "Seed $3.5M · 2016-09 (month only)"
+  },
+  {
+   "company": "Brighte",
+   "field": "round",
+   "value": "Series A $4M · 2017-09-05 · lead Mike Cannon-Brookes"
+  },
+  {
+   "company": "Brighte",
+   "field": "round",
+   "value": "Unknown $40M · 2025-11-04"
+  },
+  {
+   "company": "Brighte",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Brighte",
+   "field": "tags",
+   "value": "Lending"
+  },
+  {
+   "company": "Canopy",
+   "field": "description",
+   "value": "Canopy sells an Enterprise AI platform for oncology that connects and automates workflows across patient services, including call center, treatment management, front office, pharmacy, and new patient referrals. Its customers are oncology practices and cancer treatment centers, which use the platform to support patients between visits."
+  },
+  {
+   "company": "Canopy",
+   "field": "founder",
+   "value": "Lavi Kwiatkowsky — Founder & CEO"
+  },
+  {
+   "company": "Canopy",
+   "field": "hq_city",
+   "value": "New York"
+  },
+  {
+   "company": "Canopy",
+   "field": "hq_country",
+   "value": "United States"
+  },
+  {
+   "company": "Canopy",
+   "field": "news",
+   "value": "2022-03-17 — Canopy Launches Out of Stealth With $13 Million to Help Oncology Practices Adopt a Proactive Care Delivery Model"
+  },
+  {
+   "company": "Canopy",
+   "field": "news",
+   "value": "2025-03-18 — Canopy and Texas Oncology Announce Multi-Year Partnership to Improve Patient Outcomes"
+  },
+  {
+   "company": "Canopy",
+   "field": "office",
+   "value": "New York, United States"
+  },
+  {
+   "company": "Canopy",
+   "field": "sector",
+   "value": "Health & Life Sciences"
+  },
+  {
+   "company": "Canopy",
+   "field": "tags",
+   "value": "Healthcare SaaS"
+  },
+  {
+   "company": "Datahut",
+   "field": "description",
+   "value": "Datahut provides fully managed web scraping services that extract web data and deliver it to businesses, with no scrapers or setup needed from the customer. Datahut serves businesses across industries, from eCommerce to real estate, and also helps HR and recruitment teams with candidate sourcing, salary benchmarking, and job market research."
+  },
+  {
+   "company": "Datahut",
+   "field": "employee_count",
+   "value": "42"
+  },
+  {
+   "company": "Datahut",
+   "field": "employee_range",
+   "value": "11-50"
+  },
+  {
+   "company": "Datahut",
+   "field": "founder",
+   "value": "Tony Paul — Co-Founder"
+  },
+  {
+   "company": "Datahut",
+   "field": "sector",
+   "value": "Enterprise Software"
+  },
+  {
+   "company": "Datahut",
+   "field": "tags",
+   "value": "Analytics / BI"
+  },
+  {
+   "company": "Estimote",
+   "field": "description",
+   "value": "Estimote sells indoor location and sensing technology, including the SpaceTimeOS location intelligence software, UWB and BLE anchors and beacons, radar presence sensors, and wearable check-in buttons. Its products are used by corporate offices, coworking spaces, hospitality, rail transport, public transit, retail, and grocery businesses to help people navigate buildings and understand room occupancy."
+  },
+  {
+   "company": "Estimote",
+   "field": "founded_year",
+   "value": "2012"
+  },
+  {
+   "company": "Estimote",
+   "field": "news",
+   "value": "2014-08-21 — This sticker is a beacon: Estimote launching tiny ‘Nearables’ sensors"
+  },
+  {
+   "company": "Estimote",
+   "field": "news",
+   "value": "2014-11-29 — Interview With Steve Cheney On Estimote And The Power Of Local Commerce"
+  },
+  {
+   "company": "Estimote",
+   "field": "news",
+   "value": "2016-01-15 — Tech startup Estimote nabs $10.7 mln Series A"
+  },
+  {
+   "company": "Estimote",
+   "field": "round",
+   "value": "Seed $3.1M · 2013-12 (month only)"
+  },
+  {
+   "company": "Estimote",
+   "field": "round",
+   "value": "Series A $10.7M · 2016-01-15"
+  },
+  {
+   "company": "Estimote",
+   "field": "sector",
+   "value": "DeepTech"
+  },
+  {
+   "company": "Estimote",
+   "field": "tags",
+   "value": "IoT & Connectivity"
+  },
+  {
+   "company": "Flexee",
+   "field": "company_number",
+   "value": "0000873371"
+  },
+  {
+   "company": "Flexee",
+   "field": "founded_year",
+   "value": "2020"
+  },
+  {
+   "company": "Flexee",
+   "field": "founding_country",
+   "value": "Poland"
+  },
+  {
+   "company": "Flexee",
+   "field": "hq_city",
+   "value": "Warsaw"
+  },
+  {
+   "company": "Flexee",
+   "field": "hq_country",
+   "value": "Poland"
+  },
+  {
+   "company": "Flexee",
+   "field": "incorporation_date",
+   "value": "2020-12-15"
+  },
+  {
+   "company": "Flexee",
+   "field": "incorporation_jurisdiction",
+   "value": "Poland"
+  },
+  {
+   "company": "Flexee",
+   "field": "legal_name",
+   "value": "FLEXEE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+  },
+  {
+   "company": "Flexee",
+   "field": "news",
+   "value": "2022-04-29 — Polish fintech Flexee raises $3M seed funding from JR Holding"
+  },
+  {
+   "company": "Flexee",
+   "field": "registered_address",
+   "value": "UL. TWARDA 18, 00-105 WARSZAWA"
+  },
+  {
+   "company": "Flexee",
+   "field": "round",
+   "value": "Seed $3M · 2022-04-29"
+  },
+  {
+   "company": "Holu",
+   "field": "description",
+   "value": "Holu sells solar energy systems for homes through a digital purchase experience, where customers see the price and financing terms in an integrated simulation and contract the solution online. Holu sells to individuals who want to get rid of high electricity bills by installing solar energy at their homes across Brazil."
+  },
+  {
+   "company": "Holu",
+   "field": "sector",
+   "value": "Climate & Energy"
+  },
+  {
+   "company": "Holu",
+   "field": "tags",
+   "value": "EnergyTech"
+  },
+  {
+   "company": "Kiwify",
+   "field": "sector",
+   "value": "Consumer & Media"
+  },
+  {
+   "company": "Kiwify",
+   "field": "tags",
+   "value": "EdTech"
+  },
+  {
+   "company": "Mastertrust",
+   "field": "office",
+   "value": "Gurugram, India"
+  },
+  {
+   "company": "Mastertrust",
+   "field": "tags",
+   "value": "WealthTech, Payments"
+  },
+  {
+   "company": "MBank",
+   "field": "description",
+   "value": "Mbank is a digital bank in the UAE that offers current, savings and other accounts, cards, loans and payments, which customers can open and manage through the Mbank UAE app. Mbank serves personal customers in the UAE and business customers, including startups, SMEs and corporates registered in the UAE with a valid trade license."
+  },
+  {
+   "company": "MBank",
+   "field": "news",
+   "value": "2023-06-19 — Mbank, in collaboration with Khalifa Fund, launches corporate banking platform"
+  },
+  {
+   "company": "MBank",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "MBank",
+   "field": "tags",
+   "value": "Banking / Neobanking, Payments"
+  },
+  {
+   "company": "Okra",
+   "field": "news",
+   "value": "2025-07-02 — Okra Co‑founder Fara Ashiru joins British startup following company"
+  },
+  {
+   "company": "Okra",
+   "field": "news",
+   "value": "2025-07-04 — Dabafinance - Okra Co-Founder Fara Ashiru Jituboh Exits as Startup Shuts Down"
+  },
+  {
+   "company": "Ripio",
+   "field": "description",
+   "value": "Ripio provides local-currency stablecoins (wARS, wBRL, wCOP, wMXN, wCLP and wPEN) on its wFIAT layer, along with instant ramps that convert local currency into crypto and back through local banking rails. Ripio sells its white-label infrastructure and Crypto as a Service offering to companies that want to offer crypto and local stablecoins under their own brand. Ripio states that its local-currency stablecoins hold 1:1 parity with each currency and that their reserves are verified by third-party attestations."
+  },
+  {
+   "company": "Ripio",
+   "field": "news",
+   "value": "2017-01-03 — BitPagos Raises $1.9 Million in Funding, Rebrands as Ripio"
+  },
+  {
+   "company": "Ripio",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Ruya",
+   "field": "hq_city",
+   "value": "Ajman"
+  },
+  {
+   "company": "Ruya",
+   "field": "hq_country",
+   "value": "United Arab Emirates"
+  },
+  {
+   "company": "Ruya",
+   "field": "news",
+   "value": "2026-02-19 — Ruya bank partners with 4most to deliver IFRS 9 ECL framework and ongoing execution support"
+  },
+  {
+   "company": "Ruya",
+   "field": "office",
+   "value": "Ajman, United Arab Emirates"
+  },
+  {
+   "company": "SAMCO",
+   "field": "competitor_declared",
+   "value": "Dhan"
+  },
+  {
+   "company": "SAMCO",
+   "field": "description",
+   "value": "Samco offers Samco SAP (Structured Algo Product), an algo-driven investment strategy that invests on the customer's behalf, and a trading app for stock investing."
+  },
+  {
+   "company": "SAMCO",
+   "field": "founder",
+   "value": "Jimeet Modi — Founder"
+  },
+  {
+   "company": "SAMCO",
+   "field": "hq_city",
+   "value": "Mumbai"
+  },
+  {
+   "company": "SAMCO",
+   "field": "hq_country",
+   "value": "India"
+  },
+  {
+   "company": "SAMCO",
+   "field": "round",
+   "value": "Series A $3M · 2016 (year only)"
+  },
+  {
+   "company": "SAMCO",
+   "field": "round",
+   "value": "Series B $7.5M · 2018-04-30"
+  },
+  {
+   "company": "SAMCO",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "SAMCO",
+   "field": "tags",
+   "value": "WealthTech"
+  },
+  {
+   "company": "Sefam",
+   "field": "tags",
+   "value": "MedTech"
+  },
+  {
+   "company": "Sherlok",
+   "field": "description",
+   "value": "Sherlok sells InstantAPPLY, which prepares mortgage applications by handling the fact-find, bank statements, credit reports and expense categorisation, and RateTraker, which monitors clients' loan rates continuously and alerts brokers when a rate needs review. Sherlok is sold to mortgage brokers in Australia, and it also works with lenders."
+  },
+  {
+   "company": "Sherlok",
+   "field": "founded_year",
+   "value": "2019"
+  },
+  {
+   "company": "Sherlok",
+   "field": "founder",
+   "value": "Adam Grocke — Founder & CEO"
+  },
+  {
+   "company": "Sherlok",
+   "field": "hq_city",
+   "value": "Adelaide"
+  },
+  {
+   "company": "Sherlok",
+   "field": "hq_country",
+   "value": "Australia"
+  },
+  {
+   "company": "Sherlok",
+   "field": "leader",
+   "value": "Adam Grocke — Founder & CEO"
+  },
+  {
+   "company": "Sherlok",
+   "field": "news",
+   "value": "2023-06-30 — Sherlok raises $3.4 million in funding"
+  },
+  {
+   "company": "Sherlok",
+   "field": "round",
+   "value": "Unknown $3.4M · 2023-06-29 · lead Rampersand"
+  },
+  {
+   "company": "Sherlok",
+   "field": "sector",
+   "value": "Fintech"
+  },
+  {
+   "company": "Sherlok",
+   "field": "tags",
+   "value": "Lending"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "no_run_date_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_tag_pages_any",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_cookie_tag",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "acquired_only_from_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_rounds",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_url_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_description",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "one_sector",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "round_type_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_non_sentence_quotes",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "leader_role_in_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_customer_page_founded",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "memory_rows_pass_rules",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_duplicate_competitors",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "hq_quote_is_address_or_declaration",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_sponsored_paths",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_yahoo_republish",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_paid_distribution",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_product_review_news",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_job_ad_tags",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "canopy_no_dhny",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "spin_no_gallery",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_xe",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_gaja",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "no_real_estate_competitor",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "competitor_clean_name",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "spin_not_enriched",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "zpharm_not_enriched",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "kiwify_edtech",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "kiwify_sector",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_fintech",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_lending",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_not_proptech",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "estimote_not_real_estate",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "estimote_iot",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "brighte_100_unknown",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "ripio_no_series_a",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_round_unknown",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "okra_no_listing_quote",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "spin_no_page_code",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_founder",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "kiwify_founders",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "kiwify_founder2",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "samco_hq",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "sherlok_hq",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "estimote_2012",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "kiwify_no_dubai",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "brighte_no_sxsw_sydney",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "estimote_no_undated_hq",
+   "severity": "error",
+   "pass": true
+  },
+  {
+   "id": "okra_closed",
+   "severity": "gap",
+   "pass": false
+  },
+  {
+   "id": "flexee_founded",
+   "severity": "gap",
+   "pass": true
+  },
+  {
+   "id": "sherlok_founded",
+   "severity": "gap",
+   "pass": true
+  },
+  {
+   "id": "ruya_news_in_arabic_source",
+   "severity": "gap",
+   "pass": false
+  }
+ ]
+}
