@@ -16,7 +16,7 @@ export function reportRows(runs: FirmRun[], batch = 1): ReportRow[] {
     for (const a of run.result.accepted) rows.push(base({ field: a.field, value: a.value, source_url: a.source_url, source_type: a.source_type, quote: a.quote, quote_original: a.quote_original, quote_translated: a.quote_translated ?? "", extra: Object.entries(a.extra ?? {}).map(([k, v]) => `${k}=${v}`).join("; ") }));
     for (const p of run.result.partners) rows.push(base({ field: "partner", value: `${p.full_name} — ${p.title}`, source_url: p.source_url, quote: p.quote, role_class: p.role_class, extra: `${p.counted ? "counted_as_partner" : "not_counted"}${p.background ? `; background=${p.background}` : ""}` }));
     for (const c of run.result.portfolio) rows.push(base({ field: "portfolio", value: c.company_name, source_url: c.source_url, extra: `status=${c.status}; section=${c.section}` }));
-    for (const d of run.result.dropped) rows.push(base({ field: d.field, status: "rejected", value: d.value, reason: d.reason }));
+    for (const d of run.result.dropped) rows.push(base({ field: d.field, status: "rejected", value: d.value, reason: d.reason, quote: d.quote ?? "" }));
     for (const f of run.result.flags) rows.push(base({ field: "(flag)", status: "flag", reason: f }));
   });
   return rows;

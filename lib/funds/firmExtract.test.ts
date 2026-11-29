@@ -110,3 +110,20 @@ describe("headquarters with a US state, general contact vs pitches", () => {
     expect(r.accepted.map((a) => a.field)).toEqual(["general_contact"]);
   });
 });
+
+describe("general addresses and absent values", () => {
+  const src = buildLabeledSources([raw("https://t.vc/contact", "T Capital contact page. T Capital invites founders: send us your deck at contactus@t.vc. Founded: unknown")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("contactus@ is a general address, not a personal one", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "contactus@t.vc", source_id: "W1", evidence_quote: "T Capital invites founders: send us your deck at contactus@t.vc." } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["accepts_pitches"]);
+  });
+  it("a founded_year of 0 means 'not stated' and is not a rejection", () => {
+    const r = processFirmExtractionResponse({ founded_year: { value: 0, source_id: "W1", evidence_quote: "x" } }, src, firm);
+    expect(r.dropped.length).toBe(0);
+  });
+  it("a rejected partner keeps the model's title and quote for diagnosis", () => {
+    const r = processFirmExtractionResponse({ partners: [{ full_name: "Jane Smith", title: "General Partner", source_id: "W1", evidence_quote: "Jane Smith ###### GP" }] }, src, firm);
+    expect(r.dropped[0].quote).toContain("General Partner");
+  });
+});

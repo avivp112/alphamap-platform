@@ -22,7 +22,7 @@ const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated)/i;
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
-export interface Dropped { field: string; value: string; reason: string }
+export interface Dropped { field: string; value: string; reason: string; quote?: string }
 export interface PartnerOut { full_name: string; title: string; role_class: RoleClass; counted: boolean; background: string; source_id: string; source_url: string; quote: string }
 export interface PortfolioOut { company_name: string; section: string; status: "listed_in_portfolio" | "active" | "exited"; source_id: string; source_url: string }
 export interface FirmExtraction { accepted: Accepted[]; dropped: Dropped[]; partners: PartnerOut[]; portfolio: PortfolioOut[]; flags: string[] }
@@ -68,7 +68,7 @@ export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSour
     "(8) Pages in other languages are provided with an English translation after '[English translation]'; quote the English text.",
   ].join("\n");
   const user = `SOURCES\n${formatSourcesForPrompt(sources)}\n\nCall save_firm_extraction.`;
-  return requestFor({ max_tokens: 6000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
+  return requestFor({ max_tokens: 10000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
@@ -81,7 +81,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   const raw = (sanitizeModelOutput(rawInput) ?? {}) as Record<string, any>;
   const map = bySrc(sources);
   const out: FirmExtraction = { accepted: [], dropped: [], partners: [], portfolio: [], flags: [] };
-  const drop = (field: string, value: unknown, reason: string) => out.dropped.push({ field, value: typeof value === "string" ? value.slice(0, 120) : JSON.stringify(value)?.slice(0, 120) ?? "", reason });
+  const drop = (field: string, value: unknown, reason: string, quote?: string) => out.dropped.push({ field, value: typeof value === "string" ? value.slice(0, 120) : JSON.stringify(value)?.slice(0, 120) ?? "", reason, ...(quote ? { quote: quote.slice(0, 300) } : {}) });
   const subjectOk = (quote: string, src: LabeledSource) => src.source_type === "company_site" || sentenceNamesCompany(quote, firm.name);
   const accept = (field: string, value: string, c: { source_id: string; evidence_quote: string }, extra?: Record<string, string>) => {
     const src = map[c.source_id]; const q = quotePair(c.evidence_quote, src);
@@ -107,7 +107,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country");
     else if (gate("headquarters", city, h)) { const hasCountry = tokens(q).includes(tokens(country)) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)); const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q); if (!hasCountry && !usState && !HQ_EXPLICIT.test(q)) drop("headquarters", `${city}, ${country}`, "two_parts_or_explicit_statement_required"); else accept("headquarters", `${city}, ${country}`, h, { city, country }); } }
   // founded year
-  if (raw.founded_year) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
+  if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
   if (raw.stages) { const q = str(raw.stages.evidence_quote); const ok = ensureArray<string>(raw.stages.value).filter((s) => (STAGES as readonly string[]).includes(s) && STAGE_WORDS[s].test(q)); ensureArray<string>(raw.stages.value).filter((s) => !ok.includes(s)).forEach((s) => drop("stages", s, "stage_not_in_quote")); if (ok.length && gate("stages", ok.join(", "), raw.stages, false)) accept("stages", ok.join(" | "), raw.stages); }
   for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const ok = items.filter((s) => tokens(q).includes(tokens(s))); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
@@ -115,15 +115,15 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
   if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }
   // pitch form / general address (a url that must be on the page)
-  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !src.content.includes(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|contact|pitch|pitches|submit|deals|dealflow|ideas|team|invest|office)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (!/@|https?:\/\/|www\.|\b(pitch|submit|send us|reach out|get in touch|contact|deck|founders?)\b/i.test(str(raw.accepts_pitches.evidence_quote))) drop("accepts_pitches", u, "quote_does_not_invite_contact"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : "general_contact", u, raw.accepts_pitches); } }
+  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !src.content.includes(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|hi|contact|contactus|contact-us|enquiries|enquiry|inquiries|inquiry|general|mail|office|admin|support|press|media|pr|marketing|partnerships|startups|founders|apply|funding|pitch|pitches|submit|deals|dealflow|ideas|team|invest|investors|ir)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (!/@|https?:\/\/|www\.|\b(pitch|submit|send us|reach out|get in touch|contact|deck|founders?)\b/i.test(str(raw.accepts_pitches.evidence_quote))) drop("accepts_pitches", u, "quote_does_not_invite_contact"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : "general_contact", u, raw.accepts_pitches); } }
   // partners
   const seen = new Set<string>();
   for (const p of ensureArray<any>(raw.partners)) {
     const name = str(p.full_name), title = str(p.title), q = str(p.evidence_quote), src = map[str(p.source_id)];
-    if (!isFullName(name)) { drop("partner", name, "not_a_full_name"); continue; }
-    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partner", name, "quote_not_in_source"); continue; }
-    if (!tokens(q).includes(tokens(name))) { drop("partner", name, "name_not_in_quote"); continue; }
-    if (!title || !tokens(q).includes(tokens(title))) { drop("partner", name, "title_not_in_quote"); continue; }
+    if (!isFullName(name)) { drop("partner", name, "not_a_full_name", `${title} | ${q}`); continue; }
+    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partner", name, "quote_not_in_source", `${title} | ${q}`); continue; }
+    if (!tokens(q).includes(tokens(name))) { drop("partner", name, "name_not_in_quote", `${title} | ${q}`); continue; }
+    if (!title || !tokens(q).includes(tokens(title))) { drop("partner", name, "title_not_in_quote", `${title} | ${q}`); continue; }
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
     const role = partnerClass(title);
     out.partners.push({ full_name: name, title, role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });

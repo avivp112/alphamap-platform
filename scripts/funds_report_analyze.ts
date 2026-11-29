@@ -39,6 +39,12 @@ console.log("\n== 5. flags by kind");
 const fl = new Map<string, number>(); for (const r of rows.filter((r) => r.status === "flag")) { const k = r.reason.split(":")[0].slice(0, 80); fl.set(k, (fl.get(k) ?? 0) + 1); }
 for (const [k, v] of [...fl].sort((a, b) => b[1] - a[1])) console.log(`${v} × ${k}`);
 
+console.log("\n== 5b. the rare flags, with the firm");
+for (const r of rows.filter((r) => r.status === "flag" && !/^(portfolio_not_separated|aum_without)/.test(r.reason))) console.log(`${r.firm}: ${cut(r.reason, 160)}`);
+console.log("\n== 5c. rejected partners: 12 examples with the quote the model gave (title | quote)");
+const rp = rows.filter((r) => r.field === "partner" && r.status === "rejected" && r.quote), st2 = Math.max(1, Math.floor(rp.length / 12));
+for (let i = 0; i < rp.length && i < st2 * 12; i += st2) console.log(`${rp[i].firm} · ${rp[i].reason} · ${rp[i].value} · ${cut(rp[i].quote, 140)}`);
+const rpf = new Map<string, number>(); for (const r of rows.filter((r) => r.field === "partner" && r.status === "rejected")) rpf.set(r.firm, (rpf.get(r.firm) ?? 0) + 1); console.log(`   rejected partners per firm: ${[...rpf].map(([k, v]) => `${k} ${v}`).join(", ")}`);
 console.log("\n== 6. not enriched");
 for (const r of rows.filter((r) => r.status === "not_enriched")) console.log(`${r.firm}: ${cut(r.reason, 200)}`);
 
