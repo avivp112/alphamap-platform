@@ -93,3 +93,20 @@ describe("rules", () => {
     expect(req.tool_choice).toEqual({ type: "tool", name: "save_firm_extraction" }); expect(req.messages[0].content).toContain("[W2] https://acme.vc/team"); expect(req.temperature).toBeUndefined();
   });
 });
+
+describe("headquarters with a US state, general contact vs pitches", () => {
+  const src = buildLabeledSources([raw("https://t.vc/contact", "T Capital contact page. T Capital office: 1 Main Street, New York, NY 10001. T Capital general correspondence: info@t.vc")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("accepts 'New York, NY' as city + country United States", () => {
+    const r = processFirmExtractionResponse({ headquarters: { city: "New York", country: "United States", source_id: "W1", evidence_quote: "T Capital office: 1 Main Street, New York, NY 10001." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "headquarters")?.value).toBe("New York, United States");
+  });
+  it("does not accept a state for a non-US country", () => {
+    const r = processFirmExtractionResponse({ headquarters: { city: "New York", country: "Germany", source_id: "W1", evidence_quote: "T Capital office: 1 Main Street, New York, NY 10001." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "headquarters")).toBeUndefined();
+  });
+  it("a general address is general_contact, not accepts_pitches", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "info@t.vc", source_id: "W1", evidence_quote: "T Capital general correspondence: info@t.vc" } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["general_contact"]);
+  });
+});
