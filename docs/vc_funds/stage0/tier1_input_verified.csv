@@ -1,7 +1,7 @@
 ﻿canonical_name,website (to fill: the firm's own site),type (Aviv),tier,rounds,rounds_24m,rounds_12m,merged_aliases,website_final,site_check,site_check_note
 Bessemer Venture Partners,https://www.bvp.com,vc,1_full_now,86,18,5,,https://www.bvp.com,ok,"name and title on the page, same domain"
 Peak XV Partners,https://www.peakxv.com,vc,1_full_now,41,12,5,Sequoia Capital India,https://www.peakxv.com,ok,"name and title on the page, same domain"
-Thrive Capital,https://thrivecap.com,vc,1_full_now,32,9,6,,https://thrivecap.com,ok_js,"page is JavaScript-rendered (9 words) but its title is ""Thrive Capital"""
+Thrive Capital,https://thrivecap.com,vc,1_full_now,32,9,6,,https://thrivecap.com,ok_confirmed_by_aviv,"page is JavaScript-rendered (9 words) but its title is ""Thrive Capital"" · Aviv 2026-11-29: confirmed it is the firm's own site"
 Craft Ventures,https://www.craftventures.com,vc,1_full_now,32,9,4,,https://www.craftventures.com,ok,"name and title on the page, same domain"
 Felicis Ventures,https://www.felicis.com,vc,1_full_now,30,8,6,Felicis,https://www.felicis.com,ok,"name and title on the page, same domain"
 Alumni Ventures,https://www.av.vc,vc,1_full_now,21,8,3,,https://www.av.vc,ok,"name and title on the page, same domain"
@@ -12,7 +12,7 @@ Headline,https://headline.com,vc,1_full_now,27,5,4,e.ventures,https://headline.c
 Washington Harbour Partners,https://washingtonharbour.com/,vc,1_full_now,6,5,3,,https://washingtonharbour.com/,ok,"name and title on the page, same domain"
 TCV,https://www.tcv.com,vc,1_full_now,16,5,2,,https://www.tcv.com,ok,"name and title on the page, same domain"
 Z47,https://www.z47.com/,vc,1_full_now,15,5,2,Matrix Partners India,https://www.z47.com/,ok,"name and title on the page, same domain"
-Theory Ventures,https://theory.ventures,vc,1_full_now,7,5,0,,https://theoryvc.com,ok_redirect,theory.ventures redirects to theoryvc.com (title: Theory Ventures); the final domain is stored
+Theory Ventures,https://theory.ventures,vc,1_full_now,7,5,0,,https://theoryvc.com,ok_confirmed_by_aviv,theory.ventures redirects to theoryvc.com (title: Theory Ventures); the final domain is stored · Aviv 2026-11-29: confirmed it is the firm's own site
 Lifeline Ventures,https://www.lifelineventures.com,vc,1_full_now,10,4,4,,https://www.lifelineventures.com,ok,"name and title on the page, same domain"
 Draper Associates,https://www.draper.vc,vc,1_full_now,11,4,3,,https://www.draper.vc,ok,"name and title on the page, same domain"
 Merlin Ventures,https://merlin.vc/,vc,1_full_now,6,4,3,,https://merlin.vc/,ok,"name and title on the page, same domain"
@@ -25,14 +25,14 @@ Jump Capital,https://jumpcap.com,vc,1_full_now,10,4,2,,https://jumpcap.com,ok,"n
 Notable Capital,https://notablecap.com,vc,1_full_now,9,4,2,,https://notablecap.com,ok,"name and title on the page, same domain"
 Hetz Ventures,https://www.hetz.vc,vc,1_full_now,7,4,2,,https://www.hetz.vc,ok,"name and title on the page, same domain"
 Lux Capital,https://www.luxcapital.com,vc,1_full_now,26,4,1,,https://www.luxcapital.com,ok,"name and title on the page, same domain"
-Blume Ventures,https://blume.vc,vc,1_full_now,20,4,1,,https://blume.vc,needs_manual,Cloudflare challenge (403): the check could not read the page
+Blume Ventures,https://blume.vc,vc,1_full_now,20,4,1,,https://blume.vc,ok_confirmed_by_aviv,"Aviv 2026-11-29: checked by hand, the address is correct (the automatic check was blocked or failed)"
 Forgepoint Capital,https://forgepointcap.com,vc,1_full_now,16,4,1,,https://forgepointcap.com,ok,"name and title on the page, same domain"
-Goodwater Capital,https://www.goodwatercap.com,vc,1_full_now,14,4,1,,https://www.goodwatercap.com,needs_manual,Vercel security checkpoint (429): the check could not read the page
+Goodwater Capital,https://www.goodwatercap.com,vc,1_full_now,14,4,1,,https://www.goodwatercap.com,ok_confirmed_by_aviv,"Aviv 2026-11-29: checked by hand, the address is correct (the automatic check was blocked or failed)"
 Transformation Capital,https://transformcap.com/,vc,1_full_now,9,4,1,,https://transformcap.com/,ok,"name and title on the page, same domain"
 Qumra Capital,https://qumracapital.com,vc,1_full_now,8,4,1,,https://qumracapital.com,ok,"name and title on the page, same domain"
 Bain Capital Ventures,https://baincapitalventures.com,vc,1_full_now,46,4,0,,https://baincapitalventures.com,ok,"name and title on the page, same domain"
 Sapphire Ventures,https://sapphireventures.com,vc,1_full_now,30,4,0,,https://sapphireventures.com,ok,"name and title on the page, same domain"
 Evolution Equity Partners,https://evolutionequity.com,vc,1_full_now,12,4,0,,https://evolutionequity.com,ok,"name and title on the page, same domain"
 Greenfield Partners,https://greenfield-growth.com,vc,1_full_now,8,4,0,,https://greenfield-growth.com,ok,"name and title on the page, same domain"
-Mantis VC,https://mantisvc.com,vc,1_full_now,5,3,3,,https://mantisvc.com,needs_manual,fetch failed from Cloud Shell: the domain may not exist or may be wrong
+Mantis VC,https://mantisvc.com,vc,1_full_now,5,3,3,,https://mantisvc.com,ok_confirmed_by_aviv,"Aviv 2026-11-29: checked by hand, the address is correct (the automatic check was blocked or failed)"
 Y Combinator,https://www.ycombinator.com,accelerator,minimal_only,143,34,10,,https://www.ycombinator.com,ok,"name and title on the page, same domain"
