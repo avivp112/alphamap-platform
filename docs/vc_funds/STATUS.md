@@ -15,3 +15,5 @@
 - Keys (Serper, Anthropic) through the secure form, with a cost estimate, before the first paid dry run.
 
 **Rules that hold**: nothing is written to the database before a dry run, a sample and Aviv's approval; no v2 file is edited; wet runs only after the regression gate and acceptance checks, from a commit that is on the server.
+
+**Working rule (Aviv, 2026-11-30):** everything pushed to GitHub is also pushed to GitLab (`claude/vc-funds` on both; the MR is on GitLab, into `main`).
