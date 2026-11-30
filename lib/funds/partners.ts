@@ -13,6 +13,8 @@ export function partnerClass(title: string): RoleClass {
   if (!t) return "other";
   if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";                  // "Partner Emeritus" is not a working partner
   if (/\bpartner(s|ship|ships)? (relations?|success|acceleration|development|management|programs?|engagement|marketing|manager|operations)\b/.test(t) || /\bpartnerships?\b/.test(t)) return "other";   // not the investment side
+  // "Partner, <field>" where the field is not investing: capital formation, investor relations, research, platform, talent, marketing, operations, finance, legal, community
+  if (/\bpartner\b[,\s&/-]+(?:and\s+)?(?:head of\s+|chief\s+)?(capital formation|investor relations|research|platform|talent|marketing|operations|finance|legal|community)\b/.test(t)) return "other";
   if (/\badvisory partner\b/.test(t)) return "advisor";
   if (/\bventure partner\b/.test(t)) return "venture_partner";
   if (/\boperating partner\b/.test(t)) return "operating_partner";

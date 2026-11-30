@@ -76,6 +76,13 @@ const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & Labele
 /** "New York, NY" names a US place: city + a US state (code or name) counts as the two parts. */
 const US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
 const tokens = (s: string) => normalizeForMatch(s);
+/** A person's card: the line with the name, one line before and two after, as the page has them (name and title are often on separate lines). Null if the name is not on the page or the text is not verbatim. */
+export function personCard(content: string, name: string): string | null {
+  const nt = normalizeForMatch(name); if (!nt) return null;
+  const lines = content.split(/\r?\n/), i = lines.findIndex((l) => normalizeForMatch(l).includes(nt)); if (i < 0) return null;
+  const card = lines.slice(Math.max(0, i - 1), i + 3).map((l) => l.trim()).filter(Boolean).join("\n").slice(0, 300);
+  return quoteMatchesSource(card, content).matched ? card : null;
+}
 /** An address is on the page when written as is, or (a link) when its path is: Jina writes "/apply" where the model sees "https://x.com/apply". */
 const onPage = (u: string, content: string): boolean => { const a = u.replace(/^mailto:/, ""); if (content.includes(a)) return true; if (!/^https?:/i.test(a)) return false; try { const p = new URL(a).pathname.replace(/\/+$/, ""); return p.length > 1 && content.includes(p); } catch { return false; } };
 
@@ -123,13 +130,15 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   for (const p of ensureArray<any>(raw.partners)) {
     const name = str(p.full_name), title = str(p.title), q = str(p.evidence_quote), src = map[str(p.source_id)];
     if (!isFullName(name)) { drop("partner", name, "not_a_full_name", `${title} | ${q}`); continue; }
-    if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partner", name, "quote_not_in_source", `${title} | ${q}`); continue; }
-    if (!tokens(q).includes(tokens(name))) { drop("partner", name, "name_not_in_quote", `${title} | ${q}`); continue; }
-    // the name is in the quote but the title is not (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
-    const titleOk = !!title && tokens(q).includes(tokens(title)) && !isGroupLabel(title);
+    // the person's quote, or (when the name and the title sit on separate lines of the person's card) the card itself: the name's line and the lines next to it, verbatim from the page
+    let quote = q, okQuote = !!(src && q && quoteMatchesSource(q, src.content).matched && tokens(q).includes(tokens(name)));
+    let titleOk = okQuote && !!title && tokens(q).includes(tokens(title)) && !isGroupLabel(title);
+    if (src && (!okQuote || !titleOk)) { const card = personCard(src.content, name); if (card) { quote = card; okQuote = true; titleOk = !!title && tokens(card).includes(tokens(title)) && !isGroupLabel(title); } }
+    if (!okQuote) { drop("partner", name, !src || !q || !quoteMatchesSource(q, src.content).matched ? "quote_not_in_source" : "name_not_in_quote", `${title} | ${q}`); continue; }
+    // the name is on the page but the title is not next to it (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
     const role: RoleClass = titleOk ? partnerClass(title) : "unknown";
-    out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });
+    out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote });
   }
   // portfolio: the name must be on the page; active / exited only when the site separates them
   const items = ensureArray<any>(raw.portfolio).map((p) => ({ name: str(p.company_name), section: str(p.section) || "unspecified", sid: str(p.source_id) })).filter((p) => p.name && p.name.length <= 60 && !/https?:/.test(p.name));

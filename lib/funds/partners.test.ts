@@ -20,3 +20,8 @@ describe("partnerClass: the owner's rule (2026-11-30)", () => {
   it.each(["Early", "Growth", "Investment", "Investment Team", "Investment All", "All"])("%s is a group label, not a role", (t) => expect(isGroupLabel(t)).toBe(true));
   it("real titles are not group labels", () => { expect(isGroupLabel("Partner")).toBe(false); expect(isGroupLabel("Investment Partner")).toBe(false); expect(isGroupLabel("Investor, Early")).toBe(false); });
 });
+
+describe("partnerClass: Partner, <non-investing field>", () => {
+  it.each(["Partner, Capital Formation", "Partner, Research", "Partner, Investor Relations", "Partner & Head of Platform", "Partner, Talent", "Partner, Operations", "Partner, Finance", "Partner, Legal", "Partner, Community", "Partner, Marketing"])("%s is other", (t) => expect(partnerClass(t)).toBe("other"));
+  it.each(["Partner", "Partner, Capital Markets", "Partner, Seed", "Partner, Healthcare", "Investment Partner"])("%s still counts", (t) => expect(partnerClass(t)).toBe("partner"));
+});

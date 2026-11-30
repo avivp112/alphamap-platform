@@ -144,3 +144,20 @@ describe("partners whose title is a group label or missing; relative pitch links
     expect(r.accepted.map((a) => a.field)).toEqual(["accepts_pitches"]);
   });
 });
+
+describe("a person's card: the name and the title on separate lines", () => {
+  const src = buildLabeledSources([raw("https://t.vc/team", "T Capital team\n\n### Taylor Brandt\nSan Francisco\nPartner, Early\n\n### Linda Brosig\nLondon\nInvestor, Growth")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("accepts the title found in the card, with the card as the quote", () => {
+    const r = processFirmExtractionResponse({ partners: [{ full_name: "Taylor Brandt", title: "Partner, Early", source_id: "W1", evidence_quote: "San Francisco Partner, Early" }] }, src, firm);
+    expect(r.partners[0].role_class).toBe("partner"); expect(r.partners[0].quote).toContain("Taylor Brandt"); expect(r.partners[0].quote).toContain("Partner, Early");
+  });
+  it("a name that is not on the page is still rejected", () => {
+    const r = processFirmExtractionResponse({ partners: [{ full_name: "Zed Invented", title: "General Partner", source_id: "W1", evidence_quote: "Zed Invented General Partner" }] }, src, firm);
+    expect(r.partners.length).toBe(0); expect(r.dropped[0].reason).toBe("quote_not_in_source");
+  });
+  it("the neighbour's title is not borrowed for a title that is not in the card", () => {
+    const r = processFirmExtractionResponse({ partners: [{ full_name: "Linda Brosig", title: "General Partner", source_id: "W1", evidence_quote: "London General Partner" }] }, src, firm);
+    expect(r.partners[0].role_class).toBe("unknown"); expect(r.partners[0].counted).toBe(false);
+  });
+});
