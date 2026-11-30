@@ -163,3 +163,23 @@ describe("SEC fund filings", () => {
     expect(soldPercent({ sold: null, offering: 150e6 })).toBeNull();
   });
 });
+
+import { toVcFirm as toVcFirmFunds, sectorOptions as sectorOptionsFunds, matchesVcFilters as matchesFunds, EMPTY_VC_FILTERS as EMPTY_FUNDS } from "./vcFirms";
+describe("a firm from the funds tables (view vc_directory)", () => {
+  const row = { id: "f1", name: "Z47", slug: "z47", description: "Z47 is a venture capital firm.", founded_year: 2006, headquarters: "Offices: Bengaluru, India", fund_size: "$3.5Bn", typical_check_size: null, portfolio_size: null,
+    stages: ["Seed", "Series A"], sector_allocation: {}, notable_investments: [], website: "https://z47.com", tier: null, updated_at: "2026-12-01", firm_type: "vc", thesis: "Backs founders.\nPartners early.",
+    leadership: [{ name: "Aakash Kumar", role: "Managing Director Investments" }], people_count: 15, senior_investors: 6, sectors: ["Fintech", "Enterprise SaaS"], geographies: ["India"], stage_band: "early", origin_year: 2006, legacy_investor_id: null } as never;
+  it("keeps the stated sectors without weights, the thesis as points, the senior count, and has no watchlist id", () => {
+    const f = toVcFirmFunds(row);
+    expect(f.fromFunds).toBe(true); expect(f.statedSectors).toEqual(["Fintech", "Enterprise SaaS"]); expect(f.sectors).toEqual([]); expect(f.thesisPoints).toEqual(["Backs founders.", "Partners early."]);
+    expect(f.seniorInvestors).toBe(6); expect(f.legacyId).toBeNull(); expect(f.stageBand).toBe("early"); expect(f.portfolio).toBeNull(); expect(f.region).toBe("Asia-Pacific");
+  });
+  it("an unknown senior count stays unknown, never zero", () => { expect(toVcFirmFunds({ ...(row as object), senior_investors: null } as never).seniorInvestors).toBeNull(); });
+  it("the sector filter finds a firm by a sector it states", () => {
+    const f = toVcFirmFunds(row);
+    expect(sectorOptionsFunds([f]).map((x) => x.sector).sort()).toEqual(["Enterprise SaaS", "Fintech"]);
+    expect(matchesFunds(f, { ...EMPTY_FUNDS, sectors: ["Fintech"] }, { followed: new Set(), raising: new Set() })).toBe(true);
+    expect(matchesFunds(f, { ...EMPTY_FUNDS, sectors: ["Climate"] }, { followed: new Set(), raising: new Set() })).toBe(false);
+  });
+  it("an old investors row (no people_count) is not a funds firm, and keeps its own id for the watchlist", () => { const old = { ...(row as object) } as Record<string, unknown>; delete old.people_count; const f = toVcFirmFunds(old as never); expect(f.fromFunds).toBe(false); expect(f.legacyId).toBe("f1"); expect(f.statedSectors).toEqual([]); });
+});

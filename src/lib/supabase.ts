@@ -937,6 +937,9 @@ export interface InvestorRow {
   senior_investors?: number | null;
   /** The id of the old `investors` record this firm IS, when it has one (watchlist entries are kept by that id) */
   legacy_investor_id?: string | null;
+  stage_band?: string | null;
+  origin_year?: number | null;
+  investor_type?: string | null;
 }
 
 // Names (lowercased) of investors that appear on a deal in the `deals` feed

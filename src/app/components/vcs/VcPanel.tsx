@@ -54,6 +54,7 @@ export function VcPanel({ firm, filings, recordUpdatedAt, onClose, following, fo
             <div className="mt-0.5 text-am-body text-am-ink-3 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
               {firm.hq && <span>{firm.hq}</span>}
               {firm.foundedYear && <span>{tt("founded", "Founded {{year}}", { year: firm.foundedYear })}</span>}
+              {firm.originYear && <span>{tt("roots", "Roots {{year}}", { year: firm.originYear })}</span>}
               {href && (
                 <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-am-accent">
                   {tt("website", "Website")}<ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -63,12 +64,12 @@ export function VcPanel({ firm, filings, recordUpdatedAt, onClose, following, fo
           </div>
         </div>
         <div className="flex items-center gap-2 flex-none">
-          <button type="button" onClick={onToggleFollow} disabled={followBusy} aria-pressed={following}
+          {firm.legacyId && <button type="button" onClick={onToggleFollow} disabled={followBusy} aria-pressed={following}
             className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-am-ctl text-am-body font-semibold transition-colors disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-am-accent/50 ${
               following ? "bg-am-surface border border-am-line text-am-ink hover:bg-am-canvas" : "bg-am-ink border border-am-ink text-white hover:bg-slate-800"}`}>
             {followBusy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Star className={`w-4 h-4 ${following ? "fill-am-star text-am-star" : ""}`} aria-hidden="true" />}
             {following ? tt("following", "Following") : tt("followFirm", "Follow firm")}
-          </button>
+          </button>}
           <button type="button" onClick={onClose} aria-label={tt("close", "Close")}
             className="grid place-items-center w-9 h-9 rounded-full text-am-ink-3 hover:bg-am-canvas hover:text-am-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-am-accent/50">
             <X className="w-4 h-4" aria-hidden="true" />
@@ -90,10 +91,38 @@ export function VcPanel({ firm, filings, recordUpdatedAt, onClose, following, fo
       <div className="px-5 py-5 space-y-6">
         {about && <Section title={firm.thesis ? tt("thesis", "Thesis") : tt("about", "About")}><p className="text-am-body text-am-ink-2 leading-relaxed">{about}</p></Section>}
 
+        {firm.thesisPoints.length > 0 && (
+          <Section title={tt("thesis", "Thesis")}>
+            <ul className="space-y-2">{firm.thesisPoints.map((p) => (
+              <li key={p} className="flex gap-2 text-am-body text-am-ink-2 leading-relaxed"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-am-ink-3 flex-none" aria-hidden="true" /><span>{p}</span></li>
+            ))}</ul>
+          </Section>
+        )}
+
         {firm.stages.length > 0 && (
           <Section title={tt("stages", "Stages")}>
             <div className="flex flex-wrap gap-1.5">{firm.stages.map((s) => (
               <span key={s} className="px-3 py-1 rounded-full border border-am-line bg-am-canvas text-am-caption font-medium text-am-ink-2">{s}</span>
+            ))}{firm.stageBand === "early" && <span className="px-3 py-1 rounded-full border border-am-line bg-am-canvas text-am-caption font-medium text-am-ink-2">{tt("earlyBand", "Early-stage")}</span>}</div>
+          </Section>
+        )}
+
+        {firm.stages.length === 0 && firm.stageBand === "early" && (
+          <Section title={tt("stages", "Stages")}><div className="flex flex-wrap gap-1.5"><span className="px-3 py-1 rounded-full border border-am-line bg-am-canvas text-am-caption font-medium text-am-ink-2">{tt("earlyBand", "Early-stage")}</span></div></Section>
+        )}
+
+        {legend.length === 0 && firm.statedSectors.length > 0 && (
+          <Section title={tt("sectors", "Sectors")}>
+            <div className="flex flex-wrap gap-1.5">{firm.statedSectors.map((x) => (
+              <span key={x} className="px-3 py-1 rounded-full border border-am-line bg-am-canvas text-am-caption font-medium text-am-ink-2">{x}</span>
+            ))}</div>
+          </Section>
+        )}
+
+        {firm.geographies.length > 0 && (
+          <Section title={tt("geographies", "Geographies")}>
+            <div className="flex flex-wrap gap-1.5">{firm.geographies.map((x) => (
+              <span key={x} className="px-3 py-1 rounded-full border border-am-line bg-am-canvas text-am-caption font-medium text-am-ink-2">{x}</span>
             ))}</div>
           </Section>
         )}
@@ -151,10 +180,11 @@ export function VcPanel({ firm, filings, recordUpdatedAt, onClose, following, fo
           </Section>
         )}
 
-        {firm.leadership.length > 0 && (
-          <Section title={tt("people", "People")}>
+        {(firm.leadership.length > 0 || (firm.fromFunds && firm.peopleCount > 0)) && (
+          <Section title={firm.fromFunds ? tt("seniorInvestors", "Senior investors") : tt("people", "People")}>
+            {firm.fromFunds && <p className="mb-1 text-am-caption text-am-ink-3">{firm.seniorInvestors != null ? tt("seniorCount", "{{n}} senior investors", { n: firm.seniorInvestors }) : tt("seniorUnknown", "Number of senior investors: unknown (roles are not published for many of the {{n}} people on the team page)", { n: firm.peopleCount })}</p>}
             <ul>
-              {[...management, ...board].slice(0, 8).map((l, i) => (
+              {[...management, ...board].slice(0, firm.fromFunds ? 40 : 8).map((l, i) => (
                 <li key={`${l.name}-${i}`} className="flex items-baseline justify-between gap-4 py-2 border-t border-am-line-soft first:border-t-0">
                   <span className="font-medium">{l.name}</span>
                   <span className="text-am-ink-3 text-am-body text-end">{l.group === "board" ? `${l.role} · ${tt("board", "board")}` : l.role}</span>
@@ -164,7 +194,7 @@ export function VcPanel({ firm, filings, recordUpdatedAt, onClose, following, fo
           </Section>
         )}
 
-        {!about && firm.stages.length === 0 && legend.length === 0 && filings.length === 0 && firm.notable.length === 0 && firm.leadership.length === 0 && (
+        {!about && firm.stages.length === 0 && legend.length === 0 && firm.statedSectors.length === 0 && firm.thesisPoints.length === 0 && filings.length === 0 && firm.notable.length === 0 && firm.leadership.length === 0 && (
           <p className="text-am-body text-am-ink-3">{tt("sparse", "This profile is still being filled in. What AlphaMap has so far is shown above.")}</p>
         )}
       </div>

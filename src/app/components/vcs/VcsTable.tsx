@@ -85,7 +85,7 @@ export function VcsTable({
           </thead>
           <tbody>
             {firms.map((f) => {
-              const list = filings.get(f.id) ?? [];
+              const list = filings.get(f.legacyId ?? "") ?? [];
               const latest = list[0];
               const open = list.some((x) => isOpenOffering(x, now));
               const pct = latest ? soldPercent(latest) : null;
@@ -125,11 +125,11 @@ export function VcsTable({
                     </td>
                   )}
                   <td className={`${cell} text-end`}>
-                    <button type="button" aria-pressed={following} onClick={(e) => { e.stopPropagation(); onToggleFollow(f); }}
+                    {f.legacyId && <button type="button" aria-pressed={following} onClick={(e) => { e.stopPropagation(); onToggleFollow(f); }}
                       aria-label={following ? tt("unfollowFirm", "Stop following {{name}}", { name: f.name }) : tt("followFirmNamed", "Follow {{name}}", { name: f.name })}
                       className="grid place-items-center w-9 h-9 rounded-lg text-am-ink-3 hover:bg-am-surface hover:text-am-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-am-accent/40">
                       <Star className={`w-4 h-4 ${following ? "fill-am-star text-am-star" : ""}`} aria-hidden="true" />
-                    </button>
+                    </button>}
                   </td>
                 </tr>
               );

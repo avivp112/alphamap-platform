@@ -10,7 +10,7 @@ import { VcsFilterBar, type VcFilterActions } from "../components/vcs/VcsFilterB
 import { VcsTable } from "../components/vcs/VcsTable";
 import { VcPanel } from "../components/vcs/VcPanel";
 import { useVcT } from "../components/vcs/useVcT";
-import { fetchInvestors, fetchVcFundFilings, type InvestorRow } from "../../lib/supabase";
+import { fetchVcDirectory, fetchVcFundFilings, type InvestorRow } from "../../lib/supabase";
 import { exportRows, type ExportColumn, type ExportFormat } from "../../lib/exportData";
 import { textMatchRank } from "../../lib/searchRank";
 import {
@@ -44,8 +44,8 @@ const EXPORT_COLUMNS = (filings: ReadonlyMap<string, FundFiling[]>): ExportColum
   { label: "Stages", value: (f) => f.stages.join("; ") },
   { label: "Sectors", value: (f) => f.sectors.map((s) => s.sector).join("; ") },
   { label: "Notable investments", value: (f) => f.notable.join("; ") },
-  { label: "Latest SEC fund filing", value: (f) => filings.get(f.id)?.[0]?.name ?? "" },
-  { label: "Latest SEC fund filing date", value: (f) => filings.get(f.id)?.[0]?.filedOn ?? "" },
+  { label: "Latest SEC fund filing", value: (f) => filings.get(f.legacyId ?? "")?.[0]?.name ?? "" },
+  { label: "Latest SEC fund filing date", value: (f) => filings.get(f.legacyId ?? "")?.[0]?.filedOn ?? "" },
   { label: "Website", value: (f) => f.website ?? "" },
 ];
 
@@ -73,7 +73,7 @@ export function VCsRedesign() {
 
   useEffect(() => {
     let cancelled = false;
-    fetchInvestors()
+    fetchVcDirectory()
       .then((r) => { if (!cancelled) setRows(r); })
       .catch((e) => { if (!cancelled) setError(e instanceof Error ? e.message : String(e)); })
       .finally(() => { if (!cancelled) setLoading(false); });
@@ -87,7 +87,7 @@ export function VCsRedesign() {
   const stages = useMemo(() => stageOptions(firms), [firms]);
   const sectors = useMemo(() => sectorOptions(firms), [firms]);
   const raising = useMemo(() => raisingInvestorIds(filings), [filings]);
-  const followed = useMemo(() => new Set(firms.filter((f) => watchlist.has("investor", f.id)).map((f) => f.id)), [firms, watchlist]);
+  const followed = useMemo(() => new Set(firms.filter((f) => f.legacyId && watchlist.has("investor", f.legacyId)).map((f) => f.id)), [firms, watchlist]);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -145,12 +145,13 @@ export function VCsRedesign() {
   ].filter((c): c is { id: string; label: string } => c !== null);
 
   const activeCount = activeVcFilterCount(filters);
-  const isFollowing = (f: VcFirm) => watchlist.has("investor", f.id);
+  const isFollowing = (f: VcFirm) => !!f.legacyId && watchlist.has("investor", f.legacyId);
   async function toggleFollow(f: VcFirm) {
+    if (!f.legacyId) return;                                   // the watchlist keeps investors by their id in the old table: a firm without one cannot be followed yet
     setFollowBusy(true); setFollowError(null);
     try {
-      if (watchlist.has("investor", f.id)) await removeFromWatchlist("investor", f.id);
-      else await addToWatchlist("investor", f.id);
+      if (watchlist.has("investor", f.legacyId)) await removeFromWatchlist("investor", f.legacyId);
+      else await addToWatchlist("investor", f.legacyId);
       watchlist.refresh();
     } catch (err) {
       if (err instanceof Error && err.message.includes("signed in")) navigate(`/login?next=${encodeURIComponent("/vcs")}`);
@@ -169,7 +170,7 @@ export function VCsRedesign() {
   const empty = !loading && !error && visible.length === 0;
 
   const panel = selected && (
-    <VcPanel firm={selected} filings={filings.get(selected.id) ?? []} recordUpdatedAt={updatedAt.get(selected.id) ?? null}
+    <VcPanel firm={selected} filings={filings.get(selected.legacyId ?? "") ?? []} recordUpdatedAt={updatedAt.get(selected.id) ?? null}
       onClose={() => setSelectedId(null)} following={isFollowing(selected)} followBusy={followBusy} onToggleFollow={() => void toggleFollow(selected)} />
   );
 

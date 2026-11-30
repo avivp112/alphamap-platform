@@ -37,6 +37,16 @@ export interface VcFirm {
   notable: string[];
   website: string | null;
   leadership: Leader[];
+  // Only for firms from the funds tables (every value there has a source and a quote kept in the database, never shown):
+  fromFunds: boolean;
+  legacyId: string | null;      // the id in the old `investors` table: the watchlist and the SEC fund filings are kept by it; null = none yet (they are then not offered)
+  statedSectors: string[];      // the sectors the firm's own pages state, with NO weights (a weight would be an invented number)
+  geographies: string[];
+  stageBand: string | null;     // "early": the firm says early-stage without naming a stage
+  originYear: number | null;    // earlier roots (Bessemer 1911); `foundedYear` is when it began under its current name
+  thesisPoints: string[];
+  seniorInvestors: number | null; // null = unknown (more than 30% of the people have no known role, or none were found)
+  peopleCount: number;
 }
 
 // ── Parsing the text fields ─────────────────────────────────────────────────
@@ -142,6 +152,7 @@ export function sectorShare(firm: Pick<VcFirm, "sectors">, sector: string): numb
 export function sectorOptions(firms: readonly VcFirm[]): { sector: string; count: number }[] {
   const counts = new Map<string, { sector: string; count: number }>();
   for (const f of firms) {
+    for (const name of f.statedSectors) { const k = name.toLowerCase(), cur = counts.get(k); if (cur) cur.count += 1; else counts.set(k, { sector: name, count: 1 }); }
     for (const x of f.sectors) {
       if (sectorShare(f, x.sector) < SECTOR_FOCUS_SHARE) continue;
       const k = x.sector.toLowerCase();
@@ -157,6 +168,8 @@ export function sectorOptions(firms: readonly VcFirm[]): { sector: string; count
 const clean = (s: string | null | undefined): string | null => { const t = (s ?? "").trim(); return t ? t : null; };
 
 export function toVcFirm(row: InvestorRow): VcFirm {
+  const fromFunds = "people_count" in row;
+  const points = fromFunds ? (row.thesis ?? "").split("\n").map((x) => x.trim()).filter(Boolean) : [];
   const check = parseCheckRange(row.typical_check_size);
   const fundM = parseFundSizeMillions(row.fund_size);
   const founded = row.founded_year && row.founded_year > 1800 ? row.founded_year : null;
@@ -165,10 +178,10 @@ export function toVcFirm(row: InvestorRow): VcFirm {
     slug: row.slug,
     name: row.name,
     description: clean(row.description),
-    thesis: clean(row.thesis),
+    thesis: fromFunds ? null : clean(row.thesis),
     foundedYear: founded,
     hq: clean(row.headquarters),
-    region: regionOfHq(row.headquarters),
+    region: regionOfHq((row.headquarters ?? "").replace(/^Offices:\s*/, "")),
     fundSizeLabel: fundM != null ? clean(row.fund_size) : null,
     fundSizeM: fundM,
     checkLabel: check ? clean(row.typical_check_size) : null,
@@ -180,6 +193,15 @@ export function toVcFirm(row: InvestorRow): VcFirm {
     notable: (row.notable_investments ?? []).map((s) => s.trim()).filter(Boolean),
     website: clean(row.website),
     leadership: (row.leadership ?? []).filter((l) => l && l.name),
+    fromFunds,
+    legacyId: fromFunds ? (row.legacy_investor_id ?? null) : row.id,
+    statedSectors: fromFunds ? (row.sectors ?? []).map((x) => x.trim()).filter(Boolean) : [],
+    geographies: fromFunds ? (row.geographies ?? []).map((x) => x.trim()).filter(Boolean) : [],
+    stageBand: fromFunds ? (row.stage_band ?? null) : null,
+    originYear: fromFunds ? (row.origin_year ?? null) : null,
+    thesisPoints: points,
+    seniorInvestors: fromFunds ? (row.senior_investors ?? null) : null,
+    peopleCount: fromFunds ? (row.people_count ?? 0) : 0,
   };
 }
 
@@ -245,7 +267,7 @@ export function matchesVcFilters(f: VcFirm, s: VcFilterState, ctx: VcFilterConte
     const want = s.stages.map((x) => x.toLowerCase());
     if (!f.stages.some((x) => want.includes(x.toLowerCase()))) return false;
   }
-  if (s.sectors.length && !s.sectors.some((x) => sectorShare(f, x) >= SECTOR_FOCUS_SHARE)) return false;
+  if (s.sectors.length && !s.sectors.some((x) => sectorShare(f, x) >= SECTOR_FOCUS_SHARE || f.statedSectors.some((y) => y.toLowerCase() === x.toLowerCase()))) return false;
   if (s.regions.length && (f.region == null || !s.regions.includes(f.region))) return false;
   if (s.checkIds.length) {
     if (f.checkMinUsd == null || f.checkMaxUsd == null) return false;
