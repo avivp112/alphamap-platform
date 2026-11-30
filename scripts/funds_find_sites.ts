@@ -7,13 +7,13 @@
  * and left EMPTY when it is not: the empty ones are the only ones a person has to look at. Nothing is written to the database. No LinkedIn / PitchBook / Crunchbase is read: they are only excluded from the results.
  */
 import { readFileSync, writeFileSync, existsSync } from "fs";
-import { createSearchProviderState, serperSearch } from "../lib/enrichment/searchProviders.ts";
+import { createSearchProviderState, webSearch } from "../lib/enrichment/searchProviders.ts";   // Serper first, Jina Search backs it up when Serper fails
 import { checkSite } from "../lib/funds/siteCheck.ts";
 import { rankSites } from "../lib/funds/siteFind.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
 const tier = E("TIER", "2_full_next"), src = E("INPUT", "docs/vc_funds/stage0/queue_prioritized_v2.csv"), outFile = E("OUT", `docs/vc_funds/stage0/${tier.split("_")[0]}_input_proposed.csv`);
-if (!process.env.SERP_KEY) { console.error("SERP_KEY is not set (source ~/start.sh)."); process.exit(2); }
+if (!process.env.SERP_KEY && !process.env.JINA_API_KEY) { console.error("neither SERP_KEY nor JINA_API_KEY is set (source ~/start.sh)."); process.exit(2); }
 const parse = (t: string): Record<string, string>[] => { const out: string[][] = []; let row: string[] = [], f = "", q = false; t = t.replace(/^﻿/, "");
   for (let i = 0; i < t.length; i++) { const c = t[i];
     if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
@@ -29,8 +29,8 @@ const q = (v: unknown) => { const s = String(v ?? ""); return /[",\n]/.test(s) ?
   const known = new Map<string, string>(); if (existsSync("docs/vc_funds/stage0/tier1_input_verified.csv")) for (const r of parse(readFileSync("docs/vc_funds/stage0/tier1_input_verified.csv", "utf8"))) known.set(r.canonical_name, r.website_final);
   console.log(`${firms.length} firm(s) of ${tier}`); const state = createSearchProviderState(); const rows: string[] = []; let ok = 0, i = 0;
   const work = async (r: Record<string, string>) => {
-    const name = r.canonical_name; let cand = rankSites(name, (await serperSearch(`${name} venture capital firm official website`, "website", state)).map((h) => ({ url: h.url, title: h.title })));
-    if (!cand.length) cand = rankSites(name, (await serperSearch(`${name} investors`, "website", state)).map((h) => ({ url: h.url, title: h.title })));
+    const name = r.canonical_name; let cand = rankSites(name, (await webSearch(`${name} venture capital firm official website`, "website", state)).map((h) => ({ url: h.url, title: h.title })));
+    if (!cand.length) cand = rankSites(name, (await webSearch(`${name} investors`, "website", state)).map((h) => ({ url: h.url, title: h.title })));
     let site = "", note = "no candidate in the search results";
     for (const c of cand.slice(0, 2)) { const res = await checkSite(name, c.url); if (!res.flags.length) { site = res.final ? `https://${new URL(res.final).hostname}` : c.url; note = "name and title on the page, same domain"; break; } note = `${c.url}: ${res.flags.join("; ")}`; }
     if (site) ok++;
