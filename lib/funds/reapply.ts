@@ -8,6 +8,7 @@
  */
 import { HQ_EXPLICIT } from "./firmExtract.ts";
 import { describeFirm } from "./describe.ts";
+import { kindOfPath } from "./firmPages.ts";
 import { seniorityOf, seniorCount, type Seniority } from "./partners.ts";
 
 export type Row = Record<string, string>;
@@ -21,6 +22,7 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
     const r = { ...r0 };
     if (r.status === "accepted") {
       if (r.field === "description" || r.field === "thesis") { r.extra = "internal: the site's own words, never shown"; r.field = `self_${r.field}`; note(r, `${r0.field} → ${r.field} (internal)`); }
+      else if (r.field === "thesis_point" && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !(/^(we|our|us)\b/i.test(r.quote) || (r.quote.split(/\s+/).slice(0, 3).join(" ").toLowerCase().includes(r.firm.split(/\s+/)[0].toLowerCase())))) { r.status = "rejected"; r.reason = "about_another_company_on_a_portfolio_or_news_page"; note(r, "thesis_point → rejected (about another company)"); }
       else if (r.field === "contact_page") { r.status = "rejected"; r.reason = "only_a_link_to_a_contact_page"; note(r, "contact_page → rejected"); }
       else if (r.field === "headquarters" && !HQ_EXPLICIT.test(r.quote)) { r.field = "office"; r.extra = "moved_from_headquarters: no explicit statement"; note(r, "headquarters → office"); }
       else if (r.field === "partner") {

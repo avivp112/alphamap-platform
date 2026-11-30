@@ -10,16 +10,18 @@ import { readRendered } from "./render.ts";
 export type PageKind = "home" | "about" | "team" | "portfolio" | "news" | "strategy" | "contact" | "funds" | "other";
 export const FIRM_PATHS = ["", "/about", "/about-us", "/info", "/team", "/people", "/our-team", "/portfolio", "/companies", "/investments", "/our-companies", "/strategy", "/approach", "/funds", "/news", "/contact"];
 
+const KIND_RULES: Array<[PageKind, RegExp]> = [
+  ["team", /\b(team|people|partners|our-people|leadership|who-we-are)\b/], ["portfolio", /\b(portfolio|companies|investments|our-companies|founders|alumni|exits)\b/],
+  ["about", /\b(about|info|firm|story|who-we|mission)\b/], ["strategy", /\b(strategy|approach|thesis|focus|how-we|what-we|incubations?|programs?)\b/],
+  ["news", /\b(news|press|insights|updates|announcements|media)\b/], ["funds", /\b(funds?|fund-[ivx0-9]+)\b/], ["contact", /\b(contact|offices|locations)\b/],
+];
 export function kindOfPath(url: string): PageKind {
   let p = ""; try { p = new URL(url).pathname.toLowerCase(); } catch { p = url.toLowerCase(); }
   if (p === "" || p === "/") return "home";
-  if (/\b(team|people|partners|our-people|leadership|who-we-are)\b/.test(p)) return "team";
-  if (/\b(portfolio|companies|investments|our-companies|founders|alumni|exits)\b/.test(p)) return "portfolio";
-  if (/\b(about|info|firm|story|who-we|mission)\b/.test(p)) return "about";
-  if (/\b(strategy|approach|thesis|focus|how-we|what-we|incubations?|programs?)\b/.test(p)) return "strategy";
-  if (/\b(news|press|insights|updates|announcements|media)\b/.test(p)) return "news";
-  if (/\b(funds?|fund-[ivx0-9]+)\b/.test(p)) return "funds";
-  if (/\b(contact|offices|locations)\b/.test(p)) return "contact";
+  // the section is the FIRST part of the path: /news/the-quantum-race-is-not-about-qubit-count is news, not about; only when the first part says nothing is the rest looked at
+  const first = p.split("/").filter(Boolean)[0] ?? "";
+  for (const [k, re] of KIND_RULES) if (re.test(first)) return k;
+  for (const [k, re] of KIND_RULES) if (re.test(p)) return k;
   return "other";
 }
 
@@ -30,7 +32,7 @@ export function linksFromText(text: string, root: string): string[] {
   const out = new Set<string>();
   for (const m of text.matchAll(/\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)|(?<![(\w/])(https?:\/\/[^\s)>\]"']+)/g)) {
     const raw = m[1] ?? m[2]; if (!raw) continue;
-    try { const u = new URL(raw, base); if (registrable(u.hostname) !== registrable(base.hostname)) continue; u.hash = ""; u.search = ""; out.add(u.toString().replace(/\/+$/, "")); } catch { /* not a url */ }
+    try { const u = new URL(raw, base); if (registrable(u.hostname) !== registrable(base.hostname)) continue; if (/\.(jpe?g|png|gif|svg|webp|avif|ico|pdf|mp4|mov|webm|css|js|xml|zip)$/i.test(u.pathname)) continue; u.hash = ""; u.search = ""; out.add(u.toString().replace(/\/+$/, "")); } catch { /* not a url */ }
   }
   return [...out];
 }
@@ -46,7 +48,7 @@ export function pickFirmLinks(homeText: string, root: string, perKind = 2, max =
 }
 
 /** Characters of a page the model gets: a team or portfolio list is long and is the evidence itself. */
-export const promptCharsForKind = (k: PageKind): number => (k === "team" || k === "portfolio" ? 14_000 : k === "news" ? 3_000 : 6_000);
+export const promptCharsForKind = (k: PageKind): number => (k === "team" ? 30_000 : k === "portfolio" ? 24_000 : k === "news" ? 3_000 : 6_000);
 export interface FirmPage extends FetchedPage { kind: PageKind }
 
 export async function fetchFirmPages(website: string, state: SearchProviderState, max = 10): Promise<FirmPage[]> {

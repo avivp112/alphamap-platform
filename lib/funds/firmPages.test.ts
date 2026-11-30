@@ -18,3 +18,15 @@ describe("small sites (Thrive's sitemap: /info, /incubations, /contact)", () => 
     expect(kindOfPath("https://www.thrivecap.com/contact")).toBe("contact");
   });
 });
+
+describe("the section is the first part of the path; a file is not a page; a team page is read in full", () => {
+  it("a news article with 'about' in its title is news", async () => {
+    const { kindOfPath, linksFromText, promptCharsForKind } = await import("./firmPages.ts");
+    expect(kindOfPath("https://www.canaan.com/news/the-quantum-race-is-not-about-qubit-count")).toBe("news");
+    expect(kindOfPath("https://jumpcap.com/team-members/saaya-pal")).toBe("team"); expect(kindOfPath("https://x.com/portfolio/ramp")).toBe("portfolio"); expect(kindOfPath("https://x.com/about-us")).toBe("about");
+    expect(kindOfPath("https://x.com/our-team")).toBe("team"); expect(kindOfPath("https://x.com/")).toBe("home");
+    const l = linksFromText("[team](/images/team-qumra.jpg) [clip](/home-portfolio/loop.mp4) [t](/team)", "https://qumracapital.com");
+    expect(l).toEqual(["https://qumracapital.com/team"]);
+    expect(promptCharsForKind("team")).toBeGreaterThanOrEqual(30_000);
+  });
+});

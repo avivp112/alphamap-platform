@@ -34,3 +34,13 @@ describe("the platform's own description", () => {
     expect(rows.some((r) => r.firm === "Other" && r.field === "description")).toBe(false);            // no kind of firm: no description
   });
 });
+
+describe("thesis points from a news or portfolio page", () => {
+  it("a quote about another company on a news page is rejected on replay; one opening with the firm's name stays", () => {
+    const { rows } = reapplyRules([
+      row({ id: "a", firm: "Canaan Partners", field: "thesis_point", value: "Looks for practical teams.", quote: "What stood out to us was how practically the team was thinking", source_url: "https://www.canaan.com/news/the-quantum-race-is-not-about-qubit-count" }),
+      row({ id: "b", firm: "Hetz Ventures", field: "thesis_point", value: "Specialist fund.", quote: "Hetz is a specialist fund investing in data", source_url: "https://www.hetz.vc/our-portfolio" }),
+    ]);
+    expect(rows.find((r) => r.id === "a")?.status).toBe("rejected"); expect(rows.find((r) => r.id === "b")?.status).toBe("accepted");
+  });
+});
