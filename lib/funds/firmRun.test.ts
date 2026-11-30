@@ -21,7 +21,7 @@ describe("runFirm + report", () => {
     const run = await runFirm({ name: "Acme Ventures", website: "https://www.acme.vc", given_type: "vc" }, deps([page("https://www.acme.vc", HOME, "home")]));
     expect(run.notEnriched).toBeNull(); expect(run.sources[0].source_type).toBe("company_site");
     const rows = reportRows([run]);
-    expect(rows.map((r) => r.id)).toEqual(["f1.1.1", "f1.1.2", "f1.1.3"]);
+    expect(rows.map((r) => r.id)).toEqual(["f1.1.1", "f1.1.2", "f1.1.3", "f1.1.4"]); expect(rows.find((r) => r.status === "computed")).toMatchObject({ field: "senior_investors", value: "unknown" });   // the last row is the computed count of senior investors
     expect(rows.filter((r) => r.status === "accepted").map((r) => r.field)).toEqual(["headquarters", "founded_year"]);
     expect(rows.find((r) => r.status === "rejected")).toMatchObject({ field: "check_size", reason: "evidence_mismatch" });
     expect(toCsv(rows as any)).toContain("evidence_mismatch");

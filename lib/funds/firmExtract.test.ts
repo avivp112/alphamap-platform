@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildLabeledSources, type RawSearchResult } from "../enrichment/sources.ts";
-import { processFirmExtractionResponse, buildFirmExtractionRequest } from "./firmExtract.ts";
+import { processFirmExtractionResponse, buildFirmExtractionRequest, firmExtractionTool } from "./firmExtract.ts";
 
 const raw = (url: string, content: string): RawSearchResult => ({ url, content, provider: "jina", query_label: "website" });
 const HOME = `Acme Ventures is a venture capital firm headquartered in London, United Kingdom. We invest in pre-seed and seed stage companies across Europe in fintech and climate. Founded in 2012, we manage over $500M as of June 2025. Typical cheques range from $500K to $3M. Pitch us at pitch@acme.vc.`;
@@ -68,7 +68,7 @@ describe("rules", () => {
   it("HQ with a city only and no explicit statement is dropped", () => {
     const s2 = buildLabeledSources([raw("https://acme.vc/", "Our office is on Fleet Street in London. We back founders.")], "acme.vc");
     const r = processFirmExtractionResponse({ headquarters: { city: "London", country: "United Kingdom", source_id: "W1", evidence_quote: "Our office is on Fleet Street in London." } }, s2, { name: "Acme Ventures", website: "https://acme.vc" });
-    expect(r.accepted).toHaveLength(0); expect(r.dropped[0].reason).toBe("two_parts_or_explicit_statement_required");
+    expect(r.accepted).toHaveLength(0); expect(r.dropped[0].reason).toBe("country_not_in_quote");
   });
   it("a value without a quote is dropped", () => expect(base({ check_size: { value: "$1M", source_id: "W1", evidence_quote: "" } }).dropped[0].reason).toBe("no_source_or_quote"));
   it("an invented quote is dropped", () => expect(base({ check_size: { value: "$9M", source_id: "W1", evidence_quote: "We write cheques of $9M in every deal." } }).dropped[0].reason).toBe("evidence_mismatch"));
@@ -97,9 +97,9 @@ describe("rules", () => {
 describe("headquarters with a US state, general contact vs pitches", () => {
   const src = buildLabeledSources([raw("https://t.vc/contact", "T Capital contact page. T Capital office: 1 Main Street, New York, NY 10001. T Capital general correspondence: info@t.vc")], "t.vc");
   const firm = { name: "T Capital", website: "https://t.vc" };
-  it("accepts 'New York, NY' as city + country United States", () => {
+  it("an address 'New York, NY' is an office (city + US state), never the headquarters", () => {
     const r = processFirmExtractionResponse({ headquarters: { city: "New York", country: "United States", source_id: "W1", evidence_quote: "T Capital office: 1 Main Street, New York, NY 10001." } }, src, firm);
-    expect(r.accepted.find((a) => a.field === "headquarters")?.value).toBe("New York, United States");
+    expect(r.accepted.find((a) => a.field === "office")?.value).toBe("New York, United States"); expect(r.accepted.find((a) => a.field === "headquarters")).toBeUndefined();
   });
   it("does not accept a state for a non-US country", () => {
     const r = processFirmExtractionResponse({ headquarters: { city: "New York", country: "Germany", source_id: "W1", evidence_quote: "T Capital office: 1 Main Street, New York, NY 10001." } }, src, firm);
@@ -230,5 +230,27 @@ describe("a description says what the firm is; founding statements", () => {
   it("'We began our journey in 2006' is a founding statement", () => {
     const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006 as Sequoia India." } }, src, firm);
     expect(r.accepted.find((a) => a.field === "founded_year")?.value).toBe("2006");
+  });
+});
+
+describe("offices are a list; the headquarters only when a page says so (owner, 2026-12-01)", () => {
+  const src = buildLabeledSources([raw("https://t.vc/contact", "T Capital contact. San Mateo, CA 94402. Bangalore, India. Port Louis, Mauritius. T Capital is headquartered in Singapore.")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  const o = (city: string, country: string, q: string) => ({ city, country, source_id: "W1", evidence_quote: q });
+  it("three addresses are three offices and the headquarters stays empty", () => {
+    const r = processFirmExtractionResponse({ offices: [o("San Mateo", "United States", "San Mateo, CA 94402."), o("Bangalore", "India", "Bangalore, India."), o("Port Louis", "Mauritius", "Port Louis, Mauritius.")] }, src, firm);
+    expect(r.accepted.filter((a) => a.field === "office").map((a) => a.value)).toEqual(["San Mateo, United States", "Bangalore, India", "Port Louis, Mauritius"]);
+    expect(r.accepted.find((a) => a.field === "headquarters")).toBeUndefined();
+  });
+  it("a page that says 'headquartered in' gives the headquarters", () => {
+    const r = processFirmExtractionResponse({ headquarters: o("Singapore", "Singapore", "T Capital is headquartered in Singapore.") }, src, firm);
+    expect(r.accepted.find((a) => a.field === "headquarters")?.value).toBe("Singapore, Singapore");
+  });
+  it("an office without its country in the quote is dropped; the same office twice is stored once", () => {
+    const r = processFirmExtractionResponse({ offices: [o("Bangalore", "India", "Bangalore, India."), o("Bangalore", "India", "Bangalore, India."), o("Mumbai", "India", "San Mateo, CA 94402.")] }, src, firm);
+    expect(r.accepted.filter((a) => a.field === "office")).toHaveLength(1); expect(r.dropped.some((d) => d.field === "office" && d.value === "Mumbai")).toBe(true);
+  });
+  it("FIELDS restricts the tool to the asked fields", () => {
+    expect(Object.keys(firmExtractionTool(["offices"]).input_schema.properties)).toEqual(["offices"]);
   });
 });

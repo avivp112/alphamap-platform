@@ -2,6 +2,22 @@
 
 Approved by Aviv: two depths, non-VC institutions are not skipped, events with valid_from / valid_to. Nothing is written to the database before the open decisions are answered.
 
+## 0. General principles (owner, 2026-12-01)
+Every specific rule below is an instance of one of these. **A new error is first matched to a principle; a new rule is added only when none of them covers it** (and then it is a new principle, not a patch for one firm).
+
+| # | Principle | What it means in practice | Errors it already covers |
+|---|---|---|---|
+| P1 | **Evidence or nothing.** A value exists only with a verbatim quote from the firm's own page. No quote, no value; the model's answer is never the evidence. | `verifyEvidence`; the quote is checked against the page; a person's quote may be the name's card (one line before, two after), never invented | invented names rejected; unsupported sectors, stages, AUM rejected |
+| P2 | **The subject is this firm.** A quote counts for a value only when it is about the firm, from a page that is about the firm. | portfolio / news pages are evidence for the portfolio list only; a portfolio company's headquarters is not the firm's; offices listed as filters are not where the firm invests | Felicis "Berlin"; Bain offices as geographies; Canaan geographies from an address |
+| P3 | **Match whole words, not pieces.** An item is in a quote when it is there as a word or phrase. | `hasWord`; a full stop at a word's end is not part of it | "AI" in "Domain" |
+| P4 | **Say what the page says, no more.** Never infer a stage from a check size, a sector from a company, a type from a tone. A stat or a slogan is not a description. | the quote must say it (stage named, "headquartered in", "founded/began"); a description says what the firm IS | stages not in quote; "83% of our deals"; taglines |
+| P5 | **When the page does not decide, keep all or keep none, never pick one.** Several addresses are a list of offices, not one headquarters; a role the page does not give is `unknown`, not a guess. | headquarters only when a page says so; every address is an office; people without a role are kept as `unknown` | WestBridge three offices; Spark / Headline / Transformation people |
+| P6 | **Keep the original, add a normalized field.** The title / name stays as written; the field the metrics and the UI use is normalized and rule-based. | `title` + `seniority` (`senior_investor` / `other` / `unknown`); a Partner whose field is not investing is `other` | Peak XV / Insight managing directors; Lux "Partner, Capital Formation / Accounting"; Craft "Partner & COO" |
+| P7 | **A number that depends on unknowns says so.** A count is shown only when enough of what it counts is known. | senior investors per firm: a number, or "unknown" when more than 30% of the people have no known role (or none were found) | firms whose team page has no titles |
+| P8 | **Computed values are never collected, and never mixed with them.** | `status=computed` rows carry no quote; metrics carry n and coverage | senior-investor count; later all metrics |
+| P9 | **Judge before writing, write what was judged.** gate → one dry run → sample → write; the write copies the approved report, it does not re-run the model; a rule change is applied to the existing report first (free) and only what a value and its quote cannot decide is re-asked, in a separate run. | `funds_rules_replay.ts`, `FIELDS=` | runs differ from each other (sectors 16 → 16 → 13): the approved run is the one written |
+| P10 | **A rejection must be explainable.** Every rejected value keeps the model's quote and a reason, so a wrong rejection can be found in the sample. | `dropped.quote`, the REJECTED group of `funds_sample.ts` | contact / pitch rejections, founding statements |
+
 ## 1. Customers and what each needs
 | Customer | Question | Needs |
 |---|---|---|
@@ -112,3 +128,7 @@ Source files: `docs/vc_funds/stage0/decisions/` (review_top_decided.csv, queue_p
     - Why not "by the word Partner": Peak XV's site says "INVESTMENT TEAM: MANAGING DIRECTORS" and Insight Partners' seniors are MDs; a count by the word would give them 0.
     - A person's quote is the name's line, or its card (one line before, two after, verbatim from the page) when the name and the title sit on separate lines. A name that is not on the page is rejected.
     - Proposed schema change: `docs/vc_funds/proposed_migration_seniority.sql` (not applied).
+
+18. **Offices and headquarters (owner, 2026-12-01; P2, P5).** `office` = every address the firm's pages show, one entry per office (`City, Country`, address as written); never one picked as headquarters. `headquarters` is filled only when a page says in words that this is the headquarters / head office / that the firm is headquartered or based there (or labels the address as headquarters). Otherwise headquarters stays empty and the UI shows "Offices". WestBridge: three addresses (Mauritius, Bangalore, San Mateo), no statement → headquarters empty, three offices.
+19. **Unknown roles in the display (owner, 2026-12-01; P7).** People whose page gives no role are written (title empty, `seniority=unknown`). If more than 30% of a firm's people are `unknown`, the number of senior investors is shown as "unknown", not as a count. Stored as a computed value (`senior_investors`, with n, senior and unknown).
+20. **Contact (P4, P10).** `general_contact` = a general address the page publishes; `accepts_pitches` only when the quote itself invites pitches; a bare link to a contact page is not stored.

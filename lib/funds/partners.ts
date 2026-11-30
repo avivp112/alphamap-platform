@@ -52,3 +52,11 @@ export function seniorityOf(title: string): Seniority {
   if (/\bfounders?\b/.test(t) && /\b(investors?|investing|investments?|partner|managing director)\b/.test(t)) return "senior_investor";
   return "other";
 }
+
+/** When more than this share of a firm's people have no known role, the count of senior investors is not a number (owner, 2026-12-01). */
+export const UNKNOWN_SHARE_LIMIT = 0.3;
+export interface SeniorCount { value: number | "unknown"; n: number; senior: number; unknown: number }
+export function seniorCount(people: Array<{ seniority: Seniority }>): SeniorCount {
+  const n = people.length, unknown = people.filter((p) => p.seniority === "unknown").length, senior = people.filter((p) => p.seniority === "senior_investor").length;
+  return { value: n === 0 || unknown / n > UNKNOWN_SHARE_LIMIT ? "unknown" : senior, n, senior, unknown };
+}

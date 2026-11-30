@@ -19,10 +19,10 @@ export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "fa
 export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed: /\bseed\b/i, "Series A": /series a\b|\bA round\b/i, "Series B": /series b\b/i, "Series C+": /series [c-z]\b|late[- ]stage/i, Growth: /\bgrowth\b|expansion/i };
 const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, family_office: /family office/i, other: /./ };
-const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
+export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
 /** A description says what the firm IS: a stat ("we lead 83% of our deals") or a tagline ("we back the companies of tomorrow") is not one. */
-const FIRM_NOUN = /\b(venture capital|venture firm|venture fund|venture investor|investment firm|investment company|investor|investors|fund|funds|vc|growth equity|private equity|asset manager|accelerator|studio|early[- ]stage|seed[- ]stage|growth[- ]stage|firm|partnership)\b/i;
+export const FIRM_NOUN = /\b(venture capital|venture firm|venture fund|venture investor|investment firm|investment company|investor|investors|fund|funds|vc|growth equity|private equity|asset manager|accelerator|studio|early[- ]stage|seed[- ]stage|growth[- ]stage|firm|partnership)\b/i;
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
 export interface Dropped { field: string; value: string; reason: string; quote?: string }
@@ -33,8 +33,8 @@ export interface FirmInput { name: string; website: string; given_type?: string 
 
 const claim = (value: Record<string, unknown>) => ({ type: "object", properties: { value, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["value", "source_id", "evidence_quote"] });
 
-export function firmExtractionTool() {
-  return {
+export function firmExtractionTool(fields?: string[]) {
+  const tool = {
     name: "save_firm_extraction",
     description: "Save what the firm's own pages state about the firm. Omit a field that no source states. Never infer.",
     input_schema: {
@@ -43,7 +43,8 @@ export function firmExtractionTool() {
         investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
         description: claim({ type: "string", description: "One or two sentences copied word for word from a page that say what the firm IS and does (type of investor, stage, focus) — not a slogan or a tagline (value and evidence_quote are the same text)." }),
         thesis: claim({ type: "string", description: "The investment focus the firm states (stage, sector, geography, kind of founders), copied word for word — not a slogan (value and evidence_quote are the same text)." }),
-        headquarters: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
+        offices: { type: "array", description: "EVERY office address the pages show (contact, about, footer), one entry per office, even if the page shows several. Do not choose one as the headquarters.", items: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, address: { type: "string", description: "As written on the page." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the address." } }, required: ["city", "country", "source_id", "evidence_quote"] } },
+        headquarters: { type: "object", description: "ONLY when a page says in words that this is the firm's headquarters / head office / that the firm is headquartered or based there. An address alone is an office, not the headquarters.", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
         founded_year: claim({ type: "integer" }),
         stages: claim({ type: "array", items: { type: "string", enum: [...STAGES] } }),
         sectors: claim({ type: "array", items: { type: "string" } }),
@@ -56,22 +57,24 @@ export function firmExtractionTool() {
       },
     },
   };
+  if (fields?.length) { const keep = new Set(fields); for (const k of Object.keys(tool.input_schema.properties)) if (!keep.has(k)) delete (tool.input_schema.properties as Record<string, unknown>)[k]; }
+  return tool;
 }
 
-export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSource[], model: string) {
+export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSource[], model: string, fields?: string[]) {
   const system = [
     `You read the pages of ONE investment firm — ${firm.name} (${firm.website}) — and record only what they state about the firm itself.`,
     "RULES. (1) Every value cites a source_id and an evidence_quote copied WORD FOR WORD from that source. No quote, no value. Do not paraphrase, do not translate a quote.",
     "(2) The firm must be the subject. A quote about a portfolio company, a partner's past employer or another firm is not evidence about the firm.",
     "(3) Omit anything the sources do not state. Do not infer a stage from a check size, a sector from a company, a city from a phone number.",
-    "(4) headquarters: give city AND country, and quote the line that says where the firm is (\"headquartered in\", \"based in\", an office address with its country).",
+    "(4) offices: list EVERY office address the pages show, each with city AND country and the line that carries it. headquarters: ONLY when a page says in words that the firm is headquartered / based / has its head office there; never pick the headquarters from a list of addresses.",
     "(5) aum, check_size: copy the figure exactly as written (\"over $1B\"); as_of is the date THE SOURCE gives, never today's date; leave it empty when none.",
     "(6) partners: every person the team page lists as part of the investing team, with the title exactly as written. Full names only; skip a person shown with a first name only.",
     "(7) portfolio: every company shown. section is the heading it sits under (Exits, Alumni, Current …); unspecified when the page has no headings. Names only as the page shows them.",
     "(8) Pages in other languages are provided with an English translation after '[English translation]'; quote the English text.",
   ].join("\n");
   const user = `SOURCES\n${formatSourcesForPrompt(sources)}\n\nCall save_firm_extraction.`;
-  return requestFor({ max_tokens: 16000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
+  return requestFor({ max_tokens: 16000, temperature: 0, system, tools: [firmExtractionTool(fields)], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
@@ -119,11 +122,25 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   if (raw.investor_type) { const t = str(raw.investor_type.value); if (!(INVESTOR_TYPES as readonly string[]).includes(t)) drop("investor_type", t, "unknown_type"); else if (!TYPE_WORDS[t].test(str(raw.investor_type.evidence_quote))) drop("investor_type", t, "quote_does_not_say_it"); else if (gate("investor_type", t, raw.investor_type, false)) { accept("investor_type", t, raw.investor_type); if (firm.given_type && firm.given_type !== t) out.flags.push(`type_differs: Aviv says ${firm.given_type}, the site says ${t} — shown to Aviv, not changed`); } }
   // description / thesis: extractive — the value IS the quote
   for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (q.split(/\s+/).filter(Boolean).length < 6) { drop(f, q, "too_short_to_describe"); continue; } if (f === "description" && !FIRM_NOUN.test(q)) { drop(f, q, "does_not_say_what_the_firm_is", q); continue; } if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
-  // headquarters: city + country in the quote, or an explicit statement
   let hqSrc: LabeledSource | null = null;
+  // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
+  const seenOffice = new Set<string>();
+  const acceptOffice = (city: string, country: string, o: any, address = "") => {
+    const q = str(o.evidence_quote), label = `${city}, ${country}`;
+    if (!city || !country) { drop("office", label, "needs_city_and_country", q); return; }
+    const osrc = gate("office", city, o);
+    if (!osrc) return;
+    if (/^(portfolio|news)$/.test(kindOfPath(osrc.url))) { drop("office", label, "source_is_a_portfolio_or_news_page", q); return; }
+    const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q);
+    if (!(hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)) || usState || HQ_EXPLICIT.test(q))) { drop("office", label, "country_not_in_quote", q); return; }
+    const key = tokens(label); if (seenOffice.has(key)) return; seenOffice.add(key);
+    accept("office", label, o, { city, country, ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
+  };
+  for (const o of ensureArray<any>(raw.offices)) acceptOffice(str(o.city), str(o.country), o, str(o.address));
   if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);
-    if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country");
-    else if ((hqSrc = gate("headquarters", city, h))) { if (/^(portfolio|news)$/.test(kindOfPath(hqSrc.url))) { drop("headquarters", `${city}, ${country}`, "source_is_a_portfolio_or_news_page", q); } else { const hasCountry = hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)); const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q); if (!hasCountry && !usState && !HQ_EXPLICIT.test(q)) drop("headquarters", `${city}, ${country}`, "two_parts_or_explicit_statement_required"); else accept("headquarters", `${city}, ${country}`, h, { city, country, basis: HQ_EXPLICIT.test(q) ? "stated" : "address_or_place_in_quote" }); } } }
+    if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country", q);
+    else if (!HQ_EXPLICIT.test(q)) acceptOffice(city, country, h);                                // no explicit statement: it is an office, the headquarters stays empty
+    else if ((hqSrc = gate("headquarters", city, h))) { if (/^(portfolio|news)$/.test(kindOfPath(hqSrc.url))) drop("headquarters", `${city}, ${country}`, "source_is_a_portfolio_or_news_page", q); else if (!hasWord(q, city)) drop("headquarters", `${city}, ${country}`, "city_not_in_quote", q); else accept("headquarters", `${city}, ${country}`, h, { city, country, basis: "stated" }); } }
   // founded year
   if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
@@ -162,8 +179,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
 }
 
 /** The thin API wrapper (not unit-tested: it needs a key). */
-export async function extractFirm(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[]): Promise<{ result: FirmExtraction; usage: { inputTokens: number; outputTokens: number; cacheWriteTokens?: number; cacheReadTokens?: number }; stopReason: string | null }> {
-  const res = await client.messages.create(buildFirmExtractionRequest(firm, sources, model) as any) as Anthropic.Message;
+export async function extractFirm(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[], fields?: string[]): Promise<{ result: FirmExtraction; usage: { inputTokens: number; outputTokens: number; cacheWriteTokens?: number; cacheReadTokens?: number }; stopReason: string | null }> {
+  const res = await client.messages.create(buildFirmExtractionRequest(firm, sources, model, fields) as any) as Anthropic.Message;
   const tool = res.content.find((b) => b.type === "tool_use") as { input?: unknown } | undefined;
   const u = res.usage as any;
   return { result: processFirmExtractionResponse(tool?.input ?? {}, sources, firm), usage: { inputTokens: u.input_tokens ?? 0, outputTokens: u.output_tokens ?? 0, cacheWriteTokens: u.cache_creation_input_tokens ?? 0, cacheReadTokens: u.cache_read_input_tokens ?? 0 }, stopReason: res.stop_reason };

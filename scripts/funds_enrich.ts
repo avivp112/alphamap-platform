@@ -41,6 +41,7 @@ const [head, ...body] = parse(readFileSync(file, "utf8").replace(/^﻿/, ""));
 const col = (re: RegExp) => head.findIndex((h) => re.test(h.trim()));
 const ni = col(/^(canonical_name|name)$/), wi = (() => { const f = col(/^website_final$/); return f >= 0 ? f : col(/^website/); })(), ti = col(/^type/);
 if (ni < 0 || wi < 0) { console.error("need a name column and a website column"); process.exit(2); }
+const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run)
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
 let firms: FirmInput[] = body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })).filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
@@ -79,7 +80,7 @@ if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_A
         fetchPages: (w) => fetchFirmPages(w, state),
         // a list of company names is not a text to translate, and neither is a thin page
         translate: (s) => translateItems(s.filter((x) => kindOfPath(x.url) !== "portfolio" && x.content.split(/\s+/).length > 80) as never, client, MODEL, 4, console.log),
-        extract: (f, s) => extractFirm(client, MODEL, f, s),
+        extract: (f, s) => extractFirm(client, MODEL, f, s, FIELDS),
       });
       if (runs[i].usage) cost += callCostUsd(MODEL, runs[i].usage!);
       const r = runs[i]; console.log(`   pages ${r.pages.length} · accepted ${r.result?.accepted.length ?? 0} · partners ${r.result?.partners.length ?? 0} · portfolio ${r.result?.portfolio.length ?? 0} · dropped ${r.result?.dropped.length ?? 0} · $${cost.toFixed(3)} so far${r.notEnriched ? " · NOT ENRICHED: " + r.notEnriched : ""}`);
