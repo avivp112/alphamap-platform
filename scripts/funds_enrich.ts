@@ -19,7 +19,7 @@ import { openSearchCache } from "../lib/enrichment/searchCache.ts";
 import { translateItems } from "../lib/enrichment/translate.ts";
 import { callCostUsd } from "../lib/enrichment/models.ts";
 import { fetchFirmPages } from "../lib/funds/firmPages.ts";
-import { extractFirm, type FirmInput } from "../lib/funds/firmExtract.ts";
+import { extractFirm, extractFirmFocused, FIELD_GROUPS, type FirmInput } from "../lib/funds/firmExtract.ts";
 import { runFirm, type FirmRun } from "../lib/funds/firmRun.ts";
 import { reportRows, toCsv, estimateCostUsd, summarize } from "../lib/funds/firmReport.ts";
 import { slugOf } from "../lib/funds/domain.ts";
@@ -41,14 +41,14 @@ const [head, ...body] = parse(readFileSync(file, "utf8").replace(/^﻿/, ""));
 const col = (re: RegExp) => head.findIndex((h) => re.test(h.trim()));
 const ni = col(/^(canonical_name|name)$/), wi = (() => { const f = col(/^website_final$/); return f >= 0 ? f : col(/^website/); })(), ti = col(/^type/);
 if (ni < 0 || wi < 0) { console.error("need a name column and a website column"); process.exit(2); }
-const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run)
+const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run); without it ALL fields are asked, in focused calls
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
 let firms: FirmInput[] = body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })).filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
 if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
 
-const est = estimateCostUsd(firms.length, MODEL);
+const est = estimateCostUsd(firms.length, MODEL, 45_000, 2_200, FIELDS.length ? 1 : FIELD_GROUPS.length);
 console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(est.total < 0.1 ? 3 : 2)} ($${est.perFirm.toFixed(4)} a firm, assumes ~45K characters of pages and ~2K tokens out; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
 if (E("ESTIMATE") === "1") process.exit(0);
 if (E("GO") !== "1") { console.log("Nothing run. Add GO=1 to spend (or REPLAY=1 GO=1 to re-run from the recordings)."); process.exit(0); }
@@ -80,7 +80,7 @@ if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_A
         fetchPages: (w) => fetchFirmPages(w, state),
         // a list of company names is not a text to translate, and neither is a thin page
         translate: (s) => translateItems(s.filter((x) => kindOfPath(x.url) !== "portfolio" && x.content.split(/\s+/).length > 80) as never, client, MODEL, 4, console.log),
-        extract: (f, s) => extractFirm(client, MODEL, f, s, FIELDS),
+        extract: (f, s) => (FIELDS.length ? extractFirm(client, MODEL, f, s, FIELDS) : extractFirmFocused(client, MODEL, f, s)),   // no FIELDS: every field, in focused calls (one per group)
       });
       if (runs[i].usage) cost += callCostUsd(MODEL, runs[i].usage!);
       const r = runs[i]; console.log(`   pages ${r.pages.length} · accepted ${r.result?.accepted.length ?? 0} · partners ${r.result?.partners.length ?? 0} · portfolio ${r.result?.portfolio.length ?? 0} · dropped ${r.result?.dropped.length ?? 0} · $${cost.toFixed(3)} so far${r.notEnriched ? " · NOT ENRICHED: " + r.notEnriched : ""}`);

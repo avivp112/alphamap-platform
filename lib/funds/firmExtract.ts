@@ -201,3 +201,24 @@ export async function extractFirm(client: Anthropic, model: string, firm: FirmIn
   const u = res.usage as any;
   return { result: processFirmExtractionResponse(tool?.input ?? {}, sources, firm), usage: { inputTokens: u.input_tokens ?? 0, outputTokens: u.output_tokens ?? 0, cacheWriteTokens: u.cache_creation_input_tokens ?? 0, cacheReadTokens: u.cache_read_input_tokens ?? 0 }, stopReason: res.stop_reason };
 }
+
+/** The fields in focused calls: one small question at a time (a long list is not squeezed out by the others — measured: whole-firm calls returned fewer people than a call for people alone). */
+export const FIELD_GROUPS: string[][] = [
+  ["investor_type", "founded_year", "stages", "sectors", "geographies", "check_size", "aum", "accepts_pitches", "headquarters"],
+  ["partners"], ["offices"], ["thesis_points"], ["portfolio"],
+];
+
+export function mergeExtractions(parts: FirmExtraction[]): FirmExtraction {
+  return { accepted: parts.flatMap((p) => p.accepted), dropped: parts.flatMap((p) => p.dropped), partners: parts.flatMap((p) => p.partners), portfolio: parts.flatMap((p) => p.portfolio), flags: [...new Set(parts.flatMap((p) => p.flags))] };
+}
+
+/** All the fields, one focused call per group, on the same pages; the answers are merged and the usage added up. */
+export async function extractFirmFocused(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[], groups: string[][] = FIELD_GROUPS) {
+  const parts: FirmExtraction[] = []; const usage = { inputTokens: 0, outputTokens: 0, cacheWriteTokens: 0, cacheReadTokens: 0 }; let stopReason: string | null = null;
+  for (const g of groups) {
+    const r = await extractFirm(client, model, firm, sources, g); parts.push(r.result);
+    usage.inputTokens += r.usage.inputTokens; usage.outputTokens += r.usage.outputTokens; usage.cacheWriteTokens += r.usage.cacheWriteTokens ?? 0; usage.cacheReadTokens += r.usage.cacheReadTokens ?? 0;
+    if (r.stopReason === "max_tokens") stopReason = "max_tokens";
+  }
+  return { result: mergeExtractions(parts), usage, stopReason: stopReason ?? "end_turn" };
+}

@@ -302,3 +302,23 @@ describe("a country-level office", () => {
     const o = r.accepted.find((a) => a.field === "office"); expect(o?.value).toBe("India"); expect(o?.extra).toMatchObject({ city: "", country: "India", level: "country" });
   });
 });
+
+import { extractFirmFocused, mergeExtractions, FIELD_GROUPS } from "./firmExtract.ts";
+describe("focused extraction: one call per group, merged", () => {
+  it("asks each group on its own and merges the answers and the usage", async () => {
+    const asked: string[][] = [];
+    const client = { messages: { create: async (req: any) => {
+      const keys = Object.keys(req.tools[0].input_schema.properties); asked.push(keys);
+      const input: any = keys.includes("founded_year") ? { founded_year: { value: 2012, source_id: "W1", evidence_quote: "Founded in 2012, we manage over $500M as of June 2025." } }
+        : keys.includes("partners") ? { partners: [{ full_name: "Jane Smith", title: "Managing Partner", source_id: "W2", evidence_quote: "Jane Smith — Managing Partner. Former founder of Payly." }] } : {};
+      return { content: [{ type: "tool_use", input }], usage: { input_tokens: 100, output_tokens: 10 }, stop_reason: "end_turn" };
+    } } } as never;
+    const r = await extractFirmFocused(client, "m", firm, sources);
+    expect(asked.map((g) => [...g].sort())).toEqual(FIELD_GROUPS.map((g) => [...g].sort())); expect(r.result.accepted.find((a) => a.field === "founded_year")?.value).toBe("2012"); expect(r.result.partners).toHaveLength(1);
+    expect(r.usage.inputTokens).toBe(100 * FIELD_GROUPS.length); expect(r.stopReason).toBe("end_turn");
+  });
+  it("mergeExtractions unites the lists and the flags once", () => {
+    const a = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x"] }, b = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x", "y"] };
+    expect(mergeExtractions([a, b]).flags).toEqual(["x", "y"]);
+  });
+});
