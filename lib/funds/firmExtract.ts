@@ -68,7 +68,7 @@ export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSour
     "(8) Pages in other languages are provided with an English translation after '[English translation]'; quote the English text.",
   ].join("\n");
   const user = `SOURCES\n${formatSourcesForPrompt(sources)}\n\nCall save_firm_extraction.`;
-  return requestFor({ max_tokens: 10000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
+  return requestFor({ max_tokens: 16000, temperature: 0, system, tools: [firmExtractionTool()], tool_choice: { type: "tool" as const, name: "save_firm_extraction" }, messages: [{ role: "user" as const, content: user }] }, model);
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
@@ -80,7 +80,7 @@ const tokens = (s: string) => normalizeForMatch(s);
 export function personCard(content: string, name: string): string | null {
   const nt = normalizeForMatch(name); if (!nt) return null;
   const lines = content.split(/\r?\n/), i = lines.findIndex((l) => normalizeForMatch(l).includes(nt)); if (i < 0) return null;
-  const card = lines.slice(Math.max(0, i - 1), i + 3).map((l) => l.trim()).filter(Boolean).join("\n").slice(0, 300);
+  const card = lines.slice(Math.max(0, i - 1), i + 3).map((l) => l.trim()).filter(Boolean).join("\n").slice(0, 2000);
   return quoteMatchesSource(card, content).matched ? card : null;
 }
 /** An address is on the page when written as is, or (a link) when its path is: Jina writes "/apply" where the model sees "https://x.com/apply". */
@@ -124,7 +124,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
   if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }
   // pitch form / general address (a url that must be on the page)
-  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !onPage(u, src.content)) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|hi|contact|contactus|contact-us|enquiries|enquiry|inquiries|inquiry|general|mail|office|admin|support|press|media|pr|marketing|partnerships|startups|founders|apply|funding|pitch|pitches|submit|deals|dealflow|ideas|team|invest|investors|ir)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (!/@|https?:\/\/|www\.|\b(pitch|submit|send us|reach out|get in touch|contact|deck|founders?)\b/i.test(str(raw.accepts_pitches.evidence_quote))) drop("accepts_pitches", u, "quote_does_not_invite_contact"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : "general_contact", u, raw.accepts_pitches); } }
+  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !onPage(u, src.content)) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|hi|contact|contactus|contact-us|enquiries|enquiry|inquiries|inquiry|general|mail|office|admin|support|press|media|pr|marketing|partnerships|startups|founders|apply|funding|pitch|pitches|submit|deals|dealflow|ideas|team|invest|investors|ir)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : /^(mailto:)?[^@\s]+@[^@\s]+$/.test(u) ? "general_contact" : "contact_page", u, raw.accepts_pitches); } }
   // partners
   const seen = new Set<string>();
   for (const p of ensureArray<any>(raw.partners)) {
@@ -133,7 +133,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     // the person's quote, or (when the name and the title sit on separate lines of the person's card) the card itself: the name's line and the lines next to it, verbatim from the page
     let quote = q, okQuote = !!(src && q && quoteMatchesSource(q, src.content).matched && tokens(q).includes(tokens(name)));
     let titleOk = okQuote && !!title && tokens(q).includes(tokens(title)) && !isGroupLabel(title);
-    if (src && (!okQuote || !titleOk)) { const card = personCard(src.content, name); if (card) { quote = card; okQuote = true; titleOk = !!title && tokens(card).includes(tokens(title)) && !isGroupLabel(title); } }
+    if (src && (!okQuote || !titleOk)) { const card = personCard(src.content, name); if (card) { quote = card.slice(0, 600); okQuote = true; titleOk = !!title && tokens(card).includes(tokens(title)) && !isGroupLabel(title); } }
     if (!okQuote) { drop("partner", name, !src || !q || !quoteMatchesSource(q, src.content).matched ? "quote_not_in_source" : "name_not_in_quote", `${title} | ${q}`); continue; }
     // the name is on the page but the title is not next to it (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));

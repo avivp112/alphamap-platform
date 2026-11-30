@@ -31,6 +31,8 @@ const partners = rows.filter((r) => r.field === "partner" && r.status === "accep
 for (let i = 0; i < partners.length && i < step * 20; i += step) { const r = partners[i]; console.log(`${r.id} ${r.firm}: ${cut(r.value, 70)} · "${cut(r.quote, 60)}" · ${r.source_url} · ${r.role_class}/${r.extra}`); }
 const cls = new Map<string, number>(); for (const r of partners) { const k = (/seniority=([a-z_]+)/.exec(r.extra) ?? [])[1] ?? "?"; cls.set(k, (cls.get(k) ?? 0) + 1); } console.log(`   senior investors (by seniority): ${[...cls].map(([k, v]) => `${k} ${v}`).join(", ")}`);
 
+const fields = new Map<string, number>(); for (const r of partners.filter((r) => /seniority=senior_investor/.test(r.extra))) { const m = /\bpartner\b[,\s&/-]+(.{2,40})$/i.exec(r.value.split(" — ")[1] ?? ""); if (m) fields.set(m[1].trim().toLowerCase(), (fields.get(m[1].trim().toLowerCase()) ?? 0) + 1); }
+console.log(`   senior investors titled "Partner, <field>" (check the field is investing): ${[...fields].map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`);
 console.log("\n== 4. portfolio status mix");
 const st = new Map<string, number>(); for (const r of rows.filter((r) => r.field === "portfolio" && r.status === "accepted")) { const s = (/status=([^;]+)/.exec(r.extra) ?? [])[1] ?? "?"; st.set(s, (st.get(s) ?? 0) + 1); }
 console.log([...st].map(([k, v]) => `${k} ${v}`).join(", "));

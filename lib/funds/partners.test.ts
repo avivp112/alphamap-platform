@@ -32,3 +32,8 @@ describe("seniorityOf: the owner's rule (2026-11-30)", () => {
   it.each(["Managing Director, Finance", "Managing Director, Platform", "Platform Managing Director", "Director", "Venture Partner", "Operating Partner", "Advisory Partner", "Scout", "Limited Partner", "Partner, Capital Formation", "Partner, Research", "Partner Relations", "Principal", "Vice President", "Associate", "Founder & CEO", "Partner Emeritus", "CFO"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
   it("no title → unknown", () => { expect(seniorityOf("")).toBe("unknown"); });
 });
+
+describe("more non-investing fields (Lux 'Partner, Accounting')", () => {
+  it.each(["Partner, Accounting", "Partner, Tax", "Partner, Fund Operations", "Partner, Communications", "Partner, Recruiting"])("%s → other", (t) => { expect(partnerClass(t)).toBe("other"); expect(seniorityOf(t)).toBe("other"); });
+  it("Managing Director, Accounting is not a senior investor", () => expect(seniorityOf("Managing Director, Accounting")).toBe("other"));
+});

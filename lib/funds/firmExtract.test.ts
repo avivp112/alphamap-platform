@@ -175,3 +175,20 @@ describe("seniority is on the person, the title stays as written", () => {
     expect(by("Kim Lee").seniority).toBe("other"); expect(by("Coen Armstrong").seniority).toBe("unknown");
   });
 });
+
+describe("contact kinds: an address is never an invitation unless the quote says pitch", () => {
+  const src = buildLabeledSources([raw("https://t.vc/contact", "T Capital. For general inquiries write to info@t.vc. Visit [contact](/contact). Founders: submit your pitch at hello@t.vc.")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("a general address is general_contact even when the quote does not mention the address", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "info@t.vc", source_id: "W1", evidence_quote: "T Capital. For general inquiries write to info@t.vc." } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["general_contact"]);
+  });
+  it("a link to the contact page is contact_page", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "https://t.vc/contact", source_id: "W1", evidence_quote: "Visit [contact](/contact)." } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["contact_page"]);
+  });
+  it("the quote that invites pitches makes it accepts_pitches", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "hello@t.vc", source_id: "W1", evidence_quote: "Founders: submit your pitch at hello@t.vc." } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["accepts_pitches"]);
+  });
+});
