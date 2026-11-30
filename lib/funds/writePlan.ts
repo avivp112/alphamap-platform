@@ -75,9 +75,18 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
 
   const hq = one("headquarters"); if (hq) { const e = kv(hq.extra); columns.hq_city = e.city ?? hq.value.split(", ")[0]; columns.hq_country = e.country ?? hq.value.split(", ").slice(1).join(", "); prov.push(provOf(name, hq, "firm.headquarters", hq.value)); }
   const offices = rows.filter((r) => r.field === "office");
+  // the pages say "based in New York City and Silicon Valley": the offices that the quote itself calls the base ARE the headquarters (owner, 2026-12-02)
+  const based = rows.filter((r) => r.field === "office" && kv(r.extra).labeled_hq);
+  if (!hq && based.length) { const city = based.map((r) => kv(r.extra).city || r.value.split(", ")[0]), cty = [...new Set(based.map((r) => kv(r.extra).country || r.value.split(", ").slice(1).join(", ")))];
+    const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0]);
+    columns.hq_city = join(city); columns.hq_country = join(cty); prov.push(provOf(name, based[0], "firm.headquarters", `${columns.hq_city}, ${columns.hq_country}`)); }
   if (offices.length) { columns.offices = offices.map((r) => { const e = kv(r.extra); if (e.level === "country") return { country: e.country ?? r.value, level: "country", ...(e.country_basis ? { country_basis: e.country_basis } : {}) }; return { city: e.city ?? r.value.split(", ")[0], country: e.country ?? r.value.split(", ").slice(1).join(", "), ...(e.address ? { address: e.address } : {}), ...(e.country_basis ? { country_basis: e.country_basis } : {}), ...(e.labeled_hq ? { labeled_hq: true } : {}) }; }); for (const r of offices) prov.push(provOf(name, r, "firm.office", r.value)); }
   const fy = one("founded_year"); if (fy) { columns.founded_year = Number(fy.value); prov.push(provOf(name, fy, "firm.founded_year", Number(fy.value))); }
-  for (const [f, col] of [["stages", "stages"], ["sectors", "sectors"], ["geographies", "geographies"]] as const) { const r = one(f); if (r) { columns[col] = split(r.value); prov.push(provOf(name, r, `firm.${col}`, split(r.value))); } }
+  for (const [f, col] of [["stages", "stages"], ["sectors", "sectors"], ["geographies", "geographies"]] as const) {
+    const rs = rows.filter((r) => r.field === f); if (!rs.length) continue;
+    columns[col] = [...new Set(rs.flatMap((r) => split(r.value)))];                       // several rows (each with its own quote) say a part of the stages: all of them
+    for (const r of rs) prov.push(provOf(name, r, `firm.${col}`, split(r.value)));
+  }
   const cs = one("check_size"); if (cs) { columns.check_size_text = cs.value; prov.push(provOf(name, cs, "firm.check_size", cs.value)); }
   const aum = one("aum"); if (aum) { const e = kv(aum.extra); columns.aum_text = aum.value; if (e.as_of) columns.aum_as_of = e.as_of; else gaps.push("aum without a source date: kept as written, date empty"); prov.push(provOf(name, aum, "firm.aum", aum.value)); }
   const pitch = one("accepts_pitches"); if (pitch) { columns.accepts_pitches = true; columns.pitch_url = pitch.value; prov.push(provOf(name, pitch, "firm.accepts_pitches", pitch.value)); }
@@ -103,7 +112,7 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
 
   // computed values: listed as such, with the rows they were built from
   const stages = (columns.stages as string[]) ?? [], sectors = (columns.sectors as string[]) ?? [], geos = (columns.geographies as string[]) ?? [];
-  const d = describeFirm({ name, type: info.type, stages, sectors, geographies: geos, headquarters: hq?.value, founded_year: columns.founded_year as number | undefined });
+  const d = describeFirm({ name, type: info.type, stages, sectors, geographies: geos, headquarters: hq?.value ?? (columns.hq_city ? `${columns.hq_city}, ${columns.hq_country}` : undefined), founded_year: columns.founded_year as number | undefined });
   if (d) { columns.description = d.text; prov.push({ entity_type: "firm", entity_key: name, field: "firm.description", value: { text: d.text, built_from: d.inputs }, source_url: null, source_type: "model_inferred", evidence_quote: null, quote_original: null, quote_translated: null, as_of: null, layer: "computed" }); }
   else gaps.push("no description: needs the kind of firm and a stage, sector or geography");
   prov.push({ entity_type: "firm", entity_key: name, field: "firm.senior_investors", value: { value: sc.value, n_people: sc.n, senior: sc.senior, unknown: sc.unknown }, source_url: null, source_type: "model_inferred", evidence_quote: null, quote_original: null, quote_translated: null, as_of: null, layer: "computed" });

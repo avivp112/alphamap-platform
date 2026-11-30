@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { planAll, splitIds, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
 import { applyPlans, type FundsDb, type ProvRow } from "../lib/funds/writeApply.ts";
+import { reapplyRules } from "../lib/funds/reapply.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
 const parse = (t: string): Row[] => { const out: string[][] = []; let row: string[] = [], f = "", q = false; t = t.replace(/^﻿/, "");
@@ -31,7 +32,8 @@ if (existsSync(extraLinks)) for (const l of parse(readFileSync(extraLinks, "utf8
 const list: ListInfo[] = parse(readFileSync(input, "utf8")).map((r) => { const name = (r.canonical_name || r.name).trim();
   const type = (r["type (Aviv)"] || r.type || "").trim().toLowerCase(), website = (r.website_final || r["website (to fill: the firm's own site)"] || r.website || "").trim();
   return { name, website, type, legacy_ids: [...new Set(links.filter((l) => l.entity_display_name === name).flatMap((l) => splitIds(l.list_record_id)))] }; }).filter((l) => l.name && l.website);
-const layers: Layer[] = labels.map((label) => { const f = `cache/funds_runs/${label}/firms_report_dry.csv`; if (!existsSync(f)) { console.error(`missing ${f}`); process.exit(2); } return { label, rows: parse(readFileSync(f, "utf8")) }; });
+const types = new Map(list.filter((l) => l.type).map((l) => [l.name.toLowerCase(), l.type]));
+const layers: Layer[] = labels.map((label) => { const f = `cache/funds_runs/${label}/firms_report_dry.csv`; if (!existsSync(f)) { console.error(`missing ${f}`); process.exit(2); } return { label, rows: reapplyRules(parse(readFileSync(f, "utf8")), types).rows }; });   // the CURRENT rules on every layer, whenever its run was made
 
 const { plans, totals } = planAll(list, layers);
 const dir = "cache/funds_runs/write_plan"; mkdirSync(dir, { recursive: true });

@@ -13,6 +13,7 @@ import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/source
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
 import { kindOfPath } from "./firmPages.ts";
+import { stagesFromQuote } from "./stages.ts";
 import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
 export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
@@ -79,14 +80,14 @@ const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & Labele
 /** "New York, NY" names a US place: city + a US state (code or name) counts as the two parts. */
 const US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
 const tokens = (s: string) => normalizeForMatch(s);
-/** A restated thesis point is supported when most of its content words are in its quote (by their first five letters): the platform writes the point, the firm's words must carry it. */
+/** A restated thesis point is supported when at least 80% of its content words are in its quote (by their first five letters): the platform writes the point, the firm's words must carry it. */
 const STOP = new Set("that this with from they their them have been will into more most than then also what when which where who whom does done each both such only over very about after before under between while these those there here your ours firm firms".split(" "));
 export function supportedByQuote(point: string, quote: string, firmName = ""): boolean {
   const stem = (w: string) => w.replace(/(?:ing|ed|es|s|ly)$/, "").slice(0, 5), name = new Set(tokens(firmName).split(" "));
   const words = tokens(point).split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !name.has(w));
   if (words.length === 0) return false;
   const q = new Set(tokens(quote).split(" ").map(stem));
-  return words.filter((w) => q.has(stem(w))).length / words.length >= 0.6;
+  return words.filter((w) => q.has(stem(w))).length / words.length >= 0.8;
 }
 /** The item as a whole word (or phrase) of the text: "AI" is not in "Domain". */
 const wordsOf = (x: string): string => tokens(x).replace(/(^|\s)\.+|\.+(?=\s|$)/g, "$1");     // a full stop at the end of a word is not part of it ("climate.")
@@ -103,6 +104,9 @@ export function personCard(content: string, name: string): string | null {
 /** An address is on the page when written as is, or (a link) when its path is: Jina writes "/apply" where the model sees "https://x.com/apply". */
 const onPage = (u: string, content: string): boolean => { const a = u.replace(/^mailto:/, ""); if (content.includes(a)) return true; if (!/^https?:/i.test(a)) return false; try { const p = new URL(a).pathname.replace(/\/+$/, ""); return p.length > 1 && content.includes(p); } catch { return false; } };
 
+/** The firm's own facts: never taken from a page about a portfolio company or a news item unless the quote speaks of the firm (opens with we / our / us / its name). */
+export const FIRM_FACTS = new Set(["founded_year", "aum", "check_size", "stages", "sectors", "geographies", "headquarters", "office", "accepts_pitches", "investor_type"]);
+export const opensAboutFirm = (quote: string, firmName: string, strict = false): boolean => { const q = quote.trim().toLowerCase(); return /^(we|our|us)\b/.test(q) || (strict ? q.startsWith(firmName.toLowerCase()) : q.split(/\s+/).slice(0, 3).join(" ").includes((firmName.split(/\s+/)[0] ?? "").toLowerCase())); };
 export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput): FirmExtraction {
   const raw = (sanitizeModelOutput(rawInput) ?? {}) as Record<string, any>;
   const map = bySrc(sources);
@@ -121,6 +125,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (reason) { drop(field, value, reason); return null; }
     const src = map[c.source_id];
     if (!subjectOk(c.evidence_quote, src)) { drop(field, value, "subject_not_the_firm"); return null; }
+    // what a portfolio company's or a news page says about itself (its founding year, its offices) is not the firm's: only a quote that opens with we / our / the firm's name is
+    if (FIRM_FACTS.has(field) && /^(portfolio|news)$/.test(kindOfPath(src.url)) && !opensAboutFirm(str(c.evidence_quote), firm.name, true)) { drop(field, value, "about_a_company_on_a_portfolio_or_news_page", str(c.evidence_quote)); return null; }
     return src;
   };
 
@@ -138,6 +144,9 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
       if (!supportedByQuote(point, q, firm.name)) { drop("thesis_point", point, "point_not_supported_by_its_quote", q); continue; }
       const k = tokens(point); if (seenP.has(k)) continue; seenP.add(k); n++;
       accept("thesis_point", point, { ...t, evidence_quote: q }); } }
+  // every quote the firm gave is read for stages, not only the one of the field ("Goodwater: ... at every stage" sits in a thesis quote)
+  { const have = new Set(out.accepted.filter((x) => x.field === "stages").flatMap((x) => x.value.split(" | ")));
+    for (const t of out.accepted.filter((x) => x.field === "thesis_point")) { const st = stagesFromQuote(t.quote).filter((x) => !have.has(x)); if (st.length) { accept("stages", st.join(" | "), { source_id: t.source_id, evidence_quote: t.quote }); st.forEach((x) => have.add(x)); } } }
   let hqSrc: LabeledSource | null = null;
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();
@@ -160,7 +169,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // founded year
   if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
-  if (raw.stages) { const q = str(raw.stages.evidence_quote); const ok = ensureArray<string>(raw.stages.value).filter((s) => (STAGES as readonly string[]).includes(s) && STAGE_WORDS[s].test(q)); ensureArray<string>(raw.stages.value).filter((s) => !ok.includes(s)).forEach((s) => drop("stages", s, "stage_not_in_quote")); if (ok.length && gate("stages", ok.join(", "), raw.stages, false)) accept("stages", ok.join(" | "), raw.stages); }
+  // stages: what the QUOTE states (a range gives every stage in it), not the model's list; the same is read from every thesis quote below
+  if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q); if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q); else if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); }
   for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
   // check size, AUM (as written; the date only from the source)
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }

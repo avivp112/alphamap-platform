@@ -81,3 +81,16 @@ describe("a country-level office in the plan", () => {
     expect(p.columns.offices).toEqual([{ country: "India", level: "country" }, { city: "London", country: "United Kingdom" }]);
   });
 });
+
+describe("headquarters from 'based in X and Y'; stages from several quotes", () => {
+  it("the offices the quote itself calls the base are the headquarters; every stage row is in the stages", () => {
+    const p = planFirm(info, mergeLayers([{ label: "L", rows: [
+      r({ field: "office", value: "New York City, United States", extra: "city=New York City; country=United States; labeled_hq=yes", quote: "Lux is based in New York City and Silicon Valley" }),
+      r({ field: "office", value: "Silicon Valley, United States", extra: "city=Silicon Valley; country=United States; labeled_hq=yes", quote: "Lux is based in New York City and Silicon Valley" }),
+      r({ field: "stages", value: "Seed | Series A" }), r({ field: "stages", value: "Growth", quote: "and growth" }),
+    ] }]).get("T Capital"));
+    expect(p.columns).toMatchObject({ hq_city: "New York City and Silicon Valley", hq_country: "United States", stages: ["Seed", "Series A", "Growth"] });
+    expect(p.computed.description).toBe("T Capital is a venture capital firm headquartered in New York City and Silicon Valley, United States investing at the Seed, Series A and Growth stages.");
+    expect(p.prov.filter((x) => x.field === "firm.stages")).toHaveLength(2);
+  });
+});

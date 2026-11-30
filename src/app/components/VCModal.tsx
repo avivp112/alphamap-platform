@@ -113,7 +113,7 @@ function OverviewTab({ firm, accent }: { firm: VCFirm; accent: AccentConfig }) {
     [MapPin,     "Headquarters", firm.headquarters,                   "#0e7490"],
     [Calendar,   "Founded",      firm.founded_year ? String(firm.founded_year) : "—", "#6d28d9"],
     [TrendingUp, "Check Size",   firm.typical_check_size ?? "—",     "#b45309"],
-    [Briefcase,  "Portfolio",    `${firm.portfolio_count} companies`, "#0e7490"],
+    [Briefcase,  "Portfolio",    firm.portfolio_count > 0 ? `${firm.portfolio_count} companies` : "—", "#0e7490"],
     [Award,      "Stage Focus",  firm.stages.slice(0, 2).join(", ") || "—", "#be185d"],
   ];
 
@@ -186,7 +186,7 @@ function InvestmentsTab({ firm, accent }: { firm: VCFirm; accent: AccentConfig }
         <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.18em] mb-3">{t("vcModal.portfolioSnapshot")}</p>
         <div className="grid grid-cols-3 gap-3">
           {([
-            ["Total Companies",  String(firm.portfolio_count),         "#0e7490"],
+            ["Total Companies",  firm.portfolio_count > 0 ? String(firm.portfolio_count) : "—",         "#0e7490"],
             ["Fund Size",        firm.fund_size ?? "—",                "#b45309"],
             ["Typical Check",   firm.typical_check_size ?? "—",       "#6d28d9"],
           ] as [string, string, string][]).map(([label, value, color]) => (

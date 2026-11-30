@@ -46,7 +46,7 @@ export function seniorityOf(title: string): Seniority {
   if (!t) return "unknown";
   const cls = partnerClass(t);
   // "Partner & COO": a Partner whose own job is not investing (a chief of operations, finance, technology, people, legal) — unless it is a General / Managing / Founding Partner, which is the fund's own seat
-  const nonInvestingChief = /\b(coo|cfo|cto|cmo|chro|general counsel|chief (?:operating|financial|technology|marketing|people|legal|compliance|administrative) officer|head of (?:finance|operations|platform|talent|legal))\b/.test(t) && !/\binvest/.test(t) && !/\b(general|managing|founding) partner\b/.test(t);
+  const nonInvestingChief = (/\b(coo|cfo|cto|cmo|chro|cpo|general counsel|head of (?:ir|investor relations|finance|operations|platform|talent|people|legal|marketing|product|compliance|hr)|chief (?!investment\b|investing\b)[a-z ]+ officer)\b/.test(t)) && !/\binvest/.test(t) && !/\b(general|managing|founding) partner\b/.test(t);
   if (cls === "partner") return nonInvestingChief ? "other" : "senior_investor";
   if (cls !== "other") return "other";                                                   // venture / operating / advisory partner, EIR, advisor, scout
   if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";

@@ -998,7 +998,7 @@ export async function fetchInvestors(): Promise<InvestorRow[]> {
 export const vcSourceIsLegacy = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("src") === "legacy";
 export async function fetchVcDirectory(): Promise<InvestorRow[]> {
   if (vcSourceIsLegacy()) return fetchInvestors();
-  const { data, error } = await supabase.from("vc_directory").select("*").order("portfolio_size", { ascending: false, nullsFirst: false });
+  const { data, error } = await supabase.from("vc_directory").select("*").order("name", { ascending: true });   // the portfolio count is unknown until the lists are complete, so it cannot order the directory
   if (error) throw error;
   return (data ?? []) as InvestorRow[];
 }

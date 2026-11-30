@@ -1,0 +1,25 @@
+/**
+ * lib/funds/stages.ts — the stages a quote states (owner review 2026-12-02: 5 of 10 firms had a RANGE cut to its first stage). Pure.
+ * A range ("Series A through Pre-IPO", "from seed to IPO", "Seed. Venture. Growth.") gives every stage in it; "every / all stages" without bounds is Seed to Growth; "Inception" is Pre-Seed;
+ * "Venture" between Seed and Growth is Series A and B; pre-IPO / IPO is the Growth end. Nothing is read into a word that is not a stage ("early-stage" alone is NOT mapped: it is not a stage name).
+ */
+export const STAGE_ORDER = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
+const WORDS: Array<[(typeof STAGE_ORDER)[number], RegExp]> = [
+  ["Pre-Seed", /\b(pre[- ]?seed|inception)\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
+  ["Series C+", /\bseries [c-z]\b/gi], ["Growth", /\b(growth|pre[- ]?ipo|ipo|expansion|late[- ]stage)\b/gi],
+];
+const RANGE = /^\s*[,.;]?\s*(?:through|thru|to|until|up to|[–—-])\s*(?:and\s+)?$/i;
+
+export function stagesFromQuote(quote: string): string[] {
+  const q = quote ?? "", idx = new Set<number>(), mentions: Array<{ at: number; end: number; i: number }> = [];
+  WORDS.forEach(([, re], i) => { for (const m of q.matchAll(re)) { idx.add(i); mentions.push({ at: m.index!, end: m.index! + m[0].length, i }); } });
+  mentions.sort((a, b) => a.at - b.at);
+  // a range: two stage words joined by "through / to / –": every stage between them
+  for (let k = 0; k + 1 < mentions.length; k++) { const a = mentions[k], b = mentions[k + 1]; if (RANGE.test(q.slice(a.end, b.at))) for (let j = Math.min(a.i, b.i); j <= Math.max(a.i, b.i); j++) idx.add(j); }
+  // "Seed. Venture. Growth.": venture between two stage words is the Series A / B stages
+  if (/\bseed\b[\s.,;·|/&-]+venture\b[\s.,;·|/&-]+(?:growth|late[- ]stage)\b/i.test(q)) { idx.add(2); idx.add(3); }
+  // "every / all stages" without bounds
+  if (/\b(?:every|all|any|each)\s+stages?\b/i.test(q) && idx.size === 0) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);
+  else if (/\b(?:every|all|any|each)\s+stages?\b/i.test(q) && idx.size === 1 && idx.has(1)) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);   // "every stage from seed" — open to the end
+  return [...idx].sort((a, b) => a - b).map((i) => STAGE_ORDER[i]);
+}

@@ -393,7 +393,7 @@ function VCCard({ firm, onClick, selected, onToggleSelect, dataTour }: {
             <Briefcase className="w-2.5 h-2.5 text-cyan-600 flex-none" />
             <span className="text-[8.5px] font-bold text-gray-400 uppercase tracking-wider">{t("common.portfolio")}</span>
           </div>
-          <div className="text-sm font-bold text-cyan-600 leading-none">{firm.portfolio_count}</div>
+          <div className="text-sm font-bold text-cyan-600 leading-none">{firm.portfolio_count > 0 ? firm.portfolio_count : "—"}</div>
         </div>
       </div>
 
@@ -540,7 +540,7 @@ function VCCompareModal({ firms, onClose }: { firms: VCFirm[]; onClose: () => vo
     { label: t("vcs.headquarters"),  icon: MapPin,     value: (f) => f.headquarters },
     { label: t("vcs.founded"),       icon: Calendar,   value: (f) => f.founded_year ? String(f.founded_year) : "—" },
     { label: t("metrics.aum"),           icon: DollarSign, value: (f) => formatAUM(f.aum_millions) },
-    { label: "Portfolio",     icon: Briefcase,  value: (f) => String(f.portfolio_count) },
+    { label: "Portfolio",     icon: Briefcase,  value: (f) => (f.portfolio_count > 0 ? String(f.portfolio_count) : "—") },
     { label: "Check Size",    icon: DollarSign, value: (f) => f.typical_check_size ?? "—" },
     { label: "Stages",        icon: TrendingUp, value: (f) => f.stages.join(", ") || "—" },
     { label: "Sectors",       icon: Star,       value: (f) => f.sectors.join(", ") || "—" },

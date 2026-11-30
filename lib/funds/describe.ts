@@ -2,7 +2,7 @@
  * lib/funds/describe.ts — the platform's own description of a fund (owner, 2026-12-01). Pure.
  * A description is NOT the firm's words (a tagline, a statistic, a mood): it is built from verified facts, in one fixed structure for every firm:
  *   "<Name> is a <kind of firm> [headquartered in <place, only when a page says so>] [investing at the <stages> stage(s)] [in <sectors>] [across <geographies>]. [Founded in <year>.]"
- * A fact the firm's pages do not state is left out, never filled; without the kind of firm and at least one of stage / sector / geography there is no description (an empty field is better than a vague one).
+ * A fact the firm's pages do not state is left out, never filled; without the kind of firm and at least one of headquarters (stated) / stage / sector / geography there is no description (an empty field is better than a vague one).
  * It is a computed value (P8): it carries the list of fields it was built from, each with the id of the row that holds its source and quote (field@id), and no quote of its own.
  */
 export const TYPE_LABEL: Record<string, string> = {
@@ -23,10 +23,10 @@ const article = (w: string) => (/^[aeiou]/i.test(w) ? "an" : "a");
 export function describeFirm(f: DescribeFacts): Described | null {
   const type = (f.type ?? "").trim().toLowerCase(), label = TYPE_LABEL[type];
   const stages = clean(f.stages), sectors = clean(f.sectors).filter((x) => !VAGUE_SECTOR.test(x)), allGeos = clean(f.geographies), geos = allGeos.filter((x) => !WORLDWIDE.test(x)), worldwide = allGeos.length > geos.length;
-  if (!f.name?.trim() || !label || !(stages.length || sectors.length || geos.length || worldwide)) return null;
+  if (!f.name?.trim() || !label || !(stages.length || sectors.length || geos.length || worldwide || f.headquarters?.trim())) return null;
   const inputs = ["type"]; let t = `${f.name.trim()} is ${article(label)} ${label}`;
   if (f.headquarters?.trim()) { t += ` headquartered in ${f.headquarters.trim()}`; inputs.push("headquarters"); }
-  if (stages.length) { t += ` investing at the ${list(stages)} ${stages.length > 1 ? "stages" : "stage"}`; inputs.push("stages"); } else t += " investing";
+  if (stages.length) { t += ` investing at the ${list(stages)} ${stages.length > 1 ? "stages" : "stage"}`; inputs.push("stages"); } else if (sectors.length || geos.length || worldwide) t += " investing";
   if (sectors.length) { t += ` in ${list(sectors)}`; inputs.push("sectors"); }
   if (geos.length) { t += ` across ${list(geos)}`; inputs.push("geographies"); } else if (worldwide) { t += " globally"; inputs.push("geographies"); }
   t += ".";

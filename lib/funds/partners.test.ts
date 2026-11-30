@@ -47,3 +47,8 @@ describe("a non-investing field BEFORE 'Partner' (Hetz 'Business Development Par
   it.each(["Business Development Partner", "Research Partner", "Talent Partner", "Sales Partner", "Investor Relations Partner"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
   it.each(["Investment Partner", "Founding Partner", "Managing Partner", "Venture Partner"].filter((t) => t !== "Venture Partner"))("%s still counts", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
 });
+
+describe("a Partner whose own job is a chief / head of something that is not investing", () => {
+  it.each(["Partner & Head of IR", "Partner & Chief Product Officer", "Partner & Head of People", "Partner, Chief Technology Officer"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
+  it.each(["Partner & Chief Investment Officer", "General Partner & Head of IR"])("%s stays a senior investor", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
+});

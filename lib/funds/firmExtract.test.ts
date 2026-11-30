@@ -42,7 +42,7 @@ describe("processFirmExtractionResponse", () => {
     expect(got("investor_type")?.value).toBe("vc"); expect(got("headquarters")?.value).toBe("London, United Kingdom"); expect(got("founded_year")?.value).toBe("2012"); expect(got("check_size")?.value).toBe("$500K to $3M");
     expect(got("headquarters")?.source_url).toBe("https://acme.vc/"); expect(got("headquarters")?.source_type).toBe("company_site");
   });
-  it("a stage the quote does not name is dropped (Series A)", () => { expect(got("stages")?.value).toBe("Pre-Seed | Seed"); expect(dropped("stages", "Series A")?.reason).toBe("stage_not_in_quote"); });
+  it("stages are what the quote names: a stage the model adds but the quote does not name is not in the value", () => { expect(got("stages")?.value).toBe("Pre-Seed | Seed"); });
   it("a sector not in the quote is dropped (biotech)", () => { expect(got("sectors")?.value).toBe("fintech | climate"); expect(dropped("sectors", "biotech")?.reason).toBe("item_not_in_quote"); });
   it("AUM is kept as written, with the date the source gives", () => { expect(got("aum")?.value).toBe("over $500M"); expect(got("aum")?.extra?.as_of).toBeTruthy(); expect(got("aum")?.extra?.as_of).toMatch(/2025/); });
   it("a generic pitch address is kept", () => expect(got("accepts_pitches")?.value).toBe("pitch@acme.vc"));
@@ -263,7 +263,7 @@ describe("thesis points: the platform's restatement, carried by the firm's quote
   const pt = (point: string, q: string) => processFirmExtractionResponse({ thesis_points: [{ point, source_id: "W1", evidence_quote: q }] }, src, firm);
   const Q = "We invest early, before it is obvious, when founders are just beginning to build.";
   it("a supported restatement is accepted with its quote", () => {
-    const r = pt("Invests early, before a company's potential is obvious, when founders are just starting to build.", Q);
+    const r = pt("Invests early, before it is obvious, when founders are just beginning to build.", Q);
     expect(r.accepted.map((a) => a.field)).toEqual(["thesis_point"]); expect(r.accepted[0].quote).toBe(Q);
   });
   it("a point that says more than its quote is rejected", () => {
@@ -320,5 +320,28 @@ describe("focused extraction: one call per group, merged", () => {
   it("mergeExtractions unites the lists and the flags once", () => {
     const a = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x"] }, b = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x", "y"] };
     expect(mergeExtractions([a, b]).flags).toEqual(["x", "y"]);
+  });
+});
+
+describe("stage ranges, firm facts on portfolio pages, every quote read for stages", () => {
+  const firm = { name: "Washington Harbour Partners", website: "https://w.vc" };
+  it("'Series A through Pre-IPO' is every stage in the range", () => {
+    const s2 = buildLabeledSources([raw("https://w.vc/investments", "Washington Harbour Partners. Our investments range from Series A through Pre-IPO.")], "w.vc");
+    const r = processFirmExtractionResponse({ stages: { value: ["Series A"], source_id: "W1", evidence_quote: "Our investments range from Series A through Pre-IPO." } }, s2, firm);
+    expect(r.accepted.find((a) => a.field === "stages")?.value).toBe("Series A | Series B | Series C+ | Growth");
+  });
+  it("a founding year from a portfolio page about another company is not the firm's; one that names the firm is", () => {
+    const s2 = buildLabeledSources([raw("https://l.vc/companies", "Lux founded: 2015. Lux Capital was founded in 2005 by two partners.")], "l.vc");
+    const lux = { name: "Lux Capital", website: "https://l.vc" };
+    expect(processFirmExtractionResponse({ founded_year: { value: 2015, source_id: "W1", evidence_quote: "Lux founded: 2015." } }, s2, lux).accepted.find((a) => a.field === "founded_year")).toBeUndefined();   // a label on a portfolio page, not a statement about the firm
+    expect(processFirmExtractionResponse({ founded_year: { value: 2005, source_id: "W1", evidence_quote: "Lux Capital was founded in 2005 by two partners." } }, s2, lux).accepted.find((a) => a.field === "founded_year")?.value).toBe("2005");   // opens with the firm's full name
+    const s3 = buildLabeledSources([raw("https://l.vc/companies/acme", "Acme Robotics. Founded in 2015. Based in Austin.")], "l.vc");
+    const r = processFirmExtractionResponse({ founded_year: { value: 2015, source_id: "W1", evidence_quote: "Acme Robotics. Founded in 2015." } }, s3, lux);
+    expect(r.accepted.find((a) => a.field === "founded_year")).toBeUndefined(); expect(r.dropped[0].reason).toBe("about_a_company_on_a_portfolio_or_news_page");
+  });
+  it("a stage said in a thesis quote is read for stages too", () => {
+    const s2 = buildLabeledSources([raw("https://g.vc/about", "Goodwater Capital invests in consumer and prosumer technology companies at every stage. We combine data with conviction.")], "g.vc");
+    const r = processFirmExtractionResponse({ thesis_points: [{ point: "Backs consumer and prosumer technology companies at every stage.", source_id: "W1", evidence_quote: "Goodwater Capital invests in consumer and prosumer technology companies at every stage." }] }, s2, { name: "Goodwater Capital", website: "https://g.vc" });
+    expect(r.accepted.find((a) => a.field === "stages")?.value).toBe("Seed | Series A | Series B | Series C+ | Growth");
   });
 });

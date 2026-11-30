@@ -12,7 +12,7 @@ describe("describeFirm: one structure for every firm", () => {
   });
   it("no description without the kind of firm, or without a stage, sector or geography", () => {
     expect(describeFirm({ name: "A", stages: ["Seed"] })).toBeNull();
-    expect(describeFirm({ name: "A", type: "vc", headquarters: "London, United Kingdom", founded_year: 2010 })).toBeNull();
+    expect(describeFirm({ name: "A", type: "vc", founded_year: 2010 })).toBeNull();
     expect(describeFirm({ name: "A", type: "unknown_kind", stages: ["Seed"] })).toBeNull();
   });
   it("a / an, other kinds of firm, and a long list is cut honestly", () => {
@@ -29,5 +29,8 @@ describe("describeFirm: one structure for every firm", () => {
     expect(describeFirm({ name: "Mantis VC", type: "vc", stages: ["Seed"], sectors: ["technology-enabled", "technology"] })?.text).toBe("Mantis VC is a venture capital firm investing at the Seed stage.");
     expect(describeFirm({ name: "P", type: "vc", geographies: ["India", "APAC", "Global"] })?.text).toBe("P is a venture capital firm investing across India and APAC.");
     expect(describeFirm({ name: "G", type: "vc", geographies: ["Global"] })?.text).toBe("G is a venture capital firm investing globally.");
+  });
+  it("a stated headquarters with the kind of firm is a description of its own", () => {
+    expect(describeFirm({ name: "Lux Capital", type: "vc", headquarters: "New York City and Silicon Valley, United States" })?.text).toBe("Lux Capital is a venture capital firm headquartered in New York City and Silicon Valley, United States.");
   });
 });
