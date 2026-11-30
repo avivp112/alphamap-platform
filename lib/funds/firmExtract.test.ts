@@ -65,10 +65,10 @@ describe("processFirmExtractionResponse", () => {
 
 describe("rules", () => {
   const base = (patch: object) => processFirmExtractionResponse(patch, sources, { name: "Acme Ventures", website: "https://acme.vc" });
-  it("HQ with a city only and no explicit statement is dropped", () => {
+  it("a city only and no explicit statement is an office (country marked), never the headquarters", () => {
     const s2 = buildLabeledSources([raw("https://acme.vc/", "Our office is on Fleet Street in London. We back founders.")], "acme.vc");
     const r = processFirmExtractionResponse({ headquarters: { city: "London", country: "United Kingdom", source_id: "W1", evidence_quote: "Our office is on Fleet Street in London." } }, s2, { name: "Acme Ventures", website: "https://acme.vc" });
-    expect(r.accepted).toHaveLength(0); expect(r.dropped[0].reason).toBe("country_not_in_quote");
+    expect(r.accepted.find((a) => a.field === "headquarters")).toBeUndefined(); expect(r.accepted.find((a) => a.field === "office")?.extra?.country_basis).toBe("given_by_model_not_in_quote");
   });
   it("a value without a quote is dropped", () => expect(base({ check_size: { value: "$1M", source_id: "W1", evidence_quote: "" } }).dropped[0].reason).toBe("no_source_or_quote"));
   it("an invented quote is dropped", () => expect(base({ check_size: { value: "$9M", source_id: "W1", evidence_quote: "We write cheques of $9M in every deal." } }).dropped[0].reason).toBe("evidence_mismatch"));
@@ -252,5 +252,25 @@ describe("offices are a list; the headquarters only when a page says so (owner, 
   });
   it("FIELDS restricts the tool to the asked fields", () => {
     expect(Object.keys(firmExtractionTool(["offices"]).input_schema.properties)).toEqual(["offices"]);
+  });
+});
+
+describe("descriptions: what the firm is or who it backs; offices keep the city when the country is not in the quote", () => {
+  const src = buildLabeledSources([raw("https://t.vc/", "x")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  const ok = (q: string) => { const s2 = buildLabeledSources([raw("https://t.vc/", `T Capital. ${q} More text here.`)], "t.vc"); return processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: q } }, s2, firm).accepted.length === 1; };
+  it.each([
+    ["Thrive Capital builds and invests in internet, software, and technology-enabled companies", true],
+    ["Since 2005, we have invested in over 5,000 companies that have a combined value", true],
+    ["WestBridge partners with founders building the next wave of AI-native innovators", true],
+    ["We lead or co-lead more than **83%** of our investments in every round", false],
+    ["Cybersecurity Leader Armis Closes $435 Million Round at $6.1 Billion Valuation", false],
+    ["Hyper-Focused on G 2 M Excellence everywhere we work", false],
+    ["Over 25 years, it is our honor to work alongside exceptional founders", false],
+  ])("%s → %s", (q, want) => expect(ok(q as string)).toBe(want));
+  it("an office whose country is not in the quote is kept, marked", () => {
+    const s2 = buildLabeledSources([raw("https://t.vc/contact", "T Capital offices: San Francisco · Tel Aviv · London")], "t.vc");
+    const r = processFirmExtractionResponse({ offices: [{ city: "London", country: "United Kingdom", source_id: "W1", evidence_quote: "T Capital offices: San Francisco · Tel Aviv · London" }] }, s2, firm);
+    const o = r.accepted.find((a) => a.field === "office"); expect(o?.value).toBe("London, United Kingdom"); expect(o?.extra?.country_basis).toBe("given_by_model_not_in_quote");
   });
 });

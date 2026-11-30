@@ -42,3 +42,8 @@ describe("a Partner whose own job is not investing (Craft's 'Partner & COO')", (
   it.each(["Partner & COO", "Partner and CFO", "Partner, Chief Operating Officer", "Partner & Head of Platform"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
   it.each(["General Partner & CFO", "Managing Partner and COO", "Partner & Chief Investment Officer", "Partner"])("%s → senior_investor", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
 });
+
+describe("a non-investing field BEFORE 'Partner' (Hetz 'Business Development Partner')", () => {
+  it.each(["Business Development Partner", "Research Partner", "Talent Partner", "Sales Partner", "Investor Relations Partner"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
+  it.each(["Investment Partner", "Founding Partner", "Managing Partner", "Venture Partner"].filter((t) => t !== "Venture Partner"))("%s still counts", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
+});

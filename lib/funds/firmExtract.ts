@@ -21,7 +21,10 @@ const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed:
 const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, family_office: /family office/i, other: /./ };
 export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
-/** A description says what the firm IS: a stat ("we lead 83% of our deals") or a tagline ("we back the companies of tomorrow") is not one. */
+/** A description says what the firm IS or who it backs (owner, 2026-12-01; P4): the kind of firm, or an investing verb with the kind of company / founder it is for. A statistic ("we lead 83% of our deals"), a headline or a mood is not one. */
+const ACTIVITY = /\b(invest\w*|back(?:s|ed|ing)?|partner(?:s|ed|ing)?|fund(?:s|ed|ing)?|finance[sd]?|lead(?:s|ing)?|support(?:s|ed|ing)?)\b/i;
+const TARGET = /\b(founders?|entrepreneurs?|compan(?:y|ies)|startups?|start-ups?|businesses|teams?)\b/i;
+export const describesFirm = (q: string): boolean => (FIRM_NOUN.test(q) || (ACTIVITY.test(q) && TARGET.test(q))) && !(/\d\s*\*{0,2}%/.test(q) && !FIRM_NOUN.test(q));
 export const FIRM_NOUN = /\b(venture capital|venture firm|venture fund|venture investor|investment firm|investment company|investor|investors|fund|funds|vc|growth equity|private equity|asset manager|accelerator|studio|early[- ]stage|seed[- ]stage|growth[- ]stage|firm|partnership)\b/i;
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
@@ -121,7 +124,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // investor type: a hint compared with Aviv's type, never written over it
   if (raw.investor_type) { const t = str(raw.investor_type.value); if (!(INVESTOR_TYPES as readonly string[]).includes(t)) drop("investor_type", t, "unknown_type"); else if (!TYPE_WORDS[t].test(str(raw.investor_type.evidence_quote))) drop("investor_type", t, "quote_does_not_say_it"); else if (gate("investor_type", t, raw.investor_type, false)) { accept("investor_type", t, raw.investor_type); if (firm.given_type && firm.given_type !== t) out.flags.push(`type_differs: Aviv says ${firm.given_type}, the site says ${t} — shown to Aviv, not changed`); } }
   // description / thesis: extractive — the value IS the quote
-  for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (q.split(/\s+/).filter(Boolean).length < 6) { drop(f, q, "too_short_to_describe"); continue; } if (f === "description" && !FIRM_NOUN.test(q)) { drop(f, q, "does_not_say_what_the_firm_is", q); continue; } if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
+  for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (q.split(/\s+/).filter(Boolean).length < 6) { drop(f, q, "too_short_to_describe"); continue; } if (f === "description" && !describesFirm(q)) { drop(f, q, "does_not_say_what_the_firm_is", q); continue; } if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
   let hqSrc: LabeledSource | null = null;
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();
@@ -132,9 +135,9 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!osrc) return;
     if (/^(portfolio|news)$/.test(kindOfPath(osrc.url))) { drop("office", label, "source_is_a_portfolio_or_news_page", q); return; }
     const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q);
-    if (!(hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)) || usState || HQ_EXPLICIT.test(q))) { drop("office", label, "country_not_in_quote", q); return; }
+    const countryInQuote = hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)) || usState || HQ_EXPLICIT.test(q);   // when not: the model's country, marked
     const key = tokens(label); if (seenOffice.has(key)) return; seenOffice.add(key);
-    accept("office", label, o, { city, country, ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
+    accept("office", label, o, { city, country, ...(countryInQuote ? {} : { country_basis: "given_by_model_not_in_quote" }), ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
   };
   for (const o of ensureArray<any>(raw.offices)) acceptOffice(str(o.city), str(o.country), o, str(o.address));
   if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);

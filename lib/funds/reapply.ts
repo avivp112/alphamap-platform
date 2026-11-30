@@ -1,12 +1,12 @@
 /**
  * lib/funds/reapply.ts — the CURRENT rules applied to a dry-run report that already exists (no model, no network, no cost). Pure.
  * A rule that depends only on a value and its quote is applied here; what needs the page again (more offices than the model listed) is a separate, small run (FIELDS=offices).
- *   - description: must say what the firm is (FIRM_NOUN);
+ *   - description: must say what the firm is or who it backs, and not be a statistic (describesFirm);
  *   - contact_page: a bare link to a contact page is not stored;
  *   - headquarters: only when the quote SAYS so (headquartered / based in / head office); an address alone becomes an office;
  *   - people: seniority recomputed from the title as written; the per-firm count of senior investors (a number, or "unknown" above 30% unknown).
  */
-import { HQ_EXPLICIT, FIRM_NOUN } from "./firmExtract.ts";
+import { HQ_EXPLICIT, describesFirm } from "./firmExtract.ts";
 import { seniorityOf, seniorCount, type Seniority } from "./partners.ts";
 
 export type Row = Record<string, string>;
@@ -19,7 +19,7 @@ export function reapplyRules(rows: Row[]): { rows: Row[]; changes: Change[] } {
     if (r0.field === "senior_investors") continue;                                              // recomputed below
     const r = { ...r0 };
     if (r.status === "accepted") {
-      if (r.field === "description" && !FIRM_NOUN.test(r.quote)) { r.status = "rejected"; r.reason = "does_not_say_what_the_firm_is"; note(r, "description → rejected"); }
+      if (r.field === "description" && !describesFirm(r.quote)) { r.status = "rejected"; r.reason = "does_not_say_what_the_firm_is"; note(r, "description → rejected"); }
       else if (r.field === "contact_page") { r.status = "rejected"; r.reason = "only_a_link_to_a_contact_page"; note(r, "contact_page → rejected"); }
       else if (r.field === "headquarters" && !HQ_EXPLICIT.test(r.quote)) { r.field = "office"; r.extra = "moved_from_headquarters: no explicit statement"; note(r, "headquarters → office"); }
       else if (r.field === "partner") {

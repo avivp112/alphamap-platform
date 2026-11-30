@@ -9,6 +9,7 @@
 export type Seniority = "senior_investor" | "other" | "unknown";
 const NON_INVESTING = "capital formation|investor relations|investor services|research|platform|talent|recruiting|recruitment|marketing|communications|brand|events|operations|business operations|fund operations|fund administration|finance|accounting|tax|treasury|legal|community|compliance|administration|human resources|hr|people|office|technology|engineering";
 const NON_INVESTING_PARTNER = new RegExp("\\bpartner\\b[,\\s&/-]+(?:and\\s+)?(?:head of\\s+|chief\\s+)?(?:" + NON_INVESTING + ")\\b");
+const NON_INVESTING_PREFIX = new RegExp("\\b(?:" + NON_INVESTING + "|business development|bd|sales|client|channel)\\s+partner\\b");
 export type RoleClass = "partner" | "venture_partner" | "operating_partner" | "eir" | "advisor" | "other" | "unknown";
 
 /** A group label of a team page (a filter or a heading), not a role: "Early", "Investment Team", "All". Its person's role is unknown. */
@@ -21,6 +22,7 @@ export function partnerClass(title: string): RoleClass {
   if (/\bpartner(s|ship|ships)? (relations?|success|acceleration|development|management|programs?|engagement|marketing|manager|operations)\b/.test(t) || /\bpartnerships?\b/.test(t)) return "other";   // not the investment side
   // "Partner, <field>" where the field is not investing: capital formation, investor relations, research, platform, talent, marketing, operations, finance, legal, community
   if (NON_INVESTING_PARTNER.test(t)) return "other";
+  if (NON_INVESTING_PREFIX.test(t)) return "other";                                            // "Business Development Partner", "Research Partner", "Talent Partner"
   if (/\badvisory partner\b/.test(t)) return "advisor";
   if (/\bventure partner\b/.test(t)) return "venture_partner";
   if (/\boperating partner\b/.test(t)) return "operating_partner";
