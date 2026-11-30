@@ -21,11 +21,6 @@ const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed:
 const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, family_office: /family office/i, other: /./ };
 export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
-/** A description says what the firm IS or who it backs (owner, 2026-12-01; P4): the kind of firm, or an investing verb with the kind of company / founder it is for. A statistic ("we lead 83% of our deals"), a headline or a mood is not one. */
-const ACTIVITY = /\b(invest\w*|back(?:s|ed|ing)?|partner(?:s|ed|ing)?|fund(?:s|ed|ing)?|finance[sd]?|lead(?:s|ing)?|support(?:s|ed|ing)?)\b/i;
-const TARGET = /\b(founders?|entrepreneurs?|compan(?:y|ies)|startups?|start-ups?|businesses|teams?)\b/i;
-export const describesFirm = (q: string): boolean => (FIRM_NOUN.test(q) || (ACTIVITY.test(q) && TARGET.test(q))) && !(/\d\s*\*{0,2}%/.test(q) && !FIRM_NOUN.test(q));
-export const FIRM_NOUN = /\b(venture capital|venture firm|venture fund|venture investor|investment firm|investment company|investor|investors|fund|funds|vc|growth equity|private equity|asset manager|accelerator|studio|early[- ]stage|seed[- ]stage|growth[- ]stage|firm|partnership)\b/i;
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
 export interface Dropped { field: string; value: string; reason: string; quote?: string }
@@ -44,8 +39,6 @@ export function firmExtractionTool(fields?: string[]) {
       type: "object",
       properties: {
         investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
-        description: claim({ type: "string", description: "One or two sentences copied word for word from a page that say what the firm IS and does (type of investor, stage, focus) — not a slogan or a tagline (value and evidence_quote are the same text)." }),
-        thesis: claim({ type: "string", description: "The investment focus the firm states (stage, sector, geography, kind of founders), copied word for word — not a slogan (value and evidence_quote are the same text)." }),
         offices: { type: "array", description: "EVERY office address the pages show (contact, about, footer), one entry per office, even if the page shows several. Do not choose one as the headquarters.", items: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, address: { type: "string", description: "As written on the page." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the address." } }, required: ["city", "country", "source_id", "evidence_quote"] } },
         headquarters: { type: "object", description: "ONLY when a page says in words that this is the firm's headquarters / head office / that the firm is headquartered or based there. An address alone is an office, not the headquarters.", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
         founded_year: claim({ type: "integer" }),
@@ -123,8 +116,6 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
 
   // investor type: a hint compared with Aviv's type, never written over it
   if (raw.investor_type) { const t = str(raw.investor_type.value); if (!(INVESTOR_TYPES as readonly string[]).includes(t)) drop("investor_type", t, "unknown_type"); else if (!TYPE_WORDS[t].test(str(raw.investor_type.evidence_quote))) drop("investor_type", t, "quote_does_not_say_it"); else if (gate("investor_type", t, raw.investor_type, false)) { accept("investor_type", t, raw.investor_type); if (firm.given_type && firm.given_type !== t) out.flags.push(`type_differs: Aviv says ${firm.given_type}, the site says ${t} — shown to Aviv, not changed`); } }
-  // description / thesis: extractive — the value IS the quote
-  for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (q.split(/\s+/).filter(Boolean).length < 6) { drop(f, q, "too_short_to_describe"); continue; } if (f === "description" && !describesFirm(q)) { drop(f, q, "does_not_say_what_the_firm_is", q); continue; } if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
   let hqSrc: LabeledSource | null = null;
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();

@@ -3,17 +3,17 @@ import { reapplyRules, type Row } from "./reapply.ts";
 
 const row = (o: Partial<Row>): Row => ({ id: "f1.1.1", firm: "T Capital", field: "", status: "accepted", value: "", reason: "", source_url: "", source_type: "", quote: "", quote_original: "", quote_translated: "", role_class: "", extra: "", ...o });
 describe("reapplyRules", () => {
-  it("a stat is no longer a description; a contact link is dropped; an address HQ becomes an office; a stated HQ stays", () => {
+  it("the site's words become internal; a contact link is dropped; an address HQ becomes an office; a stated HQ stays", () => {
     const { rows, changes } = reapplyRules([
       row({ id: "a", field: "description", quote: "We lead or co-lead more than 83% of our investments." }),
-      row({ id: "b", field: "description", quote: "T is an early-stage venture capital firm." }),
+      row({ id: "b", field: "thesis", quote: "We back founders." }),
       row({ id: "c", field: "contact_page", value: "https://t.vc/contact", quote: "Contact" }),
       row({ id: "d", field: "headquarters", value: "Stamford, United States", quote: "700 Fairfield Avenue, Stamford, CT" }),
       row({ id: "e", field: "headquarters", value: "London, United Kingdom", quote: "T is headquartered in London, United Kingdom." }),
     ]);
     const by = (id: string) => rows.find((r) => r.id === id)!;
-    expect(by("a").status).toBe("rejected"); expect(by("b").status).toBe("accepted"); expect(by("c").status).toBe("rejected");
-    expect(by("d").field).toBe("office"); expect(by("e").field).toBe("headquarters"); expect(changes).toHaveLength(3);
+    expect(by("a").field).toBe("self_description"); expect(by("b").field).toBe("self_thesis"); expect(by("c").status).toBe("rejected");
+    expect(by("d").field).toBe("office"); expect(by("e").field).toBe("headquarters"); expect(changes).toHaveLength(4);
   });
   it("the senior count is a number up to 30% unknown, 'unknown' above it or with nobody found", () => {
     const p = (id: string, title: string, sen: string) => row({ id, field: "partner", value: `Jane ${id} — ${title}`, extra: `seniority=${sen}` });
@@ -21,5 +21,16 @@ describe("reapplyRules", () => {
     expect(cnt([p("1", "Partner", "senior_investor"), p("2", "Partner", "senior_investor"), p("3", "Associate", "other"), p("4", "", "unknown")])).toBe("2");   // 25% unknown
     expect(cnt([p("1", "Partner", "senior_investor"), p("2", "", "unknown"), p("3", "", "unknown"), p("4", "Associate", "other")])).toBe("unknown");              // 50% unknown
     expect(cnt([row({ id: "x", field: "description", quote: "T is a venture capital firm." })])).toBe("unknown");                                                    // nobody found
+  });
+});
+
+describe("the platform's own description", () => {
+  it("is built from the accepted fields in one structure, with Aviv's kind of firm preferred", () => {
+    const { rows } = reapplyRules([
+      row({ id: "a", field: "stages", value: "Seed | Series A", quote: "q" }), row({ id: "b", field: "geographies", value: "India", quote: "q" }), row({ id: "c", field: "founded_year", value: "2010", quote: "q" }),
+      row({ id: "d", firm: "Other", field: "stages", value: "Seed", quote: "q" }),
+    ], new Map([["t capital", "vc"]]));
+    expect(rows.find((r) => r.firm === "T Capital" && r.field === "description")?.value).toBe("T Capital is a venture capital firm investing at the Seed and Series A stages across India. Founded in 2010.");
+    expect(rows.some((r) => r.firm === "Other" && r.field === "description")).toBe(false);            // no kind of firm: no description
   });
 });

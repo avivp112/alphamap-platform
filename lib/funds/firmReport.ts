@@ -5,6 +5,7 @@
 import { callCostUsd } from "../enrichment/models.ts";
 import type { FirmRun } from "./firmRun.ts";
 import { seniorCount } from "./partners.ts";
+import { describeFirm } from "./describe.ts";
 
 export interface ReportRow { id: string; firm: string; field: string; status: "accepted" | "rejected" | "flag" | "not_enriched" | "computed"; value: string; reason: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string; role_class: string; extra: string }
 
@@ -16,6 +17,9 @@ export function reportRows(runs: FirmRun[], batch = 1): ReportRow[] {
     if (run.notEnriched || !run.result) { rows.push(base({ field: "(nothing)", status: "not_enriched", reason: run.notEnriched ?? "no result" })); return; }
     for (const a of run.result.accepted) rows.push(base({ field: a.field, value: a.value, source_url: a.source_url, source_type: a.source_type, quote: a.quote, quote_original: a.quote_original, quote_translated: a.quote_translated ?? "", extra: Object.entries(a.extra ?? {}).map(([k, v]) => `${k}=${v}`).join("; ") }));
     for (const p of run.result.partners) rows.push(base({ field: "partner", value: `${p.full_name} — ${p.title}`, source_url: p.source_url, quote: p.quote, role_class: p.role_class, extra: `seniority=${p.seniority}${p.background ? `; background=${p.background}` : ""}` }));
+    { const acc = (f: string) => run.result!.accepted.find((x) => x.field === f)?.value ?? "", split = (v: string) => v.split(" | ").map((x) => x.trim()).filter(Boolean);
+      const d = describeFirm({ name: run.firm.name, type: run.firm.given_type || acc("investor_type"), stages: split(acc("stages")), sectors: split(acc("sectors")), geographies: split(acc("geographies")), headquarters: acc("headquarters"), founded_year: acc("founded_year") });
+      if (d) rows.push(base({ field: "description", status: "computed", value: d.text, extra: `built from: ${d.inputs.join(", ")}; the platform's own sentence, one structure for every firm` })); }
     { const c = seniorCount(run.result.partners); rows.push(base({ field: "senior_investors", status: "computed", value: String(c.value), extra: `n_people=${c.n}; senior=${c.senior}; unknown=${c.unknown}; shown as "unknown" when more than 30% of the people have no known role or none were found` })); }
     for (const c of run.result.portfolio) rows.push(base({ field: "portfolio", value: c.company_name, source_url: c.source_url, extra: `status=${c.status}; section=${c.section}` }));
     for (const d of run.result.dropped) rows.push(base({ field: d.field, status: "rejected", value: d.value, reason: d.reason, quote: d.quote ?? "" }));

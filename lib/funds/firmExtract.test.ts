@@ -42,7 +42,6 @@ describe("processFirmExtractionResponse", () => {
     expect(got("investor_type")?.value).toBe("vc"); expect(got("headquarters")?.value).toBe("London, United Kingdom"); expect(got("founded_year")?.value).toBe("2012"); expect(got("check_size")?.value).toBe("$500K to $3M");
     expect(got("headquarters")?.source_url).toBe("https://acme.vc/"); expect(got("headquarters")?.source_type).toBe("company_site");
   });
-  it("description is the quote itself, not the model's wording", () => expect(got("description")?.value).toBe(input.description.evidence_quote));
   it("a stage the quote does not name is dropped (Series A)", () => { expect(got("stages")?.value).toBe("Pre-Seed | Seed"); expect(dropped("stages", "Series A")?.reason).toBe("stage_not_in_quote"); });
   it("a sector not in the quote is dropped (biotech)", () => { expect(got("sectors")?.value).toBe("fintech | climate"); expect(dropped("sectors", "biotech")?.reason).toBe("item_not_in_quote"); });
   it("AUM is kept as written, with the date the source gives", () => { expect(got("aum")?.value).toBe("over $500M"); expect(got("aum")?.extra?.as_of).toBeTruthy(); expect(got("aum")?.extra?.as_of).toMatch(/2025/); });
@@ -218,15 +217,9 @@ describe("whole words, not pieces; places; investing context", () => {
   });
 });
 
-describe("a description says what the firm is; founding statements", () => {
-  const src = buildLabeledSources([raw("https://t.vc/", "T Capital is an early-stage venture capital firm. We lead or co-lead more than 83% of our investments. We began our journey in 2006 as Sequoia India.")], "t.vc");
+describe("founding statements", () => {
+  const src = buildLabeledSources([raw("https://t.vc/", "T Capital is an early-stage venture capital firm. We began our journey in 2006 as Sequoia India.")], "t.vc");
   const firm = { name: "T Capital", website: "https://t.vc" };
-  it("a stat is not a description; a sentence naming the kind of firm is", () => {
-    const bad = processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: "We lead or co-lead more than 83% of our investments." } }, src, firm);
-    expect(bad.dropped[0].reason).toBe("does_not_say_what_the_firm_is");
-    const ok = processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: "T Capital is an early-stage venture capital firm." } }, src, firm);
-    expect(ok.accepted.map((a) => a.field)).toEqual(["description"]);
-  });
   it("'We began our journey in 2006' is a founding statement", () => {
     const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006 as Sequoia India." } }, src, firm);
     expect(r.accepted.find((a) => a.field === "founded_year")?.value).toBe("2006");
@@ -255,19 +248,8 @@ describe("offices are a list; the headquarters only when a page says so (owner, 
   });
 });
 
-describe("descriptions: what the firm is or who it backs; offices keep the city when the country is not in the quote", () => {
-  const src = buildLabeledSources([raw("https://t.vc/", "x")], "t.vc");
+describe("offices keep the city when the country is not in the quote", () => {
   const firm = { name: "T Capital", website: "https://t.vc" };
-  const ok = (q: string) => { const s2 = buildLabeledSources([raw("https://t.vc/", `T Capital. ${q} More text here.`)], "t.vc"); return processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: q } }, s2, firm).accepted.length === 1; };
-  it.each([
-    ["Thrive Capital builds and invests in internet, software, and technology-enabled companies", true],
-    ["Since 2005, we have invested in over 5,000 companies that have a combined value", true],
-    ["WestBridge partners with founders building the next wave of AI-native innovators", true],
-    ["We lead or co-lead more than **83%** of our investments in every round", false],
-    ["Cybersecurity Leader Armis Closes $435 Million Round at $6.1 Billion Valuation", false],
-    ["Hyper-Focused on G 2 M Excellence everywhere we work", false],
-    ["Over 25 years, it is our honor to work alongside exceptional founders", false],
-  ])("%s → %s", (q, want) => expect(ok(q as string)).toBe(want));
   it("an office whose country is not in the quote is kept, marked", () => {
     const s2 = buildLabeledSources([raw("https://t.vc/contact", "T Capital offices: San Francisco · Tel Aviv · London")], "t.vc");
     const r = processFirmExtractionResponse({ offices: [{ city: "London", country: "United Kingdom", source_id: "W1", evidence_quote: "T Capital offices: San Francisco · Tel Aviv · London" }] }, s2, firm);
