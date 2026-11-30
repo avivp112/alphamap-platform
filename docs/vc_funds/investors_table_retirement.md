@@ -20,7 +20,7 @@ Owner asked to connect the VC page to the new funds tables and, if possible, del
 The old `tier` (1–3, how top-tier a backer is) feeds the startup scoring. The funds tables have an ACTIVITY tier (how many rounds in the last 24 months), which is not the same thing. Retiring `investors` needs a decision on what replaces the quality tier (computed from the new metrics, or kept by hand per firm).
 
 ## Order (each step is reversible except the last)
-1. DONE — the VC page reads `vc_directory` with `?src=funds` (the old source stays the default).
+1. DONE (owner, 2026-12-02) — the VC page reads `vc_directory` by default; `?src=legacy` shows the old directory. The watchlist and "My area" search still read `investors` (they keep investors by its ids).
 2. Fill the funds tables for the whole directory (tier 2 = 54 firms next, then the rest of the 558 list as minimal / full) so the page is not a list of 37.
 3. Replace the dependents one by one, each on its own: watchlist and `deal_feed` by `fund_firms.id`, the chat analyst, the nav count, and the tier (decision above).
 4. Make the funds view the default (remove `?src=funds`); keep `investors` unread for a few weeks.

@@ -21,7 +21,8 @@ async function settle<T>(p: PromiseLike<T>): Promise<T | null> {
 async function load(): Promise<NavStats> {
   const [companies, firms, updated] = await Promise.all([
     settle(fetchStartupsCount({})),
-    settle(supabase.from("investors").select("id", { count: "exact", head: true }).then((r) => (r.error ? null : r.count ?? null))),
+    // the firms of the VC page (funds tables); the old count while that view is not there yet (or for a signed-out visitor)
+    settle(supabase.from("vc_directory").select("id", { count: "exact", head: true }).then(async (r) => (!r.error && r.count != null ? r.count : (await supabase.from("investors").select("id", { count: "exact", head: true })).count ?? null))),
     settle(supabase.from("startups_search").select("updated_at").order("updated_at", { ascending: false }).limit(1).then((r) => (r.error ? null : (r.data?.[0]?.updated_at as string | undefined) ?? null))),
   ]);
   return { companies, firms, updatedAt: updated };

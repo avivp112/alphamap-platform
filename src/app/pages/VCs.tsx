@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Layout } from "../components/Layout";
 import { SideFilterLayout, FilterAccordion, FilterBadge, StepSlider, QuickQuestionsMenu, ExportMenu } from "../components/SideFilterLayout";
-import { fetchInvestors, fetchRecentActiveInvestorNames, type InvestorRow } from "../../lib/supabase";
+import { fetchVcDirectory, fetchRecentActiveInvestorNames, type InvestorRow } from "../../lib/supabase";
 import { exportRows, type ExportColumn } from "../../lib/exportData";
 import { textMatchRank } from "../../lib/searchRank";
 import { VCModal } from "../components/VCModal";
@@ -84,7 +84,8 @@ function rowToFirm(row: InvestorRow): VCFirm {
 
   return {
     id:                 row.slug ?? row.id,
-    investorId:         row.id,
+    // the watchlist keeps investors by their id in the old table: a firm without one cannot be added to it
+    investorId:         row.legacy_investor_id !== undefined ? (row.legacy_investor_id ?? "") : row.id,
     name:               row.name,
     slug:               row.slug,
     tagline,
@@ -672,7 +673,7 @@ function VCsLegacy() {
   }
 
   useEffect(() => {
-    fetchInvestors()
+    fetchVcDirectory()
       .then(rows  => setFirms(rows.map(rowToFirm)))
       .catch(err  => setFetchError((err as Error).message))
       .finally(() => setLoading(false));
@@ -1025,7 +1026,7 @@ function VCsLegacy() {
               {watchlistError}
             </div>
           )}
-          {compareMap.size === 1 && (() => {
+          {compareMap.size === 1 && Array.from(compareMap.values())[0].investorId && (() => {
             const only = Array.from(compareMap.values())[0];
             const tracked = watchlist.has("investor", only.investorId);
             return (

@@ -34,7 +34,8 @@ SELECT
   f.thesis,
   COALESCE(ppl.leadership, '[]'::jsonb)                                                                   AS leadership,
   COALESCE(ppl.n, 0)                                                                                      AS people_count,
-  CASE WHEN COALESCE(ppl.n, 0) = 0 OR ppl.unknown::numeric / ppl.n > 0.3 THEN NULL ELSE ppl.senior END     AS senior_investors
+  CASE WHEN COALESCE(ppl.n, 0) = 0 OR ppl.unknown::numeric / ppl.n > 0.3 THEN NULL ELSE ppl.senior END     AS senior_investors,
+  f.legacy_investor_ids[1]                                                                                AS legacy_investor_id
 FROM fund_firms f
 LEFT JOIN LATERAL (
   SELECT count(*) AS n,

@@ -935,6 +935,8 @@ export interface InvestorRow {
   people_count?: number | null;
   /** null = unknown: more than 30% of the people have no known role, or none were found */
   senior_investors?: number | null;
+  /** The id of the old `investors` record this firm IS, when it has one (watchlist entries are kept by that id) */
+  legacy_investor_id?: string | null;
 }
 
 // Names (lowercased) of investors that appear on a deal in the `deals` feed
@@ -981,15 +983,22 @@ export async function fetchVcFundFilings(limit = 3000): Promise<FundFiling[]> {
   }));
 }
 
-/** The VC page reads the funds tables (view `vc_directory`) when the address has ?src=funds; the old `investors` table otherwise. Until the funds tables cover the whole directory the old source stays the default. */
-export const vcSourceIsFunds = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("src") === "funds";
-
+/** The old directory (table `investors`). Still read by the watchlist and "My area" search, which keep investors by THEIR id; the VC page no longer reads it (see fetchVcDirectory). */
 export async function fetchInvestors(): Promise<InvestorRow[]> {
-  const funds = vcSourceIsFunds();
   const { data, error } = await supabase
-    .from(funds ? "vc_directory" : "investors")
+    .from("investors")
     .select("*")
-    .order("portfolio_size", { ascending: false, nullsFirst: false });
+    .order("portfolio_size", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as InvestorRow[];
+}
+
+/** The VC page's directory: the funds tables (view `vc_directory`, firms the platform has enriched, with a source and a quote for every value kept in the database only).
+ *  `?src=legacy` on the address shows the old directory instead, for comparison. */
+export const vcSourceIsLegacy = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("src") === "legacy";
+export async function fetchVcDirectory(): Promise<InvestorRow[]> {
+  if (vcSourceIsLegacy()) return fetchInvestors();
+  const { data, error } = await supabase.from("vc_directory").select("*").order("portfolio_size", { ascending: false, nullsFirst: false });
   if (error) throw error;
   return (data ?? []) as InvestorRow[];
 }
