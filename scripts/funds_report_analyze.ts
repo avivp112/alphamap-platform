@@ -17,7 +17,19 @@ const rows = parse(readFileSync(`${dir}/firms_report_dry.csv`, "utf8"));
 const pages = existsSync(`${dir}/pages_read.csv`) ? parse(readFileSync(`${dir}/pages_read.csv`, "utf8")) : [];
 const cut = (s: string, n = 110) => (s.length > n ? s.slice(0, n - 1) + "…" : s).replace(/\s+/g, " ");
 
-console.log("== 1. pages read per firm (kinds)");
+// 0. coverage per firm — totals hide a firm with nothing (a sum of 335 people can come from 23 firms): a page of a kind was read but its data is missing
+console.log("== 0. coverage per firm: a page of a kind was read, but nothing was taken from it");
+{ const kinds = new Map<string, Set<string>>(); for (const p of pages) kinds.set(p.firm, (kinds.get(p.firm) ?? new Set()).add(p.kind));
+  const cnt = (firm: string, field: string) => rows.filter((r) => r.firm === firm && r.field === field && r.status === "accepted").length;
+  const firms = [...new Set(rows.map((r) => r.firm))], gaps: string[] = [];
+  for (const f of firms) { const k = kinds.get(f) ?? new Set<string>(); const g: string[] = [];
+    if (k.has("team") && cnt(f, "partner") === 0 && !process.env.FIELDS_NO_PEOPLE) g.push("team page read, 0 people");
+    if (k.has("portfolio") && cnt(f, "portfolio") === 0 && !process.env.FIELDS_NO_PORTFOLIO) g.push("portfolio page read, 0 companies");
+    if ((k.has("contact") || k.has("about")) && cnt(f, "office") + cnt(f, "headquarters") === 0 && process.env.EXPECT_OFFICES) g.push("contact/about page read, no office");
+    if (g.length) gaps.push(`${f}: ${g.join("; ")}`); }
+  console.log(gaps.length ? gaps.join("\n") : "none"); console.log(`   ${gaps.length} of ${firms.length} firms have a gap (EXPECT_OFFICES=1 adds offices; FIELDS_NO_PEOPLE=1 / FIELDS_NO_PORTFOLIO=1 for a run that did not ask for them)`); }
+
+console.log("\n== 1. pages read per firm (kinds)");
 const byFirm = new Map<string, string[]>(); for (const p of pages) byFirm.set(p.firm, [...(byFirm.get(p.firm) ?? []), p.kind]);
 for (const [f, k] of byFirm) console.log(`${f}: ${k.length} · ${[...new Set(k)].join(",")}`);
 const counts = [...byFirm.values()].map((k) => k.length); if (counts.length) console.log(`   median ${[...counts].sort((a, b) => a - b)[Math.floor(counts.length / 2)]} pages, firms with ≤2 pages: ${counts.filter((c) => c <= 2).length}`);
