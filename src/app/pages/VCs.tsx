@@ -77,7 +77,8 @@ function deriveGeography(hq: string | null): Geography[] {
 function rowToFirm(row: InvestorRow): VCFirm {
   const alloc = row.sector_allocation ?? {};
   const sector_weights: SectorWeight[] = Object.entries(alloc).map(([sector, weight]) => ({ sector, weight }));
-  const sectors = sector_weights.filter(sw => sw.weight > 55).map(sw => sw.sector);
+  // the funds read model lists the sectors the firm states, with no weights (a weight would be an invented number)
+  const sectors = row.sectors?.length ? row.sectors : sector_weights.filter(sw => sw.weight > 55).map(sw => sw.sector);
   const firstSentence = (row.description ?? "").split(/\.\s/)[0];
   const tagline = firstSentence.length > 60 ? firstSentence.slice(0, 57) + "…" : firstSentence;
 
@@ -93,7 +94,7 @@ function rowToFirm(row: InvestorRow): VCFirm {
     typical_check_size: row.typical_check_size,
     founded_year:       row.founded_year ?? 0,
     headquarters:       row.headquarters ?? "—",
-    geography:          deriveGeography(row.headquarters),
+    geography:          deriveGeography(row.headquarters?.replace(/^Offices:\s*/, "") ?? null),
     stages:             (row.stages ?? []) as Stage[],
     sectors,
     portfolio_count:    row.portfolio_size ?? 0,

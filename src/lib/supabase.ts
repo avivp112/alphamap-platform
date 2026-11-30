@@ -929,6 +929,12 @@ export interface InvestorRow {
   thesis?: string | null;
   last_enriched_at?: string | null;
   enrichment_confidence?: number | null;
+  // Only from the funds read model (view vc_directory)
+  sectors?: string[] | null;
+  geographies?: string[] | null;
+  people_count?: number | null;
+  /** null = unknown: more than 30% of the people have no known role, or none were found */
+  senior_investors?: number | null;
 }
 
 // Names (lowercased) of investors that appear on a deal in the `deals` feed
@@ -975,11 +981,15 @@ export async function fetchVcFundFilings(limit = 3000): Promise<FundFiling[]> {
   }));
 }
 
+/** The VC page reads the funds tables (view `vc_directory`) when the address has ?src=funds; the old `investors` table otherwise. Until the funds tables cover the whole directory the old source stays the default. */
+export const vcSourceIsFunds = (): boolean => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("src") === "funds";
+
 export async function fetchInvestors(): Promise<InvestorRow[]> {
+  const funds = vcSourceIsFunds();
   const { data, error } = await supabase
-    .from("investors")
+    .from(funds ? "vc_directory" : "investors")
     .select("*")
-    .order("portfolio_size", { ascending: false });
+    .order("portfolio_size", { ascending: false, nullsFirst: false });
   if (error) throw error;
   return (data ?? []) as InvestorRow[];
 }
