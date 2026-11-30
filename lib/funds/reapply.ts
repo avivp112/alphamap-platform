@@ -35,7 +35,7 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
       else if (r.field === "contact_page") { r.status = "rejected"; r.reason = "only_a_link_to_a_contact_page"; note(r, "contact_page → rejected"); }
       else if (r.field === "headquarters" && !HQ_EXPLICIT.test(r.quote)) { r.field = "office"; r.extra = "moved_from_headquarters: no explicit statement"; note(r, "headquarters → office"); }
       else if (r.field === "partner") {
-        const title = (r.value.split(" — ")[1] ?? "").trim(), was = (/seniority=([a-z_]+)/.exec(r.extra) ?? [])[1], now: Seniority = was === "unknown" || !title ? "unknown" : seniorityOf(title);
+        const title = (r.value.split(" — ")[1] ?? "").trim(), was = (/seniority=([a-z_]+)/.exec(r.extra) ?? [])[1], now: Seniority = was === "unknown" || !title ? "unknown" : seniorityOf(title, r.firm);
         if (was === undefined) r.extra = `${r.extra ? r.extra + "; " : ""}seniority=${now}`;                // a report from before the field existed
         if (was !== now) { if (was !== undefined) r.extra = r.extra.replace(/seniority=[a-z_]+/, `seniority=${now}`); note(r, `seniority ${was ?? "none"} → ${now}`); }
       }

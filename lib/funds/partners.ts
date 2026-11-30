@@ -15,7 +15,16 @@ export type RoleClass = "partner" | "venture_partner" | "operating_partner" | "e
 /** A group label of a team page (a filter or a heading), not a role: "Early", "Investment Team", "All". Its person's role is unknown. */
 export const isGroupLabel = (title: string): boolean => /^(all|early|growth|late|seed|investment|investments|investment team|investment all|investing|team|leadership|people|everyone|stage)$/i.test((title ?? "").replace(/[^a-z\s]/gi, " ").replace(/\s+/g, " ").trim());
 
-export function partnerClass(title: string): RoleClass {
+/** The title names ANOTHER organisation ("Managing Director, Granaria Holdings", "EVP and CIO, Schneider"): the person is an advisor / investor / friend of the firm, not a member of its team. The firm's own name after the comma is its own. */
+export function namesAnotherOrganization(title: string, firmName = ""): boolean {
+  const m = /,\s*((?:[A-Z][\w&.'-]*\s*){1,4})$/.exec((title ?? "").trim()); if (!m) return false;
+  const org = m[1].trim(), first = (firmName.split(/\s+/)[0] ?? "").toLowerCase();
+  if (first && org.toLowerCase().includes(first)) return false;
+  return /\b(Holdings|Ventures|Group|Inc\.?|Corp\.?|LLC|Ltd|Labs|Technologies|Systems|Bank|Industries|Intuit|Schneider|Google|Microsoft|Amazon|Meta|Apple)\b/.test(org);   // only what is clearly a company: "Capital", "Fund", "Partners" also name fields (Capital Markets, Fund Operations)
+}
+
+export function partnerClass(title: string, firmName = ""): RoleClass {
+  if (namesAnotherOrganization(title, firmName)) return "advisor";
   const t = (title ?? "").toLowerCase().replace(/[^a-z0-9&/\-\s]/g, " ").replace(/\s+/g, " ").trim();
   if (!t) return "other";
   if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";                  // "Partner Emeritus" is not a working partner
@@ -42,10 +51,11 @@ export function isFullName(name: string): boolean {
 }
 
 /** The normalized seniority of a title as written. An empty title is unknown. */
-export function seniorityOf(title: string): Seniority {
+export function seniorityOf(title: string, firmName = ""): Seniority {
+  if (namesAnotherOrganization(title, firmName)) return "other";
   const t = (title ?? "").toLowerCase().replace(/[^a-z0-9&/\-\s]/g, " ").replace(/\s+/g, " ").trim();
   if (!t) return "unknown";
-  const cls = partnerClass(t);
+  const cls = partnerClass(t, firmName);
   // "Partner & COO": a Partner whose own job is not investing (a chief of operations, finance, technology, people, legal) — unless it is a General / Managing / Founding Partner, which is the fund's own seat
   const nonInvestingChief = (/\b(coo|cfo|cto|cmo|chro|cpo|general counsel|head of (?:ir|investor relations|finance|operations|platform|talent|people|legal|marketing|product|compliance|hr)|chief (?!investment\b|investing\b)[a-z ]+ officer)\b/.test(t)) && !/\binvest/.test(t) && !/\b(general|managing|founding) partner\b/.test(t);
   if (cls === "partner") return nonInvestingChief ? "other" : "senior_investor";

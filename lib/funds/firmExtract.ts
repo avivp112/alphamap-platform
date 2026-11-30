@@ -228,7 +228,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!okQuote) { drop("partner", name, !src || !q || !quoteMatchesSource(q, src.content).matched ? "quote_not_in_source" : "name_not_in_quote", `${title} | ${q}`); continue; }
     // the name is on the page but the title is not next to it (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
-    const role: RoleClass = titleOk ? partnerClass(title) : "unknown", seniority: Seniority = titleOk ? seniorityOf(title) : "unknown";
+    const role: RoleClass = titleOk ? partnerClass(title, firm.name) : "unknown", seniority: Seniority = titleOk ? seniorityOf(title, firm.name) : "unknown";
     out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, seniority, counted: seniority === "senior_investor", background: str(p.background), source_id: src.source_id, source_url: src.url, quote });
   }
   // portfolio: the name must be on the page; active / exited only when the site separates them

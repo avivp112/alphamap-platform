@@ -58,3 +58,9 @@ describe("tier-2 review: Partner, Propulsion; AI Partner", () => {
     expect(seniorityOf("Partner, Propulsion")).toBe("other"); expect(seniorityOf("AI Partner")).toBe("other"); expect(seniorityOf("Partner, Investing")).toBe("senior_investor"); expect(seniorityOf("Partner, Investing & Research")).toBe("senior_investor");
   });
 });
+
+import { namesAnotherOrganization } from "./partners.ts";
+describe("a title that names another organisation is not a role in the firm (8VC's page of friends)", () => {
+  it.each([["Managing Director, Granaria Holdings", true], ["EVP and CIO, Schneider", true], ["Founder, Intuit", true], ["VC, Magi Ventures", true], ["Partner, Healthcare", false], ["Managing Director, Finance", false], ["Partner, Investing", false], ["General Partner", false], ["Vice President, DeVC Investments", false]])("%s → %s", (t, want) => expect(namesAnotherOrganization(t as string, "8VC")).toBe(want));
+  it("the firm's own name after the comma is its own", () => { expect(namesAnotherOrganization("Partner, Bain Capital Ventures", "Bain Capital Ventures")).toBe(false); expect(seniorityOf("Managing Director, Granaria Holdings", "8VC")).toBe("other"); expect(partnerClass("Managing Director, Granaria Holdings", "8VC")).toBe("advisor"); });
+});
