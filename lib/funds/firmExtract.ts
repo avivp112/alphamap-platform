@@ -13,13 +13,13 @@ import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/source
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
 import { kindOfPath } from "./firmPages.ts";
-import { stagesFromQuote } from "./stages.ts";
+import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
 import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
-export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
+export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "growth", "family_office", "other"] as const;
 export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed: /\bseed\b/i, "Series A": /series a\b|\bA round\b/i, "Series B": /series b\b/i, "Series C+": /series [c-z]\b|late[- ]stage/i, Growth: /\bgrowth\b|expansion/i };
-const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, family_office: /family office/i, other: /./ };
+const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, growth: /growth (equity|investor|investment|fund|capital|stage)|series a through|pre[- ]?ipo/i, family_office: /family office/i, other: /./ };
 export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
 
@@ -43,7 +43,8 @@ export function firmExtractionTool(fields?: string[]) {
         thesis_points: { type: "array", description: "The firm's INVESTMENT THESIS as its pages state it: what it believes, who and what it looks for, where it adds value, how it differs. One point per distinct idea, at most 4. `point` is YOUR neutral restatement in the third person (no 'we', at most 25 words), stated directly (\"Backs founders before consensus forms\", never \"The firm states that…\"), and may contain ONLY what its evidence_quote says; the quote must be about THIS firm, never about a portfolio company; evidence_quote is copied word for word. Skip a slogan that says nothing about how or what the firm invests.", items: { type: "object", properties: { point: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["point", "source_id", "evidence_quote"] } },
         offices: { type: "array", description: "EVERY office address the pages show (contact, about, footer), one entry per office, even if the page shows several. Do not choose one as the headquarters.", items: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, address: { type: "string", description: "As written on the page." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the address." } }, required: ["city", "country", "source_id", "evidence_quote"] } },
         headquarters: { type: "object", description: "ONLY when a page says in words that this is the firm's headquarters / head office / that the firm is headquartered or based there. An address alone is an office, not the headquarters.", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
-        founded_year: claim({ type: "integer" }),
+        founded_year: claim({ type: "integer", description: "The year the firm began operating as an independent venture firm under its CURRENT name, as the page says it. Leave it out when the page does not say. Earlier roots (a family office, a predecessor) are NOT this year." }),
+        origin_year: claim({ type: "integer", description: "The year of EARLIER roots the page states (e.g. a family-office history that came before the firm); leave out when none." }),
         stages: claim({ type: "array", items: { type: "string", enum: [...STAGES] } }),
         sectors: claim({ type: "array", items: { type: "string" } }),
         geographies: claim({ type: "array", items: { type: "string" } }),
@@ -105,9 +106,9 @@ export function personCard(content: string, name: string): string | null {
 const onPage = (u: string, content: string): boolean => { const a = u.replace(/^mailto:/, ""); if (content.includes(a)) return true; if (!/^https?:/i.test(a)) return false; try { const p = new URL(a).pathname.replace(/\/+$/, ""); return p.length > 1 && content.includes(p); } catch { return false; } };
 
 /** The firm's own facts: never taken from a page about a portfolio company or a news item unless the quote speaks of the firm (opens with we / our / us / its name). */
-export const FIRM_FACTS = new Set(["founded_year", "aum", "check_size", "stages", "sectors", "geographies", "headquarters", "office", "accepts_pitches", "investor_type"]);
+export const FIRM_FACTS = new Set(["founded_year", "origin_year", "stage_band", "aum", "check_size", "stages", "sectors", "geographies", "headquarters", "office", "accepts_pitches", "investor_type"]);
 export const opensAboutFirm = (quote: string, firmName: string, strict = false): boolean => { const q = quote.trim().toLowerCase(); return /^(we|our|us)\b/.test(q) || (strict ? q.startsWith(firmName.toLowerCase()) : q.split(/\s+/).slice(0, 3).join(" ").includes((firmName.split(/\s+/)[0] ?? "").toLowerCase())); };
-export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput): FirmExtraction {
+export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput, opts: { scanStages?: boolean } = {}): FirmExtraction {
   const raw = (sanitizeModelOutput(rawInput) ?? {}) as Record<string, any>;
   const map = bySrc(sources);
   const out: FirmExtraction = { accepted: [], dropped: [], partners: [], portfolio: [], flags: [] };
@@ -144,7 +145,15 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
       if (!supportedByQuote(point, q, firm.name)) { drop("thesis_point", point, "point_not_supported_by_its_quote", q); continue; }
       const k = tokens(point); if (seenP.has(k)) continue; seenP.add(k); n++;
       accept("thesis_point", point, { ...t, evidence_quote: q }); } }
+  // the firm's own pages are read for a sentence that STATES stages ("We are active partners at seed, Series A, and growth"): not only the sentence the model chose (owner review: BCV, Goodwater, Z47)
+  if (opts.scanStages) { const first = (firm.name.split(/\s+/)[0] ?? "").toLowerCase(); let added = 0; const have0 = new Set(out.accepted.filter((x) => x.field === "stages").flatMap((x) => x.value.split(" | ")));
+    for (const src of sources) { if (added >= 2 || /^(portfolio|news)$/.test(kindOfPath(src.url))) continue;
+      for (const sent of src.content.split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim())) { if (added >= 2) break;
+        if (sent.length < 25 || sent.length > 320 || !(/\b(we|our|us)\b/i.test(sent) || sent.toLowerCase().includes(first)) || !/\b(invest\w*|back\w*|partner\w*|stages?|write|fund\w*)\b/i.test(sent)) continue;
+        const st = stagesFromQuote(sent); if (st.length < 2 || st.every((x) => have0.has(x))) continue;
+        accept("stages", st.join(" | "), { source_id: src.source_id, evidence_quote: sent }); st.forEach((x) => have0.add(x)); added++; } } }
   // every quote the firm gave is read for stages, not only the one of the field ("Goodwater: ... at every stage" sits in a thesis quote)
+  if (!out.accepted.some((x) => x.field === "stage_band")) { const b = out.accepted.filter((x) => x.field === "thesis_point").find((t) => stageBandFromQuote(t.quote)); if (b) accept("stage_band", "early", { source_id: b.source_id, evidence_quote: b.quote }); }
   { const have = new Set(out.accepted.filter((x) => x.field === "stages").flatMap((x) => x.value.split(" | ")));
     for (const t of out.accepted.filter((x) => x.field === "thesis_point")) { const st = stagesFromQuote(t.quote).filter((x) => !have.has(x)); if (st.length) { accept("stages", st.join(" | "), { source_id: t.source_id, evidence_quote: t.quote }); st.forEach((x) => have.add(x)); } } }
   let hqSrc: LabeledSource | null = null;
@@ -169,8 +178,12 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // founded year
   if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
+  if (raw.origin_year && Number(raw.origin_year.value) > 0) { const y = Number(raw.origin_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("origin_year", raw.origin_year.value, "implausible_year"); else if (!(FOUNDING_WORDS.test(str(raw.origin_year.evidence_quote)) || /\b(root|origin|histor|dating back|tracing|heritage)/i.test(str(raw.origin_year.evidence_quote)))) drop("origin_year", y, "quote_is_not_a_founding_statement", str(raw.origin_year.evidence_quote)); else if (gate("origin_year", y, raw.origin_year)) accept("origin_year", String(y), raw.origin_year); }
   // stages: what the QUOTE states (a range gives every stage in it), not the model's list; the same is read from every thesis quote below
-  if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q); if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q); else if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); }
+  if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q);
+    if (!st.length && stageBandFromQuote(q)) { if (gate("stage_band", "early", raw.stages, false)) accept("stage_band", "early", raw.stages); }
+    else if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q);
+    else if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); }
   for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
   // check size, AUM (as written; the date only from the source)
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
@@ -209,12 +222,12 @@ export async function extractFirm(client: Anthropic, model: string, firm: FirmIn
   const res = await client.messages.create(buildFirmExtractionRequest(firm, sources, model, fields) as any) as Anthropic.Message;
   const tool = res.content.find((b) => b.type === "tool_use") as { input?: unknown } | undefined;
   const u = res.usage as any;
-  return { result: processFirmExtractionResponse(tool?.input ?? {}, sources, firm), usage: { inputTokens: u.input_tokens ?? 0, outputTokens: u.output_tokens ?? 0, cacheWriteTokens: u.cache_creation_input_tokens ?? 0, cacheReadTokens: u.cache_read_input_tokens ?? 0 }, stopReason: res.stop_reason };
+  return { result: processFirmExtractionResponse(tool?.input ?? {}, sources, firm, { scanStages: !fields?.length || fields.includes("stages") }), usage: { inputTokens: u.input_tokens ?? 0, outputTokens: u.output_tokens ?? 0, cacheWriteTokens: u.cache_creation_input_tokens ?? 0, cacheReadTokens: u.cache_read_input_tokens ?? 0 }, stopReason: res.stop_reason };
 }
 
 /** The fields in focused calls: one small question at a time (a long list is not squeezed out by the others — measured: whole-firm calls returned fewer people than a call for people alone). */
 export const FIELD_GROUPS: string[][] = [
-  ["investor_type", "founded_year", "stages", "sectors", "geographies", "check_size", "aum", "accepts_pitches", "headquarters"],
+  ["investor_type", "founded_year", "origin_year", "stages", "sectors", "geographies", "check_size", "aum", "accepts_pitches", "headquarters"],
   ["partners"], ["offices"], ["thesis_points"], ["portfolio"],
 ];
 

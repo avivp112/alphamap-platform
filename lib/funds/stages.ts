@@ -23,3 +23,6 @@ export function stagesFromQuote(quote: string): string[] {
   else if (/\b(?:every|all|any|each)\s+stages?\b/i.test(q) && idx.size === 1 && idx.has(1)) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);   // "every stage from seed" — open to the end
   return [...idx].sort((a, b) => a - b).map((i) => STAGE_ORDER[i]);
 }
+
+/** "early-stage" is a BAND, not a stage (owner, 2026-12-02): it is kept as stage_band = early and never mapped to Seed / Series A. */
+export const stageBandFromQuote = (quote: string): "early" | null => (/\bearly[- ]stage\b/i.test(quote ?? "") ? "early" : null);

@@ -7,9 +7,9 @@
  */
 export const TYPE_LABEL: Record<string, string> = {
   vc: "venture capital firm", cvc: "corporate venture capital arm", micro_vc: "micro venture capital fund", accelerator: "accelerator",
-  pe: "private equity firm", family_office: "family office", other: "investment firm",
+  pe: "private equity firm", growth: "growth investment firm", family_office: "family office", other: "investment firm",
 };
-export interface DescribeFacts { refs?: Record<string, string>; name: string; type?: string; stages?: string[]; sectors?: string[]; geographies?: string[]; headquarters?: string; founded_year?: number | string | null }
+export interface DescribeFacts { refs?: Record<string, string>; stage_band?: string; name: string; type?: string; stages?: string[]; sectors?: string[]; geographies?: string[]; headquarters?: string; founded_year?: number | string | null }
 export interface Described { text: string; inputs: string[] }
 
 const MAX_ITEMS = 6;
@@ -23,10 +23,10 @@ const article = (w: string) => (/^[aeiou]/i.test(w) ? "an" : "a");
 export function describeFirm(f: DescribeFacts): Described | null {
   const type = (f.type ?? "").trim().toLowerCase(), label = TYPE_LABEL[type];
   const stages = clean(f.stages), sectors = clean(f.sectors).filter((x) => !VAGUE_SECTOR.test(x)), allGeos = clean(f.geographies), geos = allGeos.filter((x) => !WORLDWIDE.test(x)), worldwide = allGeos.length > geos.length;
-  if (!f.name?.trim() || !label || !(stages.length || sectors.length || geos.length || worldwide || f.headquarters?.trim())) return null;
+  if (!f.name?.trim() || !label || !(stages.length || sectors.length || geos.length || worldwide || f.headquarters?.trim() || f.stage_band === "early")) return null;
   const inputs = ["type"]; let t = `${f.name.trim()} is ${article(label)} ${label}`;
   if (f.headquarters?.trim()) { t += ` headquartered in ${f.headquarters.trim()}`; inputs.push("headquarters"); }
-  if (stages.length) { t += ` investing at the ${list(stages)} ${stages.length > 1 ? "stages" : "stage"}`; inputs.push("stages"); } else if (sectors.length || geos.length || worldwide) t += " investing";
+  if (stages.length) { t += ` investing at the ${list(stages)} ${stages.length > 1 ? "stages" : "stage"}`; inputs.push("stages"); } else if (f.stage_band === "early") { t += " investing at the early stage"; inputs.push("stage_band"); } else if (sectors.length || geos.length || worldwide) t += " investing";
   if (sectors.length) { t += ` in ${list(sectors)}`; inputs.push("sectors"); }
   if (geos.length) { t += ` across ${list(geos)}`; inputs.push("geographies"); } else if (worldwide) { t += " globally"; inputs.push("geographies"); }
   t += ".";

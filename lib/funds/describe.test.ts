@@ -33,4 +33,8 @@ describe("describeFirm: one structure for every firm", () => {
   it("a stated headquarters with the kind of firm is a description of its own", () => {
     expect(describeFirm({ name: "Lux Capital", type: "vc", headquarters: "New York City and Silicon Valley, United States" })?.text).toBe("Lux Capital is a venture capital firm headquartered in New York City and Silicon Valley, United States.");
   });
+  it("an early-stage firm with no named stage says so; a growth firm is a growth investment firm", () => {
+    expect(describeFirm({ name: "Z47", type: "vc", stage_band: "early", geographies: ["India"] })?.text).toBe("Z47 is a venture capital firm investing at the early stage across India.");
+    expect(describeFirm({ name: "WHP", type: "growth", stages: ["Series A", "Growth"] })?.text).toBe("WHP is a growth investment firm investing at the Series A and Growth stages.");
+  });
 });

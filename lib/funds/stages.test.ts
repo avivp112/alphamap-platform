@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stagesFromQuote } from "./stages.ts";
+import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
 
 describe("stagesFromQuote: ranges are ranges", () => {
   it.each([
@@ -14,4 +14,8 @@ describe("stagesFromQuote: ranges are ranges", () => {
   ])("%s", (q, want) => expect(stagesFromQuote(q as string)).toEqual(want));
   it("a word that is not a stage name is not read as one", () => { expect(stagesFromQuote("We back early-stage founders")).toEqual([]); expect(stagesFromQuote("We write early-stage $1–4M and $8–15M checks")).toEqual([]); });
   it("a comma list is a list, not a range", () => expect(stagesFromQuote("Seed, Series B")).toEqual(["Seed", "Series B"]));
+});
+
+describe("stageBandFromQuote", () => {
+  it("early-stage is a band, not a stage", () => { expect(stageBandFromQuote("our early-stage and founders focused strategy")).toBe("early"); expect(stageBandFromQuote("We write early stage checks")).toBe("early"); expect(stageBandFromQuote("seed and Series A")).toBeNull(); expect(stagesFromQuote("our early-stage strategy")).toEqual([]); });
 });

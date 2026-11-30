@@ -285,7 +285,7 @@ describe("thesis points: stems and where the quote stands", () => {
   const firm = { name: "T Capital", website: "https://t.vc" };
   const run = (point: string, sid: string, q: string) => processFirmExtractionResponse({ thesis_points: [{ point, source_id: sid, evidence_quote: q }] }, src, firm);
   it("'leads' is supported by 'lead'", () => {
-    expect(run("Leads or co-leads many of its early-stage investments.", "W1", "We lead or co-lead many of our investments in early stage companies.").accepted.map((a) => a.field)).toEqual(["thesis_point"]);
+    expect(run("Leads or co-leads many of its early-stage investments.", "W1", "We lead or co-lead many of our investments in early stage companies.").accepted.map((a) => a.field)).toEqual(["thesis_point", "stage_band"]);   // "early stage" is a band, kept as stage_band
   });
   it("a quote about another company on a news page is rejected", () => {
     expect(run("Treats uncertainty as the starting point for robotics investments.", "W2", "FieldAI's most important choice may be that it treats uncertainty as the starting point.").dropped[0].reason).toBe("about_another_company_on_a_portfolio_or_news_page");
@@ -343,5 +343,29 @@ describe("stage ranges, firm facts on portfolio pages, every quote read for stag
     const s2 = buildLabeledSources([raw("https://g.vc/about", "Goodwater Capital invests in consumer and prosumer technology companies at every stage. We combine data with conviction.")], "g.vc");
     const r = processFirmExtractionResponse({ thesis_points: [{ point: "Backs consumer and prosumer technology companies at every stage.", source_id: "W1", evidence_quote: "Goodwater Capital invests in consumer and prosumer technology companies at every stage." }] }, s2, { name: "Goodwater Capital", website: "https://g.vc" });
     expect(r.accepted.find((a) => a.field === "stages")?.value).toBe("Seed | Series A | Series B | Series C+ | Growth");
+  });
+});
+
+describe("owner decisions 2026-12-02: growth, bands, origin year, the pages scanned for stages", () => {
+  const firm = { name: "Bain Capital Ventures", website: "https://b.vc" };
+  it("a sentence on the firm's own page that states stages is found even when the model chose another", () => {
+    const s2 = buildLabeledSources([raw("https://b.vc/", "Bain Capital Ventures. A solid foundation in the seed stage is critical. We are active partners at seed, Series A, and growth. Acme raised Series A and Series B.")], "b.vc");
+    const r = processFirmExtractionResponse({ stages: { value: ["Seed"], source_id: "W1", evidence_quote: "A solid foundation in the seed stage is critical." } }, s2, firm, { scanStages: true });
+    expect(r.accepted.filter((a) => a.field === "stages").map((a) => a.value).sort()).toEqual(["Seed", "Seed | Series A | Growth"].sort());
+  });
+  it("early-stage alone is stage_band = early, never a stage", () => {
+    const s2 = buildLabeledSources([raw("https://z.vc/", "Z47. our early-stage and founders focused strategy is simple.")], "z.vc");
+    const r = processFirmExtractionResponse({ stages: { value: ["Seed"], source_id: "W1", evidence_quote: "our early-stage and founders focused strategy is simple." } }, s2, { name: "Z47", website: "https://z.vc" });
+    expect(r.accepted.map((a) => [a.field, a.value])).toEqual([["stage_band", "early"]]);
+  });
+  it("origin_year is kept apart from founded_year", () => {
+    const s2 = buildLabeledSources([raw("https://bvp.com/about", "Bessemer history: our roots go back to 1911 as a family office. Bessemer Venture Partners began investing as a venture firm.")], "bvp.com");
+    const r = processFirmExtractionResponse({ origin_year: { value: 1911, source_id: "W1", evidence_quote: "our roots go back to 1911 as a family office." } }, s2, { name: "Bessemer Venture Partners", website: "https://bvp.com" });
+    expect(r.accepted.map((a) => [a.field, a.value])).toEqual([["origin_year", "1911"]]);
+  });
+  it("growth is a kind of firm", () => {
+    const s2 = buildLabeledSources([raw("https://w.vc/", "Washington Harbour Partners is a growth equity investor from Series A through Pre-IPO.")], "w.vc");
+    const r = processFirmExtractionResponse({ investor_type: { value: "growth", source_id: "W1", evidence_quote: "Washington Harbour Partners is a growth equity investor from Series A through Pre-IPO." } }, s2, { name: "Washington Harbour Partners", website: "https://w.vc", given_type: "growth" });
+    expect(r.accepted.find((a) => a.field === "investor_type")?.value).toBe("growth");
   });
 });
