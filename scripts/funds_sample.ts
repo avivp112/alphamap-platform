@@ -27,9 +27,10 @@ const plan: Array<[string, (r: Record<string, string>) => boolean, number]> = [
   ["founded_year", (r) => r.status === "accepted" && r.field === "founded_year", 3], ["stages", (r) => r.status === "accepted" && r.field === "stages", 3],
   ["sectors", (r) => r.status === "accepted" && r.field === "sectors", 3], ["geographies", (r) => r.status === "accepted" && r.field === "geographies", 2],
   ["contact", (r) => r.status === "accepted" && /^(general_contact|contact_page|accepts_pitches)$/.test(r.field), 3],
+  ["thesis (the platform's points, each with the firm's quote)", (r) => r.status === "accepted" && r.field === "thesis_point", 12], ["offices", (r) => r.status === "accepted" && r.field === "office", 8],
   ["people: senior", (r) => r.status === "accepted" && r.field === "partner" && sen(r) === "senior_investor", 8], ["people: other", (r) => r.status === "accepted" && r.field === "partner" && sen(r) === "other", 4],
   ["people: unknown", (r) => r.status === "accepted" && r.field === "partner" && sen(r) === "unknown", 4], ["portfolio", (r) => r.status === "accepted" && r.field === "portfolio", 6],
-  ["REJECTED (any field)", (r) => r.status === "rejected" && r.field !== "partner" && !/^(implausible_year|no_address)$/.test(r.reason), 10],
+  ["REJECTED (any field)", (r) => r.status === "rejected" && r.field !== "partner" && !/^(implausible_year|no_address)$/.test(r.reason), 14],
 ];
 const picked: Array<{ label: string; r: Record<string, string> }> = [], used = new Set<string>();
 for (const [label, f, n] of plan) { const pool = rows.filter(f).sort((a, b) => hash(a.id) - hash(b.id)); const firms = new Set<string>(); let k = 0;

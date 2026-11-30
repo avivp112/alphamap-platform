@@ -39,7 +39,7 @@ export function firmExtractionTool(fields?: string[]) {
       type: "object",
       properties: {
         investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
-        thesis_points: { type: "array", description: "The firm's INVESTMENT THESIS as its pages state it: what it believes, who and what it looks for, where it adds value, how it differs. One point per distinct idea, at most 4. `point` is YOUR neutral restatement in the third person (no 'we', at most 25 words) and may contain ONLY what its evidence_quote says; evidence_quote is copied word for word. Skip a slogan that says nothing about how or what the firm invests.", items: { type: "object", properties: { point: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["point", "source_id", "evidence_quote"] } },
+        thesis_points: { type: "array", description: "The firm's INVESTMENT THESIS as its pages state it: what it believes, who and what it looks for, where it adds value, how it differs. One point per distinct idea, at most 4. `point` is YOUR neutral restatement in the third person (no 'we', at most 25 words), stated directly (\"Backs founders before consensus forms\", never \"The firm states that…\"), and may contain ONLY what its evidence_quote says; the quote must be about THIS firm, never about a portfolio company; evidence_quote is copied word for word. Skip a slogan that says nothing about how or what the firm invests.", items: { type: "object", properties: { point: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["point", "source_id", "evidence_quote"] } },
         offices: { type: "array", description: "EVERY office address the pages show (contact, about, footer), one entry per office, even if the page shows several. Do not choose one as the headquarters.", items: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, address: { type: "string", description: "As written on the page." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the address." } }, required: ["city", "country", "source_id", "evidence_quote"] } },
         headquarters: { type: "object", description: "ONLY when a page says in words that this is the firm's headquarters / head office / that the firm is headquartered or based there. An address alone is an office, not the headquarters.", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
         founded_year: claim({ type: "integer" }),
@@ -82,7 +82,7 @@ const tokens = (s: string) => normalizeForMatch(s);
 /** A restated thesis point is supported when most of its content words are in its quote (by their first five letters): the platform writes the point, the firm's words must carry it. */
 const STOP = new Set("that this with from they their them have been will into more most than then also what when which where who whom does done each both such only over very about after before under between while these those there here your ours firm firms".split(" "));
 export function supportedByQuote(point: string, quote: string, firmName = ""): boolean {
-  const stem = (w: string) => w.slice(0, 5), name = new Set(tokens(firmName).split(" "));
+  const stem = (w: string) => w.replace(/(?:ing|ed|es|s|ly)$/, "").slice(0, 5), name = new Set(tokens(firmName).split(" "));
   const words = tokens(point).split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !name.has(w));
   if (words.length === 0) return false;
   const q = new Set(tokens(quote).split(" ").map(stem));
@@ -134,7 +134,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
       if (/\b(we|our|us)\b/i.test(point)) { drop("thesis_point", point, "point_not_in_the_third_person", q); continue; }
       if (q.split(/\s+/).filter(Boolean).length < 5) { drop("thesis_point", point, "quote_too_short", q); continue; }
       const tsrc = gate("thesis_point", point, { ...t, evidence_quote: q }, false); if (!tsrc) continue;
-      if (/^(portfolio|news)$/.test(kindOfPath(tsrc.url))) { drop("thesis_point", point, "source_is_a_portfolio_or_news_page", q); continue; }
+      if (/^(portfolio|news)$/.test(kindOfPath(tsrc.url)) && !(/^(we|our|us)\b/i.test(q) || hasWord(q.split(/\s+/).slice(0, 3).join(" "), firm.name.split(/\s+/)[0]))) { drop("thesis_point", point, "about_another_company_on_a_portfolio_or_news_page", q); continue; }   // the quote must open with we / our / the firm's name
       if (!supportedByQuote(point, q, firm.name)) { drop("thesis_point", point, "point_not_supported_by_its_quote", q); continue; }
       const k = tokens(point); if (seenP.has(k)) continue; seenP.add(k); n++;
       accept("thesis_point", point, { ...t, evidence_quote: q }); } }

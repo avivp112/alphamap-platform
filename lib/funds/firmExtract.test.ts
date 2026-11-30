@@ -275,3 +275,22 @@ describe("thesis points: the platform's restatement, carried by the firm's quote
     expect(pt("Invests early when founders begin to build something new.", "Invented sentence the page never contains at all.").dropped[0].reason).toBe("evidence_mismatch");
   });
 });
+
+describe("thesis points: stems and where the quote stands", () => {
+  const src = buildLabeledSources([
+    raw("https://t.vc/about", "T Capital about. We lead or co-lead many of our investments in early stage companies."),
+    raw("https://t.vc/news/fieldai", "FieldAI. T Capital news. FieldAI's most important choice may be that it treats uncertainty as the starting point."),
+    raw("https://t.vc/portfolio", "T Capital is a specialist fund investing in data infrastructure, cybersecurity and the space between."),
+  ], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  const run = (point: string, sid: string, q: string) => processFirmExtractionResponse({ thesis_points: [{ point, source_id: sid, evidence_quote: q }] }, src, firm);
+  it("'leads' is supported by 'lead'", () => {
+    expect(run("Leads or co-leads many of its early-stage investments.", "W1", "We lead or co-lead many of our investments in early stage companies.").accepted.map((a) => a.field)).toEqual(["thesis_point"]);
+  });
+  it("a quote about another company on a news page is rejected", () => {
+    expect(run("Treats uncertainty as the starting point for robotics investments.", "W2", "FieldAI's most important choice may be that it treats uncertainty as the starting point.").dropped[0].reason).toBe("about_another_company_on_a_portfolio_or_news_page");
+  });
+  it("a quote that opens with the firm's name on a portfolio page is about the firm", () => {
+    expect(run("Specialist fund investing in data infrastructure and cybersecurity.", "W3", "T Capital is a specialist fund investing in data infrastructure, cybersecurity and the space between.").accepted.map((a) => a.field)).toEqual(["thesis_point"]);
+  });
+});
