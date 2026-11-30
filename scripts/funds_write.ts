@@ -10,7 +10,7 @@
  * The type of firm is Aviv's list's; the site's is never written over it.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { planAll, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
+import { planAll, splitIds, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
 import { applyPlans, type FundsDb, type ProvRow } from "../lib/funds/writeApply.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
@@ -28,7 +28,7 @@ if (!labels.length) { console.error('LAYERS="tier1e_rules,people1,…" is requir
 const links = existsSync(linkFile) ? parse(readFileSync(linkFile, "utf8")) : [];
 const list: ListInfo[] = parse(readFileSync(input, "utf8")).map((r) => { const name = (r.canonical_name || r.name).trim();
   const type = (r["type (Aviv)"] || r.type || "").trim().toLowerCase(), website = (r.website_final || r["website (to fill: the firm's own site)"] || r.website || "").trim();
-  return { name, website, type, legacy_ids: links.filter((l) => l.entity_display_name === name && l.list_record_id).map((l) => l.list_record_id) }; }).filter((l) => l.name && l.website);
+  return { name, website, type, legacy_ids: [...new Set(links.filter((l) => l.entity_display_name === name).flatMap((l) => splitIds(l.list_record_id)))] }; }).filter((l) => l.name && l.website);
 const layers: Layer[] = labels.map((label) => { const f = `cache/funds_runs/${label}/firms_report_dry.csv`; if (!existsSync(f)) { console.error(`missing ${f}`); process.exit(2); } return { label, rows: parse(readFileSync(f, "utf8")) }; });
 
 const { plans, totals } = planAll(list, layers);

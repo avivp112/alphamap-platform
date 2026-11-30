@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mergeLayers, planFirm, planAll, type Row } from "./writePlan.ts";
+import { mergeLayers, planFirm, planAll, splitIds, type Row } from "./writePlan.ts";
 
 const r = (o: Partial<Row>): Row => ({ id: "x", firm: "T Capital", field: "", status: "accepted", value: "", reason: "", source_url: "https://t.vc/about", source_type: "company_site", quote: "q", quote_original: "q", quote_translated: "", role_class: "", extra: "", ...o });
 const info = { name: "T Capital", website: "https://t.vc", type: "vc", legacy_ids: ["id1"] };
@@ -66,3 +66,11 @@ describe("planFirm", () => {
 });
 
 describe("planAll", () => { it("counts what would be written", () => { const { totals } = planAll([info], [{ label: "L", rows: [r({ field: "stages", value: "Seed" })] }]); expect(totals.firms).toBe(1); expect(totals.descriptions).toBe(1); }); });
+
+describe("splitIds", () => {
+  it("two list records joined by | are two ids; a malformed or repeated one is dropped", () => {
+    expect(splitIds("4cc84ddf-68c2-44fa-9243-78ca9256f39d | d4c39631-9b5a-41f0-b243-98637288d7e3")).toEqual(["4cc84ddf-68c2-44fa-9243-78ca9256f39d", "d4c39631-9b5a-41f0-b243-98637288d7e3"]);
+    expect(splitIds("4cc84ddf-68c2-44fa-9243-78ca9256f39d|4CC84DDF-68C2-44FA-9243-78CA9256F39D|not-a-uuid|")).toEqual(["4cc84ddf-68c2-44fa-9243-78ca9256f39d"]);
+    expect(splitIds("")).toEqual([]);
+  });
+});

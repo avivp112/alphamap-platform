@@ -58,6 +58,8 @@ export interface FirmPlan {
   columns: Record<string, unknown>; people: PersonPlan[]; prov: Prov[]; computed: { description: string | null; senior_investors: number | "unknown"; senior_n: number };
   gaps: string[];
 }
+/** A list record id, or several joined by "|" (an entity that is two list records: Headline Asia + Headline Israel): only well-formed uuids, each once. */
+export const splitIds = (s: string): string[] => [...new Set((s ?? "").split("|").map((x) => x.trim().toLowerCase()).filter((x) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x)))];
 export interface ListInfo { name: string; website: string; type: string; legacy_ids: string[] }
 
 const SOURCE_TYPES = new Set(["manual", "registry", "company_site", "press_release", "news", "aggregator_snippet", "model_inferred", "legacy"]);
