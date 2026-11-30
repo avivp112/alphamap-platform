@@ -12,7 +12,7 @@ import { verifyEvidence, quoteMatchesSource, normalizeForMatch, dateInSentence, 
 import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/sources.ts";
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
-import { partnerClass, isFullName, isGroupLabel, type RoleClass } from "./partners.ts";
+import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
 export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
 export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
@@ -23,7 +23,7 @@ const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incor
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
 export interface Dropped { field: string; value: string; reason: string; quote?: string }
-export interface PartnerOut { full_name: string; title: string; role_class: RoleClass; counted: boolean; background: string; source_id: string; source_url: string; quote: string }
+export interface PartnerOut { full_name: string; title: string; role_class: RoleClass; seniority: Seniority; counted: boolean; background: string; source_id: string; source_url: string; quote: string }
 export interface PortfolioOut { company_name: string; section: string; status: "listed_in_portfolio" | "active" | "exited"; source_id: string; source_url: string }
 export interface FirmExtraction { accepted: Accepted[]; dropped: Dropped[]; partners: PartnerOut[]; portfolio: PortfolioOut[]; flags: string[] }
 export interface FirmInput { name: string; website: string; given_type?: string }
@@ -137,8 +137,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!okQuote) { drop("partner", name, !src || !q || !quoteMatchesSource(q, src.content).matched ? "quote_not_in_source" : "name_not_in_quote", `${title} | ${q}`); continue; }
     // the name is on the page but the title is not next to it (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
-    const role: RoleClass = titleOk ? partnerClass(title) : "unknown";
-    out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote });
+    const role: RoleClass = titleOk ? partnerClass(title) : "unknown", seniority: Seniority = titleOk ? seniorityOf(title) : "unknown";
+    out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, seniority, counted: seniority === "senior_investor", background: str(p.background), source_id: src.source_id, source_url: src.url, quote });
   }
   // portfolio: the name must be on the page; active / exited only when the site separates them
   const items = ensureArray<any>(raw.portfolio).map((p) => ({ name: str(p.company_name), section: str(p.section) || "unspecified", sid: str(p.source_id) })).filter((p) => p.name && p.name.length <= 60 && !/https?:/.test(p.name));

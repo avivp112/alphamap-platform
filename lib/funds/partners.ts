@@ -1,8 +1,13 @@
 /**
- * lib/funds/partners.ts — who counts as a partner (rule 4, owner 2026-11-26). Pure.
- * Counted: Partner, General Partner, Managing Partner, Founding Partner (and "Co-Founder & Partner"). Kept apart, never counted:
- * Venture Partner, Operating Partner, Advisor, EIR, Scout, Talent / Platform Partner, Principal, Associate. Names must be full names.
+ * lib/funds/partners.ts — who is a senior investor (rule 4, owner 2026-11-26, widened 2026-11-30). Pure.
+ * The title is kept exactly as written; `seniority` is the normalized field the metrics and the UI use ("Senior investors", not "Partners"):
+ *   senior_investor: any Partner on the investing side (General / Managing / Founding / Investment / plain), a Managing Director on the investing side, and the firm's founder with an investing role ("Founder and Investor").
+ *   other: Operating / Venture / Advisory Partner, Scout, EIR, Limited Partner, "Partner, <non-investing field>" and "Managing Director, <non-investing field>" (Finance, Platform …), Director alone, Principal, VP, Associate, Analyst, staff.
+ *   unknown: the page gives no role (a group label such as "Early", or no title next to the name).
+ * Names must be full names.
  */
+export type Seniority = "senior_investor" | "other" | "unknown";
+const NON_INVESTING = "capital formation|investor relations|research|platform|talent|marketing|operations|finance|legal|community|compliance|administration|human resources|hr|people|technology|engineering";
 export type RoleClass = "partner" | "venture_partner" | "operating_partner" | "eir" | "advisor" | "other" | "unknown";
 
 /** A group label of a team page (a filter or a heading), not a role: "Early", "Investment Team", "All". Its person's role is unknown. */
@@ -30,4 +35,17 @@ export function partnerClass(title: string): RoleClass {
 export function isFullName(name: string): boolean {
   const words = (name ?? "").replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, "").trim().split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w));
   return words.length >= 2 && !/[@\d]/.test(name);
+}
+
+/** The normalized seniority of a title as written. An empty title is unknown. */
+export function seniorityOf(title: string): Seniority {
+  const t = (title ?? "").toLowerCase().replace(/[^a-z0-9&/\-\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return "unknown";
+  const cls = partnerClass(t);
+  if (cls === "partner") return "senior_investor";
+  if (cls !== "other") return "other";                                                   // venture / operating / advisory partner, EIR, advisor, scout
+  if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";
+  if (/\bmanaging director\b/.test(t) && !new RegExp(`\\bmanaging director\\b[,\\s&/-]+(?:of\\s+)?(?:${NON_INVESTING})\\b|\\b(?:${NON_INVESTING})\\s+managing director\\b`).test(t)) return "senior_investor";
+  if (/\bfounders?\b/.test(t) && /\b(investors?|investing|investments?|partner|managing director)\b/.test(t)) return "senior_investor";
+  return "other";
 }

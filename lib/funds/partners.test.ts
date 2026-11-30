@@ -25,3 +25,10 @@ describe("partnerClass: Partner, <non-investing field>", () => {
   it.each(["Partner, Capital Formation", "Partner, Research", "Partner, Investor Relations", "Partner & Head of Platform", "Partner, Talent", "Partner, Operations", "Partner, Finance", "Partner, Legal", "Partner, Community", "Partner, Marketing"])("%s is other", (t) => expect(partnerClass(t)).toBe("other"));
   it.each(["Partner", "Partner, Capital Markets", "Partner, Seed", "Partner, Healthcare", "Investment Partner"])("%s still counts", (t) => expect(partnerClass(t)).toBe("partner"));
 });
+
+import { seniorityOf } from "./partners.ts";
+describe("seniorityOf: the owner's rule (2026-11-30)", () => {
+  it.each(["Partner", "General Partner", "Managing Partner", "Founding Partner", "Investment Partner", "Partner, Healthcare", "Managing Director", "Managing Director Investments", "Senior Managing Director", "Managing Director, DeVC", "Founder and Investor Investments", "Co-Founder & Managing Partner", "Founder & General Partner"])("%s → senior_investor", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
+  it.each(["Managing Director, Finance", "Managing Director, Platform", "Platform Managing Director", "Director", "Venture Partner", "Operating Partner", "Advisory Partner", "Scout", "Limited Partner", "Partner, Capital Formation", "Partner, Research", "Partner Relations", "Principal", "Vice President", "Associate", "Founder & CEO", "Partner Emeritus", "CFO"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
+  it("no title → unknown", () => { expect(seniorityOf("")).toBe("unknown"); });
+});

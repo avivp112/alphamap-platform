@@ -161,3 +161,17 @@ describe("a person's card: the name and the title on separate lines", () => {
     expect(r.partners[0].role_class).toBe("unknown"); expect(r.partners[0].counted).toBe(false);
   });
 });
+
+describe("seniority is on the person, the title stays as written", () => {
+  const src = buildLabeledSources([raw("https://t.vc/team", "T Capital team\nAbhishek Mohan Managing Director\nKim Lee Managing Director, Finance\nCoen Armstrong Early")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("a Managing Director on the investing side is a senior investor; one in finance is not; an unknown role is unknown", () => {
+    const r = processFirmExtractionResponse({ partners: [
+      { full_name: "Abhishek Mohan", title: "Managing Director", source_id: "W1", evidence_quote: "Abhishek Mohan Managing Director" },
+      { full_name: "Kim Lee", title: "Managing Director, Finance", source_id: "W1", evidence_quote: "Kim Lee Managing Director, Finance" },
+      { full_name: "Coen Armstrong", title: "Early", source_id: "W1", evidence_quote: "Coen Armstrong Early" }] }, src, firm);
+    const by = (n: string) => r.partners.find((p) => p.full_name === n)!;
+    expect(by("Abhishek Mohan").seniority).toBe("senior_investor"); expect(by("Abhishek Mohan").title).toBe("Managing Director");
+    expect(by("Kim Lee").seniority).toBe("other"); expect(by("Coen Armstrong").seniority).toBe("unknown");
+  });
+});

@@ -26,10 +26,10 @@ console.log("\n== 2. rejections: field · reason · count · 3 examples (firm: v
 const rej = new Map<string, Record<string, string>[]>(); for (const r of rows.filter((r) => r.status === "rejected")) rej.set(`${r.field} · ${r.reason}`, [...(rej.get(`${r.field} · ${r.reason}`) ?? []), r]);
 for (const [k, v] of [...rej].sort((a, b) => b[1].length - a[1].length)) console.log(`${k} · ${v.length}\n   ${v.slice(0, 3).map((r) => `${r.firm}: ${cut(r.value, 50)}`).join("  |  ")}`);
 
-console.log("\n== 3. 20 accepted partners spread over firms (name — title · quote · source)");
+console.log("\n== 3. 20 accepted people spread over firms (name — title as written · quote · source · role class / seniority)");
 const partners = rows.filter((r) => r.field === "partner" && r.status === "accepted"), step = Math.max(1, Math.floor(partners.length / 20));
 for (let i = 0; i < partners.length && i < step * 20; i += step) { const r = partners[i]; console.log(`${r.id} ${r.firm}: ${cut(r.value, 70)} · "${cut(r.quote, 60)}" · ${r.source_url} · ${r.role_class}/${r.extra}`); }
-const cls = new Map<string, number>(); for (const r of partners) cls.set(r.role_class, (cls.get(r.role_class) ?? 0) + 1); console.log(`   role classes: ${[...cls].map(([k, v]) => `${k} ${v}`).join(", ")}`);
+const cls = new Map<string, number>(); for (const r of partners) { const k = (/seniority=([a-z_]+)/.exec(r.extra) ?? [])[1] ?? "?"; cls.set(k, (cls.get(k) ?? 0) + 1); } console.log(`   senior investors (by seniority): ${[...cls].map(([k, v]) => `${k} ${v}`).join(", ")}`);
 
 console.log("\n== 4. portfolio status mix");
 const st = new Map<string, number>(); for (const r of rows.filter((r) => r.field === "portfolio" && r.status === "accepted")) { const s = (/status=([^;]+)/.exec(r.extra) ?? [])[1] ?? "?"; st.set(s, (st.get(s) ?? 0) + 1); }
