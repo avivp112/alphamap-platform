@@ -38,12 +38,22 @@ describe("applyPlans", () => {
   it("never writes the type again after the firm exists, and a year-only as_of is not turned into a date", async () => {
     const db = memory(); await applyPlans([plan(rows)], db, "2026-12-02");
     const p2 = plan([...rows, r({ field: "aum", value: "$1B", extra: "as_of=2025" })]); await applyPlans([p2], db, "2026-12-03");
-    const f = [...db.firms.values()][0]; expect(f.investor_type).toBe("vc"); expect(f.aum_as_of).toBeUndefined(); expect(f.aum_text).toBe("$1B");
+    const f = [...db.firms.values()][0]; expect(f.investor_type).toBe("vc"); expect(f.aum_as_of ?? null).toBeNull(); expect(f.aum_text).toBe("$1B");
   });
   it("adds the list records to a firm that already exists, never removes one", async () => {
     const db = memory(); await applyPlans([plan(rows)], db, "2026-12-02");             // created without a link
     const withLink = plan(rows); withLink.legacy_investor_ids = ["id1", "id2"];
     await applyPlans([withLink], db, "2026-12-03"); expect([...db.firms.values()][0].legacy_investor_ids).toEqual(["id1", "id2"]);
     const fewer = plan(rows); fewer.legacy_investor_ids = ["id2"]; await applyPlans([fewer], db, "2026-12-04"); expect([...db.firms.values()][0].legacy_investor_ids).toEqual(["id1", "id2"]);
+  });
+  it("a value that the approved reports no longer support is cleared, and its provenance closed (not deleted)", async () => {
+    const db = memory(); const withYear = [...rows, r({ field: "founded_year", value: "2015" })];
+    await applyPlans([plan(withYear)], db, "2026-12-02"); expect([...db.firms.values()][0].founded_year).toBe(2015);
+    const res = await applyPlans([plan(rows)], db, "2026-12-09");                              // the year was rejected by a rule: not in the plan any more
+    expect([...db.firms.values()][0].founded_year).toBeNull(); const y = db.prov.filter((p) => p.field === "firm.founded_year"); expect(y).toHaveLength(1); expect(y[0].valid_to).toBe("2026-12-09"); expect(res.prov_closed).toBeGreaterThan(0);
+  });
+  it("a firm with nothing in the plan is left as it is", async () => {
+    const db = memory(); await applyPlans([plan(rows)], db, "2026-12-02");
+    const empty = plan([]); await applyPlans([empty], db, "2026-12-09"); expect([...db.firms.values()][0].stages).toEqual(["Seed"]);
   });
 });

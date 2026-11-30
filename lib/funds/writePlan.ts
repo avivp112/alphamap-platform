@@ -9,6 +9,7 @@
 import { describeFirm } from "./describe.ts";
 import { seniorCount, type Seniority } from "./partners.ts";
 import { normCountry, basedInPlaces } from "./country.ts";
+import { STAGE_ORDER } from "./stages.ts";
 
 export type Row = Record<string, string>;
 export interface Layer { label: string; rows: Row[] }
@@ -37,7 +38,8 @@ export function mergeLayers(layers: Layer[]): Map<string, { rows: Row[]; from: R
       for (const [g, rows] of groups) {
         const fresh = rows.map((r) => ({ ...r, layer: layer.label }));
         const keyOf = UNION_KEY[g];
-        if (!keyOf) cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat(fresh);
+        if (!keyOf && g === "identity") { const fields = new Set(fresh.map((x) => x.field)); cur.rows = cur.rows.filter((x) => !fields.has(x.field)).concat(fresh); }   // a later report replaces the FIELDS it has, not the whole group
+        else if (!keyOf) cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat(fresh);
         else { const have = new Map(cur.rows.filter((x) => groupOf(x.field) === g).map((x) => [keyOf(x), x]));
           for (const r of fresh) { const k = keyOf(r), old = have.get(k); if (!old || (known(r) || !known(old))) have.set(k, r); }          // the later one, unless it knows less (a person without a role) than the earlier
           cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat([...have.values()]); }
@@ -89,7 +91,8 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
   const fy = one("founded_year"); if (fy) { columns.founded_year = Number(fy.value); prov.push(provOf(name, fy, "firm.founded_year", Number(fy.value))); }
   for (const [f, col] of [["stages", "stages"], ["sectors", "sectors"], ["geographies", "geographies"]] as const) {
     const rs = rows.filter((r) => r.field === f); if (!rs.length) continue;
-    columns[col] = [...new Set(rs.flatMap((r) => split(r.value)))];                       // several rows (each with its own quote) say a part of the stages: all of them
+    const union = [...new Set(rs.flatMap((r) => split(r.value)))];                       // several rows (each with its own quote) say a part of the stages: all of them
+    columns[col] = f === "stages" ? union.sort((a, b) => (STAGE_ORDER as readonly string[]).indexOf(a) - (STAGE_ORDER as readonly string[]).indexOf(b)) : union;
     for (const r of rs) prov.push(provOf(name, r, `firm.${col}`, split(r.value)));
   }
   const oy = one("origin_year"); if (oy) { columns.origin_year = Number(oy.value); prov.push(provOf(name, oy, "firm.origin_year", Number(oy.value))); }
@@ -119,7 +122,7 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
 
   // computed values: listed as such, with the rows they were built from
   const stages = (columns.stages as string[]) ?? [], sectors = (columns.sectors as string[]) ?? [], geos = (columns.geographies as string[]) ?? [];
-  const d = describeFirm({ name, type: info.type, stages, sectors, geographies: geos, headquarters: hq?.value ?? (columns.hq_city ? `${columns.hq_city}, ${columns.hq_country}` : undefined), founded_year: columns.founded_year as number | undefined, stage_band: columns.stage_band as string | undefined });
+  const d = describeFirm({ name, type: info.type, stages, sectors, geographies: geos, headquarters: columns.hq_city ? `${columns.hq_city}, ${columns.hq_country}` : undefined, founded_year: columns.founded_year as number | undefined, stage_band: columns.stage_band as string | undefined });
   if (d) { columns.description = d.text; prov.push({ entity_type: "firm", entity_key: name, field: "firm.description", value: { text: d.text, built_from: d.inputs }, source_url: null, source_type: "model_inferred", evidence_quote: null, quote_original: null, quote_translated: null, as_of: null, layer: "computed" }); }
   else gaps.push("no description: needs the kind of firm and a stage, sector or geography");
   prov.push({ entity_type: "firm", entity_key: name, field: "firm.senior_investors", value: { value: sc.value, n_people: sc.n, senior: sc.senior, unknown: sc.unknown }, source_url: null, source_type: "model_inferred", evidence_quote: null, quote_original: null, quote_translated: null, as_of: null, layer: "computed" });

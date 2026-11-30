@@ -187,7 +187,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q);
     if (!st.length && stageBandFromQuote(q)) { if (gate("stage_band", "early", raw.stages, false)) accept("stage_band", "early", raw.stages); }
     else if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q);
-    else if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); }
+    else { if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); if (stageBandFromQuote(q) && !out.accepted.some((x) => x.field === "stage_band")) accept("stage_band", "early", raw.stages); } }
   for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter((x) => x && !/^(other|others|and other|more)\b/i.test(x)); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
   // check size, AUM (as written; the date only from the source)
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }

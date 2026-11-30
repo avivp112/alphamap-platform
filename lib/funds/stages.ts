@@ -5,7 +5,7 @@
  */
 export const STAGE_ORDER = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const WORDS: Array<[(typeof STAGE_ORDER)[number], RegExp]> = [
-  ["Pre-Seed", /\b(pre[- ]?seed|inception)\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
+  ["Pre-Seed", /\b(pre[- ]?seed|(?<=stages?\s*[\[:(]?\s*)inception|inception(?=[\s,;·|/&\]-]+seed\b))\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
   ["Series C+", /\bseries [c-z]\b/gi], ["Growth", /\b(growth|pre[- ]?ipo|ipo|expansion|late[- ]stage)\b/gi],
 ];
 const RANGE = /^\s*[,.;]?\s*(?:through|thru|to|until|up to|[–—-])\s*(?:and\s+)?$/i;
