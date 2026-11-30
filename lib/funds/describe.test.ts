@@ -22,4 +22,12 @@ describe("describeFirm: one structure for every firm", () => {
   it("lists the fields it was built from (it is a computed value)", () => {
     expect(describeFirm({ name: "A", type: "vc", stages: ["Seed"], founded_year: 2015 })?.inputs).toEqual(["type", "stages", "founded_year"]);
   });
+  it("every input carries the id of the row that holds its source and quote", () => {
+    expect(describeFirm({ name: "A", type: "vc", stages: ["Seed"], geographies: ["India"], refs: { type: "aviv_list", stages: "f1.2.3", geographies: "f1.2.4" } })?.inputs).toEqual(["type@aviv_list", "stages@f1.2.3", "geographies@f1.2.4"]);
+  });
+  it("a fragment is not a sector; 'Global' is not a place in a list", () => {
+    expect(describeFirm({ name: "Mantis VC", type: "vc", stages: ["Seed"], sectors: ["technology-enabled", "technology"] })?.text).toBe("Mantis VC is a venture capital firm investing at the Seed stage.");
+    expect(describeFirm({ name: "P", type: "vc", geographies: ["India", "APAC", "Global"] })?.text).toBe("P is a venture capital firm investing across India and APAC.");
+    expect(describeFirm({ name: "G", type: "vc", geographies: ["Global"] })?.text).toBe("G is a venture capital firm investing globally.");
+  });
 });

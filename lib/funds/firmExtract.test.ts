@@ -256,3 +256,22 @@ describe("offices keep the city when the country is not in the quote", () => {
     const o = r.accepted.find((a) => a.field === "office"); expect(o?.value).toBe("London, United Kingdom"); expect(o?.extra?.country_basis).toBe("given_by_model_not_in_quote");
   });
 });
+
+describe("thesis points: the platform's restatement, carried by the firm's quote", () => {
+  const src = buildLabeledSources([raw("https://t.vc/about", "T Capital about. We invest early, before it is obvious, when founders are just beginning to build. Fortune favors the brave.")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  const pt = (point: string, q: string) => processFirmExtractionResponse({ thesis_points: [{ point, source_id: "W1", evidence_quote: q }] }, src, firm);
+  const Q = "We invest early, before it is obvious, when founders are just beginning to build.";
+  it("a supported restatement is accepted with its quote", () => {
+    const r = pt("Invests early, before a company's potential is obvious, when founders are just starting to build.", Q);
+    expect(r.accepted.map((a) => a.field)).toEqual(["thesis_point"]); expect(r.accepted[0].quote).toBe(Q);
+  });
+  it("a point that says more than its quote is rejected", () => {
+    const r = pt("Focuses on enterprise software companies in Europe with strong recurring revenue.", Q);
+    expect(r.dropped[0].reason).toBe("point_not_supported_by_its_quote");
+  });
+  it("a point in the first person, or without a quote of the firm, is rejected", () => {
+    expect(pt("We invest early when founders begin to build.", Q).dropped[0].reason).toBe("point_not_in_the_third_person");
+    expect(pt("Invests early when founders begin to build something new.", "Invented sentence the page never contains at all.").dropped[0].reason).toBe("evidence_mismatch");
+  });
+});

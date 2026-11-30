@@ -39,6 +39,7 @@ export function firmExtractionTool(fields?: string[]) {
       type: "object",
       properties: {
         investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
+        thesis_points: { type: "array", description: "The firm's INVESTMENT THESIS as its pages state it: what it believes, who and what it looks for, where it adds value, how it differs. One point per distinct idea, at most 4. `point` is YOUR neutral restatement in the third person (no 'we', at most 25 words) and may contain ONLY what its evidence_quote says; evidence_quote is copied word for word. Skip a slogan that says nothing about how or what the firm invests.", items: { type: "object", properties: { point: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["point", "source_id", "evidence_quote"] } },
         offices: { type: "array", description: "EVERY office address the pages show (contact, about, footer), one entry per office, even if the page shows several. Do not choose one as the headquarters.", items: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, address: { type: "string", description: "As written on the page." }, source_id: { type: "string" }, evidence_quote: { type: "string", description: "The line of the page with the address." } }, required: ["city", "country", "source_id", "evidence_quote"] } },
         headquarters: { type: "object", description: "ONLY when a page says in words that this is the firm's headquarters / head office / that the firm is headquartered or based there. An address alone is an office, not the headquarters.", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
         founded_year: claim({ type: "integer" }),
@@ -63,7 +64,7 @@ export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSour
     "RULES. (1) Every value cites a source_id and an evidence_quote copied WORD FOR WORD from that source. No quote, no value. Do not paraphrase, do not translate a quote.",
     "(2) The firm must be the subject. A quote about a portfolio company, a partner's past employer or another firm is not evidence about the firm.",
     "(3) Omit anything the sources do not state. Do not infer a stage from a check size, a sector from a company, a city from a phone number.",
-    "(4) offices: list EVERY office address the pages show, each with city AND country and the line that carries it. headquarters: ONLY when a page says in words that the firm is headquartered / based / has its head office there; never pick the headquarters from a list of addresses.",
+    "(4) thesis_points: the firm's investment thesis, one idea per point, each with the quote that carries it. (5) offices: list EVERY office address the pages show, each with city AND country and the line that carries it. headquarters: ONLY when a page says in words that the firm is headquartered / based / has its head office there; never pick the headquarters from a list of addresses.",
     "(5) aum, check_size: copy the figure exactly as written (\"over $1B\"); as_of is the date THE SOURCE gives, never today's date; leave it empty when none.",
     "(6) partners: every person the team page lists as part of the investing team, with the title exactly as written. Full names only; skip a person shown with a first name only.",
     "(7) portfolio: every company shown. section is the heading it sits under (Exits, Alumni, Current …); unspecified when the page has no headings. Names only as the page shows them.",
@@ -78,6 +79,15 @@ const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & Labele
 /** "New York, NY" names a US place: city + a US state (code or name) counts as the two parts. */
 const US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
 const tokens = (s: string) => normalizeForMatch(s);
+/** A restated thesis point is supported when most of its content words are in its quote (by their first five letters): the platform writes the point, the firm's words must carry it. */
+const STOP = new Set("that this with from they their them have been will into more most than then also what when which where who whom does done each both such only over very about after before under between while these those there here your ours firm firms".split(" "));
+export function supportedByQuote(point: string, quote: string, firmName = ""): boolean {
+  const stem = (w: string) => w.slice(0, 5), name = new Set(tokens(firmName).split(" "));
+  const words = tokens(point).split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !name.has(w));
+  if (words.length === 0) return false;
+  const q = new Set(tokens(quote).split(" ").map(stem));
+  return words.filter((w) => q.has(stem(w))).length / words.length >= 0.6;
+}
 /** The item as a whole word (or phrase) of the text: "AI" is not in "Domain". */
 const wordsOf = (x: string): string => tokens(x).replace(/(^|\s)\.+|\.+(?=\s|$)/g, "$1");     // a full stop at the end of a word is not part of it ("climate.")
 const hasWord = (text: string, item: string): boolean => { const t = wordsOf(item); return !!t && (" " + wordsOf(text) + " ").includes(" " + t + " "); };
@@ -116,6 +126,18 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
 
   // investor type: a hint compared with Aviv's type, never written over it
   if (raw.investor_type) { const t = str(raw.investor_type.value); if (!(INVESTOR_TYPES as readonly string[]).includes(t)) drop("investor_type", t, "unknown_type"); else if (!TYPE_WORDS[t].test(str(raw.investor_type.evidence_quote))) drop("investor_type", t, "quote_does_not_say_it"); else if (gate("investor_type", t, raw.investor_type, false)) { accept("investor_type", t, raw.investor_type); if (firm.given_type && firm.given_type !== t) out.flags.push(`type_differs: Aviv says ${firm.given_type}, the site says ${t} — shown to Aviv, not changed`); } }
+  // thesis: the platform's own points, each carried by a verbatim quote of the firm (owner, 2026-12-01)
+  { const seenP = new Set<string>(); let n = 0;
+    for (const t of ensureArray<any>(raw.thesis_points)) { const point = str(t.point), q = str(t.evidence_quote);
+      if (n >= 4) break;
+      if (point.split(/\s+/).filter(Boolean).length > 30 || point.split(/\s+/).filter(Boolean).length < 3) { drop("thesis_point", point, "point_not_3_to_30_words", q); continue; }
+      if (/\b(we|our|us)\b/i.test(point)) { drop("thesis_point", point, "point_not_in_the_third_person", q); continue; }
+      if (q.split(/\s+/).filter(Boolean).length < 5) { drop("thesis_point", point, "quote_too_short", q); continue; }
+      const tsrc = gate("thesis_point", point, { ...t, evidence_quote: q }, false); if (!tsrc) continue;
+      if (/^(portfolio|news)$/.test(kindOfPath(tsrc.url))) { drop("thesis_point", point, "source_is_a_portfolio_or_news_page", q); continue; }
+      if (!supportedByQuote(point, q, firm.name)) { drop("thesis_point", point, "point_not_supported_by_its_quote", q); continue; }
+      const k = tokens(point); if (seenP.has(k)) continue; seenP.add(k); n++;
+      accept("thesis_point", point, { ...t, evidence_quote: q }); } }
   let hqSrc: LabeledSource | null = null;
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();

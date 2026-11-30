@@ -34,7 +34,8 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
   const firms = [...new Set(rows.map((r) => r.firm))];
   firms_loop: for (const firm of [...new Set(rows.map((r) => r.firm))]) {
     const acc = (f: string) => out.find((r) => r.firm === firm && r.field === f && r.status === "accepted")?.value ?? "", split = (v: string) => v.split(" | ").map((x) => x.trim()).filter(Boolean);
-    const d = describeFirm({ name: firm, type: types.get(firm.toLowerCase()) || acc("investor_type"), stages: split(acc("stages")), sectors: split(acc("sectors")), geographies: split(acc("geographies")), headquarters: acc("headquarters"), founded_year: acc("founded_year") });
+    const refs: Record<string, string> = {}; for (const f of ["stages", "sectors", "geographies", "headquarters", "founded_year"]) { const r = out.find((x) => x.firm === firm && x.field === f && x.status === "accepted"); if (r) refs[f] = r.id; } refs.type = types.get(firm.toLowerCase()) ? "aviv_list" : out.find((x) => x.firm === firm && x.field === "investor_type" && x.status === "accepted")?.id ?? "";
+    const d = describeFirm({ refs, name: firm, type: types.get(firm.toLowerCase()) || acc("investor_type"), stages: split(acc("stages")), sectors: split(acc("sectors")), geographies: split(acc("geographies")), headquarters: acc("headquarters"), founded_year: acc("founded_year") });
     if (!d) continue firms_loop;
     const first = out.find((r) => r.firm === firm);
     out.push({ ...Object.fromEntries(Object.keys(first ?? {}).map((k) => [k, ""])), id: `${(first?.id ?? "f").split(".").slice(0, 2).join(".")}.ds`, firm, field: "description", status: "computed", value: d.text, extra: `built from: ${d.inputs.join(", ")}; the platform's own sentence, one structure for every firm` });

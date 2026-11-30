@@ -55,8 +55,8 @@ export async function fetchFirmPages(website: string, state: SearchProviderState
   const add = async (url: string): Promise<boolean> => {
     const key = url.replace(/\/+$/, ""); if (seen.has(key) || pages.length >= max) return false; seen.add(key);
     let read = await readPageCached(key || root, state);
-    // a site built with JavaScript answers the plain reader with a shell: when the home page was thin, every page of the site is also read in a real browser (Jina's browser engine)
-    if (renderMode && (!read || read.text.length < 1500)) { const t = await readRendered(key || root); if (t && t.length > (read?.text.length ?? 0)) read = { text: t, provider: "jina" } as never; }
+    // a site built with JavaScript answers the plain reader with a shell: when the home page was thin, every page of the site is also read in a real browser (Jina's browser engine); a team or portfolio page that came back thin is read that way too
+    if ((renderMode || /^(team|portfolio)$/.test(kindOfPath(key))) && (!read || read.text.length < (renderMode ? 1500 : 900))) { const t = await readRendered(key || root); if (t && t.length > (read?.text.length ?? 0)) read = { text: t, provider: "jina" } as never; }
     if (!read || !looksLikeRealContent(read.text)) return false;
     const kind = kindOfPath(key);
     const dup = pages.find((p) => p.content.slice(0, 600) === read.text.slice(0, 600));       // /team that renders the home page
