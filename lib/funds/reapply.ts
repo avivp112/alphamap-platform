@@ -6,7 +6,7 @@
  *   - headquarters: only when the quote SAYS so (headquartered / based in / head office); an address alone becomes an office;
  *   - people: seniority recomputed from the title as written; the per-firm count of senior investors (a number, or "unknown" above 30% unknown).
  */
-import { HQ_EXPLICIT, FIRM_FACTS, opensAboutFirm } from "./firmExtract.ts";
+import { HQ_EXPLICIT, FIRM_FACTS, opensAboutFirm, PREDECESSOR } from "./firmExtract.ts";
 import { stagesFromQuote } from "./stages.ts";
 import { describeFirm } from "./describe.ts";
 import { kindOfPath } from "./firmPages.ts";
@@ -26,6 +26,8 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
       else if (r.field === "thesis_point" && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !(/^(we|our|us)\b/i.test(r.quote) || (r.quote.split(/\s+/).slice(0, 3).join(" ").toLowerCase().includes(r.firm.split(/\s+/)[0].toLowerCase())))) { r.status = "rejected"; r.reason = "about_another_company_on_a_portfolio_or_news_page"; note(r, "thesis_point → rejected (about another company)"); }
       else if (r.field === "office" && /^(.+), \1$/i.test(r.value)) { const c = r.value.split(", ")[0]; r.value = c; r.extra = `${r.extra.replace(/city=[^;]*;?\s*/, "").replace(/country=[^;]*/, "").trim()}; city=; country=${c}; level=country`.replace(/^;\s*/, ""); note(r, "office: city = country → country-level office"); }
       else if (FIRM_FACTS.has(r.field) && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !opensAboutFirm(r.quote, r.firm, true)) { r.status = "rejected"; r.reason = "about_a_company_on_a_portfolio_or_news_page"; note(r, `${r0.field} → rejected (about a company on a portfolio or news page)`); }
+      else if (r.field === "founded_year" && PREDECESSOR.test(r.quote)) { r.field = "origin_year"; note(r, "founded_year → origin_year (the quote speaks of a predecessor)"); }
+      else if ((r.field === "geographies") && /(^|\s\|\s)(other|others|and other|more)\b/i.test(r.value)) { r.value = r.value.split(" | ").filter((x) => !/^(other|others|and other|more)\b/i.test(x)).join(" | "); note(r, "geographies: 'other …' is not a place"); }
       else if (r.field === "stages" && r.quote) { const st = stagesFromQuote(r.quote).join(" | "); if (st && st !== r.value) { r.value = st; note(r, "stages: the range in the quote is every stage in it"); } }
       else if (r.field === "contact_page") { r.status = "rejected"; r.reason = "only_a_link_to_a_contact_page"; note(r, "contact_page → rejected"); }
       else if (r.field === "headquarters" && !HQ_EXPLICIT.test(r.quote)) { r.field = "office"; r.extra = "moved_from_headquarters: no explicit statement"; note(r, "headquarters → office"); }

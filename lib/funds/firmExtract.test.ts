@@ -218,10 +218,10 @@ describe("whole words, not pieces; places; investing context", () => {
 });
 
 describe("founding statements", () => {
-  const src = buildLabeledSources([raw("https://t.vc/", "T Capital is an early-stage venture capital firm. We began our journey in 2006 as Sequoia India.")], "t.vc");
+  const src = buildLabeledSources([raw("https://t.vc/", "T Capital is an early-stage venture capital firm. We began our journey in 2006.")], "t.vc");
   const firm = { name: "T Capital", website: "https://t.vc" };
   it("'We began our journey in 2006' is a founding statement", () => {
-    const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006 as Sequoia India." } }, src, firm);
+    const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006." } }, src, firm);
     expect(r.accepted.find((a) => a.field === "founded_year")?.value).toBe("2006");
   });
 });
@@ -367,5 +367,18 @@ describe("owner decisions 2026-12-02: growth, bands, origin year, the pages scan
     const s2 = buildLabeledSources([raw("https://w.vc/", "Washington Harbour Partners is a growth equity investor from Series A through Pre-IPO.")], "w.vc");
     const r = processFirmExtractionResponse({ investor_type: { value: "growth", source_id: "W1", evidence_quote: "Washington Harbour Partners is a growth equity investor from Series A through Pre-IPO." } }, s2, { name: "Washington Harbour Partners", website: "https://w.vc", given_type: "growth" });
     expect(r.accepted.find((a) => a.field === "investor_type")?.value).toBe("growth");
+  });
+});
+
+describe("a predecessor's year is origin_year", () => {
+  it("'We began our journey in 2006 as Sequoia Capital India' is earlier roots; founded stays empty", () => {
+    const s2 = buildLabeledSources([raw("https://p.vc/about", "We began our journey in 2006 as Sequoia Capital India, later expanding into Southeast Asia.")], "p.vc");
+    const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006 as Sequoia Capital India, later expanding into Southeast Asia." } }, s2, { name: "Peak XV Partners", website: "https://p.vc" });
+    expect(r.accepted.map((a) => [a.field, a.value])).toEqual([["origin_year", "2006"]]);
+  });
+  it("'Other global innovation hubs' is not a place", () => {
+    const s2 = buildLabeledSources([raw("https://p.vc/about", "Today, as Peak XV, we invest across India, APAC, the United States, and other global innovation hubs.")], "p.vc");
+    const r = processFirmExtractionResponse({ geographies: { value: ["India", "APAC", "United States", "Other global innovation hubs"], source_id: "W1", evidence_quote: "Today, as Peak XV, we invest across India, APAC, the United States, and other global innovation hubs." } }, s2, { name: "Peak XV Partners", website: "https://p.vc" });
+    expect(r.accepted.find((a) => a.field === "geographies")?.value).toBe("India | APAC | United States");
   });
 });

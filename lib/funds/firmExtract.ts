@@ -14,6 +14,7 @@ import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
 import { kindOfPath } from "./firmPages.ts";
 import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
+import { normCountry } from "./country.ts";
 import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
 export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "growth", "family_office", "other"] as const;
@@ -21,6 +22,8 @@ export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", 
 const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed: /\bseed\b/i, "Series A": /series a\b|\bA round\b/i, "Series B": /series b\b/i, "Series C+": /series [c-z]\b|late[- ]stage/i, Growth: /\bgrowth\b|expansion/i };
 const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, growth: /growth (equity|investor|investment|fund|capital|stage)|series a through|pre[- ]?ipo/i, family_office: /family office/i, other: /./ };
 export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
+/** The year is a PREDECESSOR's ("We began our journey in 2006 as Sequoia Capital India"): earlier roots, so origin_year, not the year the firm began under its current name. */
+export const PREDECESSOR = /\bin\s+\d{4}\s+as\b|\b(formerly|previously (?:known|called|named)|rebrand\w*|renamed|spun? ?out|spin-?out|originally|started as|began as)\b/i;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
 
 export interface Accepted { field: string; value: string; source_id: string; source_url: string; source_type: string; quote: string; quote_original: string; quote_translated: string | null; extra?: Record<string, string> }
@@ -160,7 +163,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();
   const acceptOffice = (city: string, country: string, o: any, address = "") => {
-    const q = str(o.evidence_quote), countryLevel = !!city && tokens(city) === tokens(country), label = countryLevel ? country : `${city}, ${country}`;   // "India, India" is the page naming a country: a country-level office
+    const q = str(o.evidence_quote), countryLevel = !!city && tokens(city) === tokens(country), label = countryLevel ? normCountry(country) : `${city}, ${normCountry(country)}`;   // "India, India" is the page naming a country: a country-level office
     if (!city || !country) { drop("office", label, "needs_city_and_country", q); return; }
     const osrc = gate("office", city, o);
     if (!osrc) return;
@@ -168,15 +171,16 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q);
     const countryInQuote = hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)) || usState || HQ_EXPLICIT.test(q);   // when not: the model's country, marked
     const key = tokens(label); if (seenOffice.has(key)) return; seenOffice.add(key);
-    accept("office", label, o, { city: countryLevel ? "" : city, country, ...(countryLevel ? { level: "country" } : {}), ...(countryInQuote ? {} : { country_basis: "given_by_model_not_in_quote" }), ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
+    accept("office", label, o, { city: countryLevel ? "" : city, country: normCountry(country), ...(countryLevel ? { level: "country" } : {}), ...(countryInQuote ? {} : { country_basis: "given_by_model_not_in_quote" }), ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
   };
   for (const o of ensureArray<any>(raw.offices)) acceptOffice(str(o.city), str(o.country), o, str(o.address));
   if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);
     if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country", q);
     else if (!HQ_EXPLICIT.test(q)) acceptOffice(city, country, h);                                // no explicit statement: it is an office, the headquarters stays empty
-    else if ((hqSrc = gate("headquarters", city, h))) { if (/^(portfolio|news)$/.test(kindOfPath(hqSrc.url))) drop("headquarters", `${city}, ${country}`, "source_is_a_portfolio_or_news_page", q); else if (!hasWord(q, city)) drop("headquarters", `${city}, ${country}`, "city_not_in_quote", q); else accept("headquarters", `${city}, ${country}`, h, { city, country, basis: "stated" }); } }
+    else if ((hqSrc = gate("headquarters", city, h))) { if (/^(portfolio|news)$/.test(kindOfPath(hqSrc.url))) drop("headquarters", `${city}, ${country}`, "source_is_a_portfolio_or_news_page", q); else if (!hasWord(q, city)) drop("headquarters", `${city}, ${country}`, "city_not_in_quote", q); else accept("headquarters", `${city}, ${normCountry(country)}`, h, { city, country: normCountry(country), basis: "stated" }); } }
   // founded year
-  if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
+  if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (PREDECESSOR.test(str(raw.founded_year.evidence_quote))) { if (gate("origin_year", y, raw.founded_year)) accept("origin_year", String(y), raw.founded_year); }   // a predecessor's year: earlier roots; founded stays empty unless the page states the spin-out year
+  else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
   if (raw.origin_year && Number(raw.origin_year.value) > 0) { const y = Number(raw.origin_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("origin_year", raw.origin_year.value, "implausible_year"); else if (!(FOUNDING_WORDS.test(str(raw.origin_year.evidence_quote)) || /\b(root|origin|histor|dating back|tracing|heritage)/i.test(str(raw.origin_year.evidence_quote)))) drop("origin_year", y, "quote_is_not_a_founding_statement", str(raw.origin_year.evidence_quote)); else if (gate("origin_year", y, raw.origin_year)) accept("origin_year", String(y), raw.origin_year); }
   // stages: what the QUOTE states (a range gives every stage in it), not the model's list; the same is read from every thesis quote below
@@ -184,7 +188,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!st.length && stageBandFromQuote(q)) { if (gate("stage_band", "early", raw.stages, false)) accept("stage_band", "early", raw.stages); }
     else if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q);
     else if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); }
-  for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
+  for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter((x) => x && !/^(other|others|and other|more)\b/i.test(x)); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
   // check size, AUM (as written; the date only from the source)
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
   if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }

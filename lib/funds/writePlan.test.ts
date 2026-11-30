@@ -94,3 +94,14 @@ describe("headquarters from 'based in X and Y'; stages from several quotes", () 
     expect(p.prov.filter((x) => x.field === "firm.stages")).toHaveLength(2);
   });
 });
+
+describe("owner review of ident2: one spelling of a country, 'based in A and B', a predecessor's year", () => {
+  it("a headquarters quote with two places gives both; the country is one spelling", () => {
+    const p = planFirm(info, mergeLayers([{ label: "L", rows: [
+      r({ field: "headquarters", value: "New York City, USA", extra: "city=New York City; country=USA; basis=stated", quote: "Lux Capital is a venture capital firm based in New York City and Silicon Valley with $7 billion AUM" }),
+      r({ field: "office", value: "US", extra: "city=; country=US; level=country" }), r({ field: "office", value: "UAE", extra: "city=; country=UAE; level=country" }),
+    ] }]).get("T Capital"));
+    expect(p.columns).toMatchObject({ hq_city: "New York City and Silicon Valley", hq_country: "United States" });
+    expect(p.columns.offices).toEqual([{ country: "United States", level: "country" }, { country: "United Arab Emirates", level: "country" }]);
+  });
+});

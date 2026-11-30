@@ -8,6 +8,7 @@
  */
 import { describeFirm } from "./describe.ts";
 import { seniorCount, type Seniority } from "./partners.ts";
+import { normCountry, basedInPlaces } from "./country.ts";
 
 export type Row = Record<string, string>;
 export interface Layer { label: string; rows: Row[] }
@@ -73,14 +74,18 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
   const one = (f: string) => rows.find((r) => r.field === f);
   const prov: Prov[] = [], columns: Record<string, unknown> = {};
 
-  const hq = one("headquarters"); if (hq) { const e = kv(hq.extra); columns.hq_city = e.city ?? hq.value.split(", ")[0]; columns.hq_country = e.country ?? hq.value.split(", ").slice(1).join(", "); prov.push(provOf(name, hq, "firm.headquarters", hq.value)); }
+  const hq = one("headquarters");
+  if (hq) { const e = kv(hq.extra), places = basedInPlaces(hq.quote).filter((x) => !/,/.test(x)), country = normCountry(e.country ?? hq.value.split(", ").slice(1).join(", "));
+    const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0]);
+    columns.hq_city = places.length > 1 && places.some((x) => (e.city ?? hq.value.split(", ")[0]).toLowerCase().includes(x.toLowerCase())) ? join(places) : (e.city ?? hq.value.split(", ")[0]);     // "based in New York City and Silicon Valley": both places
+    columns.hq_country = country; prov.push(provOf(name, hq, "firm.headquarters", `${columns.hq_city}, ${country}`)); }
   const offices = rows.filter((r) => r.field === "office");
   // the pages say "based in New York City and Silicon Valley": the offices that the quote itself calls the base ARE the headquarters (owner, 2026-12-02)
   const based = rows.filter((r) => r.field === "office" && kv(r.extra).labeled_hq);
   if (!hq && based.length) { const city = based.map((r) => kv(r.extra).city || r.value.split(", ")[0]), cty = [...new Set(based.map((r) => kv(r.extra).country || r.value.split(", ").slice(1).join(", ")))];
     const join = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0]);
-    columns.hq_city = join(city); columns.hq_country = join(cty); prov.push(provOf(name, based[0], "firm.headquarters", `${columns.hq_city}, ${columns.hq_country}`)); }
-  if (offices.length) { columns.offices = offices.map((r) => { const e = kv(r.extra); if (e.level === "country") return { country: e.country ?? r.value, level: "country", ...(e.country_basis ? { country_basis: e.country_basis } : {}) }; return { city: e.city ?? r.value.split(", ")[0], country: e.country ?? r.value.split(", ").slice(1).join(", "), ...(e.address ? { address: e.address } : {}), ...(e.country_basis ? { country_basis: e.country_basis } : {}), ...(e.labeled_hq ? { labeled_hq: true } : {}) }; }); for (const r of offices) prov.push(provOf(name, r, "firm.office", r.value)); }
+    columns.hq_city = join(city); columns.hq_country = join(cty.map(normCountry)); prov.push(provOf(name, based[0], "firm.headquarters", `${columns.hq_city}, ${columns.hq_country}`)); }
+  if (offices.length) { columns.offices = offices.map((r) => { const e = kv(r.extra); if (e.level === "country") return { country: normCountry(e.country ?? r.value), level: "country", ...(e.country_basis ? { country_basis: e.country_basis } : {}) }; return { city: e.city ?? r.value.split(", ")[0], country: normCountry(e.country ?? r.value.split(", ").slice(1).join(", ")), ...(e.address ? { address: e.address } : {}), ...(e.country_basis ? { country_basis: e.country_basis } : {}), ...(e.labeled_hq ? { labeled_hq: true } : {}) }; }); for (const r of offices) prov.push(provOf(name, r, "firm.office", r.value)); }
   const fy = one("founded_year"); if (fy) { columns.founded_year = Number(fy.value); prov.push(provOf(name, fy, "firm.founded_year", Number(fy.value))); }
   for (const [f, col] of [["stages", "stages"], ["sectors", "sectors"], ["geographies", "geographies"]] as const) {
     const rs = rows.filter((r) => r.field === f); if (!rs.length) continue;
