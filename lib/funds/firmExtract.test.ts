@@ -183,9 +183,9 @@ describe("contact kinds: an address is never an invitation unless the quote says
     const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "info@t.vc", source_id: "W1", evidence_quote: "T Capital. For general inquiries write to info@t.vc." } }, src, firm);
     expect(r.accepted.map((a) => a.field)).toEqual(["general_contact"]);
   });
-  it("a link to the contact page is contact_page", () => {
+  it("a link to the contact page alone is not stored", () => {
     const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "https://t.vc/contact", source_id: "W1", evidence_quote: "Visit [contact](/contact)." } }, src, firm);
-    expect(r.accepted.map((a) => a.field)).toEqual(["contact_page"]);
+    expect(r.accepted.length).toBe(0); expect(r.dropped[0].reason).toBe("only_a_link_to_a_contact_page");
   });
   it("the quote that invites pitches makes it accepts_pitches", () => {
     const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "hello@t.vc", source_id: "W1", evidence_quote: "Founders: submit your pitch at hello@t.vc." } }, src, firm);
@@ -215,5 +215,20 @@ describe("whole words, not pieces; places; investing context", () => {
   it("where the firm invests is accepted; a rejected value keeps the model's quote", () => {
     const r = processFirmExtractionResponse({ geographies: { value: ["Europe", "Israel", "Asia"], source_id: "W1", evidence_quote: "We invest across Europe and Israel in fintech and climate." } }, src, firm);
     expect(r.accepted.find((a) => a.field === "geographies")?.value).toBe("Europe | Israel"); expect(r.dropped.find((d) => d.value === "Asia")?.quote).toContain("We invest across Europe");
+  });
+});
+
+describe("a description says what the firm is; founding statements", () => {
+  const src = buildLabeledSources([raw("https://t.vc/", "T Capital is an early-stage venture capital firm. We lead or co-lead more than 83% of our investments. We began our journey in 2006 as Sequoia India.")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("a stat is not a description; a sentence naming the kind of firm is", () => {
+    const bad = processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: "We lead or co-lead more than 83% of our investments." } }, src, firm);
+    expect(bad.dropped[0].reason).toBe("does_not_say_what_the_firm_is");
+    const ok = processFirmExtractionResponse({ description: { value: "x", source_id: "W1", evidence_quote: "T Capital is an early-stage venture capital firm." } }, src, firm);
+    expect(ok.accepted.map((a) => a.field)).toEqual(["description"]);
+  });
+  it("'We began our journey in 2006' is a founding statement", () => {
+    const r = processFirmExtractionResponse({ founded_year: { value: 2006, source_id: "W1", evidence_quote: "We began our journey in 2006 as Sequoia India." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "founded_year")?.value).toBe("2006");
   });
 });
