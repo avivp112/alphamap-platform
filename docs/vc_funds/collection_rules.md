@@ -150,3 +150,11 @@ Source files: `docs/vc_funds/stage0/decisions/` (review_top_decided.csv, queue_p
     - A Partner whose own job is a chief / head of something that is not investing (IR, product, people, operations) is `other`, unless General / Managing / Founding Partner.
     - The write applies the CURRENT rules to every report layer (`reapplyRules`), whenever the run was made.
     - The VC page shows no portfolio count until the lists are complete (`vc_directory.portfolio_size` is NULL).
+29. **Owner review of 10 tier-2 firms (88 right / 14 wrong, 2026-12-02).** Every rule is an instance of P1–P10:
+    - Stage dictionary: `formation capital`, `first check` = Pre-Seed; `through to public markets` ends the range at Growth; a range that starts with a term we do not know ("from idea to Series A") is FLAGGED, never cut and never accepted (P5).
+    - A firm's POLICY (stages, sectors, geographies, check size, band) is never read from a news item or from one company's page of the portfolio (a deal is a deal): `/news/…`, `/portfolio/<company>`. The pages `/investments`, `/portfolio` themselves may state the approach.
+    - A thesis point's quote must speak for the firm (we / our / us / its name) and must not be someone's words in quotation marks (M13 "They are often early…"; Oak partner quote).
+    - Facts a thesis quote says in passing are read for the firm too: a check size ("checks ranging from $1M to $100M"), the places the founders it backs come from ("Israeli founders" → Israel; "North American and European companies" → North America, Europe), stages and the early-stage band. Also done on reports made before the rule (replay).
+    - "MAIN OFFICE" is an explicit headquarters label; a person's title may be in an image's alt text (Red Dot) and is then quoted from it.
+    - `Partner, Propulsion` (a platform team) and `AI Partner` (practitioners who invest alongside the fund, like a Venture Partner) are `other`.
+    - Sectors and geographies: every item of an enumeration ("healthcare and financial services" = two) is asked for separately.

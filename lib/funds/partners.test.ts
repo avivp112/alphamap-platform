@@ -52,3 +52,9 @@ describe("a Partner whose own job is a chief / head of something that is not inv
   it.each(["Partner & Head of IR", "Partner & Chief Product Officer", "Partner & Head of People", "Partner, Chief Technology Officer"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
   it.each(["Partner & Chief Investment Officer", "General Partner & Head of IR"])("%s stays a senior investor", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
 });
+
+describe("tier-2 review: Partner, Propulsion; AI Partner", () => {
+  it("'Partner, Propulsion' (a platform team) and 'AI Partner' (practitioners) are other; 'Partner, Investing' is senior", () => {
+    expect(seniorityOf("Partner, Propulsion")).toBe("other"); expect(seniorityOf("AI Partner")).toBe("other"); expect(seniorityOf("Partner, Investing")).toBe("senior_investor"); expect(seniorityOf("Partner, Investing & Research")).toBe("senior_investor");
+  });
+});

@@ -382,3 +382,30 @@ describe("a predecessor's year is origin_year", () => {
     expect(r.accepted.find((a) => a.field === "geographies")?.value).toBe("India | APAC | United States");
   });
 });
+
+describe("owner review 2 (tier 2): a deal is not a policy, a thesis is the firm's, facts from every thesis quote", () => {
+  const sec = (url: string, text: string) => buildLabeledSources([raw(url, text)], new URL(url).hostname);
+  it("a stage from a news item about one deal is not the firm's stages (OSS)", () => {
+    const s2 = sec("https://oss.capital/news", "OSS Capital has led the $10.5M Series A of Manifold Labs.");
+    const r = processFirmExtractionResponse({ stages: { value: ["Series A"], source_id: "W1", evidence_quote: "OSS Capital has led the $10.5M Series A of Manifold Labs." } }, s2, { name: "OSS Capital", website: "https://oss.capital" });
+    expect(r.accepted.find((a) => a.field === "stages")).toBeUndefined(); expect(r.dropped[0].reason).toBe("policy_is_not_taken_from_a_news_or_portfolio_page");
+  });
+  it("a range that starts with a term we do not know is flagged, not cut", () => {
+    const s2 = sec("https://x.vc/about", "X Capital invests from idea to Series A in climate.");
+    const r = processFirmExtractionResponse({ stages: { value: ["Series A"], source_id: "W1", evidence_quote: "X Capital invests from idea to Series A in climate." } }, s2, { name: "X Capital", website: "https://x.vc" });
+    expect(r.accepted.find((a) => a.field === "stages")).toBeUndefined(); expect(r.flags.join(" ")).toContain("idea");
+  });
+  it("a thesis quote that describes the founders, not the firm, is rejected (M13); a quote in quotation marks is someone's words", () => {
+    const s2 = sec("https://m13.co/", "M13 about. They are often early to categories others won't touch, moving before the opportunity is obvious. As one partner said: “we are spending more time evaluating tech products and roadmaps and distribution”.");
+    const f = { name: "M13", website: "https://m13.co" }, pt = (p: string, q: string) => processFirmExtractionResponse({ thesis_points: [{ point: p, source_id: "W1", evidence_quote: q }] }, s2, f);
+    expect(pt("Invests early in categories others find hard, moving before the opportunity is obvious.", "They are often early to categories others won't touch, moving before the opportunity is obvious.").dropped[0].reason).toBe("quote_is_not_about_the_firm");
+    expect(pt("Spends more time evaluating tech products and roadmaps and distribution.", "we are spending more time evaluating tech products and roadmaps and distribution").dropped[0].reason).toBe("quote_is_someones_words");
+  });
+  it("a check size and the places the founders come from, said in a thesis quote, are read (Oak, Inovia, Red Dot)", () => {
+    const s2 = sec("https://i.vc/about", "Inovia partners with founders. We back North American and European companies with global ambition. Checks ranging from $1M to $100M, from seed to growth.");
+    const r = processFirmExtractionResponse({ thesis_points: [
+      { point: "Backs North American and European companies with global ambition.", source_id: "W1", evidence_quote: "We back North American and European companies with global ambition." },
+      { point: "Writes checks ranging from $1M to $100M, from seed to growth.", source_id: "W1", evidence_quote: "We write Checks ranging from $1M to $100M, from seed to growth." }] }, s2, { name: "Inovia Capital", website: "https://i.vc" });
+    expect(r.accepted.find((a) => a.field === "geographies")?.value).toBe("North America | Europe");
+  });
+});

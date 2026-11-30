@@ -7,7 +7,7 @@
  * Names must be full names.
  */
 export type Seniority = "senior_investor" | "other" | "unknown";
-const NON_INVESTING = "capital formation|investor relations|investor services|research|platform|talent|recruiting|recruitment|marketing|communications|brand|events|operations|business operations|fund operations|fund administration|finance|accounting|tax|treasury|legal|community|compliance|administration|human resources|hr|people|office|technology|engineering";
+const NON_INVESTING = "propulsion|value creation|portfolio operations|portfolio support|capital formation|investor relations|investor services|research|platform|talent|recruiting|recruitment|marketing|communications|brand|events|operations|business operations|fund operations|fund administration|finance|accounting|tax|treasury|legal|community|compliance|administration|human resources|hr|people|office|technology|engineering";
 const NON_INVESTING_PARTNER = new RegExp("\\bpartner\\b[,\\s&/-]+(?:and\\s+)?(?:head of\\s+|chief\\s+)?(?:" + NON_INVESTING + ")\\b");
 const NON_INVESTING_PREFIX = new RegExp("\\b(?:" + NON_INVESTING + "|business development|bd|sales|client|channel)\\s+partner\\b");
 export type RoleClass = "partner" | "venture_partner" | "operating_partner" | "eir" | "advisor" | "other" | "unknown";
@@ -24,6 +24,7 @@ export function partnerClass(title: string): RoleClass {
   if (NON_INVESTING_PARTNER.test(t)) return "other";
   if (NON_INVESTING_PREFIX.test(t)) return "other";                                            // "Business Development Partner", "Research Partner", "Talent Partner"
   if (/\badvisory partner\b/.test(t)) return "advisor";
+  if (/\bai partner\b/.test(t)) return "venture_partner";                                    // practitioners who invest alongside the fund, like a Venture Partner (AIX; owner to confirm)
   if (/\bventure partner\b/.test(t)) return "venture_partner";
   if (/\boperating partner\b/.test(t)) return "operating_partner";
   if (/\bentrepreneur[- ]in[- ]residence\b|\beir\b/.test(t)) return "eir";

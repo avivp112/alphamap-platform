@@ -6,8 +6,9 @@
  *   - headquarters: only when the quote SAYS so (headquartered / based in / head office); an address alone becomes an office;
  *   - people: seniority recomputed from the title as written; the per-firm count of senior investors (a number, or "unknown" above 30% unknown).
  */
-import { HQ_EXPLICIT, FIRM_FACTS, opensAboutFirm, PREDECESSOR } from "./firmExtract.ts";
-import { stagesFromQuote } from "./stages.ts";
+import { HQ_EXPLICIT, FIRM_FACTS, POLICY_FIELDS, notAPolicyPage, opensAboutFirm, speaksForFirm, PREDECESSOR } from "./firmExtract.ts";
+import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
+import { checkSizeFromQuote, geographiesFromQuote } from "./quoteFacts.ts";
 import { describeFirm } from "./describe.ts";
 import { kindOfPath } from "./firmPages.ts";
 import { seniorityOf, seniorCount, type Seniority } from "./partners.ts";
@@ -23,8 +24,10 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
     const r = { ...r0 };
     if (r.status === "accepted") {
       if (r.field === "description" || r.field === "thesis") { r.extra = "internal: the site's own words, never shown"; r.field = `self_${r.field}`; note(r, `${r0.field} → ${r.field} (internal)`); }
+      else if (r.field === "thesis_point" && r.quote && !speaksForFirm(r.quote, r.firm)) { r.status = "rejected"; r.reason = "quote_is_not_about_the_firm"; note(r, "thesis_point → rejected (the quote is not about the firm)"); }
       else if (r.field === "thesis_point" && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !(/^(we|our|us)\b/i.test(r.quote) || (r.quote.split(/\s+/).slice(0, 3).join(" ").toLowerCase().includes(r.firm.split(/\s+/)[0].toLowerCase())))) { r.status = "rejected"; r.reason = "about_another_company_on_a_portfolio_or_news_page"; note(r, "thesis_point → rejected (about another company)"); }
       else if (r.field === "office" && /^(.+), \1$/i.test(r.value)) { const c = r.value.split(", ")[0]; r.value = c; r.extra = `${r.extra.replace(/city=[^;]*;?\s*/, "").replace(/country=[^;]*/, "").trim()}; city=; country=${c}; level=country`.replace(/^;\s*/, ""); note(r, "office: city = country → country-level office"); }
+      else if (POLICY_FIELDS.has(r.field) && r.source_url && notAPolicyPage(r.source_url)) { r.status = "rejected"; r.reason = "policy_is_not_taken_from_a_news_or_portfolio_page"; note(r, `${r0.field} → rejected (a deal or a company page is not the firm's policy)`); }
       else if (FIRM_FACTS.has(r.field) && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !opensAboutFirm(r.quote, r.firm, true)) { r.status = "rejected"; r.reason = "about_a_company_on_a_portfolio_or_news_page"; note(r, `${r0.field} → rejected (about a company on a portfolio or news page)`); }
       else if (r.field === "founded_year" && PREDECESSOR.test(r.quote)) { r.field = "origin_year"; note(r, "founded_year → origin_year (the quote speaks of a predecessor)"); }
       else if ((r.field === "geographies") && /(^|\s\|\s)(other|others|and other|more)\b/i.test(r.value)) { r.value = r.value.split(" | ").filter((x) => !/^(other|others|and other|more)\b/i.test(x)).join(" | "); note(r, "geographies: 'other …' is not a place"); }
@@ -38,6 +41,18 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
       }
     }
     out.push(r);
+  }
+  // what a thesis quote says in passing is read for the firm too, on a report made before the rule existed (a check size, the places the founders come from, the stages)
+  for (const firm of [...new Set(out.map((r) => r.firm))]) {
+    const mine = out.filter((r) => r.firm === firm && r.status === "accepted"), th = mine.filter((r) => r.field === "thesis_point" && r.source_url && !notAPolicyPage(r.source_url));
+    const add = (field: string, value: string, from: Row, n: number) => { out.push({ ...from, id: `${from.id}.x${n}`, field, value, extra: "from a thesis quote" }); note(out[out.length - 1], `${field}: read from a thesis quote`); };
+    if (!mine.some((r) => r.field === "check_size")) for (const t of th) { const cs = checkSizeFromQuote(t.quote); if (cs) { add("check_size", cs, t, 1); break; } }
+    const haveG = new Set(mine.filter((r) => r.field === "geographies").flatMap((r) => r.value.split(" | "))), haveS = new Set(mine.filter((r) => r.field === "stages").flatMap((r) => r.value.split(" | ")));
+    let k = 2; for (const t of th) {
+      const g = geographiesFromQuote(t.quote).filter((x) => !haveG.has(x)); if (g.length) { add("geographies", g.join(" | "), t, k++); g.forEach((x) => haveG.add(x)); }
+      const st = stagesFromQuote(t.quote).filter((x) => !haveS.has(x)); if (st.length) { add("stages", st.join(" | "), t, k++); st.forEach((x) => haveS.add(x)); }
+      if (stageBandFromQuote(t.quote) && !mine.some((r) => r.field === "stage_band") && !out.some((r) => r.firm === firm && r.field === "stage_band" && r.status === "accepted")) add("stage_band", "early", t, k++);
+    }
   }
   const firms = [...new Set(rows.map((r) => r.firm))];
   firms_loop: for (const firm of [...new Set(rows.map((r) => r.firm))]) {

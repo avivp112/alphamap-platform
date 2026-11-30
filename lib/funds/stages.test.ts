@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
+import { stagesFromQuote, stageBandFromQuote, unknownRangeStart } from "./stages.ts";
 
 describe("stagesFromQuote: ranges are ranges", () => {
   it.each([
@@ -20,4 +20,10 @@ describe("stagesFromQuote: ranges are ranges", () => {
 
 describe("stageBandFromQuote", () => {
   it("early-stage is a band, not a stage", () => { expect(stageBandFromQuote("our early-stage and founders focused strategy")).toBe("early"); expect(stageBandFromQuote("We write early stage checks")).toBe("early"); expect(stageBandFromQuote("seed and Series A")).toBeNull(); expect(stagesFromQuote("our early-stage strategy")).toEqual([]); });
+});
+
+describe("formation capital, first check, public markets; an unknown start of a range", () => {
+  it("'from formation capital to Series A' is Pre-Seed, Seed and Series A", () => expect(stagesFromQuote("Our initial investments range from formation capital to Series A, and we support companies as they scale.")).toEqual(["Pre-Seed", "Seed", "Series A"]));
+  it("'from first check through to public markets' is every stage", () => expect(stagesFromQuote("We back founders at every stage from first check through to public markets.")).toEqual(["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"]));
+  it("an unknown start is reported, not cut", () => { expect(unknownRangeStart("investments from idea to Series A")).toBe("idea"); expect(unknownRangeStart("from formation capital to Series A")).toBeNull(); expect(unknownRangeStart("from seed to IPO")).toBeNull(); });
 });

@@ -5,10 +5,10 @@
  */
 export const STAGE_ORDER = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const WORDS: Array<[(typeof STAGE_ORDER)[number], RegExp]> = [
-  ["Pre-Seed", /\b(pre[- ]?seed|(?<=stages?\s*[\[:(]?\s*)inception|inception(?=[\s,;·|/&\]-]+seed\b))\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
-  ["Series C+", /\bseries [c-z]\b/gi], ["Growth", /\b(growth|pre[- ]?ipo|ipo|expansion|late[- ]stage)\b/gi],
+  ["Pre-Seed", /\b(pre[- ]?seed|formation capital|first[- ]checks?|(?<=stages?\s*[\[:(]?\s*)inception|inception(?=[\s,;·|/&\]-]+seed\b))\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
+  ["Series C+", /\bseries [c-z]\b/gi], ["Growth", /\b(growth|pre[- ]?ipo|ipo|expansion|late[- ]stage|(?<=(?:through|to|until)\s+(?:to\s+)?)public markets?)\b/gi],
 ];
-const RANGE = /^\s*[,.;]?\s*(?:through|thru|to|until|up to|[–—-])\s*(?:and\s+)?$/i;
+const RANGE = /^\s*[,.;]?\s*(?:through to|through|thru|to|until|up to|[–—-])\s*(?:and\s+)?$/i;
 
 export function stagesFromQuote(quote: string): string[] {
   const q = quote ?? "", idx = new Set<number>(), mentions: Array<{ at: number; end: number; i: number }> = [];
@@ -27,3 +27,11 @@ export function stagesFromQuote(quote: string): string[] {
 
 /** "early-stage" is a BAND, not a stage (owner, 2026-12-02): it is kept as stage_band = early and never mapped to Seed / Series A. */
 export const stageBandFromQuote = (quote: string): "early" | null => (/\bearly[- ]stage\b/i.test(quote ?? "") ? "early" : null);
+
+/** "from <term> to <a stage>" where the term is not a stage word we know ("from idea to Series A"): the range would be cut at its end, so it is FLAGGED, not accepted (owner review 2026-12-02). Returns the unknown term, or null. */
+export function unknownRangeStart(quote: string): string | null {
+  const m = /\bfrom\s+((?:[a-z][a-z-]*\s+){0,2}[a-z][a-z-]*)\s+(?:to|through)\s+(?:the\s+)?(?:seed|series\s+[a-z]|growth|pre[- ]?ipo|ipo)\b/i.exec(quote ?? "");
+  if (!m) return null;
+  const term = m[1].trim();
+  return WORDS.some(([, re]) => { re.lastIndex = 0; return re.test(term); }) || /^(the\s+)?(first|earliest)\b/i.test(term) && /first[- ]checks?/i.test(term) ? null : term;
+}

@@ -13,7 +13,8 @@ import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/source
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
 import { kindOfPath } from "./firmPages.ts";
-import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
+import { stagesFromQuote, stageBandFromQuote, unknownRangeStart } from "./stages.ts";
+import { checkSizeFromQuote, geographiesFromQuote } from "./quoteFacts.ts";
 import { normCountry } from "./country.ts";
 import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
@@ -21,7 +22,7 @@ export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "gr
 export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const STAGE_WORDS: Record<string, RegExp> = { "Pre-Seed": /pre[- ]?seed/i, Seed: /\bseed\b/i, "Series A": /series a\b|\bA round\b/i, "Series B": /series b\b/i, "Series C+": /series [c-z]\b|late[- ]stage/i, Growth: /\bgrowth\b|expansion/i };
 const TYPE_WORDS: Record<string, RegExp> = { vc: /venture|vc\b/i, cvc: /corporate|strategic|venture arm|parent/i, micro_vc: /micro|pre[- ]?seed|\bseed\b/i, accelerator: /accelerator|incubator|studio|program/i, pe: /private equity|buyout|growth equity|\bpe\b/i, growth: /growth (equity|investor|investment|fund|capital|stage)|series a through|pre[- ]?ipo/i, family_office: /family office/i, other: /./ };
-export const HQ_EXPLICIT = /\b(headquartered|head ?office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
+export const HQ_EXPLICIT = /\b(headquartered|head ?office|main office|headquarters|hq)\b|\b[\p{L}.\- ]{2,30}-based\b|\bbased in\b/iu;
 /** The year is a PREDECESSOR's ("We began our journey in 2006 as Sequoia Capital India"): earlier roots, so origin_year, not the year the firm began under its current name. */
 export const PREDECESSOR = /\bin\s+\d{4}\s+as\b|\b(formerly|previously (?:known|called|named)|rebrand\w*|renamed|spun? ?out|spin-?out|originally|started as|began as)\b/i;
 const FOUNDING_WORDS = /\b(found|establish|since|est\.?|launched|inception|incorporated|began|started|formed|born|set up)/i;
@@ -49,8 +50,8 @@ export function firmExtractionTool(fields?: string[]) {
         founded_year: claim({ type: "integer", description: "The year the firm began operating as an independent venture firm under its CURRENT name, as the page says it. Leave it out when the page does not say. Earlier roots (a family office, a predecessor) are NOT this year." }),
         origin_year: claim({ type: "integer", description: "The year of EARLIER roots the page states (e.g. a family-office history that came before the firm); leave out when none." }),
         stages: claim({ type: "array", items: { type: "string", enum: [...STAGES] } }),
-        sectors: claim({ type: "array", items: { type: "string" } }),
-        geographies: claim({ type: "array", items: { type: "string" } }),
+        sectors: claim({ type: "array", items: { type: "string" }, description: "EVERY item of an enumeration in the quote, one per entry (\"healthcare and financial services\" is two entries; \"A, B and C\" is three)." }),
+        geographies: claim({ type: "array", items: { type: "string" }, description: "EVERY place of an enumeration in the quote about where the firm invests, one per entry." }),
         check_size: claim({ type: "string", description: "As written, e.g. \"$500K–$3M\"." }),
         aum: { type: "object", properties: { value: { type: "string", description: "As written, e.g. \"over $1B\"." }, as_of: { type: "string", description: "The date the SOURCE gives for it (YYYY or YYYY-MM-DD), or empty." }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["value", "source_id", "evidence_quote"] },
         accepts_pitches: { type: "object", properties: { pitch_url: { type: "string", description: "The address of a pitch form or the general email the firm publishes." }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["pitch_url", "source_id", "evidence_quote"] },
@@ -71,7 +72,7 @@ export function buildFirmExtractionRequest(firm: FirmInput, sources: LabeledSour
     "(3) Omit anything the sources do not state. Do not infer a stage from a check size, a sector from a company, a city from a phone number.",
     "(4) thesis_points: the firm's investment thesis, one idea per point, each with the quote that carries it. (5) offices: list EVERY office address the pages show, each with city AND country and the line that carries it. headquarters: ONLY when a page says in words that the firm is headquartered / based / has its head office there; never pick the headquarters from a list of addresses.",
     "(5) aum, check_size: copy the figure exactly as written (\"over $1B\"); as_of is the date THE SOURCE gives, never today's date; leave it empty when none.",
-    "(6) partners: every person the team page lists as part of the investing team, with the title exactly as written. Full names only; skip a person shown with a first name only.",
+    "(6) partners: every person the team page lists as part of the investing team, with the title exactly as written. Full names only; skip a person shown with a first name only. A person's title may be only in the image's alt text or caption (\"![Headshot of Jane Smith, Co-Founder and Managing Partner]\"): use it, and quote that text.",
     "(7) portfolio: every company shown. section is the heading it sits under (Exits, Alumni, Current …); unspecified when the page has no headings. Names only as the page shows them.",
     "(8) Pages in other languages are provided with an English translation after '[English translation]'; quote the English text.",
   ].join("\n");
@@ -93,6 +94,14 @@ export function supportedByQuote(point: string, quote: string, firmName = ""): b
   const q = new Set(tokens(quote).split(" ").map(stem));
   return words.filter((w) => q.has(stem(w))).length / words.length >= 0.8;
 }
+/** The quote stands inside quotation marks in its source: someone's words ("…" said a partner), not the firm's own statement. */
+export function isQuotedSpeech(content: string, quote: string): boolean {
+  const i = content.indexOf(quote.trim()); if (i < 0) return false;
+  const before = content.slice(Math.max(0, i - 4), i).replace(/[\s*_#>-]+$/g, ""), after = content.slice(i + quote.trim().length, i + quote.trim().length + 4).replace(/^[\s*_]+/g, "");
+  return /[“"‘]$/.test(before) && /^[”"’]/.test(after);
+}
+/** The quote speaks for the firm: it says we / our / us, or names the firm. "They are often early to categories others won't touch" is about founders. */
+export const speaksForFirm = (quote: string, firmName: string): boolean => /\b(we|our|us)\b/i.test(quote) || quote.toLowerCase().includes((firmName.split(/\s+/)[0] ?? "").toLowerCase());
 /** The item as a whole word (or phrase) of the text: "AI" is not in "Domain". */
 const wordsOf = (x: string): string => tokens(x).replace(/(^|\s)\.+|\.+(?=\s|$)/g, "$1");     // a full stop at the end of a word is not part of it ("climate.")
 const hasWord = (text: string, item: string): boolean => { const t = wordsOf(item); return !!t && (" " + wordsOf(text) + " ").includes(" " + t + " "); };
@@ -109,6 +118,9 @@ export function personCard(content: string, name: string): string | null {
 const onPage = (u: string, content: string): boolean => { const a = u.replace(/^mailto:/, ""); if (content.includes(a)) return true; if (!/^https?:/i.test(a)) return false; try { const p = new URL(a).pathname.replace(/\/+$/, ""); return p.length > 1 && content.includes(p); } catch { return false; } };
 
 /** The firm's own facts: never taken from a page about a portfolio company or a news item unless the quote speaks of the firm (opens with we / our / us / its name). */
+/** A news item, or one company's page of the portfolio (/portfolio/acme): a deal or a company, not the firm's own policy. (/investments, /portfolio themselves often state the approach: allowed.) */
+export const notAPolicyPage = (url: string): boolean => { const k = kindOfPath(url); if (k === "news") return true; if (k !== "portfolio") return false; try { return new URL(url).pathname.split("/").filter(Boolean).length >= 2; } catch { return false; } };
+export const POLICY_FIELDS = new Set(["stages", "sectors", "geographies", "check_size", "stage_band"]);
 export const FIRM_FACTS = new Set(["founded_year", "origin_year", "stage_band", "aum", "check_size", "stages", "sectors", "geographies", "headquarters", "office", "accepts_pitches", "investor_type"]);
 export const opensAboutFirm = (quote: string, firmName: string, strict = false): boolean => { const q = quote.trim().toLowerCase(); return /^(we|our|us)\b/.test(q) || (strict ? q.startsWith(firmName.toLowerCase()) : q.split(/\s+/).slice(0, 3).join(" ").includes((firmName.split(/\s+/)[0] ?? "").toLowerCase())); };
 export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput, opts: { scanStages?: boolean } = {}): FirmExtraction {
@@ -129,6 +141,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (reason) { drop(field, value, reason); return null; }
     const src = map[c.source_id];
     if (!subjectOk(c.evidence_quote, src)) { drop(field, value, "subject_not_the_firm"); return null; }
+    // a firm's POLICY (stages, sectors, geographies, check size) is never read from a news or portfolio page: a deal there ("led the $10.5M Series A of X") is a deal, not a policy
+    if (POLICY_FIELDS.has(field) && notAPolicyPage(src.url)) { drop(field, value, "policy_is_not_taken_from_a_news_or_portfolio_page", str(c.evidence_quote)); return null; }
     // what a portfolio company's or a news page says about itself (its founding year, its offices) is not the firm's: only a quote that opens with we / our / the firm's name is
     if (FIRM_FACTS.has(field) && /^(portfolio|news)$/.test(kindOfPath(src.url)) && !opensAboutFirm(str(c.evidence_quote), firm.name, true)) { drop(field, value, "about_a_company_on_a_portfolio_or_news_page", str(c.evidence_quote)); return null; }
     return src;
@@ -143,6 +157,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
       if (point.split(/\s+/).filter(Boolean).length > 30 || point.split(/\s+/).filter(Boolean).length < 3) { drop("thesis_point", point, "point_not_3_to_30_words", q); continue; }
       if (/\b(we|our|us)\b/i.test(point)) { drop("thesis_point", point, "point_not_in_the_third_person", q); continue; }
       if (q.split(/\s+/).filter(Boolean).length < 5) { drop("thesis_point", point, "quote_too_short", q); continue; }
+      if (!speaksForFirm(q, firm.name)) { drop("thesis_point", point, "quote_is_not_about_the_firm", q); continue; }
+      { const ts = map[str(t.source_id)]; if (ts && isQuotedSpeech(ts.content, q)) { drop("thesis_point", point, "quote_is_someones_words", q); continue; } }
       const tsrc = gate("thesis_point", point, { ...t, evidence_quote: q }, false); if (!tsrc) continue;
       if (/^(portfolio|news)$/.test(kindOfPath(tsrc.url)) && !(/^(we|our|us)\b/i.test(q) || hasWord(q.split(/\s+/).slice(0, 3).join(" "), firm.name.split(/\s+/)[0]))) { drop("thesis_point", point, "about_another_company_on_a_portfolio_or_news_page", q); continue; }   // the quote must open with we / our / the firm's name
       if (!supportedByQuote(point, q, firm.name)) { drop("thesis_point", point, "point_not_supported_by_its_quote", q); continue; }
@@ -155,6 +171,11 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
         if (sent.length < 25 || sent.length > 320 || !(/\b(we|our|us)\b/i.test(sent) || sent.toLowerCase().includes(first)) || !/\b(invest\w*|back\w*|partner\w*|stages?|write|fund\w*)\b/i.test(sent)) continue;
         const st = stagesFromQuote(sent); if (st.length < 2 || st.every((x) => have0.has(x))) continue;
         accept("stages", st.join(" | "), { source_id: src.source_id, evidence_quote: sent }); st.forEach((x) => have0.add(x)); added++; } } }
+  // the same for what a thesis quote says in passing: a check size, the places the founders it backs come from (Inovia, Red Dot, Oak: owner review)
+  { const tq = out.accepted.filter((x) => x.field === "thesis_point" && !notAPolicyPage(x.source_url));
+    if (!out.accepted.some((x) => x.field === "check_size")) for (const t of tq) { const cs = checkSizeFromQuote(t.quote); if (cs) { accept("check_size", cs, { source_id: t.source_id, evidence_quote: t.quote }); break; } }
+    const haveG = new Set(out.accepted.filter((x) => x.field === "geographies").flatMap((x) => x.value.split(" | ")));
+    for (const t of tq) { const g = geographiesFromQuote(t.quote).filter((x) => !haveG.has(x)); if (g.length) { accept("geographies", g.join(" | "), { source_id: t.source_id, evidence_quote: t.quote }); g.forEach((x) => haveG.add(x)); } } }
   // every quote the firm gave is read for stages, not only the one of the field ("Goodwater: ... at every stage" sits in a thesis quote)
   if (!out.accepted.some((x) => x.field === "stage_band")) { const b = out.accepted.filter((x) => x.field === "thesis_point").find((t) => stageBandFromQuote(t.quote)); if (b) accept("stage_band", "early", { source_id: b.source_id, evidence_quote: b.quote }); }
   { const have = new Set(out.accepted.filter((x) => x.field === "stages").flatMap((x) => x.value.split(" | ")));
@@ -184,7 +205,8 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
   if (raw.origin_year && Number(raw.origin_year.value) > 0) { const y = Number(raw.origin_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("origin_year", raw.origin_year.value, "implausible_year"); else if (!(FOUNDING_WORDS.test(str(raw.origin_year.evidence_quote)) || /\b(root|origin|histor|dating back|tracing|heritage)/i.test(str(raw.origin_year.evidence_quote)))) drop("origin_year", y, "quote_is_not_a_founding_statement", str(raw.origin_year.evidence_quote)); else if (gate("origin_year", y, raw.origin_year)) accept("origin_year", String(y), raw.origin_year); }
   // stages: what the QUOTE states (a range gives every stage in it), not the model's list; the same is read from every thesis quote below
-  if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q);
+  if (raw.stages && unknownRangeStart(str(raw.stages.evidence_quote))) { const t = unknownRangeStart(str(raw.stages.evidence_quote)); drop("stages", ensureArray<string>(raw.stages.value).join(", "), `range_starts_with_a_term_not_in_the_dictionary: ${t}`, str(raw.stages.evidence_quote)); out.flags.push(`stages: the range starts with "${t}" (not a stage word we know): not cut, not accepted: for a person`); }
+  else if (raw.stages) { const q = str(raw.stages.evidence_quote), st = stagesFromQuote(q);
     if (!st.length && stageBandFromQuote(q)) { if (gate("stage_band", "early", raw.stages, false)) accept("stage_band", "early", raw.stages); }
     else if (!st.length) drop("stages", ensureArray<string>(raw.stages.value).join(", "), "stage_not_in_quote", q);
     else { if (gate("stages", st.join(", "), raw.stages, false)) accept("stages", st.join(" | "), raw.stages); if (stageBandFromQuote(q) && !out.accepted.some((x) => x.field === "stage_band")) accept("stage_band", "early", raw.stages); } }

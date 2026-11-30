@@ -61,3 +61,15 @@ describe("stages on replay", () => {
     expect(rows.find((r) => r.id === "a")?.status).toBe("rejected"); expect(rows.find((r) => r.id === "b")?.value).toBe("Seed | Series A | Series B");
   });
 });
+
+describe("facts a thesis quote says in passing, on a report made before the rule", () => {
+  it("a check size and the places the founders come from are read from the thesis quotes", () => {
+    const { rows } = reapplyRules([
+      row({ id: "a", firm: "Oak HC/FT", field: "thesis_point", value: "Checks of $1M to $100M.", quote: "We write checks ranging from $1M to $100M, from seed to growth.", source_url: "https://www.oakhcft.com/about" }),
+      row({ id: "b", firm: "Red Dot", field: "thesis_point", value: "Backs Israeli founders.", quote: "Red Dot backs exceptional Israeli founders building global tech companies", source_url: "https://red-dot.capital" }),
+    ]);
+    expect(rows.find((r) => r.firm === "Oak HC/FT" && r.field === "check_size")?.value).toBe("$1M to $100M");
+    expect(rows.find((r) => r.firm === "Red Dot" && r.field === "geographies")?.value).toBe("Israel");
+    expect(rows.find((r) => r.firm === "Oak HC/FT" && r.field === "stages")?.value).toBe("Seed | Series A | Series B | Series C+ | Growth");
+  });
+});

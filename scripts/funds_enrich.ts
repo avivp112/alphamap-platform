@@ -42,13 +42,15 @@ const col = (re: RegExp) => head.findIndex((h) => re.test(h.trim()));
 const ni = col(/^(canonical_name|name)$/), wi = (() => { const f = col(/^website_final$/); return f >= 0 ? f : col(/^website/); })(), ti = col(/^type/);
 if (ni < 0 || wi < 0) { console.error("need a name column and a website column"); process.exit(2); }
 const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run); without it ALL fields are asked, in focused calls
+// GROUPS=people,thesis: ask only these groups, each in its own call (identity, people, offices, thesis, portfolio); without it all five
+const GROUP_NAMES = ["identity", "people", "offices", "thesis", "portfolio"], GROUPS = E("GROUPS").split(",").map((x) => x.trim()).filter(Boolean).map((n) => FIELD_GROUPS[GROUP_NAMES.indexOf(n)]).filter(Boolean);
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
 let firms: FirmInput[] = body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })).filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
 if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
 
-const est = estimateCostUsd(firms.length, MODEL, FIELDS.length ? 60_000 : 190_000, 2_200, FIELDS.length ? 1 : FIELD_GROUPS.length)   // calibrated on the tier-2 run: $0.028 a firm;
+const est = estimateCostUsd(firms.length, MODEL, FIELDS.length ? 60_000 : 190_000, 2_200, FIELDS.length ? 1 : (GROUPS.length || FIELD_GROUPS.length))   // calibrated on the tier-2 run: $0.028 a firm;
 console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(est.total < 0.1 ? 3 : 2)} ($${est.perFirm.toFixed(4)} a firm, calibrated on measured runs; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
 if (E("ESTIMATE") === "1") process.exit(0);
 if (E("GO") !== "1") { console.log("Nothing run. Add GO=1 to spend (or REPLAY=1 GO=1 to re-run from the recordings)."); process.exit(0); }
@@ -80,7 +82,7 @@ if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_A
         fetchPages: (w) => fetchFirmPages(w, state),
         // a list of company names is not a text to translate, and neither is a thin page
         translate: (s) => translateItems(s.filter((x) => kindOfPath(x.url) !== "portfolio" && x.content.split(/\s+/).length > 80) as never, client, MODEL, 4, console.log),
-        extract: (f, s) => (FIELDS.length ? extractFirm(client, MODEL, f, s, FIELDS) : extractFirmFocused(client, MODEL, f, s)),   // no FIELDS: every field, in focused calls (one per group)
+        extract: (f, s) => (FIELDS.length ? extractFirm(client, MODEL, f, s, FIELDS) : extractFirmFocused(client, MODEL, f, s, GROUPS)),   // no FIELDS: every field, in focused calls (one per group)
       });
       if (runs[i].usage) cost += callCostUsd(MODEL, runs[i].usage!);
       const r = runs[i]; console.log(`   pages ${r.pages.length} · accepted ${r.result?.accepted.length ?? 0} · partners ${r.result?.partners.length ?? 0} · portfolio ${r.result?.portfolio.length ?? 0} · dropped ${r.result?.dropped.length ?? 0} · $${cost.toFixed(3)} so far${r.notEnriched ? " · NOT ENRICHED: " + r.notEnriched : ""}`);
