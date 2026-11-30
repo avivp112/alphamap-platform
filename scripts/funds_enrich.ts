@@ -42,8 +42,10 @@ const lists = files.map((file) => { const [head, ...body] = parse(readFileSync(f
   if (ni < 0 || wi < 0) { console.error(`${file}: need a name column and a website column`); process.exit(2); }
   return body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })); });
 const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run); without it ALL fields are asked, in focused calls
-// GROUPS=people,thesis: ask only these groups, each in its own call (identity, people, offices, thesis, portfolio); without it all five
-const GROUP_NAMES = ["identity", "people", "offices", "thesis", "portfolio"], GROUPS = E("GROUPS").split(",").map((x) => x.trim()).filter(Boolean).map((n) => FIELD_GROUPS[GROUP_NAMES.indexOf(n)]).filter(Boolean);
+// ASK=people,thesis: ask only these groups, each in its own call (identity, people, offices, thesis, portfolio); without it all five. (Not called GROUPS: that is a bash variable and the assignment is ignored.)
+const GROUP_NAMES = ["identity", "people", "offices", "thesis", "portfolio"], ASKED = E("ASK").split(",").map((x) => x.trim()).filter(Boolean);
+if (ASKED.some((n) => !GROUP_NAMES.includes(n))) { console.error(`ASK has a name that is not a group: ${ASKED.join(",")} (groups: ${GROUP_NAMES.join(", ")})`); process.exit(2); }
+const GROUPS = ASKED.map((n) => FIELD_GROUPS[GROUP_NAMES.indexOf(n)]);
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
 let firms: FirmInput[] = lists.flat().filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));

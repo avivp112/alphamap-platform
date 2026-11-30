@@ -262,7 +262,8 @@ export function mergeExtractions(parts: FirmExtraction[]): FirmExtraction {
 }
 
 /** All the fields, one focused call per group, on the same pages; the answers are merged and the usage added up. */
-export async function extractFirmFocused(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[], groups: string[][] = FIELD_GROUPS) {
+export async function extractFirmFocused(client: Anthropic, model: string, firm: FirmInput, sources: LabeledSource[], groupsAsked: string[][] = FIELD_GROUPS) {
+  const groups = groupsAsked.length ? groupsAsked : FIELD_GROUPS;                 // an empty list means ALL the groups, never none
   const parts: FirmExtraction[] = []; const usage = { inputTokens: 0, outputTokens: 0, cacheWriteTokens: 0, cacheReadTokens: 0 }; let stopReason: string | null = null;
   for (const g of groups) {
     const r = await extractFirm(client, model, firm, sources, g); parts.push(r.result);

@@ -317,6 +317,10 @@ describe("focused extraction: one call per group, merged", () => {
     expect(asked.map((g) => [...g].sort())).toEqual(FIELD_GROUPS.map((g) => [...g].sort())); expect(r.result.accepted.find((a) => a.field === "founded_year")?.value).toBe("2012"); expect(r.result.partners).toHaveLength(1);
     expect(r.usage.inputTokens).toBe(100 * FIELD_GROUPS.length); expect(r.stopReason).toBe("end_turn");
   });
+  it("an empty list of groups asks all of them, never none", async () => {
+    let calls = 0; const client = { messages: { create: async () => { calls++; return { content: [{ type: "tool_use", input: {} }], usage: { input_tokens: 1, output_tokens: 1 }, stop_reason: "end_turn" }; } } } as never;
+    await extractFirmFocused(client, "m", firm, sources, []); expect(calls).toBe(FIELD_GROUPS.length);
+  });
   it("mergeExtractions unites the lists and the flags once", () => {
     const a = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x"] }, b = { accepted: [], dropped: [], partners: [], portfolio: [], flags: ["x", "y"] };
     expect(mergeExtractions([a, b]).flags).toEqual(["x", "y"]);
