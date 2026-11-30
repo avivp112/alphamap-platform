@@ -7,7 +7,7 @@ import type { FirmPlan, Prov } from "./writePlan.ts";
 
 export interface ProvRow { id?: string; entity_type: string; entity_id: string; field: string; value: unknown; source_url: string | null; source_type: string; evidence_quote: string | null; quote_original: string | null; quote_translated: string | null; as_of: string | null; valid_from: string; valid_to: string | null }
 export interface FundsDb {
-  findFirm(name: string): Promise<{ id: string } | null>;
+  findFirm(name: string): Promise<{ id: string; legacy_investor_ids?: string[] | null } | null>;
   insertFirm(row: Record<string, unknown>): Promise<{ id: string }>;
   updateFirm(id: string, cols: Record<string, unknown>): Promise<void>;
   upsertPerson(firmId: string, p: { full_name: string; title: string; role_class: string; seniority: string; background: string | null }): Promise<{ id: string }>;
@@ -36,7 +36,12 @@ export async function applyPlans(plans: FirmPlan[], db: FundsDb, today: string):
     const cols = { ...p.columns }; if (cols.aum_as_of && !isDate(String(cols.aum_as_of))) delete cols.aum_as_of;
     let firm = await db.findFirm(p.name);
     if (!firm) { firm = await db.insertFirm({ name: p.name, website: p.website, depth: "full", on_aviv_list: true, investor_type: p.investor_type, scope_status: "in_scope", legacy_investor_ids: p.legacy_investor_ids, ...cols }); res.firms_created++; }
-    else if (Object.keys(cols).length) { await db.updateFirm(firm.id, { ...cols, updated_at: new Date().toISOString() }); res.firms_updated++; }
+    else {
+      // the list records this entity IS: added to what is there (never removed), also for a firm that already exists
+      const have = firm.legacy_investor_ids ?? [], merged = [...new Set([...have, ...p.legacy_investor_ids])];
+      if (merged.length !== have.length) cols.legacy_investor_ids = merged;
+      if (Object.keys(cols).length) { await db.updateFirm(firm.id, { ...cols, updated_at: new Date().toISOString() }); res.firms_updated++; }
+    }
     await sync("firm", firm.id, p.prov);
     for (const person of p.people) { const { id } = await db.upsertPerson(firm.id, { full_name: person.full_name, title: person.title, role_class: person.role_class, seniority: person.seniority, background: person.background }); res.people++; await sync("person", id, [{ ...person.prov, field: "person.title" }]); }
   }

@@ -40,4 +40,10 @@ describe("applyPlans", () => {
     const p2 = plan([...rows, r({ field: "aum", value: "$1B", extra: "as_of=2025" })]); await applyPlans([p2], db, "2026-12-03");
     const f = [...db.firms.values()][0]; expect(f.investor_type).toBe("vc"); expect(f.aum_as_of).toBeUndefined(); expect(f.aum_text).toBe("$1B");
   });
+  it("adds the list records to a firm that already exists, never removes one", async () => {
+    const db = memory(); await applyPlans([plan(rows)], db, "2026-12-02");             // created without a link
+    const withLink = plan(rows); withLink.legacy_investor_ids = ["id1", "id2"];
+    await applyPlans([withLink], db, "2026-12-03"); expect([...db.firms.values()][0].legacy_investor_ids).toEqual(["id1", "id2"]);
+    const fewer = plan(rows); fewer.legacy_investor_ids = ["id2"]; await applyPlans([fewer], db, "2026-12-04"); expect([...db.firms.values()][0].legacy_investor_ids).toEqual(["id1", "id2"]);
+  });
 });

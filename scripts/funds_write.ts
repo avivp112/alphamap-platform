@@ -51,7 +51,7 @@ if (E("CONFIRM") !== String(plans.length)) { console.error(`CONFIRM must be ${pl
   if (probe.error) { console.error(`⛔ the seniority migration is not applied (${probe.error.message}). Run docs/vc_funds/proposed_migration_seniority.sql first. Nothing was written.`); process.exit(3); }
   const fail = (e: { message: string } | null) => { if (e) throw new Error(e.message); };
   const db: FundsDb = {
-    async findFirm(name) { const r = await sb.from("fund_firms").select("id").eq("name", name).maybeSingle(); fail(r.error); return r.data as { id: string } | null; },
+    async findFirm(name) { const r = await sb.from("fund_firms").select("id, legacy_investor_ids").eq("name", name).maybeSingle(); fail(r.error); return r.data as { id: string; legacy_investor_ids: string[] | null } | null; },
     async insertFirm(row) { const r = await sb.from("fund_firms").insert(row).select("id").single(); fail(r.error); return r.data as { id: string }; },
     async updateFirm(id, cols) { const r = await sb.from("fund_firms").update(cols).eq("id", id); fail(r.error); },
     async upsertPerson(firmId, p) { const r = await sb.from("fund_people").upsert({ firm_id: firmId, ...p }, { onConflict: "firm_id,full_name" }).select("id").single(); fail(r.error); return r.data as { id: string }; },
