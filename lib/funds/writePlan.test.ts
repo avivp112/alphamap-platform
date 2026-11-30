@@ -5,14 +5,25 @@ const r = (o: Partial<Row>): Row => ({ id: "x", firm: "T Capital", field: "", st
 const info = { name: "T Capital", website: "https://t.vc", type: "vc", legacy_ids: ["id1"] };
 
 describe("mergeLayers", () => {
-  it("the last layer with a group wins; a layer with nothing for it never erases", () => {
+  it("lists (people, offices, portfolio) are united over the layers; single values are the last layer's", () => {
     const m = mergeLayers([
-      { label: "full", rows: [r({ field: "partner", value: "A One — Partner" }), r({ field: "stages", value: "Seed" })] },
-      { label: "people2", rows: [r({ field: "partner", value: "B Two — Partner" }), r({ field: "partner", value: "C Three — Partner" })] },
+      { label: "full", rows: [r({ field: "partner", value: "A One — Partner", extra: "seniority=senior_investor" }), r({ field: "stages", value: "Seed" })] },
+      { label: "people2", rows: [r({ field: "partner", value: "B Two — Partner", extra: "seniority=senior_investor" }), r({ field: "partner", value: "C Three — Partner", extra: "seniority=senior_investor" }), r({ field: "stages", value: "Seed | Series A" })] },
       { label: "offices", rows: [r({ field: "office", value: "London, United Kingdom" })] },
     ]).get("T Capital")!;
-    expect(m.rows.filter((x) => x.field === "partner").map((x) => x.value)).toEqual(["B Two — Partner", "C Three — Partner"]);
-    expect(m.rows.find((x) => x.field === "stages")?.value).toBe("Seed"); expect(m.from).toMatchObject({ people: "people2", identity: "full", offices: "offices" });
+    expect(m.rows.filter((x) => x.field === "partner").map((x) => x.value).sort()).toEqual(["A One — Partner", "B Two — Partner", "C Three — Partner"]);
+    expect(m.rows.find((x) => x.field === "stages")?.value).toBe("Seed | Series A"); expect(m.from).toMatchObject({ people: "full+people2", identity: "full+people2", offices: "offices" });
+  });
+  it("the same person twice is once; a later row that knows less (no role) does not replace one that knows more", () => {
+    const m = mergeLayers([
+      { label: "a", rows: [r({ field: "partner", value: "Jane Smith — General Partner", extra: "seniority=senior_investor" })] },
+      { label: "b", rows: [r({ field: "partner", value: "jane  smith — ", extra: "seniority=unknown" })] },
+    ]).get("T Capital")!;
+    expect(m.rows).toHaveLength(1); expect(m.rows[0].value).toBe("Jane Smith — General Partner");
+  });
+  it("a later row with a role replaces an earlier unknown one", () => {
+    const m = mergeLayers([{ label: "a", rows: [r({ field: "partner", value: "Jane Smith — ", extra: "seniority=unknown" })] }, { label: "b", rows: [r({ field: "partner", value: "Jane Smith — Partner", extra: "seniority=senior_investor" })] }]).get("T Capital")!;
+    expect(m.rows[0].value).toBe("Jane Smith — Partner");
   });
   it("rejected and computed rows are never taken", () => {
     expect(mergeLayers([{ label: "a", rows: [r({ field: "stages", value: "Seed", status: "rejected" }), r({ field: "description", value: "x", status: "computed" })] }]).size).toBe(0);

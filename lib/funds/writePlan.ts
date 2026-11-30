@@ -18,7 +18,14 @@ export const GROUPS: Record<string, string[]> = {
 };
 const groupOf = (field: string): string | undefined => Object.keys(GROUPS).find((g) => GROUPS[g].includes(field));
 
-/** The accepted rows of each firm, per group, from the last layer that has any. */
+/** Groups that are LISTS (people, offices, portfolio): each layer finds a part of the list, and everything found has its own source and quote, so the layers are UNITED (by name), never "the last one wins".
+ *  Everything else (a founding year, the stages, the thesis points) is one value or one set: the last layer that has it wins. */
+const UNION_KEY: Record<string, (r: Row) => string> = {
+  people: (r) => (r.value.split(" — ")[0] ?? "").trim().toLowerCase().replace(/\s+/g, " "), offices: (r) => r.value.trim().toLowerCase(), portfolio: (r) => r.value.trim().toLowerCase(),
+};
+const known = (r: Row) => !/seniority=unknown/.test(r.extra ?? "");
+
+/** The accepted rows of each firm, per group, merged over the layers (in order). */
 export function mergeLayers(layers: Layer[]): Map<string, { rows: Row[]; from: Record<string, string> }> {
   const out = new Map<string, { rows: Row[]; from: Record<string, string> }>();
   for (const layer of layers) {
@@ -26,7 +33,15 @@ export function mergeLayers(layers: Layer[]): Map<string, { rows: Row[]; from: R
     for (const r of layer.rows) { if (r.status !== "accepted") continue; const g = groupOf(r.field); if (!g) continue; const m = byFirm.get(r.firm) ?? new Map(); m.set(g, [...(m.get(g) ?? []), r]); byFirm.set(r.firm, m); }
     for (const [firm, groups] of byFirm) {
       const cur = out.get(firm) ?? { rows: [], from: {} };
-      for (const [g, rows] of groups) { cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat(rows.map((r) => ({ ...r, layer: layer.label }))); cur.from[g] = layer.label; }
+      for (const [g, rows] of groups) {
+        const fresh = rows.map((r) => ({ ...r, layer: layer.label }));
+        const keyOf = UNION_KEY[g];
+        if (!keyOf) cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat(fresh);
+        else { const have = new Map(cur.rows.filter((x) => groupOf(x.field) === g).map((x) => [keyOf(x), x]));
+          for (const r of fresh) { const k = keyOf(r), old = have.get(k); if (!old || (known(r) || !known(old))) have.set(k, r); }          // the later one, unless it knows less (a person without a role) than the earlier
+          cur.rows = cur.rows.filter((x) => groupOf(x.field) !== g).concat([...have.values()]); }
+        cur.from[g] = cur.from[g] ? `${cur.from[g]}+${layer.label}` : layer.label;
+      }
       out.set(firm, cur);
     }
   }
