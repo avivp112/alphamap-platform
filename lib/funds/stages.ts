@@ -18,9 +18,10 @@ export function stagesFromQuote(quote: string): string[] {
   for (let k = 0; k + 1 < mentions.length; k++) { const a = mentions[k], b = mentions[k + 1]; if (RANGE.test(q.slice(a.end, b.at))) for (let j = Math.min(a.i, b.i); j <= Math.max(a.i, b.i); j++) idx.add(j); }
   // "Seed. Venture. Growth.": venture between two stage words is the Series A / B stages
   if (/\bseed\b[\s.,;·|/&-]+venture\b[\s.,;·|/&-]+(?:growth|late[- ]stage)\b/i.test(q)) { idx.add(2); idx.add(3); }
-  // "every / all stages" without bounds
-  if (/\b(?:every|all|any|each)\s+stages?\b/i.test(q) && idx.size === 0) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);
-  else if (/\b(?:every|all|any|each)\s+stages?\b/i.test(q) && idx.size === 1 && idx.has(1)) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);   // "every stage from seed" — open to the end
+  // "every / all stages" without bounds: only when the sentence says the FIRM invests ("We invest at every stage"), not an invitation ("We welcome founders at any stage")
+  const investsAtEvery = /\b(?:every|all|any|each)\s+stages?\b/i.test(q) && /\b(?:invest\w*|back(?:s|ing)?|fund(?:s|ing)?|writ(?:e|es|ing))\b/i.test(q);
+  if (investsAtEvery && idx.size === 0) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);
+  else if (investsAtEvery && idx.size === 1 && idx.has(1)) for (let j = 1; j < STAGE_ORDER.length; j++) idx.add(j);   // "every stage from seed" — open to the end
   return [...idx].sort((a, b) => a - b).map((i) => STAGE_ORDER[i]);
 }
 

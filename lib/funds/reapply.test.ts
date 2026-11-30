@@ -27,8 +27,8 @@ describe("reapplyRules", () => {
 describe("the platform's own description", () => {
   it("is built from the accepted fields in one structure, with Aviv's kind of firm preferred", () => {
     const { rows } = reapplyRules([
-      row({ id: "a", field: "stages", value: "Seed | Series A", quote: "q" }), row({ id: "b", field: "geographies", value: "India", quote: "q" }), row({ id: "c", field: "founded_year", value: "2010", quote: "q" }),
-      row({ id: "d", firm: "Other", field: "stages", value: "Seed", quote: "q" }),
+      row({ id: "a", field: "stages", value: "Seed | Series A", quote: "We invest at Seed and Series A" }), row({ id: "b", field: "geographies", value: "India", quote: "q" }), row({ id: "c", field: "founded_year", value: "2010", quote: "q" }),
+      row({ id: "d", firm: "Other", field: "stages", value: "Seed", quote: "We invest at Seed" }),
     ], new Map([["t capital", "vc"]]));
     expect(rows.find((r) => r.firm === "T Capital" && r.field === "description")?.value).toBe("T Capital is a venture capital firm investing at the Seed and Series A stages across India. Founded in 2010.");
     expect(rows.some((r) => r.firm === "Other" && r.field === "description")).toBe(false);            // no kind of firm: no description
@@ -49,5 +49,15 @@ describe("offices that name a country", () => {
   it("'US, US' becomes the country-level office 'US'; a real city is untouched", () => {
     const { rows } = reapplyRules([row({ id: "a", field: "office", value: "US, US", extra: "city=US; country=US" }), row({ id: "b", field: "office", value: "London, United Kingdom", extra: "city=London; country=United Kingdom" })]);
     expect(rows.find((r) => r.id === "a")).toMatchObject({ value: "US" }); expect(rows.find((r) => r.id === "a")!.extra).toContain("level=country"); expect(rows.find((r) => r.id === "b")!.value).toBe("London, United Kingdom");
+  });
+});
+
+describe("stages on replay", () => {
+  it("an invitation 'at any stage' is not the firm's stages; a range is re-read", () => {
+    const { rows } = reapplyRules([
+      row({ id: "a", firm: "Z47", field: "stages", value: "Seed | Series A | Series B | Series C+ | Growth", quote: "We welcome conversations with founders who share our commitment to building solutions for India at any stage." }),
+      row({ id: "b", firm: "Z47", field: "stages", value: "Seed", quote: "We enter early stage partnerships (typically Seed to Series B) with a focus on FinTech." }),
+    ]);
+    expect(rows.find((r) => r.id === "a")?.status).toBe("rejected"); expect(rows.find((r) => r.id === "b")?.value).toBe("Seed | Series A | Series B");
   });
 });

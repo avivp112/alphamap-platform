@@ -28,7 +28,7 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
       else if (FIRM_FACTS.has(r.field) && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !opensAboutFirm(r.quote, r.firm, true)) { r.status = "rejected"; r.reason = "about_a_company_on_a_portfolio_or_news_page"; note(r, `${r0.field} → rejected (about a company on a portfolio or news page)`); }
       else if (r.field === "founded_year" && PREDECESSOR.test(r.quote)) { r.field = "origin_year"; note(r, "founded_year → origin_year (the quote speaks of a predecessor)"); }
       else if ((r.field === "geographies") && /(^|\s\|\s)(other|others|and other|more)\b/i.test(r.value)) { r.value = r.value.split(" | ").filter((x) => !/^(other|others|and other|more)\b/i.test(x)).join(" | "); note(r, "geographies: 'other …' is not a place"); }
-      else if (r.field === "stages" && r.quote) { const st = stagesFromQuote(r.quote).join(" | "); if (st && st !== r.value) { r.value = st; note(r, "stages: the range in the quote is every stage in it"); } }
+      else if (r.field === "stages" && r.quote) { const st = stagesFromQuote(r.quote).join(" | "); if (!st) { r.status = "rejected"; r.reason = "stage_not_in_quote"; note(r, "stages → rejected (the quote states no stage of the firm)"); } else if (st !== r.value) { r.value = st; note(r, "stages: the range in the quote is every stage in it"); } }
       else if (r.field === "contact_page") { r.status = "rejected"; r.reason = "only_a_link_to_a_contact_page"; note(r, "contact_page → rejected"); }
       else if (r.field === "headquarters" && !HQ_EXPLICIT.test(r.quote)) { r.field = "office"; r.extra = "moved_from_headquarters: no explicit statement"; note(r, "headquarters → office"); }
       else if (r.field === "partner") {

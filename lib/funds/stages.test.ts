@@ -14,6 +14,7 @@ describe("stagesFromQuote: ranges are ranges", () => {
   ])("%s", (q, want) => expect(stagesFromQuote(q as string)).toEqual(want));
   it("a word that is not a stage name is not read as one", () => { expect(stagesFromQuote("We back early-stage founders")).toEqual([]); expect(stagesFromQuote("We write early-stage $1–4M and $8–15M checks")).toEqual([]); });
   it("'inception' is Pre-Seed only in a list of stages, not in prose", () => { expect(stagesFromQuote("We partner with founders at the inception of their journey")).toEqual([]); expect(stagesFromQuote("Stages [Inception, Seed, Series A]")).toEqual(["Pre-Seed", "Seed", "Series A"]); });
+  it("'any stage' in an invitation is not a statement of what the firm invests in", () => { expect(stagesFromQuote("We welcome conversations with founders who share our commitment to building breakthrough solutions for India at any stage.")).toEqual([]); expect(stagesFromQuote("We invest in consumer technology companies at every stage.")).toEqual(["Seed", "Series A", "Series B", "Series C+", "Growth"]); });
   it("a comma list is a list, not a range", () => expect(stagesFromQuote("Seed, Series B")).toEqual(["Seed", "Series B"]));
 });
 
