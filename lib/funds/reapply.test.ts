@@ -44,3 +44,10 @@ describe("thesis points from a news or portfolio page", () => {
     expect(rows.find((r) => r.id === "a")?.status).toBe("rejected"); expect(rows.find((r) => r.id === "b")?.status).toBe("accepted");
   });
 });
+
+describe("offices that name a country", () => {
+  it("'US, US' becomes the country-level office 'US'; a real city is untouched", () => {
+    const { rows } = reapplyRules([row({ id: "a", field: "office", value: "US, US", extra: "city=US; country=US" }), row({ id: "b", field: "office", value: "London, United Kingdom", extra: "city=London; country=United Kingdom" })]);
+    expect(rows.find((r) => r.id === "a")).toMatchObject({ value: "US" }); expect(rows.find((r) => r.id === "a")!.extra).toContain("level=country"); expect(rows.find((r) => r.id === "b")!.value).toBe("London, United Kingdom");
+  });
+});

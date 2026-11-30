@@ -74,3 +74,10 @@ describe("splitIds", () => {
     expect(splitIds("")).toEqual([]);
   });
 });
+
+describe("a country-level office in the plan", () => {
+  it("has a country and no city", () => {
+    const p = planFirm(info, mergeLayers([{ label: "L", rows: [r({ field: "office", value: "India", extra: "city=; country=India; level=country" }), r({ field: "office", value: "London, United Kingdom", extra: "city=London; country=United Kingdom" })] }]).get("T Capital"));
+    expect(p.columns.offices).toEqual([{ country: "India", level: "country" }, { city: "London", country: "United Kingdom" }]);
+  });
+});

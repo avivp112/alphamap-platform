@@ -142,7 +142,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // offices: every address the pages show. headquarters: only when a page SAYS so; an address alone is an office (owner, 2026-12-01).
   const seenOffice = new Set<string>();
   const acceptOffice = (city: string, country: string, o: any, address = "") => {
-    const q = str(o.evidence_quote), label = `${city}, ${country}`;
+    const q = str(o.evidence_quote), countryLevel = !!city && tokens(city) === tokens(country), label = countryLevel ? country : `${city}, ${country}`;   // "India, India" is the page naming a country: a country-level office
     if (!city || !country) { drop("office", label, "needs_city_and_country", q); return; }
     const osrc = gate("office", city, o);
     if (!osrc) return;
@@ -150,7 +150,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q);
     const countryInQuote = hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)) || usState || HQ_EXPLICIT.test(q);   // when not: the model's country, marked
     const key = tokens(label); if (seenOffice.has(key)) return; seenOffice.add(key);
-    accept("office", label, o, { city, country, ...(countryInQuote ? {} : { country_basis: "given_by_model_not_in_quote" }), ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
+    accept("office", label, o, { city: countryLevel ? "" : city, country, ...(countryLevel ? { level: "country" } : {}), ...(countryInQuote ? {} : { country_basis: "given_by_model_not_in_quote" }), ...(address ? { address } : {}), ...(HQ_EXPLICIT.test(q) ? { labeled_hq: "yes" } : {}) });
   };
   for (const o of ensureArray<any>(raw.offices)) acceptOffice(str(o.city), str(o.country), o, str(o.address));
   if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);

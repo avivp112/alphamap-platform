@@ -26,6 +26,8 @@ const input = E("INPUT", "docs/vc_funds/stage0/tier1_input_verified.csv"), linkF
 const labels = E("LAYERS").split(",").map((s) => s.trim()).filter(Boolean);
 if (!labels.length) { console.error('LAYERS="tier1e_rules,people1,…" is required (the approved reports, in order)'); process.exit(2); }
 const links = existsSync(linkFile) ? parse(readFileSync(linkFile, "utf8")) : [];
+const extraLinks = E("LINKS2", "docs/vc_funds/stage0/tier1_list_ids.csv");     // list records of firms the entity file does not cover (a list that spells the name differently)
+if (existsSync(extraLinks)) for (const l of parse(readFileSync(extraLinks, "utf8"))) links.push({ entity_display_name: l.canonical_name, list_record_id: l.list_record_ids });
 const list: ListInfo[] = parse(readFileSync(input, "utf8")).map((r) => { const name = (r.canonical_name || r.name).trim();
   const type = (r["type (Aviv)"] || r.type || "").trim().toLowerCase(), website = (r.website_final || r["website (to fill: the firm's own site)"] || r.website || "").trim();
   return { name, website, type, legacy_ids: [...new Set(links.filter((l) => l.entity_display_name === name).flatMap((l) => splitIds(l.list_record_id)))] }; }).filter((l) => l.name && l.website);

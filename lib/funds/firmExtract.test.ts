@@ -294,3 +294,11 @@ describe("thesis points: stems and where the quote stands", () => {
     expect(run("Specialist fund investing in data infrastructure and cybersecurity.", "W3", "T Capital is a specialist fund investing in data infrastructure, cybersecurity and the space between.").accepted.map((a) => a.field)).toEqual(["thesis_point"]);
   });
 });
+
+describe("a country-level office", () => {
+  const src = buildLabeledSources([raw("https://t.vc/", "T Capital Offices US India Singapore UAE. T Capital invests across Asia.")], "t.vc");
+  it("'India, India' is the country India, with no city", () => {
+    const r = processFirmExtractionResponse({ offices: [{ city: "India", country: "India", source_id: "W1", evidence_quote: "T Capital Offices US India Singapore UAE." }] }, src, { name: "T Capital", website: "https://t.vc" });
+    const o = r.accepted.find((a) => a.field === "office"); expect(o?.value).toBe("India"); expect(o?.extra).toMatchObject({ city: "", country: "India", level: "country" });
+  });
+});
