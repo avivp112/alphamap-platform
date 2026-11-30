@@ -28,7 +28,7 @@ import { kindOfPath } from "../lib/funds/firmPages.ts";
 const E = (n: string, d = "") => process.env[n] ?? d;
 const MODEL = E("FUNDS_MODEL", "claude-haiku-5-5"), MAX_COST = Number(E("MAX_COST", "2")), CONC = Math.max(1, Number(E("CONCURRENCY", "2")));
 if (E("DRY_RUN", "true") === "false") { console.error("DRY_RUN=false is not built: this script only reads and reports. Writing starts after the sample is approved."); process.exit(2); }
-const file = E("INPUT"); if (!file || !existsSync(file)) { console.error("INPUT=<csv with a name column (canonical_name | name), a website column and optionally type> is required."); process.exit(2); }
+const files = E("INPUT").split(",").map((x) => x.trim()).filter(Boolean); if (!files.length || !files.every((f) => existsSync(f))) { console.error("INPUT=<csv with a name column (canonical_name | name), a website column and optionally type> is required (several files: comma-separated; each must exist)."); process.exit(2); }
 
 const parse = (t: string): string[][] => { const out: string[][] = []; let row: string[] = [], f = "", q = false;
   for (let i = 0; i < t.length; i++) { const c = t[i];
@@ -37,15 +37,15 @@ const parse = (t: string): string[][] => { const out: string[][] = []; let row: 
     else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(Boolean)) out.push(row); row = []; }
     else f += c; }
   if (f || row.length) { row.push(f); if (row.some(Boolean)) out.push(row); } return out; };
-const [head, ...body] = parse(readFileSync(file, "utf8").replace(/^﻿/, ""));
-const col = (re: RegExp) => head.findIndex((h) => re.test(h.trim()));
-const ni = col(/^(canonical_name|name)$/), wi = (() => { const f = col(/^website_final$/); return f >= 0 ? f : col(/^website/); })(), ti = col(/^type/);
-if (ni < 0 || wi < 0) { console.error("need a name column and a website column"); process.exit(2); }
+const lists = files.map((file) => { const [head, ...body] = parse(readFileSync(file, "utf8").replace(/^﻿/, "")); const col = (re: RegExp) => head.findIndex((h) => re.test(h.trim()));
+  const ni = col(/^(canonical_name|name)$/), wi = (() => { const f = col(/^website_final$/); return f >= 0 ? f : col(/^website/); })(), ti = col(/^type/);
+  if (ni < 0 || wi < 0) { console.error(`${file}: need a name column and a website column`); process.exit(2); }
+  return body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })); });
 const FIELDS = E("FIELDS").split(",").map((x) => x.trim()).filter(Boolean);       // e.g. FIELDS=offices: ask the model only for these fields (a separate, cheaper run); without it ALL fields are asked, in focused calls
 // GROUPS=people,thesis: ask only these groups, each in its own call (identity, people, offices, thesis, portfolio); without it all five
 const GROUP_NAMES = ["identity", "people", "offices", "thesis", "portfolio"], GROUPS = E("GROUPS").split(",").map((x) => x.trim()).filter(Boolean).map((n) => FIELD_GROUPS[GROUP_NAMES.indexOf(n)]).filter(Boolean);
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
-let firms: FirmInput[] = body.map((r) => ({ name: r[ni].trim(), website: (r[wi] ?? "").trim(), given_type: ti >= 0 ? (r[ti] ?? "").trim() || undefined : undefined })).filter((f) => f.name && f.website);
+let firms: FirmInput[] = lists.flat().filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
 if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
