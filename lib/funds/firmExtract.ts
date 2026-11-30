@@ -12,6 +12,7 @@ import { verifyEvidence, quoteMatchesSource, normalizeForMatch, dateInSentence, 
 import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/sources.ts";
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
+import { kindOfPath } from "./firmPages.ts";
 import { partnerClass, seniorityOf, isFullName, isGroupLabel, type RoleClass, type Seniority } from "./partners.ts";
 
 export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
@@ -38,8 +39,8 @@ export function firmExtractionTool() {
       type: "object",
       properties: {
         investor_type: claim({ type: "string", enum: [...INVESTOR_TYPES] }),
-        description: claim({ type: "string", description: "One or two sentences copied word for word from a page that say what the firm is (value and evidence_quote are the same text)." }),
-        thesis: claim({ type: "string", description: "The investment focus the firm states, copied word for word (value and evidence_quote are the same text)." }),
+        description: claim({ type: "string", description: "One or two sentences copied word for word from a page that say what the firm IS and does (type of investor, stage, focus) — not a slogan or a tagline (value and evidence_quote are the same text)." }),
+        thesis: claim({ type: "string", description: "The investment focus the firm states (stage, sector, geography, kind of founders), copied word for word — not a slogan (value and evidence_quote are the same text)." }),
         headquarters: { type: "object", properties: { city: { type: "string" }, country: { type: "string" }, source_id: { type: "string" }, evidence_quote: { type: "string" } }, required: ["city", "country", "source_id", "evidence_quote"] },
         founded_year: claim({ type: "integer" }),
         stages: claim({ type: "array", items: { type: "string", enum: [...STAGES] } }),
@@ -76,6 +77,11 @@ const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & Labele
 /** "New York, NY" names a US place: city + a US state (code or name) counts as the two parts. */
 const US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
 const tokens = (s: string) => normalizeForMatch(s);
+/** The item as a whole word (or phrase) of the text: "AI" is not in "Domain". */
+const wordsOf = (x: string): string => tokens(x).replace(/(^|\s)\.+|\.+(?=\s|$)/g, "$1");     // a full stop at the end of a word is not part of it ("climate.")
+const hasWord = (text: string, item: string): boolean => { const t = wordsOf(item); return !!t && (" " + wordsOf(text) + " ").includes(" " + t + " "); };
+/** Where the name starts in the card (case-insensitive; 0 when the spelling differs in punctuation). */
+const normIndex = (card: string, name: string): number => Math.max(0, card.toLowerCase().indexOf(name.toLowerCase()));
 /** A person's card: the line with the name, one line before and two after, as the page has them (name and title are often on separate lines). Null if the name is not on the page or the text is not verbatim. */
 export function personCard(content: string, name: string): string | null {
   const nt = normalizeForMatch(name); if (!nt) return null;
@@ -112,14 +118,15 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   // description / thesis: extractive — the value IS the quote
   for (const f of ["description", "thesis"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); if (q.split(/\s+/).filter(Boolean).length < 6) { drop(f, q, "too_short_to_describe"); continue; } if (gate(f, q, { ...raw[f], evidence_quote: q }, false)) accept(f, q, { ...raw[f], evidence_quote: q }); }
   // headquarters: city + country in the quote, or an explicit statement
+  let hqSrc: LabeledSource | null = null;
   if (raw.headquarters) { const h = raw.headquarters, city = str(h.city), country = str(h.country), q = str(h.evidence_quote);
     if (!city || !country) drop("headquarters", `${city}, ${country}`, "needs_city_and_country");
-    else if (gate("headquarters", city, h)) { const hasCountry = tokens(q).includes(tokens(country)) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)); const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q); if (!hasCountry && !usState && !HQ_EXPLICIT.test(q)) drop("headquarters", `${city}, ${country}`, "two_parts_or_explicit_statement_required"); else accept("headquarters", `${city}, ${country}`, h, { city, country }); } }
+    else if ((hqSrc = gate("headquarters", city, h))) { if (/^(portfolio|news)$/.test(kindOfPath(hqSrc.url))) { drop("headquarters", `${city}, ${country}`, "source_is_a_portfolio_or_news_page", q); } else { const hasCountry = hasWord(q, country) || (country.length <= 3 && new RegExp(`\\b${country}\\b`).test(q)); const usState = /^(united states|usa|us|u\.s\.a?\.?)$/i.test(country) && new RegExp(`${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\W{1,3}(?:${US_STATES})\\b`, "i").test(q); if (!hasCountry && !usState && !HQ_EXPLICIT.test(q)) drop("headquarters", `${city}, ${country}`, "two_parts_or_explicit_statement_required"); else accept("headquarters", `${city}, ${country}`, h, { city, country, basis: HQ_EXPLICIT.test(q) ? "stated" : "address_or_place_in_quote" }); } } }
   // founded year
   if (raw.founded_year && Number(raw.founded_year.value) > 0) { const y = Number(raw.founded_year.value); if (!Number.isInteger(y) || y < 1800 || y > new Date().getFullYear()) drop("founded_year", raw.founded_year.value, "implausible_year"); else if (!FOUNDING_WORDS.test(str(raw.founded_year.evidence_quote))) drop("founded_year", y, "quote_is_not_a_founding_statement"); else if (gate("founded_year", y, raw.founded_year)) accept("founded_year", String(y), raw.founded_year); }
   // stages: each stage must be named in the quote; sectors / geographies: each item must appear in the quote
   if (raw.stages) { const q = str(raw.stages.evidence_quote); const ok = ensureArray<string>(raw.stages.value).filter((s) => (STAGES as readonly string[]).includes(s) && STAGE_WORDS[s].test(q)); ensureArray<string>(raw.stages.value).filter((s) => !ok.includes(s)).forEach((s) => drop("stages", s, "stage_not_in_quote")); if (ok.length && gate("stages", ok.join(", "), raw.stages, false)) accept("stages", ok.join(" | "), raw.stages); }
-  for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const ok = items.filter((s) => tokens(q).includes(tokens(s))); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
+  for (const f of ["sectors", "geographies"] as const) if (raw[f]) { const q = str(raw[f].evidence_quote); const items = ensureArray<string>(raw[f].value).map(str).filter(Boolean); const aboutInvesting = f !== "geographies" || /\b(invest\w*|back\w*|focus\w*|portfolio|companies|founders|across|globally|markets?|regions?)\b/i.test(q); if (!aboutInvesting) { items.forEach((s) => drop(f, s, "quote_is_not_about_where_the_firm_invests", q)); continue; } const ok = items.filter((s) => hasWord(q, s)); items.filter((s) => !ok.includes(s)).forEach((s) => drop(f, s, "item_not_in_quote")); if (ok.length && gate(f, ok.join(", "), raw[f], false)) accept(f, ok.join(" | "), raw[f]); }
   // check size, AUM (as written; the date only from the source)
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
   if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }
@@ -131,9 +138,9 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     const name = str(p.full_name), title = str(p.title), q = str(p.evidence_quote), src = map[str(p.source_id)];
     if (!isFullName(name)) { drop("partner", name, "not_a_full_name", `${title} | ${q}`); continue; }
     // the person's quote, or (when the name and the title sit on separate lines of the person's card) the card itself: the name's line and the lines next to it, verbatim from the page
-    let quote = q, okQuote = !!(src && q && quoteMatchesSource(q, src.content).matched && tokens(q).includes(tokens(name)));
-    let titleOk = okQuote && !!title && tokens(q).includes(tokens(title)) && !isGroupLabel(title);
-    if (src && (!okQuote || !titleOk)) { const card = personCard(src.content, name); if (card) { quote = card.slice(0, 600); okQuote = true; titleOk = !!title && tokens(card).includes(tokens(title)) && !isGroupLabel(title); } }
+    let quote = q, okQuote = !!(src && q && quoteMatchesSource(q, src.content).matched && hasWord(q, name));
+    let titleOk = okQuote && !!title && hasWord(q, title) && !isGroupLabel(title);
+    if (src && (!okQuote || !titleOk)) { const card = personCard(src.content, name); if (card) { const at = Math.max(0, normIndex(card, name) - 80); quote = card.slice(at, at + 600); okQuote = true; titleOk = !!title && hasWord(card, title) && !isGroupLabel(title); } }
     if (!okQuote) { drop("partner", name, !src || !q || !quoteMatchesSource(q, src.content).matched ? "quote_not_in_source" : "name_not_in_quote", `${title} | ${q}`); continue; }
     // the name is on the page but the title is not next to it (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
@@ -145,9 +152,10 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   const exitish = (s: string) => s === "exits" || s === "alumni", activeish = (s: string) => s === "portfolio" || s === "current";
   const separated = items.some((i) => exitish(i.section)) && items.some((i) => activeish(i.section));
   const seenC = new Set<string>();
-  for (const i of items) { const src = map[i.sid]; if (!src) { drop("portfolio", i.name, "source_not_found"); continue; } if (!tokens(src.content).includes(tokens(i.name))) { drop("portfolio", i.name, "name_not_on_the_page"); continue; } if (seenC.has(tokens(i.name))) continue; seenC.add(tokens(i.name));
+  for (const i of items) { const src = map[i.sid]; if (!src) { drop("portfolio", i.name, "source_not_found"); continue; } if (!hasWord(src.content, i.name)) { drop("portfolio", i.name, "name_not_on_the_page"); continue; } if (seenC.has(tokens(i.name))) continue; seenC.add(tokens(i.name));
     out.portfolio.push({ company_name: i.name, section: i.section, status: separated ? (exitish(i.section) ? "exited" : "active") : "listed_in_portfolio", source_id: src.source_id, source_url: src.url }); }
   if (items.length && !separated) out.flags.push("portfolio_not_separated_into_active_and_exited: all rows are listed_in_portfolio with the scan date");
+  for (const d of out.dropped) if (!d.quote) { const c = (raw as any)?.[d.field === "partner" ? "partners" : d.field]; const eq = c && typeof c === "object" && !Array.isArray(c) ? str(c.evidence_quote) : ""; if (eq) d.quote = eq.slice(0, 300); }
   return out;
 }
 

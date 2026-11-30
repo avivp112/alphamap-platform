@@ -43,7 +43,9 @@ export function seniorityOf(title: string): Seniority {
   const t = (title ?? "").toLowerCase().replace(/[^a-z0-9&/\-\s]/g, " ").replace(/\s+/g, " ").trim();
   if (!t) return "unknown";
   const cls = partnerClass(t);
-  if (cls === "partner") return "senior_investor";
+  // "Partner & COO": a Partner whose own job is not investing (a chief of operations, finance, technology, people, legal) — unless it is a General / Managing / Founding Partner, which is the fund's own seat
+  const nonInvestingChief = /\b(coo|cfo|cto|cmo|chro|general counsel|chief (?:operating|financial|technology|marketing|people|legal|compliance|administrative) officer|head of (?:finance|operations|platform|talent|legal))\b/.test(t) && !/\binvest/.test(t) && !/\b(general|managing|founding) partner\b/.test(t);
+  if (cls === "partner") return nonInvestingChief ? "other" : "senior_investor";
   if (cls !== "other") return "other";                                                   // venture / operating / advisory partner, EIR, advisor, scout
   if (/\b(emerit[ua]s?|retired|honorary|former|late)\b/.test(t)) return "other";
   if (/\bmanaging director\b/.test(t) && !new RegExp(`\\bmanaging director\\b[,\\s&/-]+(?:of\\s+)?(?:${NON_INVESTING})\\b|\\b(?:${NON_INVESTING})\\s+managing director\\b`).test(t)) return "senior_investor";

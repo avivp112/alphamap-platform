@@ -37,3 +37,8 @@ describe("more non-investing fields (Lux 'Partner, Accounting')", () => {
   it.each(["Partner, Accounting", "Partner, Tax", "Partner, Fund Operations", "Partner, Communications", "Partner, Recruiting"])("%s → other", (t) => { expect(partnerClass(t)).toBe("other"); expect(seniorityOf(t)).toBe("other"); });
   it("Managing Director, Accounting is not a senior investor", () => expect(seniorityOf("Managing Director, Accounting")).toBe("other"));
 });
+
+describe("a Partner whose own job is not investing (Craft's 'Partner & COO')", () => {
+  it.each(["Partner & COO", "Partner and CFO", "Partner, Chief Operating Officer", "Partner & Head of Platform"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other"));
+  it.each(["General Partner & CFO", "Managing Partner and COO", "Partner & Chief Investment Officer", "Partner"])("%s → senior_investor", (t) => expect(seniorityOf(t)).toBe("senior_investor"));
+});

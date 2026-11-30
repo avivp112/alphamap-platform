@@ -192,3 +192,28 @@ describe("contact kinds: an address is never an invitation unless the quote says
     expect(r.accepted.map((a) => a.field)).toEqual(["accepts_pitches"]);
   });
 });
+
+describe("whole words, not pieces; places; investing context", () => {
+  const src = buildLabeledSources([
+    raw("https://t.vc/", "T Capital is a venture firm. Domain Stage Status. We invest across Europe and Israel in fintech and climate."),
+    raw("https://t.vc/portfolio/n8n", "n8n. Headquarters Berlin, Germany. T Capital is an investor."),
+    raw("https://t.vc/team", "T Capital team. Location Bay Area Boston New York"),
+  ], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("'AI' is not found inside 'Domain'", () => {
+    const r = processFirmExtractionResponse({ sectors: { value: ["AI"], source_id: "W1", evidence_quote: "Domain Stage Status." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "sectors")).toBeUndefined(); expect(r.dropped[0].reason).toBe("item_not_in_quote");
+  });
+  it("a headquarters from a portfolio company's page is not the firm's", () => {
+    const r = processFirmExtractionResponse({ headquarters: { city: "Berlin", country: "Germany", source_id: "W2", evidence_quote: "n8n. Headquarters Berlin, Germany." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "headquarters")).toBeUndefined();
+  });
+  it("offices listed as filters are not where the firm invests", () => {
+    const r = processFirmExtractionResponse({ geographies: { value: ["Bay Area", "Boston", "New York"], source_id: "W3", evidence_quote: "Location Bay Area Boston New York" } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "geographies")).toBeUndefined(); expect(r.dropped.every((d) => d.reason === "quote_is_not_about_where_the_firm_invests")).toBe(true);
+  });
+  it("where the firm invests is accepted; a rejected value keeps the model's quote", () => {
+    const r = processFirmExtractionResponse({ geographies: { value: ["Europe", "Israel", "Asia"], source_id: "W1", evidence_quote: "We invest across Europe and Israel in fintech and climate." } }, src, firm);
+    expect(r.accepted.find((a) => a.field === "geographies")?.value).toBe("Europe | Israel"); expect(r.dropped.find((d) => d.value === "Asia")?.quote).toContain("We invest across Europe");
+  });
+});
