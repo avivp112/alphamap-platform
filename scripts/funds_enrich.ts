@@ -48,8 +48,8 @@ if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
 if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
 
-const est = estimateCostUsd(firms.length, MODEL, 45_000, 2_200, FIELDS.length ? 1 : FIELD_GROUPS.length);
-console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(est.total < 0.1 ? 3 : 2)} ($${est.perFirm.toFixed(4)} a firm, assumes ~45K characters of pages and ~2K tokens out; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
+const est = estimateCostUsd(firms.length, MODEL, FIELDS.length ? 60_000 : 190_000, 2_200, FIELDS.length ? 1 : FIELD_GROUPS.length)   // calibrated on the tier-2 run: $0.028 a firm;
+console.log(`${firms.length} firm(s) · model ${MODEL} · estimate ≈ $${est.total.toFixed(est.total < 0.1 ? 3 : 2)} ($${est.perFirm.toFixed(4)} a firm, calibrated on measured runs; page reading is free (Jina), no search is used) · MAX_COST $${MAX_COST}`);
 if (E("ESTIMATE") === "1") process.exit(0);
 if (E("GO") !== "1") { console.log("Nothing run. Add GO=1 to spend (or REPLAY=1 GO=1 to re-run from the recordings)."); process.exit(0); }
 if (!process.env.ANTHROPIC_API_KEY && !E("REPLAY")) { console.error("ANTHROPIC_API_KEY is not set."); process.exit(2); }

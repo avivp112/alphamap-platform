@@ -33,7 +33,7 @@ const q = (v: unknown) => { const s = String(v ?? ""); return /[",\n]/.test(s) ?
 export const toCsv = (rows: Array<Record<string, unknown>>): string => rows.length ? "﻿" + [Object.keys(rows[0]).join(","), ...rows.map((r) => Object.values(r).map(q).join(","))].join("\n") + "\n" : "";
 
 /** A cost estimate BEFORE any paid call: input ≈ the pages' characters / 3.7 + the prompt, output ≈ 2K tokens. Haiku 5.5 by default. */
-export function estimateCostUsd(nFirms: number, model: string, avgPageChars = 45_000, outTokens = 2_200, calls = 1): { perFirm: number; total: number } {
+export function estimateCostUsd(nFirms: number, model: string, avgPageChars = 45_000, outTokens = 2_200, calls = 1)  /* measured: a focused run (5 calls) of 54 firms cost $1.51 = $0.028 a firm: each call carries ~190K characters of pages */: { perFirm: number; total: number } {
   const perFirm = calls * callCostUsd(model, { inputTokens: Math.round(avgPageChars / 3.7) + 1_200, outputTokens: Math.round(outTokens / Math.max(1, calls) * 1.3) });
   return { perFirm, total: perFirm * nFirms };
 }

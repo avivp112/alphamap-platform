@@ -14,7 +14,9 @@ if (!existsSync(file)) { console.error(`missing ${file}: run scripts/funds_write
 const plans = JSON.parse(readFileSync(file, "utf8")) as FirmPlan[];
 const hash = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const want = (process.env.FIRMS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-const rich = plans.filter((p) => Object.keys(p.columns).length >= 3 && p.people.length >= 5);
+// POOL=<csv with canonical_name>: choose only among the firms of that list (a new tier), e.g. POOL=docs/vc_funds/stage0/tier2_input_verified.csv
+const pool = process.env.POOL ? new Set(readFileSync(process.env.POOL, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).slice(1).map((l) => (l.startsWith('"') ? l.slice(1, l.indexOf('"', 1)) : l.split(",")[0]).trim()).filter(Boolean)) : null;
+const rich = plans.filter((p) => (!pool || pool.has(p.name)) && Object.keys(p.columns).length >= 3 && p.people.length >= 5);
 const chosen = want.length ? want.map((n) => plans.find((p) => p.name === n)).filter(Boolean) as FirmPlan[] : [...rich].sort((a, b) => hash(a.name) - hash(b.name)).slice(0, 10);
 
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s).replace(/\s+/g, " ");
