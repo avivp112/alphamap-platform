@@ -5,6 +5,7 @@
  */
 import { readPageCached, looksLikeRealContent, type FetchedPage, type SearchProviderState } from "../enrichment/searchProviders.ts";
 import { promptText } from "../enrichment/pageText.ts";
+import { readRendered } from "./render.ts";
 
 export type PageKind = "home" | "about" | "team" | "portfolio" | "news" | "strategy" | "contact" | "funds" | "other";
 export const FIRM_PATHS = ["", "/about", "/about-us", "/info", "/team", "/people", "/our-team", "/portfolio", "/companies", "/investments", "/our-companies", "/strategy", "/approach", "/funds", "/news", "/contact"];
@@ -50,10 +51,12 @@ export interface FirmPage extends FetchedPage { kind: PageKind }
 
 export async function fetchFirmPages(website: string, state: SearchProviderState, max = 10): Promise<FirmPage[]> {
   const root = (website.startsWith("http") ? website : `https://${website}`).replace(/\/+$/, "");
-  const pages: FirmPage[] = []; const seen = new Set<string>(); let misses = 0;
+  const pages: FirmPage[] = []; const seen = new Set<string>(); let misses = 0, renderMode = false;
   const add = async (url: string): Promise<boolean> => {
     const key = url.replace(/\/+$/, ""); if (seen.has(key) || pages.length >= max) return false; seen.add(key);
-    const read = await readPageCached(key || root, state);
+    let read = await readPageCached(key || root, state);
+    // a site built with JavaScript answers the plain reader with a shell: when the home page was thin, every page of the site is also read in a real browser (Jina's browser engine)
+    if (renderMode && (!read || read.text.length < 1500)) { const t = await readRendered(key || root); if (t && t.length > (read?.text.length ?? 0)) read = { text: t, provider: "jina" } as never; }
     if (!read || !looksLikeRealContent(read.text)) return false;
     const kind = kindOfPath(key);
     const dup = pages.find((p) => p.content.slice(0, 600) === read.text.slice(0, 600));       // /team that renders the home page
@@ -61,7 +64,11 @@ export async function fetchFirmPages(website: string, state: SearchProviderState
     pages.push({ url: key, content: read.text.slice(0, 120_000), prompt_content: promptText(read.text.slice(0, 120_000), promptCharsForKind(kind)), provider: read.provider, kind });
     return true;
   };
-  const homeOk = await add(root);
+  let homeOk = await add(root);
+  if (!homeOk || pages[0].content.length < 1500) {                                              // a bare shell or nothing: try again in a browser, once
+    renderMode = true; const t = await readRendered(root);
+    if (t) { if (!homeOk) { seen.delete(root); homeOk = await add(root); } else if (t.length > pages[0].content.length) { pages[0].content = t.slice(0, 120_000); pages[0].prompt_content = promptText(t.slice(0, 120_000), promptCharsForKind("home")); pages[0].provider = "jina" as never; } }
+  }
   if (!homeOk) return pages;
   const home = pages[0];
   for (const u of pickFirmLinks(home.content, root)) await add(u);

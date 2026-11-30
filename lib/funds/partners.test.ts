@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { partnerClass, isFullName } from "./partners.ts";
+import { partnerClass, isFullName, isGroupLabel } from "./partners.ts";
 
 describe("partnerClass (rule 4)", () => {
   it.each([["Partner", "partner"], ["General Partner", "partner"], ["Managing Partner", "partner"], ["Founding Partner", "partner"], ["Co-Founder & Partner", "partner"], ["Partner, Seed", "partner"], ["Senior Partner", "partner"]])("%s → %s", (t, c) => expect(partnerClass(t)).toBe(c));
@@ -12,4 +12,11 @@ describe("isFullName", () => {
 
 describe("partnerClass: not working partners", () => {
   it.each(["Partner Emeritus", "Emerita Partner", "Retired Partner", "Honorary Partner", "Former General Partner"])("%s is not counted", (t) => expect(partnerClass(t)).toBe("other"));
+});
+
+describe("partnerClass: the owner's rule (2026-11-30)", () => {
+  it.each([["Investment Partner", "partner"], ["Partner, Capital Markets", "partner"], ["General Partner", "partner"], ["Founding Partner", "partner"]])("%s counts", (t, c) => expect(partnerClass(t)).toBe(c));
+  it.each([["Advisory Partner", "advisor"], ["Limited Partner", "other"], ["Partner Relations", "other"], ["Partner Acceleration", "other"], ["Partnerships Manager", "other"], ["Head of Partnerships", "other"], ["Scout", "advisor"], ["Operating Partner", "operating_partner"], ["Venture Partner", "venture_partner"]])("%s → %s", (t, c) => expect(partnerClass(t)).toBe(c));
+  it.each(["Early", "Growth", "Investment", "Investment Team", "Investment All", "All"])("%s is a group label, not a role", (t) => expect(isGroupLabel(t)).toBe(true));
+  it("real titles are not group labels", () => { expect(isGroupLabel("Partner")).toBe(false); expect(isGroupLabel("Investment Partner")).toBe(false); expect(isGroupLabel("Investor, Early")).toBe(false); });
 });

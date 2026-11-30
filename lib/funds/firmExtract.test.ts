@@ -127,3 +127,20 @@ describe("general addresses and absent values", () => {
     expect(r.dropped[0].quote).toContain("General Partner");
   });
 });
+
+describe("partners whose title is a group label or missing; relative pitch links", () => {
+  const src = buildLabeledSources([raw("https://t.vc/team", "T Capital team\nCoen Armstrong Early\nJane Smith General Partner\nApply at [apply](/apply) to pitch T Capital.")], "t.vc");
+  const firm = { name: "T Capital", website: "https://t.vc" };
+  it("keeps the person with an unknown role, never counted", () => {
+    const r = processFirmExtractionResponse({ partners: [
+      { full_name: "Coen Armstrong", title: "Early", source_id: "W1", evidence_quote: "Coen Armstrong Early" },
+      { full_name: "Jane Smith", title: "General Partner", source_id: "W1", evidence_quote: "Jane Smith General Partner" }] }, src, firm);
+    const coen = r.partners.find((p) => p.full_name === "Coen Armstrong")!;
+    expect(coen.role_class).toBe("unknown"); expect(coen.title).toBe(""); expect(coen.counted).toBe(false);
+    expect(r.partners.find((p) => p.full_name === "Jane Smith")!.counted).toBe(true);
+  });
+  it("an absolute pitch link whose path is on the page is accepted", () => {
+    const r = processFirmExtractionResponse({ accepts_pitches: { pitch_url: "https://t.vc/apply", source_id: "W1", evidence_quote: "Apply at [apply](/apply) to pitch T Capital." } }, src, firm);
+    expect(r.accepted.map((a) => a.field)).toEqual(["accepts_pitches"]);
+  });
+});

@@ -12,7 +12,7 @@ import { verifyEvidence, quoteMatchesSource, normalizeForMatch, dateInSentence, 
 import { formatSourcesForPrompt, type LabeledSource } from "../enrichment/sources.ts";
 import { sentenceNamesCompany } from "../enrichment/subject.ts";
 import { quotePair } from "../enrichment/translate.ts";
-import { partnerClass, isFullName, type RoleClass } from "./partners.ts";
+import { partnerClass, isFullName, isGroupLabel, type RoleClass } from "./partners.ts";
 
 export const INVESTOR_TYPES = ["vc", "cvc", "micro_vc", "accelerator", "pe", "family_office", "other"] as const;
 export const STAGES = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
@@ -76,6 +76,8 @@ const bySrc = (sources: LabeledSource[]): Record<string, EvidenceSource & Labele
 /** "New York, NY" names a US place: city + a US state (code or name) counts as the two parts. */
 const US_STATES = "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
 const tokens = (s: string) => normalizeForMatch(s);
+/** An address is on the page when written as is, or (a link) when its path is: Jina writes "/apply" where the model sees "https://x.com/apply". */
+const onPage = (u: string, content: string): boolean => { const a = u.replace(/^mailto:/, ""); if (content.includes(a)) return true; if (!/^https?:/i.test(a)) return false; try { const p = new URL(a).pathname.replace(/\/+$/, ""); return p.length > 1 && content.includes(p); } catch { return false; } };
 
 export function processFirmExtractionResponse(rawInput: unknown, sources: LabeledSource[], firm: FirmInput): FirmExtraction {
   const raw = (sanitizeModelOutput(rawInput) ?? {}) as Record<string, any>;
@@ -115,7 +117,7 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
   if (raw.check_size) { const v = str(raw.check_size.value); if (v && gate("check_size", v, raw.check_size)) accept("check_size", v, raw.check_size); }
   if (raw.aum) { const v = str(raw.aum.value); if (v && gate("aum", v, raw.aum)) { const asOf = str(raw.aum.as_of); const inQuote = dateInSentence(str(raw.aum.evidence_quote))?.iso ?? (/\b(19|20)\d{2}\b/.exec(str(raw.aum.evidence_quote))?.[0] ?? ""); const date = asOf && str(raw.aum.evidence_quote).includes(asOf.slice(0, 4)) ? asOf : inQuote; accept("aum", v, raw.aum, { as_of: date }); if (!date) out.flags.push("aum_without_a_source_date"); } }
   // pitch form / general address (a url that must be on the page)
-  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !src.content.includes(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|hi|contact|contactus|contact-us|enquiries|enquiry|inquiries|inquiry|general|mail|office|admin|support|press|media|pr|marketing|partnerships|startups|founders|apply|funding|pitch|pitches|submit|deals|dealflow|ideas|team|invest|investors|ir)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (!/@|https?:\/\/|www\.|\b(pitch|submit|send us|reach out|get in touch|contact|deck|founders?)\b/i.test(str(raw.accepts_pitches.evidence_quote))) drop("accepts_pitches", u, "quote_does_not_invite_contact"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : "general_contact", u, raw.accepts_pitches); } }
+  if (raw.accepts_pitches) { const u = str(raw.accepts_pitches.pitch_url); const src = map[str(raw.accepts_pitches.source_id)]; if (!u) drop("accepts_pitches", "", "no_address"); else if (!src || !onPage(u, src.content)) drop("accepts_pitches", u, "address_not_in_source"); else if (/^[^@]+@[^@]+$/.test(u.replace(/^mailto:/, "")) && /^(?:[a-z]+\.[a-z]+|[a-z]+[0-9]*)@/i.test(u.replace(/^mailto:/, "")) && !/^(info|hello|hi|contact|contactus|contact-us|enquiries|enquiry|inquiries|inquiry|general|mail|office|admin|support|press|media|pr|marketing|partnerships|startups|founders|apply|funding|pitch|pitches|submit|deals|dealflow|ideas|team|invest|investors|ir)@/i.test(u.replace(/^mailto:/, ""))) drop("accepts_pitches", u, "personal_address_not_collected"); else if (!/@|https?:\/\/|www\.|\b(pitch|submit|send us|reach out|get in touch|contact|deck|founders?)\b/i.test(str(raw.accepts_pitches.evidence_quote))) drop("accepts_pitches", u, "quote_does_not_invite_contact"); else if (gate("accepts_pitches", u, raw.accepts_pitches, false)) { const pitchWords = /\b(pitch|submit|send us|deck|business plans?|new ideas)\b/i.test(str(raw.accepts_pitches.evidence_quote)); accept(pitchWords ? "accepts_pitches" : "general_contact", u, raw.accepts_pitches); } }
   // partners
   const seen = new Set<string>();
   for (const p of ensureArray<any>(raw.partners)) {
@@ -123,10 +125,11 @@ export function processFirmExtractionResponse(rawInput: unknown, sources: Labele
     if (!isFullName(name)) { drop("partner", name, "not_a_full_name", `${title} | ${q}`); continue; }
     if (!src || !q || !quoteMatchesSource(q, src.content).matched) { drop("partner", name, "quote_not_in_source", `${title} | ${q}`); continue; }
     if (!tokens(q).includes(tokens(name))) { drop("partner", name, "name_not_in_quote", `${title} | ${q}`); continue; }
-    if (!title || !tokens(q).includes(tokens(title))) { drop("partner", name, "title_not_in_quote", `${title} | ${q}`); continue; }
+    // the name is in the quote but the title is not (or is a group label such as "Early"): the person is kept, the role is unknown and never counted
+    const titleOk = !!title && tokens(q).includes(tokens(title)) && !isGroupLabel(title);
     if (seen.has(tokens(name))) continue; seen.add(tokens(name));
-    const role = partnerClass(title);
-    out.partners.push({ full_name: name, title, role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });
+    const role: RoleClass = titleOk ? partnerClass(title) : "unknown";
+    out.partners.push({ full_name: name, title: titleOk ? title : "", role_class: role, counted: role === "partner", background: str(p.background), source_id: src.source_id, source_url: src.url, quote: q });
   }
   // portfolio: the name must be on the page; active / exited only when the site separates them
   const items = ensureArray<any>(raw.portfolio).map((p) => ({ name: str(p.company_name), section: str(p.section) || "unspecified", sid: str(p.source_id) })).filter((p) => p.name && p.name.length <= 60 && !/https?:/.test(p.name));
