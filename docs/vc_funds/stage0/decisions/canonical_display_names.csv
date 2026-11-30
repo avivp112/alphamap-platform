@@ -1,0 +1,4 @@
+name_a,name_b,display_name,note
+Greylock Partners,Greylock,Greylock,"Aviv 2026-11-28: one entity = the existing list record (its id and history); display name = the current brand; the long name is kept as an alias with valid_to"
+Mayfield Fund,Mayfield,Mayfield,"Aviv 2026-11-28: same rule as Greylock"
+Pitango Venture Capital,Pitango,Pitango,"Aviv 2026-11-28: one domain = one entity; all Pitango funds are one entity 'Pitango', the fund name goes to fund_vehicle"

@@ -1,0 +1,439 @@
+﻿canonical,aliases,rounds_sum_with_aliases,own_rounds,on_list_by_name,queue_tier,queue_type,aliases_list
+Insight Partners,3,167,152,true,,,Insight Venture Partners | Insight Venture Management | IVP (Insight Venture Partners)
+Accel,4,163,132,true,,,Accel Partners | Accel Leaders Fund | Accel Global Growth Fund | Accel India
+Andreessen Horowitz,4,161,137,true,,,Andreessen Horowitz (a16z) | a16z | a16z crypto | Andreesen Horowitz
+Sequoia Capital,2,152,139,true,,,Sequoia | Sequoia Capital Global Equities
+Y Combinator,1,144,143,false,minimal_only,accelerator,YC Combinator
+Lightspeed Venture Partners,7,126,92,true,,,Lightspeed | Lightspeed Ventures | Lightspeed India Partners | Lightspeed India | Lightspeed Partners | Lightspeed Venture | Lightspeed Venture Partners Scout Fund
+Tiger Global,1,106,60,false,minimal_only,pe_growth_crossover,Tiger Global Management
+General Catalyst,1,100,96,true,,,General Catalyst Partners
+Bessemer Venture Partners,1,90,86,false,1_full_now,vc,Bessemer Ventures
+GV,3,77,34,false,minimal_only,cvc,Google Ventures | GV (Google Ventures) | GV (formerly Google Ventures)
+SoftBank Vision Fund,5,68,9,false,minimal_only,cvc,Softbank Vision Fund 2 | SoftBank Latin America Fund | SoftBank Investment Advisers | SoftBank Vision Fund II | SoftBank Latin America Ventures
+Peak XV Partners,6,61,28,false,1_full_now,vc,Sequoia Capital India | Sequoia India | Peak XV | Sequoia Capital Southeast Asia | Sequoia Capital India's Surge | Sequoia Capital India (Surge)
+New Enterprise Associates,2,59,30,true,,,NEA | New Enterprise Associates (NEA)
+Salesforce Ventures,1,53,47,false,minimal_only,cvc,Salesforce
+Coatue,1,47,34,false,minimal_only,pe_growth_crossover,Coatue Management
+Bain Capital Ventures,0,46,46,false,1_full_now,vc,
+Intel Capital,1,44,40,false,minimal_only,cvc,Intel
+Temasek,1,44,37,false,minimal_only,sovereign_gov_bank,Temasek Holdings
+Spark Capital,0,43,43,false,1_full_now,vc,
+First Round Capital,1,40,38,true,,,First Round
+8VC,0,39,39,false,1_full_now,vc,
+Kleiner Perkins,2,39,37,true,,,Kleiner Perkins Caufield and Byers | Kleiner Perkins Caulfield Beyers
+IVP,1,38,35,true,,,Institutional Venture Partners
+Iconiq Capital,2,36,17,false,minimal_only,pe_growth_crossover,Iconiq Growth | ICONIQ
+CRV,1,35,34,true,,,Charles River Ventures
+Redpoint Ventures,1,35,29,true,,,Redpoint
+Thrive Capital,1,34,32,false,1_full_now,vc,Thrive
+Benchmark,1,33,26,true,,,Benchmark Capital
+Eight Roads Ventures,3,33,25,true,,,Eight Roads | Eight Road Ventures | Eight Roads Ventures India
+Craft Ventures,0,32,32,false,1_full_now,vc,
+Greycroft,1,32,29,true,,,Greycroft Partners
+Union Square Ventures,0,31,31,false,2_full_next,vc,
+Sapphire Ventures,1,31,30,false,1_full_now,vc,Sapphire
+Greylock,1,31,16,false,,,Greylock Partners
+Felicis Ventures,1,30,21,false,1_full_now,vc,Felicis
+Norwest Venture Partners,2,30,19,true,,,Norwest | Norwest Venture
+Bain Capital,5,30,18,false,minimal_only,pe_growth_crossover,Bain Capital Crypto | Bain Capital Tech Opportunities | Bain Capital Life Sciences | Bain Capital Credit | Bain Capital Private Equity
+Headline,2,28,18,false,1_full_now,vc,e.ventures | Headline Asia
+Mayfield,1,28,12,false,,,Mayfield Fund
+Emergence Capital,1,27,26,true,,,Emergence
+Lux Capital,1,27,26,false,1_full_now,vc,LUX
+Nvidia,0,26,26,false,minimal_only,corporate,
+Balderton Capital,1,26,25,true,,,Balderton
+Breakthrough Energy Ventures,1,25,24,false,3_full_later_inactive,vc,Breakthrough Energy
+BlackRock,4,25,20,false,minimal_only,pe_growth_crossover,BlackRock Private Equity Partners | BlackRock Alternatives | BlackRock Funds | BlackRock LTPC
+KKR,3,25,20,false,minimal_only,pe_growth_crossover,Kohlberg Kravis Roberts (KKR) | KKR (Kohlberg Kravis Roberts & Co.) | KKR & Co.
+Canaan Partners,1,25,17,false,1_full_now,vc,Canaan
+Glilot Capital Partners,2,25,12,true,,,Glilot Capital | Glilot+
+TPG,9,25,10,false,minimal_only,pe_growth_crossover,TPG Rise Climate | TPG Capital | TPG Growth | TPG Rise Fund | TPG's The Rise Fund | The Rise Fund (TPG) | TPG Biotech | TPG Rise | TPG Sourcing Advisors
+Tencent,1,24,23,false,minimal_only,corporate,Tencent Holdings Limited
+Ribbit Capital,1,24,23,false,3_full_later_inactive,vc,Ribbit
+B Capital Group,1,24,18,true,,,B Capital
+M12,4,24,13,false,minimal_only,cvc,Microsoft M12 | M12 (Microsoft's venture fund) | M12 (Microsoft Venture Fund) | M12 (Microsoft Ventures)
+Coinbase Ventures,1,23,21,false,minimal_only,cvc,Coinbase
+Dell Technologies Capital,2,23,19,false,minimal_only,cvc,Dell | Dell Technologies
+Team8,2,23,17,true,,,Team8 Capital | Team8 Enterprise
+500 Global,3,23,9,false,minimal_only,accelerator,500 Startups | 500 Startups Canada | 500 Startups Japan
+Pitango,5,23,5,true,,,Pitango Venture Capital | Pitango First | TDJ Pitango Ventures | Pitango HealthTech | Pitango VC
+Matrix Partners,0,22,22,false,2_full_next,vc,
+Creandum,0,22,22,false,1_full_now,vc,
+Nexus Venture Partners,0,22,22,false,2_full_next,vc,
+Global Founders Capital,1,22,21,true,,,Global Founders
+Google,1,22,21,false,minimal_only,corporate,Google AI Future Fund
+Citi Ventures,1,22,19,false,minimal_only,cvc,Citi
+Goldman Sachs Asset Management,3,22,16,false,minimal_only,pe_growth_crossover,Goldman Sachs Alternatives | Goldman Sachs Alternatives (Growth Equity) | Goldman Sachs Growth Equity
+Bpifrance,3,22,15,false,minimal_only,sovereign_gov_bank,Bpifrance Digital Venture | Bpifrance Large Venture | BPI France
+Blackbird Ventures,2,22,15,true,,,Blackbird | Blackbird Ventures Australia
+Alumni Ventures,0,21,21,false,1_full_now,vc,
+Vista Equity Partners,0,20,20,false,minimal_only,pe_growth_crossover,
+EQT Ventures,0,20,20,false,3_full_later_inactive,vc,
+Blume Ventures,0,20,20,false,1_full_now,vc,
+NFX,1,20,19,true,,,Gigi Levy-Weiss (NFX)
+Initialized Capital,1,20,19,true,,,Initialized
+DCVC,2,20,18,false,2_full_next,vc,DCVC (Data Collective) | DCVC Bio
+Qualcomm Ventures,1,20,16,false,minimal_only,cvc,Qualcomm
+TCV,2,20,16,false,1_full_now,vc,Technology Crossover Ventures (TCV) | Technology Crossover Ventures
+FirstMark Capital,1,20,14,true,,,FirstMark
+YL Ventures,0,19,19,false,2_full_next,vc,
+GIC,2,19,17,false,minimal_only,sovereign_gov_bank,GIC Private | GIC Private Equity
+Cisco Investments,1,19,17,false,minimal_only,cvc,Cisco
+Wing Venture Capital,2,19,16,false,2_full_next,vc,Wing VC | Wing Ventures
+Elevation Capital,0,18,18,false,2_full_next,vc,
+TLV Partners,0,18,18,false,3_full_later_inactive,vc,
+ARCH Venture Partners,1,18,17,false,3_full_later_inactive,vc,ARCH Venture
+Ten Eleven Ventures,2,18,15,false,2_full_next,vc,TenEleven Ventures | TenEleven
+F-Prime Capital,2,18,14,false,3_full_later_inactive,vc,F-Prime | F-Prime Capital Partners
+Point Nine Capital,1,18,12,true,,,Point Nine
+Blackstone,3,18,12,false,minimal_only,pe_growth_crossover,Blackstone Growth | Blackstone Infrastructure Partners | Blackstone Credit
+Blumberg Capital,0,17,17,false,3_full_later_inactive,vc,
+Point72 Ventures,1,17,16,false,minimal_only,cvc,Point72
+Forgepoint Capital,1,17,16,false,1_full_now,vc,Forgepoint Capital International
+Lowercarbon Capital,0,16,16,false,3_full_later_inactive,vc,
+Costanoa Ventures,0,16,16,false,2_full_next,vc,
+Techstars,0,16,16,false,minimal_only,accelerator,
+Partech,3,16,13,true,,,Partech Capital Partners | Partech Partners | Partech Ventures
+LocalGlobe,1,16,13,true,,,Local Globe
+Greenoaks,1,16,10,false,minimal_only,pe_growth_crossover,Greenoaks Capital
+Ballistic Ventures,0,15,15,false,1_full_now,vc,
+Addition,0,15,15,false,2_full_next,vc,
+Energy Impact Partners,0,15,15,false,2_full_next,vc,
+Unusual Ventures,0,15,15,false,2_full_next,vc,
+TA Associates,1,15,14,false,minimal_only,pe_growth_crossover,TA Associates Management
+Highland Europe,1,15,14,true,,,Highland Capital Partners Europe
+Z47,1,15,6,false,1_full_now,vc,Matrix Partners India
+MassMutual Ventures,0,14,14,false,minimal_only,cvc,
+Goodwater Capital,0,14,14,false,1_full_now,vc,
+M Ventures,0,14,14,false,2_full_next,vc,
+Venrock,1,14,13,true,,,Venrock Healthcare Capital Partners
+Nyca Partners,1,14,13,false,2_full_next,vc,NyCa Investment Partners
+Alven,1,14,13,true,,,Alven Capital
+March Capital,1,14,13,false,3_full_later_inactive,vc,March Capital Partners
+Antler,2,14,12,false,minimal_only,accelerator,Antler Australia | Antler Elevate
+Westbridge Capital,1,14,12,false,1_full_now,vc,WestBridge Capital Partners
+PayPal Ventures,1,14,11,false,minimal_only,cvc,PayPal
+Aleph,2,14,11,false,2_full_next,vc,Aleph VC | Aleph Venture Capital
+PSG,1,14,10,false,minimal_only,pe_growth_crossover,PSG Equity
+Comcast Ventures,0,13,13,false,minimal_only,cvc,
+Molten Ventures,0,13,13,false,3_full_later_inactive,vc,
+Chiratae Ventures,0,13,13,false,3_full_later_inactive,vc,
+Susa Ventures,0,13,13,false,3_full_later_inactive,vc,
+Breyer Capital,0,13,13,false,2_full_next,vc,
+SYN Ventures,0,13,13,false,2_full_next,vc,
+Beenext,1,13,12,true,,,BEENEXT Capital
+Cyberstarts,1,13,12,false,1_full_now,vc,Cyberstarts VC
+Valar Ventures,1,13,12,false,3_full_later_inactive,vc,Valar
+Prosus Ventures,1,13,11,false,minimal_only,cvc,Prosus
+ClearSky,1,13,11,false,3_full_later_inactive,vc,ClearSky Security
+Paladin Capital Group,1,13,8,false,3_full_later_inactive,vc,Paladin Capital
+Fin Capital,0,12,12,false,3_full_later_inactive,vc,
+Vertex Ventures,0,12,12,false,3_full_later_inactive,vc,
+Zeev Ventures,0,12,12,false,2_full_next,vc,
+Alexandria Venture Investments,0,12,12,false,minimal_only,cvc,
+Evolution Equity Partners,0,12,12,false,1_full_now,vc,
+Kindred Ventures,0,12,12,false,2_full_next,vc,
+TTV Capital,0,12,12,false,2_full_next,vc,
+Snowflake Ventures,1,12,11,false,minimal_only,cvc,Snowflake
+SOSV,1,12,11,false,minimal_only,accelerator,SOSV/HAX
+Premji Invest,1,12,11,false,minimal_only,pe_growth_crossover,Premji Invest (US)
+F2 Venture Capital,1,12,11,true,,,F2 Capital
+Toyota Ventures,1,12,10,false,minimal_only,cvc,Toyota
+European Innovation Council,1,12,7,false,minimal_only,sovereign_gov_bank,EIC Fund
+Valor Equity Partners,0,11,11,false,2_full_next,vc,
+Gradient Ventures,0,11,11,false,minimal_only,cvc,
+Endeavor Catalyst,0,11,11,false,2_full_next,vc,
+Mosaic Ventures,0,11,11,false,3_full_later_inactive,vc,
+Draper Associates,0,11,11,false,1_full_now,vc,
+Acrew Capital,1,11,10,false,3_full_later_inactive,vc,Acrew
+Permira,1,11,10,false,minimal_only,pe_growth_crossover,Permira Growth Opportunities
+Accomplice,1,11,6,false,3_full_later_inactive,vc,Accomplice VC
+Plug and Play,1,11,5,false,minimal_only,accelerator,Plug and Play Tech Center
+Hanaco Ventures,0,10,10,false,3_full_later_inactive,vc,
+Capital One Ventures,0,10,10,false,minimal_only,cvc,
+Casdin Capital,0,10,10,false,minimal_only,pe_growth_crossover,
+U.S. Venture Partners,0,10,10,false,3_full_later_inactive,vc,
+Sierra Ventures,0,10,10,false,3_full_later_inactive,vc,
+Inovia Capital,0,10,10,false,2_full_next,vc,
+Francisco Partners,0,10,10,false,minimal_only,pe_growth_crossover,
+Drive Capital,0,10,10,false,3_full_later_inactive,vc,
+OTB Ventures,0,10,10,false,3_full_later_inactive,vc,
+Altimeter Capital,0,10,10,false,minimal_only,pe_growth_crossover,
+Jump Capital,0,10,10,false,1_full_now,vc,
+Flourish Ventures,0,10,10,false,3_full_later_inactive,vc,
+Soma Capital,0,10,10,false,3_full_later_inactive,vc,
+Lifeline Ventures,0,10,10,false,1_full_now,vc,
+Tribe Capital,0,10,10,false,2_full_next,vc,
+Eurazeo,0,10,10,false,minimal_only,pe_growth_crossover,
+FJ Labs,0,10,10,false,3_full_later_inactive,vc,
+Kalaari Capital,0,10,10,false,3_full_later_inactive,vc,
+Amplify Partners,0,10,10,false,3_full_later_inactive,vc,
+EQT,1,10,8,false,2_full_next,vc,EQT Partners
+Makers Fund,0,9,9,false,3_full_later_inactive,vc,
+Microsoft,0,9,9,false,minimal_only,corporate,
+OrbiMed,0,9,9,false,3_full_later_inactive,vc,
+Dragoneer Investment Group,0,9,9,false,minimal_only,pe_growth_crossover,
+Ame Cloud Ventures,0,9,9,false,3_full_later_inactive,vc,
+Innovation Endeavors,0,9,9,false,2_full_next,vc,
+Celesta Capital,0,9,9,false,3_full_later_inactive,vc,
+CapitalG,0,9,9,false,minimal_only,cvc,
+Flex Capital,0,9,9,false,2_full_next,vc,
+Steadview Capital,0,9,9,false,minimal_only,pe_growth_crossover,
+Wavemaker Partners,0,9,9,false,3_full_later_inactive,vc,
+OMERS Ventures,0,9,9,false,minimal_only,sovereign_gov_bank,
+OSS Capital,0,9,9,false,2_full_next,vc,
+Oak HC/FT,0,9,9,false,2_full_next,vc,
+Abstract Ventures,0,9,9,false,2_full_next,vc,
+Advent International,0,9,9,false,minimal_only,pe_growth_crossover,
+Jungle Ventures,0,9,9,false,3_full_later_inactive,vc,
+Notable Capital,0,9,9,false,1_full_now,vc,
+DST Global,0,9,9,false,minimal_only,pe_growth_crossover,
+Base10 Partners,0,9,9,false,2_full_next,vc,
+OCA Ventures,0,9,9,false,3_full_later_inactive,vc,
+Transformation Capital,0,9,9,false,1_full_now,vc,
+Quiet Capital,0,9,9,false,3_full_later_inactive,vc,
+Horizons Ventures,0,9,9,false,3_full_later_inactive,vc,
+FTV Capital,0,9,9,false,minimal_only,pe_growth_crossover,
+Emerson Collective,0,9,9,false,minimal_only,family_office_philanthropy,
+Fidelity,0,9,9,false,minimal_only,pe_growth_crossover,
+nVentures,3,9,6,false,minimal_only,cvc,N Ventures (NVIDIA) | NVIDIA NVentures | Nvidia Ventures
+Google for Startups,2,9,2,false,minimal_only,accelerator,Google Accelerator | Google for Startups Accelerator: Black Founders
+Runa Capital,0,8,8,false,3_full_later_inactive,vc,
+Obvious Ventures,0,8,8,false,3_full_later_inactive,vc,
+Congruent Ventures,0,8,8,false,2_full_next,vc,
+Bond,0,8,8,false,check_identity,check,
+Neo,0,8,8,false,check_identity,check,
+RA Capital Management,0,8,8,false,minimal_only,pe_growth_crossover,
+AlleyCorp,0,8,8,false,2_full_next,vc,
+Radical Ventures,0,8,8,false,2_full_next,vc,
+Alpha Wave Global,0,8,8,false,minimal_only,pe_growth_crossover,
+Databricks,0,8,8,false,minimal_only,corporate,
+Greenfield Partners,0,8,8,false,1_full_now,vc,
+Paradigm,0,8,8,false,2_full_next,vc,
+Sutter Hill Ventures,0,8,8,false,2_full_next,vc,
+Georgian,0,8,8,false,2_full_next,vc,
+Basis Set Ventures,0,8,8,false,2_full_next,vc,
+Munich Re Ventures,0,8,8,false,minimal_only,cvc,
+Shell Ventures,0,8,8,false,minimal_only,cvc,
+Flint Capital,0,8,8,false,3_full_later_inactive,vc,
+In-Q-Tel,0,8,8,false,minimal_only,sovereign_gov_bank,
+DFJ Growth,0,8,8,false,3_full_later_inactive,vc,
+Forerunner Ventures,0,8,8,false,3_full_later_inactive,vc,
+boldstart ventures,0,8,8,false,3_full_later_inactive,vc,
+Atlas Venture,0,8,8,false,3_full_later_inactive,vc,
+AIX Ventures,0,8,8,false,2_full_next,vc,
+NewView Capital,0,8,8,false,3_full_later_inactive,vc,
+BDC Capital,0,8,8,false,minimal_only,sovereign_gov_bank,
+Okta Ventures,0,8,8,false,minimal_only,cvc,
+Riverwood Capital,0,8,8,false,minimal_only,pe_growth_crossover,
+Qumra Capital,0,8,8,false,1_full_now,vc,
+Edison Partners,0,7,7,false,minimal_only,pe_growth_crossover,
+AlbionVC,0,7,7,false,3_full_later_inactive,vc,
+Idinvest Partners,0,7,7,false,3_full_later_inactive,vc,
+EDBI,0,7,7,false,minimal_only,sovereign_gov_bank,
+Stripes,0,7,7,false,3_full_later_inactive,vc,
+Relay Ventures,0,7,7,false,3_full_later_inactive,vc,
+Theory Ventures,0,7,7,false,1_full_now,vc,
+CrowdStrike,0,7,7,false,minimal_only,corporate,
+Crosslink Capital,0,7,7,false,3_full_later_inactive,vc,
+Together Fund,0,7,7,false,2_full_next,vc,
+Moore Strategic Ventures,0,7,7,false,minimal_only,cvc,
+M13,0,7,7,false,2_full_next,vc,
+Novo Holdings,0,7,7,false,minimal_only,sovereign_gov_bank,
+Liquid 2 Ventures,0,7,7,false,3_full_later_inactive,vc,
+Silicon Valley Bank,0,7,7,false,minimal_only,sovereign_gov_bank,
+Seeds Capital,0,7,7,false,minimal_only,accelerator,
+Lockheed Martin Ventures,0,7,7,false,minimal_only,cvc,
+Sixth Street Growth,0,7,7,false,minimal_only,pe_growth_crossover,
+Caffeinated Capital,0,7,7,false,3_full_later_inactive,vc,
+Long Journey Ventures,0,7,7,false,3_full_later_inactive,vc,
+Decibel Partners,0,7,7,false,2_full_next,vc,
+pi Ventures,0,7,7,false,3_full_later_inactive,vc,
+Amazon,0,7,7,false,minimal_only,corporate,
+Stepstone Group,0,7,7,false,minimal_only,pe_growth_crossover,
+Vitruvian Partners,0,7,7,false,minimal_only,pe_growth_crossover,
+Mastercard,0,7,7,false,minimal_only,corporate,
+Griffin Gaming Partners,0,7,7,false,3_full_later_inactive,vc,
+Activate Capital,0,7,7,false,3_full_later_inactive,vc,
+Climate Capital,0,7,7,false,exclude,not_institution,
+Koch Disruptive Technologies,0,7,7,false,minimal_only,cvc,
+Anthos Capital,0,7,7,false,3_full_later_inactive,vc,
+NextView Ventures,0,7,7,false,3_full_later_inactive,vc,
+HOF Capital,0,7,7,false,3_full_later_inactive,vc,
+Tapestry VC,0,7,7,false,3_full_later_inactive,vc,
+Illumina Ventures,0,7,7,false,minimal_only,cvc,
+Hitachi Ventures,0,7,7,false,minimal_only,cvc,
+Prosperity7 Ventures,0,7,7,false,minimal_only,cvc,
+Grove Ventures,0,7,7,false,3_full_later_inactive,vc,
+Jerusalem Venture Partners,0,7,7,false,3_full_later_inactive,vc,
+Qatar Investment Authority,0,7,7,false,minimal_only,sovereign_gov_bank,
+Updata Partners,0,7,7,false,minimal_only,pe_growth_crossover,
+Ignition Partners,0,7,7,false,3_full_later_inactive,vc,
+Hetz Ventures,0,7,7,false,1_full_now,vc,
+Uncorrelated Ventures,0,7,7,false,3_full_later_inactive,vc,
+firstminute capital,0,7,7,false,2_full_next,vc,
+RTP Global,0,7,7,false,3_full_later_inactive,vc,
+PeakSpan Capital,0,7,7,false,3_full_later_inactive,vc,
+CPP Investments,0,7,7,false,minimal_only,sovereign_gov_bank,
+National Grid Partners,0,7,7,false,minimal_only,cvc,
+Heavybit,0,7,7,false,minimal_only,accelerator,
+Valor Capital Group,0,6,6,false,3_full_later_inactive,vc,
+Promus Ventures,0,6,6,false,3_full_later_inactive,vc,
+Lead Edge Capital,0,6,6,false,minimal_only,pe_growth_crossover,
+Openspace Ventures,0,6,6,false,3_full_later_inactive,vc,
+Merlin Ventures,0,6,6,false,1_full_now,vc,
+Brighton Park Capital,0,6,6,false,minimal_only,pe_growth_crossover,
+Versant Ventures,0,6,6,false,3_full_later_inactive,vc,
+Flybridge,0,6,6,false,3_full_later_inactive,vc,
+TQ Ventures,0,6,6,false,3_full_later_inactive,vc,
+IvyCap Ventures,0,6,6,false,3_full_later_inactive,vc,
+Portage Ventures,0,6,6,false,3_full_later_inactive,vc,
+European Investment Bank,0,6,6,false,minimal_only,sovereign_gov_bank,
+Viking Global Investors,0,6,6,false,minimal_only,pe_growth_crossover,
+Canapi Ventures,0,6,6,false,3_full_later_inactive,vc,
+Astanor Ventures,0,6,6,false,3_full_later_inactive,vc,
+Felix Capital,0,6,6,false,3_full_later_inactive,vc,
+Visa,0,6,6,false,minimal_only,corporate,
+Trifecta Capital,0,6,6,false,minimal_only,pe_growth_crossover,
+Samsung Ventures,0,6,6,false,minimal_only,cvc,
+Operator Collective,0,6,6,false,3_full_later_inactive,vc,
+Altos Ventures,0,6,6,false,3_full_later_inactive,vc,
+Alphabet,0,6,6,false,minimal_only,corporate,
+Pioneer Fund,0,6,6,false,3_full_later_inactive,vc,
+StageOne Ventures,0,6,6,false,3_full_later_inactive,vc,
+Databricks Ventures,0,6,6,false,minimal_only,cvc,
+GSV Ventures,0,6,6,false,3_full_later_inactive,vc,
+Swisscom Ventures,0,6,6,false,minimal_only,cvc,
+Sanofi Ventures,0,6,6,false,minimal_only,cvc,
+Hustle Fund,0,6,6,false,3_full_later_inactive,vc,
+Omidyar Network,0,6,6,false,minimal_only,family_office_philanthropy,
+Stripe,0,6,6,false,minimal_only,corporate,
+Lightbox,0,6,6,false,check_identity,check,
+Washington Harbour Partners,0,6,6,false,1_full_now,vc,
+Capricorn Investment Group,0,6,6,false,minimal_only,family_office_philanthropy,
+Red Dot Capital Partners,0,6,6,false,2_full_next,vc,
+Left Lane Capital,0,6,6,false,3_full_later_inactive,vc,
+Wipro Ventures,0,6,6,false,minimal_only,cvc,
+Smash Capital,0,6,6,false,2_full_next,vc,
+Sofina,0,6,6,false,minimal_only,pe_growth_crossover,
+SE Ventures,0,6,6,false,minimal_only,cvc,
+Wellington Management,0,6,6,false,minimal_only,pe_growth_crossover,
+Ridge Ventures,0,6,6,false,2_full_next,vc,
+Better Tomorrow Ventures,0,6,6,false,2_full_next,vc,
+Better Capital,0,6,6,false,3_full_later_inactive,vc,
+OMERS Growth Equity,0,6,6,false,minimal_only,sovereign_gov_bank,
+Afore Capital,0,6,6,false,3_full_later_inactive,vc,
+Mizmaa Ventures,0,6,6,false,2_full_next,vc,
+Montage Ventures,0,6,6,false,3_full_later_inactive,vc,
+Motive Partners,0,6,6,false,minimal_only,pe_growth_crossover,
+Storm Ventures,0,6,6,false,3_full_later_inactive,vc,
+Euclidean Capital,0,6,6,false,minimal_only,family_office_philanthropy,
+US National Science Foundation,0,6,6,false,minimal_only,sovereign_gov_bank,
+Inner Loop Capital,0,6,6,false,3_full_later_inactive,vc,
+Boehringer Ingelheim Venture Fund,0,6,6,false,minimal_only,cvc,
+Cota Capital,0,6,6,false,2_full_next,vc,
+Forward Partners,0,6,6,false,3_full_later_inactive,vc,
+Credo Ventures,0,6,6,false,3_full_later_inactive,vc,
+3one4 Capital,0,6,6,false,3_full_later_inactive,vc,
+SoftBank Ventures Asia,1,6,5,false,minimal_only,cvc,SoftBank Ventures Korea
+Amity Ventures,0,5,5,false,3_full_later_inactive,vc,
+Section 32,0,5,5,false,check_identity,check,
+Maor Investments,0,5,5,false,2_full_next,vc,
+Level Equity,0,5,5,false,minimal_only,pe_growth_crossover,
+Mantis VC,0,5,5,false,1_full_now,vc,
+Angular Ventures,0,5,5,false,3_full_later_inactive,vc,
+Canary,0,5,5,false,check_identity,check,
+LG Technology Ventures,0,5,5,false,minimal_only,cvc,
+Mango Capital,0,5,5,false,3_full_later_inactive,vc,
+ServiceNow Ventures,0,5,5,false,minimal_only,cvc,
+Lightrock,0,5,5,false,minimal_only,pe_growth_crossover,
+Generation Investment Management,0,5,5,false,minimal_only,pe_growth_crossover,
+SNR,0,5,5,false,check_identity,check,
+SIG Venture Capital,0,5,5,false,3_full_later_inactive,vc,
+Baidu,0,5,5,false,minimal_only,corporate,
+Optum Ventures,0,5,5,false,minimal_only,cvc,
+Novartis Venture Fund,0,5,5,false,minimal_only,cvc,
+Inventus Capital,0,5,5,false,3_full_later_inactive,vc,
+Lowercase Capital,0,5,5,false,3_full_later_inactive,vc,
+Baird Capital,0,5,5,false,minimal_only,pe_growth_crossover,
+Pfizer,0,5,5,false,minimal_only,corporate,
+Singular,0,5,5,false,check_identity,check,
+Pfizer Ventures,0,5,5,false,minimal_only,cvc,
+Picture Capital,0,5,5,false,1_full_now,vc,
+Air Street Capital,0,5,5,false,2_full_next,vc,
+Activant Capital,0,5,5,false,minimal_only,pe_growth_crossover,
+Norrsken VC,0,5,5,false,3_full_later_inactive,vc,
+Amino Collective,0,5,5,false,2_full_next,vc,
+Engine Ventures,0,5,5,false,check_identity,check,
+HTGF,0,5,5,false,3_full_later_inactive,vc,
+Playfair Capital,0,5,5,false,3_full_later_inactive,vc,
+HSBC,0,5,5,false,minimal_only,sovereign_gov_bank,
+Energize Ventures,0,5,5,false,3_full_later_inactive,vc,
+Endiya Partners,0,5,5,false,3_full_later_inactive,vc,
+Polychain Capital,0,5,5,false,3_full_later_inactive,vc,
+Vertical Venture Partners,0,5,5,false,3_full_later_inactive,vc,
+Practica Capital,0,5,5,false,3_full_later_inactive,vc,
+NGP Capital,0,5,5,false,3_full_later_inactive,vc,
+Prelude Ventures,0,5,5,false,3_full_later_inactive,vc,
+Venture Guides,0,5,5,false,check_identity,check,
+Prime Movers Lab,0,5,5,false,3_full_later_inactive,vc,
+Ventech,0,5,5,true,,,
+AMD,0,5,5,false,minimal_only,corporate,
+InfoEdge Ventures,0,5,5,false,3_full_later_inactive,vc,
+ING,0,5,5,false,minimal_only,sovereign_gov_bank,
+Elsewhere Partners,0,5,5,false,minimal_only,pe_growth_crossover,
+Corner Ventures,0,5,5,false,check_identity,check,
+Firebolt Ventures,0,5,5,false,3_full_later_inactive,vc,
+Quantonation,0,5,5,false,3_full_later_inactive,vc,
+Five Elms Capital,0,5,5,false,minimal_only,pe_growth_crossover,
+Arctern Ventures,0,5,5,false,2_full_next,vc,
+Charlesbank Capital Partners,0,5,5,false,minimal_only,pe_growth_crossover,
+Bonfire Ventures,0,5,5,false,3_full_later_inactive,vc,
+Rainfall Ventures,0,5,5,false,3_full_later_inactive,vc,
+Flare Capital,0,5,5,false,3_full_later_inactive,vc,
+Origin Ventures,0,5,5,false,3_full_later_inactive,vc,
+Cowboy Ventures,0,5,5,false,3_full_later_inactive,vc,
+Truist Ventures,0,5,5,false,minimal_only,cvc,
+11.2 Capital,0,5,5,false,3_full_later_inactive,vc,
+Hearst Ventures,0,5,5,false,minimal_only,cvc,
+redalpine,0,5,5,false,3_full_later_inactive,vc,
+Artisanal Ventures,0,5,5,false,2_full_next,vc,
+Multicoin Capital,0,5,5,false,3_full_later_inactive,vc,
+Resolute Ventures,0,5,5,false,3_full_later_inactive,vc,
+CoinFund,0,5,5,false,3_full_later_inactive,vc,
+bp ventures,0,5,5,false,minimal_only,cvc,
+Morningside Ventures,0,5,5,false,3_full_later_inactive,vc,
+Zero Prime Ventures,0,5,5,false,3_full_later_inactive,vc,
+Crosspoint Capital Partners,0,5,5,false,minimal_only,pe_growth_crossover,
+Aramco Ventures,0,5,5,false,minimal_only,cvc,
+Almaz Capital,0,5,5,false,3_full_later_inactive,vc,
+Innovation Works,0,5,5,false,3_full_later_inactive,vc,
+Passion Capital,0,5,5,false,3_full_later_inactive,vc,
+Root Ventures,0,5,5,false,3_full_later_inactive,vc,
+Tesi,0,5,5,false,minimal_only,sovereign_gov_bank,
+Accel-KKR,0,5,5,false,minimal_only,pe_growth_crossover,
+Kfund,0,5,5,false,3_full_later_inactive,vc,
+Tanglin Venture Partners,0,5,5,false,3_full_later_inactive,vc,
+Meritech Capital Partners,0,5,5,false,3_full_later_inactive,vc,
+Insignia Ventures Partners,0,5,5,false,3_full_later_inactive,vc,
+Korelya Capital,0,5,5,false,3_full_later_inactive,vc,
+Inspired Capital,0,5,5,false,3_full_later_inactive,vc,
+Sanabil Investments,0,5,5,false,minimal_only,cvc,
+Synthesis Capital,0,5,5,false,3_full_later_inactive,vc,
+Icon Ventures,0,5,5,false,3_full_later_inactive,vc,
+FUSE,0,5,5,false,check_identity,check,
+SVB Capital,0,5,5,false,minimal_only,sovereign_gov_bank,
+Labcorp,0,5,5,false,minimal_only,corporate,
+Dimension Capital,0,5,5,false,3_full_later_inactive,vc,
+GreatPoint Ventures,0,5,5,false,3_full_later_inactive,vc,
+IBM Ventures,0,5,5,false,minimal_only,cvc,
+24haymarket,0,5,5,false,3_full_later_inactive,vc,
+Bling Capital,0,5,5,false,3_full_later_inactive,vc,
+Leaps by Bayer,0,5,5,false,minimal_only,cvc,
+Alibaba,0,5,5,false,minimal_only,corporate,
+Entree Capital,0,3,3,false,2_full_next,vc,
+"K1 Investment Management, LLC",0,1,1,false,minimal_only,pe_growth_crossover,
+Social+Capital,0,1,1,false,minimal_only,family_office_philanthropy,
+SoftBank Group Corp,0,1,1,false,minimal_only,corporate,
+monashees+,0,1,1,false,3_full_later_inactive,vc,
+Robert Bosch Venture Capital GmbH,0,1,1,false,minimal_only,cvc,

@@ -1,0 +1,1508 @@
+﻿a,b,reason,rounds_a,rounds_b
+Insight Partners,Insight Venture Partners,same_loose_key,152,13
+Accel,Accel Partners,same_loose_key,132,27
+Insight Partners,Insight Venture Management,same_loose_key,152,1
+Sequoia Capital,Sequoia Capital India,token_prefix,139,13
+Sequoia,Sequoia Capital,same_loose_key,10,139
+Andreessen Horowitz,Andreessen Horowitz (a16z),token_prefix,137,9
+Y Combinator,YC Combinator,typo,143,1
+Sequoia Capital,Sequoia Capital China,token_prefix,139,4
+Sequoia Capital,Sequoia Capital Global Equities,token_prefix,139,3
+Sequoia Capital,Sequoia Capital Southeast Asia,token_prefix,139,2
+Sequoia Capital,Sequoia Capital India's Surge,token_prefix,139,2
+Sequoia Capital,Sequoia Capital India (Surge),token_prefix,139,1
+Andreesen Horowitz,Andreessen Horowitz,typo,1,137
+Accel,Accel-KKR,token_prefix,132,5
+Accel,Accel Leaders Fund,token_prefix,132,2
+Accel,Accel Global Growth Fund,token_prefix,132,1
+Accel,Accel India,token_prefix,132,1
+Accel,Accel Solutions,token_prefix,132,1
+Accel,Accel Solutions Group,token_prefix,132,1
+Accel,Accel Ventures,same_loose_key,132,1
+Lightspeed,Lightspeed Venture Partners,same_loose_key,21,92
+Tiger Global,Tiger Global Management,same_loose_key,60,46
+General Catalyst,General Catalyst Partners,same_loose_key,96,4
+Lightspeed Venture Partners,Lightspeed Ventures,same_loose_key,92,6
+Lightspeed Partners,Lightspeed Venture Partners,same_loose_key,1,92
+Lightspeed Venture,Lightspeed Venture Partners,same_loose_key,1,92
+Lightspeed Venture Partners,Lightspeed Venture Partners Scout Fund,token_prefix,92,1
+Lightspeed Venture Partners,LVP,initialism,92,1
+Bessemer Venture Partners,Bessemer Ventures,same_loose_key,86,4
+Index,Index Ventures,same_loose_key,1,73
+Index Partners,Index Ventures,same_loose_key,1,73
+SoftBank,Softbank Vision Fund 2,token_prefix,16,48
+Bain Capital,Bain Capital Ventures,same_loose_key,18,46
+SoftBank Vision Fund,Softbank Vision Fund 2,token_prefix,9,48
+Google,Google Ventures,same_loose_key,21,33
+NEA,New Enterprise Associates,initialism,24,30
+Salesforce,Salesforce Ventures,same_loose_key,6,47
+Softbank Vision Fund 2,SoftBank Vision Fund II,typo,48,2
+Insight Venture Partners,IVP,initialism,13,35
+Coatue,Coatue Management,same_loose_key,34,13
+Intel,Intel Capital,same_loose_key,4,40
+Temasek,Temasek Holdings,same_loose_key,37,7
+GV,GV (Google Ventures),token_prefix,34,9
+Goldman Sachs,Goldman Sachs Asset Management,token_prefix,26,16
+Google Ventures,GV (Google Ventures),parenthetical_alias,33,9
+First Round,First Round Capital,same_loose_key,2,38
+Insignia Ventures Partners,IVP,initialism,5,35
+Kleiner Perkins,Kleiner Perkins Caufield & Byers,token_prefix,37,1
+Kleiner Perkins,Kleiner Perkins Caulfield Beyers,token_prefix,37,1
+Institutional Venture Partners,IVP,initialism,3,35
+IVP,IVP (Insight Venture Partners),token_prefix,35,1
+Interactive Venture Partners,IVP,initialism,1,35
+Indaco Venture Partners,IVP,initialism,1,35
+GV,GV (formerly Google Ventures),token_prefix,34,1
+True Capital Management,True Ventures,same_loose_key,1,34
+True Equity,True Ventures,same_loose_key,1,34
+New Enterprise Associates,New Enterprise Associates (NEA),token_prefix,30,5
+Redpoint,Redpoint Ventures,same_loose_key,6,29
+Charles River Ventures,CRV,initialism,1,34
+Thrive,Thrive Capital,same_loose_key,2,32
+Google Ventures,GV (formerly Google Ventures),parenthetical_alias,33,1
+Peak XV,Peak XV Partners,same_loose_key,5,28
+Benchmark,Benchmark Capital,same_loose_key,26,7
+Greycroft,Greycroft Partners,same_loose_key,29,3
+Sapphire,Sapphire Ventures,same_loose_key,1,30
+New Enterprise Associates,New Enterprise Associates (NEA) and SR One,token_prefix,30,1
+Matrix Partners,Matrix Partners India,token_prefix,22,9
+Greylock,Greylock Partners,same_loose_key,16,15
+Scale Capital,Scale Venture Partners,same_loose_key,1,29
+Goldman Sachs,Goldman Sachs Alternatives,token_prefix,26,4
+Eight Roads,Eight Roads Ventures,same_loose_key,5,25
+Felicis,Felicis Ventures,same_loose_key,9,21
+Foundation Capital,Foundation Holdings,same_loose_key,28,1
+Peak,Peak XV Partners,token_prefix,1,28
+Norwest,Norwest Venture Partners,same_loose_key,10,19
+NEA,New Enterprise Associates (NEA),parenthetical_alias,24,5
+Accel Partners,Accel Ventures,same_loose_key,27,1
+Goldman Sachs,Goldman Sachs Investment Partners,same_loose_key,26,2
+Tencent,Tencent Holdings,same_loose_key,23,5
+EQT,EQT Ventures,same_loose_key,8,20
+Mayfield,Mayfield Fund,same_loose_key,12,16
+Lightspeed,Lightspeed Ventures,same_loose_key,21,6
+Google,Google Accelerator,token_prefix,21,6
+Emergence,Emergence Capital,same_loose_key,1,26
+Emergence Capital,Emergence Equity Management,same_loose_key,26,1
+Nvidia,NVIDIA NVentures,token_prefix,26,1
+Nvidia,Nvidia Ventures,same_loose_key,26,1
+LUX,Lux Capital,same_loose_key,1,26
+Goldman Sachs,Goldman Sachs Alternatives (Growth Equity),token_prefix,26,1
+Goldman Sachs,Goldman Sachs Growth Equity,token_prefix,26,1
+Goldman Sachs,Goldman Sachs Urban Investment Group,token_prefix,26,1
+Benchmark,Benchmark Capital Holdings,same_loose_key,26,1
+Eight Road Ventures,Eight Roads Ventures,typo,2,25
+N Ventures (NVIDIA),Nvidia,parenthetical_alias,1,26
+Balderton,Balderton Capital,same_loose_key,1,25
+Eight Roads Ventures,Eight Roads Ventures India,token_prefix,25,1
+Matrix,Matrix Partners,same_loose_key,4,22
+SoftBank,SoftBank Vision Fund,token_prefix,16,9
+SoftBank,SoftBank Group,same_loose_key,16,9
+Breakthrough Energy,Breakthrough Energy Ventures,same_loose_key,1,24
+Canaan,Canaan Partners,same_loose_key,8,17
+Lightspeed,Lightspeed India Partners,token_prefix,21,3
+Ribbit,Ribbit Capital,same_loose_key,1,23
+Matrix Capital Management,Matrix Partners,same_loose_key,2,22
+Nexus,Nexus Venture Partners,same_loose_key,2,22
+B Capital,B Capital Group,same_loose_key,6,18
+Sequoia Capital India,Sequoia India,same_loose_key,13,10
+Sequoia,Sequoia Capital India,token_prefix,10,13
+Bain Capital,Bain Capital Crypto,token_prefix,18,5
+Google,Google for Startups,token_prefix,21,2
+Matrix Partners,Matrix Partners China,token_prefix,22,1
+Coinbase,Coinbase Ventures,same_loose_key,2,21
+Glilot Capital,Glilot Capital Partners,same_loose_key,11,12
+KKR,Kohlberg Kravis Roberts (KKR),parenthetical_alias,20,3
+Lightspeed,Lightspeed India,token_prefix,21,1
+Lightspeed,Lightspeed Partners,same_loose_key,21,1
+Lightspeed,Lightspeed Venture,same_loose_key,21,1
+Lightspeed,Lightspeed Venture Partners Scout Fund,token_prefix,21,1
+Google,Google (via executives),token_prefix,21,1
+Google,Google AI Future Fund,token_prefix,21,1
+Google,Google DeepMind,token_prefix,21,1
+Google,Google for Startups Accelerator: Black Founders,token_prefix,21,1
+Global Founders,Global Founders Capital,same_loose_key,1,21
+BlackRock,BlackRock Private Equity Partners,token_prefix,20,2
+EQT Partners,EQT Ventures,same_loose_key,2,20
+Blume Equity,Blume Ventures,same_loose_key,2,20
+Citi,Citi Ventures,same_loose_key,3,19
+Dell,Dell Technologies Capital,token_prefix,3,19
+Team8,Team8 Capital,same_loose_key,17,5
+Kindred Capital,Kindred Ventures,same_loose_key,10,12
+GFC,Global Founders Capital,initialism,1,21
+SoftBank,SoftBank Ventures Asia,token_prefix,16,5
+SoftBank,SoftBank Latin America Fund,token_prefix,16,5
+Bain Capital,Bain Capital Tech Opportunities,token_prefix,18,3
+Vista,Vista Equity Partners,same_loose_key,1,20
+Vista Equity Partners,Vista Venture Partners,same_loose_key,20,1
+BlackRock,BlackRock Alternatives,token_prefix,20,1
+BlackRock,BlackRock Funds,same_loose_key,20,1
+BlackRock,BlackRock LTPC,token_prefix,20,1
+KKR,KKR (Kohlberg Kravis Roberts & Co.),token_prefix,20,1
+KKR,KKR & Co.,same_loose_key,20,1
+Sequoia,Sequoia India,token_prefix,10,10
+Bain Capital,Bain Capital Life Sciences,token_prefix,18,2
+Norwest Venture,Norwest Venture Partners,same_loose_key,1,19
+Initialized,Initialized Capital,same_loose_key,1,19
+Dell Technologies,Dell Technologies Capital,same_loose_key,1,19
+Qualcomm,Qualcomm Ventures,same_loose_key,4,16
+Blackbird,Blackbird Ventures,same_loose_key,5,15
+FirstMark,FirstMark Capital,same_loose_key,6,14
+Vertex Ventures,Vertex Ventures Israel,token_prefix,12,8
+Gigi Levy-Weiss (NFX),NFX,parenthetical_alias,1,19
+SoftBank,SoftBank Investment Advisers,same_loose_key,16,3
+Bain Capital,Bain Capital Credit,token_prefix,18,1
+Bain Capital,Bain Capital Private Equity,token_prefix,18,1
+Headline,Headline Asia,token_prefix,18,1
+B Capital Group,B Capital Partners,same_loose_key,18,1
+DCVC,DCVC (Data Collective),token_prefix,18,1
+DCVC,DCVC Bio,token_prefix,18,1
+ICONIQ,Iconiq Growth,token_prefix,1,18
+Cisco,Cisco Investments,same_loose_key,2,17
+M12,M12 - Microsoft's Venture Fund,token_prefix,13,6
+TCV,Technology Crossover Ventures (TCV),parenthetical_alias,16,3
+ARCH Venture Partners,AVP,initialism,17,2
+SoftBank,SoftBank Capital,same_loose_key,16,2
+SoftBank,SoftBank Vision Fund II,token_prefix,16,2
+ICONIQ,Iconiq Capital,same_loose_key,1,17
+GIC,GIC Private,token_prefix,17,1
+GIC,GIC Private Equity,token_prefix,17,1
+Team8,Team8 Enterprise,token_prefix,17,1
+ARCH Venture,ARCH Venture Partners,same_loose_key,1,17
+Wing VC,Wing Venture Capital,same_loose_key,2,16
+Bpifrance,Bpifrance Digital Venture,token_prefix,15,3
+Point Nine,Point Nine Capital,same_loose_key,6,12
+a16z,Andreessen Horowitz (a16z),parenthetical_alias,9,9
+SoftBank,SoftBank Latin America Ventures,token_prefix,16,1
+SoftBank,SoftBank Ventures,same_loose_key,16,1
+SoftBank,SoftBank Ventures Korea,token_prefix,16,1
+Point72,Point72 Ventures,same_loose_key,1,16
+Forgepoint Capital,Forgepoint Capital International,token_prefix,16,1
+Wing Venture Capital,Wing Ventures,same_loose_key,16,1
+Bpifrance,Bpifrance Large Venture,token_prefix,15,2
+Blackbird Ventures,Blackbird Ventures Australia,token_prefix,15,2
+F-Prime,F-Prime Capital,same_loose_key,3,14
+Valor Capital Group,Valor Equity Partners,same_loose_key,6,11
+Techstars,Techstart,typo,16,1
+Techstars,TechStart Ventures,typo,16,1
+BPI France,Bpifrance,typo,2,15
+Ten Eleven Ventures,TenEleven Ventures,typo,15,2
+TCV,Technology Crossover Ventures,initialism,16,1
+Addition,Addition Ventures,same_loose_key,15,1
+M Venture Partners,M Ventures,same_loose_key,2,14
+M-Fund,M Ventures,same_loose_key,2,14
+M-Fund VC,M Ventures,same_loose_key,2,14
+Pitango,Pitango Venture Capital,same_loose_key,5,11
+Greenoaks,Greenoaks Capital,same_loose_key,10,6
+Microsoft,Microsoft M12,token_prefix,9,7
+Ten Eleven Ventures,TenEleven,typo,15,1
+Local Globe,LocalGlobe,typo,3,13
+Sequoia Capital India,Sequoia Capital India's Surge,token_prefix,13,2
+TA Associates,TA Associates Management,same_loose_key,14,1
+Highland Capital Partners Europe,Highland Europe,same_loose_key,1,14
+F-Prime Capital,F-Prime Capital Partners,same_loose_key,14,1
+M12,M12 (Microsoft Venture Fund),token_prefix,13,2
+Blackstone,Blackstone Growth,token_prefix,12,3
+Entrepreneur First,Entrepreneurs First,typo,8,7
+PNC,Point Nine Capital,initialism,3,12
+Insight Venture Management,Insight Venture Partners,same_loose_key,1,13
+Sequoia Capital India,Sequoia Capital India (Surge),token_prefix,13,1
+Sequoia,Sequoia Capital China,token_prefix,10,4
+Mayfield,Mayfield India,token_prefix,12,2
+Venrock,Venrock Healthcare Capital Partners,token_prefix,13,1
+Partech,Partech Capital Partners,same_loose_key,13,1
+Partech,Partech Partners,same_loose_key,13,1
+Partech,Partech Ventures,same_loose_key,13,1
+NyCa Investment Partners,Nyca Partners,same_loose_key,1,13
+M12,M12 (Microsoft Ventures),token_prefix,13,1
+Alven,Alven Capital,same_loose_key,13,1
+March Capital,March Capital Partners,same_loose_key,13,1
+Vertex Ventures,Vertex Ventures Southeast Asia & India,token_prefix,12,2
+Vertex Ventures,Vertex Ventures US,token_prefix,12,2
+Glilot+,Glilot Capital Partners,same_loose_key,2,12
+Blackstone,Blackstone Infrastructure Partners,token_prefix,12,2
+Westbridge Capital,WestBridge Capital Partners,same_loose_key,12,2
+Valor Equity Partners,Valor Ventures,same_loose_key,11,3
+PayPal,PayPal Ventures,same_loose_key,3,11
+PSG,PSG Equity,same_loose_key,10,4
+Earlybird,Earlybird Venture Capital,same_loose_key,4,10
+BNP Paribas,BNP Paribas Développement,token_prefix,10,4
+a16z,a16z crypto,token_prefix,9,5
+Databricks,Databricks Ventures,same_loose_key,8,6
+Insight Venture Partners,IVP (Insight Venture Partners),parenthetical_alias,13,1
+Sequoia,Sequoia Capital Global Equities,token_prefix,10,3
+Matrix,Matrix Partners India,token_prefix,4,9
+Antler,Antler Australia,token_prefix,12,1
+Antler,Antler Elevate,token_prefix,12,1
+500 Startups,500 Startups Canada,token_prefix,12,1
+500 Startups,500 Startups Japan,token_prefix,12,1
+Glilot+,Glilot Capital,same_loose_key,2,11
+Beenext,BEENEXT Capital,same_loose_key,12,1
+Blackstone,Blackstone Credit,token_prefix,12,1
+Blackstone,Blackstone GV,token_prefix,12,1
+Cyberstarts,Cyberstarts VC,same_loose_key,12,1
+Valar,Valar Ventures,same_loose_key,1,12
+Evolution,Evolution Equity Partners,same_loose_key,1,12
+Evolution Equity Partners,Evolution VC,same_loose_key,12,1
+Evolution Equity Partners,Evolution VC Partners,same_loose_key,12,1
+Kindred Capital VC,Kindred Ventures,same_loose_key,1,12
+Prosus,Prosus Ventures,same_loose_key,2,11
+ClearSky,ClearSky Security,token_prefix,11,2
+Mosaic Capital,Mosaic Ventures,same_loose_key,2,11
+Draper,Draper Associates,token_prefix,2,11
+Polaris Partners,Polaris Ventures,same_loose_key,11,2
+Aleph,Aleph VC,same_loose_key,11,2
+TPG,TPG Rise Climate,token_prefix,10,3
+Madrona,Madrona Venture Group,same_loose_key,4,9
+Fidelity,Fidelity International Strategic Ventures,token_prefix,9,4
+Paladin Capital,Paladin Capital Group,same_loose_key,5,8
+Jerusalem Venture Partners,JVP,initialism,7,6
+Sequoia,Sequoia Capital Southeast Asia,token_prefix,10,2
+Sequoia,Sequoia Capital India's Surge,token_prefix,10,2
+SoftBank Group,SoftBank Investment Advisers,same_loose_key,9,3
+Pitango VC,Pitango Venture Capital,same_loose_key,1,11
+Valor Capital,Valor Equity Partners,same_loose_key,1,11
+Snowflake,Snowflake Ventures,same_loose_key,1,11
+Gradient,Gradient Ventures,same_loose_key,1,11
+SOSV,SOSV/HAX,token_prefix,11,1
+Mosaic,Mosaic Ventures,same_loose_key,1,11
+Premji Invest,Premji Invest (US),token_prefix,11,1
+Aleph,Aleph Venture Capital,same_loose_key,11,1
+F2 Capital,F2 Venture Capital,same_loose_key,1,11
+TPG,TPG Capital,same_loose_key,10,2
+TPG,TPG Growth,token_prefix,10,2
+TPG,TPG Rise Fund,token_prefix,10,2
+TPG,TPG's The Rise Fund,token_prefix,10,2
+Toyota,Toyota Ventures,same_loose_key,2,10
+Amplify Partners,Amplify Venture Partners,same_loose_key,10,2
+Microsoft,Microsoft Climate Innovation Fund,token_prefix,9,3
+OrbiMed,OrbiMed Israel Partners,token_prefix,9,3
+Dragoneer,Dragoneer Investment Group,same_loose_key,3,9
+Madrona Venture Group,Madrona Ventures,same_loose_key,9,3
+Fidelity,Fidelity Investments,same_loose_key,9,3
+Silver Lake,Silver Lake Waterman,token_prefix,8,4
+Munich Re,Munich Re Ventures,same_loose_key,4,8
+Meritech Capital,Meritech Capital Partners,same_loose_key,7,5
+Sequoia,Sequoia Capital India (Surge),token_prefix,10,1
+Sequoia,Sequoia China,token_prefix,10,1
+Sequoia,Sequoia Scout,token_prefix,10,1
+Sequoia,Sequoia Surge (now PeakXV),token_prefix,10,1
+SoftBank Vision Fund,SoftBank Vision Fund II,token_prefix,9,2
+SoftBank Capital,SoftBank Group,same_loose_key,2,9
+Norwest,Norwest Venture,same_loose_key,10,1
+Kindred Capital,Kindred Capital VC,same_loose_key,10,1
+TPG,TPG Biotech,token_prefix,10,1
+TPG,TPG Rise,token_prefix,10,1
+TPG,TPG Sourcing Advisors,token_prefix,10,1
+Acrew,Acrew Capital,same_loose_key,1,10
+Capital,Capital One Ventures,token_prefix,1,10
+Permira,Permira Growth Opportunities,token_prefix,10,1
+IQ Capital,IQ Ventures,same_loose_key,10,1
+Drive Capital,Drive Ventures,same_loose_key,10,1
+Altimeter,Altimeter Capital,same_loose_key,1,10
+Soma,Soma Capital,same_loose_key,1,10
+Lifeline,Lifeline Ventures,same_loose_key,1,10
+Tribe,Tribe Capital,same_loose_key,1,10
+Trinity Capital,Trinity Ventures,same_loose_key,2,9
+a16z,a16z Bio + Health,token_prefix,9,2
+a16z,a16z speedrun,token_prefix,9,2
+Fidelity,Fidelity Management and Research Company,token_prefix,9,2
+T. Rowe Price,T. Rowe Price Associates,token_prefix,8,3
+Bond,Bond Capital,same_loose_key,8,3
+SBI Holdings,SBI Investment,same_loose_key,3,8
+Shell,Shell Ventures,same_loose_key,3,8
+DFJ,DFJ Growth,token_prefix,3,8
+Decibel,Decibel Partners,same_loose_key,4,7
+Amazon,Amazon Climate Pledge Fund,token_prefix,7,4
+Accomplice,Accomplice VC,same_loose_key,6,5
+Plug and Play,Plug and Play Tech Center,token_prefix,5,6
+The Rise Fund (TPG),TPG,parenthetical_alias,1,10
+SoftBank Group,SoftBank Ventures,same_loose_key,9,1
+EQT,EQT Partners,same_loose_key,8,2
+EQT,EQT VIII,token_prefix,8,2
+High-Tech Gründerfonds,High Tech Gründerfonds (HTGF),token_prefix,9,1
+Microsoft,Microsoft Climate Fund,token_prefix,9,1
+Microsoft,Microsoft Venture Fund,same_loose_key,9,1
+Microsoft,Microsoft's M12,token_prefix,9,1
+e& capital,e.ventures,same_loose_key,1,9
+Madrona Venture Group,Madrona Venture Partners,same_loose_key,9,1
+Steadview,Steadview Capital,same_loose_key,1,9
+Wavemaker,Wavemaker Partners,same_loose_key,1,9
+Abstract,Abstract Ventures,same_loose_key,1,9
+Jungle Capital,Jungle Ventures,same_loose_key,1,9
+Notable,Notable Capital,same_loose_key,1,9
+DST Global,DST Global Partners and Redpoint Ventures,token_prefix,9,1
+a16z,A16z Cultural Leadership Fund,token_prefix,9,1
+Fidelity,Fidelity Growth Partners Europe,token_prefix,9,1
+Fidelity,Fidelity Growth Partners India,token_prefix,9,1
+Fidelity,Fidelity International,token_prefix,9,1
+Fidelity,Fidelity Management,same_loose_key,9,1
+Fidelity,Fidelity Management and Research,token_prefix,9,1
+Fidelity,Fidelity Ventures,same_loose_key,9,1
+RA Capital,RA Capital Management,same_loose_key,2,8
+Wells Fargo,Wells Fargo Strategic Capital,token_prefix,8,2
+ISAI,ISAI Gestion,token_prefix,8,2
+Amazon,Amazon Web Services,token_prefix,7,3
+Samsung,Samsung Next,token_prefix,3,7
+Jerusalem Venture Partners,Jerusalem Venture Partners (JVP),token_prefix,7,3
+J.P. Morgan,J.P. Morgan Growth Equity Partners,token_prefix,6,4
+Wipro,Wipro Ventures,same_loose_key,4,6
+Morgan Stanley,Morgan Stanley Expansion Capital,token_prefix,6,4
+Boehringer Ingelheim,Boehringer Ingelheim Venture Fund,same_loose_key,4,6
+Pfizer,Pfizer Ventures,same_loose_key,5,5
+NAventures,nVentures,typo,4,6
+JAZZ Venture Partners,JVP,initialism,4,6
+Silicon Valley Bank,SVB,initialism,7,3
+In-Q-Tel,IQT,initialism,8,2
+First In,First In Ventures,same_loose_key,6,3
+EQT,EQT Infrastructure,token_prefix,8,1
+EQT,EQT IX,token_prefix,8,1
+Canaan,Canaan Beta Fund,token_prefix,8,1
+Valor Capital Group,Valor Ventures,same_loose_key,6,3
+Neo,Neo Asset Management,token_prefix,8,1
+Neo,Neo Ventures,same_loose_key,8,1
+Next47,Next47 Ventures,same_loose_key,8,1
+Alpha Wave,Alpha Wave Global,token_prefix,1,8
+Pear,Pear VC,same_loose_key,1,8
+Pear VC,Pear Ventures,same_loose_key,8,1
+Greenfield,Greenfield Partners,same_loose_key,1,8
+Sutter Hill Capital,Sutter Hill Ventures,same_loose_key,1,8
+Silver Lake,Silver Lake Partners,same_loose_key,8,1
+SBI,SBI Investment,same_loose_key,1,8
+SBI Group,SBI Investment,same_loose_key,1,8
+Forerunner,Forerunner Ventures,same_loose_key,1,8
+AIX Venture,AIX Ventures,same_loose_key,1,8
+BDC Capital,BDC Capital StrongNorth Fund,token_prefix,8,1
+BDC Capital,BDC Capital's Cleantech Practice,token_prefix,8,1
+Okta,Okta Ventures,same_loose_key,1,8
+JPMorgan,JPMorgan Chase,token_prefix,2,7
+CrowdStrike,CrowdStrike Falcon Fund,token_prefix,7,2
+Liquid 2,Liquid 2 Ventures,same_loose_key,2,7
+Decibel Partners,Decibel Ventures,same_loose_key,7,2
+Mastercard,Mastercard R&D accelerator,token_prefix,7,2
+Samsung,Samsung Ventures,same_loose_key,3,6
+RTP Global,RTP Global Partners,same_loose_key,7,2
+Portage,Portage Ventures,same_loose_key,3,6
+Capricorn Investment Group,Capricorn Partners,same_loose_key,6,3
+One Peak,One Peak Partners,same_loose_key,6,3
+Flare Capital,Flare Capital Partners,same_loose_key,5,4
+RP Global,RTP Global,typo,2,7
+Jerusalem Venture Partners (JVP),JVP,parenthetical_alias,3,6
+Benchmark Capital,Benchmark Capital Holdings,same_loose_key,7,1
+Pitango,Pitango First,token_prefix,5,3
+Draper,Draper Esprit,token_prefix,2,6
+JPMorgan Chase,JPMorgan Chase Sustainable Growth Equity Team,token_prefix,7,1
+Idinvest,Idinvest Partners,same_loose_key,1,7
+CrowdStrike,CrowdStrike Holdings,same_loose_key,7,1
+European Innovation Council,European Innovation Council (EIC Accelerator),token_prefix,7,1
+European Innovation Council,European Innovation Council (EIC),token_prefix,7,1
+European Innovation Council,European Innovation Council and SMEs Executive Agency,token_prefix,7,1
+European Innovation Council,European Innovation Council Fund,same_loose_key,7,1
+Moore,Moore Strategic Ventures,token_prefix,1,7
+M13,M13 Ventures,same_loose_key,7,1
+Sofinnova,Sofinnova Partners,same_loose_key,1,7
+Silicon Valley Bank,Silicon Valley Bank UK,token_prefix,7,1
+Sixth Street,Sixth Street Growth,token_prefix,1,7
+Decibel Partners,Decibel Venture Capital,same_loose_key,7,1
+Amazon,Amazon (Industrial Innovation Fund),token_prefix,7,1
+Amazon,Amazon.com Inc,token_prefix,7,1
+StepStone,Stepstone Group,same_loose_key,1,7
+Mastercard,MasterCard Start Path,token_prefix,7,1
+Bill Gates,Bill Gates' Breakthrough Energy Collaborative Fund,token_prefix,7,1
+Samsung Next,Samsung NEXT's Q Fund,token_prefix,7,1
+Samsung Venture Investment,Samsung Ventures,same_loose_key,2,6
+Hitachi,Hitachi Ventures,same_loose_key,1,7
+Bloomberg,Bloomberg Beta,token_prefix,1,7
+Flybridge,Flybridge Capital Partners,same_loose_key,6,2
+Franklin Templeton,Franklin Templeton Investments,same_loose_key,6,2
+Franklin,Franklin Templeton,token_prefix,2,6
+Lightbox,Lightbox Ventures,same_loose_key,6,2
+Red Dot Capital,Red Dot Capital Partners,same_loose_key,2,6
+Sofina,Sofina Ventures,same_loose_key,6,2
+Wellington Management,Wellington Partners,same_loose_key,6,2
+IDG Capital,IDG Ventures,same_loose_key,6,2
+ServiceNow,ServiceNow Ventures,same_loose_key,3,5
+Lightrock,Lightrock India,token_prefix,5,3
+Airtree,Airtree Ventures,same_loose_key,3,5
+Mitsubishi Corporation,Mitsubishi UFJ Capital,token_prefix,3,5
+Sanabil,Sanabil Investments,same_loose_key,3,5
+SVB,SVB Capital,same_loose_key,3,5
+Alibaba,Alibaba Group,same_loose_key,5,3
+Mayo Clinic,Mayo Clinic Ventures,same_loose_key,4,4
+Prosperity7 Ventures,Prosperty7,typo,7,1
+JP Morgan Chase,JPMorgan Chase,typo,1,7
+Javelin Venture Partners,JVP,initialism,2,6
+Qatar Investment Authority,QIA,initialism,7,1
+Lightspeed Partners,Lightspeed Ventures,same_loose_key,1,6
+Lightspeed Venture,Lightspeed Ventures,same_loose_key,1,6
+Intel,Intel Ignite,token_prefix,4,3
+B Capital,B Capital Partners,same_loose_key,6,1
+Blackbird,Blackbird Ventures Australia,token_prefix,5,2
+Valor Capital,Valor Capital Group,same_loose_key,1,6
+Madrona,Madrona Ventures,same_loose_key,4,3
+European Investment Bank,European Investment Bank (EIB),token_prefix,6,1
+Merlin,Merlin Ventures,same_loose_key,1,6
+Jack,Jack Altman,token_prefix,1,6
+Main Sequence,Main Sequence Ventures,same_loose_key,1,6
+J.P. Morgan,J.P. Morgan Asset Management,token_prefix,6,1
+Flybridge,Flybridge Capital,same_loose_key,6,1
+CANAPI,Canapi Ventures,same_loose_key,1,6
+Visa,Visa Innovation Program,token_prefix,6,1
+Plug and Play Tech,Plug and Play Tech Center,token_prefix,1,6
+Trifecta Capital,Trifecta Capital Advisors,same_loose_key,6,1
+nVentures,NVentures (NVIDIA Ventures),token_prefix,6,1
+Omnes,Omnes Capital,same_loose_key,1,6
+Sanofi,Sanofi Ventures,same_loose_key,1,6
+Omidyar,Omidyar Network,token_prefix,1,6
+Omidyar Network,Omidyar Network India,token_prefix,6,1
+Illuminate,Illuminate Financial,token_prefix,1,6
+Red Dot,Red Dot Capital Partners,same_loose_key,1,6
+Sofina,Sofina Group,same_loose_key,6,1
+Morgan Stanley,Morgan Stanley Private Credit,token_prefix,6,1
+Morgan Stanley,Morgan Stanley Tactical Value,token_prefix,6,1
+IDG,IDG Capital,same_loose_key,1,6
+Montage Capital,Montage Ventures,same_loose_key,1,6
+Motive,Motive Partners,same_loose_key,1,6
+Motive Partners,Motive Ventures,same_loose_key,6,1
+BGF,BGF Ventures,same_loose_key,6,1
+Inner Loop,Inner Loop Capital,same_loose_key,1,6
+Baidu,Baidu Ventures,same_loose_key,5,2
+Novartis,Novartis Venture Fund,same_loose_key,2,5
+Pfizer,Pfizer Venture Investments,same_loose_key,5,2
+Pfizer Venture Investments,Pfizer Ventures,same_loose_key,2,5
+Iris Capital,Iris Fund,same_loose_key,5,2
+IRIS,Iris Capital,same_loose_key,2,5
+HSBC,HSBC Asset Management,token_prefix,5,2
+HSBC,HSBC Ventures,same_loose_key,5,2
+Energize Capital,Energize Ventures,same_loose_key,2,5
+AMD,AMD Ventures,same_loose_key,5,2
+Mitsubishi Corporation,Mitsubishi Electric,token_prefix,3,4
+Inspired Capital,Inspired Capital Partners,same_loose_key,5,2
+ICON,Icon Ventures,same_loose_key,2,5
+Fuel Capital,Fuel Ventures,same_loose_key,3,4
+Voyager Capital,Voyager Ventures,same_loose_key,4,3
+Square Peg,Square Peg Capital,same_loose_key,4,3
+DCM,DCM Ventures,same_loose_key,3,4
+Sorenson Capital,Sorenson Ventures,same_loose_key,4,3
+Top Tier Capital,Top Tier Capital Partners,same_loose_key,3,4
+Eclipse,Eclipse Ventures,same_loose_key,4,3
+Mubadala,Mubadala Capital,same_loose_key,4,3
+NuVentures,nVentures,typo,1,6
+Eight Road Ventures,Eight Roads,typo,2,5
+Naval Ravikant,Naval Ravikrant,typo,6,1
+BGF,Business Growth Fund (BGF),parenthetical_alias,6,1
+Digital Transformation Capital Partners,DTCP,initialism,1,6
+SoftBank Ventures,SoftBank Ventures Asia,token_prefix,1,5
+SoftBank Latin America Fund,SoftBank Latin America Ventures,same_loose_key,5,1
+New Enterprise Associates (NEA),New Enterprise Associates (NEA) and SR One,token_prefix,5,1
+Peak,Peak XV,token_prefix,1,5
+Eight Roads,Eight Roads Ventures India,token_prefix,5,1
+Matrix,Matrix Capital Management,same_loose_key,4,2
+Citi,Citi Impact Fund,token_prefix,3,3
+Pitango,Pitango HealthTech,token_prefix,5,1
+Pitango,Pitango VC,same_loose_key,5,1
+Munich Re,Munich Re's ERGO Corporate Venture,token_prefix,4,2
+Decibel,Decibel Ventures,same_loose_key,4,2
+Plug and Play,Plug & Play Ventures,same_loose_key,5,1
+Plug and Play,Plug and Play Tech,token_prefix,5,1
+Mantis Fund,Mantis VC,same_loose_key,1,5
+Canary,Canary Ventures,same_loose_key,5,1
+LG,LG Technology Ventures,token_prefix,1,5
+LG Technology,LG Technology Ventures,same_loose_key,1,5
+Optum,Optum Ventures,same_loose_key,1,5
+Baird Capital,Baird Capital Partners,same_loose_key,5,1
+Picus,Picus Capital,same_loose_key,1,5
+Norrsken,Norrsken VC,same_loose_key,1,5
+Playfair Capital,Playfair VC,same_loose_key,5,1
+HSBC,HSBC Innovation Banking,token_prefix,5,1
+HSBC,HSBC Innovation Banking UK,token_prefix,5,1
+HSBC,HSBC UK,token_prefix,5,1
+Energize,Energize Ventures,same_loose_key,1,5
+Polychain,Polychain Capital,same_loose_key,1,5
+Porsche,Porsche Ventures,same_loose_key,1,5
+ING,ING Ventures,same_loose_key,5,1
+Corner Capital Management,Corner Ventures,same_loose_key,1,5
+Truist,Truist Ventures,same_loose_key,1,5
+Oren,Oren Zeev,token_prefix,1,5
+Hearst,Hearst Ventures,same_loose_key,1,5
+Resolute Venture Partners,Resolute Ventures,same_loose_key,1,5
+Harrison Metal,Harrison Metal Capital,same_loose_key,5,1
+Morningside Capital,Morningside Ventures,same_loose_key,1,5
+Innovate UK,Innovate UK (Grant),token_prefix,5,1
+Crosspoint Capital Partners,Crosspoint Venture Partners,same_loose_key,5,1
+Aramco,Aramco Ventures,same_loose_key,1,5
+Tesi,Tesi (Finnish Industry Investment),token_prefix,5,1
+Insignia Capital,Insignia Ventures Partners,same_loose_key,1,5
+FUSE,Fuse VC,same_loose_key,5,1
+FUSE,Fuse Venture Partners,same_loose_key,5,1
+Dimension,Dimension Capital,same_loose_key,1,5
+Alibaba,Alibaba Capital Partners,same_loose_key,5,1
+Alibaba,Alibaba Cloud Computing,token_prefix,5,1
+Alibaba,Alibaba Entrepreneurs Fund,token_prefix,5,1
+Seraphim,Seraphim Space,token_prefix,2,4
+Betaworks,Betaworks Ventures,same_loose_key,4,2
+FPV Fund,FPV Ventures,same_loose_key,2,4
+Bright Pixel,Bright Pixel Capital,same_loose_key,2,4
+OpenView,OpenView Venture Partners,same_loose_key,2,4
+Yuri Milner,Yuri Milner's Apoletto Managers,token_prefix,4,2
+Mercia,Mercia Ventures,same_loose_key,2,4
+Sempervirens,SemperVirens Venture Capital,same_loose_key,2,4
+Hummingbird,Hummingbird Ventures,same_loose_key,2,4
+PICO Partners,Pico Venture Partners,same_loose_key,2,4
+SK Inc.,SK Innovation,token_prefix,2,4
+Alkeon,Alkeon Capital,same_loose_key,2,4
+Maverick,Maverick Ventures,same_loose_key,2,4
+Maverick Ventures,Maverick Ventures Israel,token_prefix,4,2
+IA Capital Group,IA Ventures,same_loose_key,2,4
+HarbourVest,HarbourVest Partners,same_loose_key,2,4
+Magma Partners,Magma Venture Partners,same_loose_key,4,2
+aMoon,aMoon Fund,same_loose_key,3,3
+Latitude,Latitude Ventures,same_loose_key,3,3
+Standard Capital,Standard Investments,same_loose_key,3,3
+Bedrock,Bedrock Capital,same_loose_key,3,3
+IAG,IAG Capital Partners,same_loose_key,3,3
+Caisse de dépôt et placement du Québec (CDPQ),CDPQ,parenthetical_alias,2,4
+High Tech Gründerfonds (HTGF),HTGF,parenthetical_alias,1,5
+Advanced Micro Devices,AMD,initialism,1,5
+Castle Island Ventures,CIV,initialism,3,3
+Sequoia Capital China,Sequoia China,same_loose_key,4,1
+SoftBank Capital,SoftBank Investment Advisers,same_loose_key,2,3
+Intel,Intel Ingenuity Partner Program,token_prefix,4,1
+Goldman Sachs Alternatives,Goldman Sachs Alternatives (Growth Equity),token_prefix,4,1
+Matrix,Matrix Partners China,token_prefix,4,1
+Vista,Vista Credit Partners,token_prefix,1,4
+Dell,Dell Foundation,token_prefix,3,2
+Highland Capital,Highland Capital Partners,same_loose_key,1,4
+Highland Capital Partners,Highland Capital Partners Europe,token_prefix,4,1
+Draper,Draper Nexus,token_prefix,2,3
+Capital,Capital Factory,token_prefix,1,4
+U.S. Department of Energy,U.S. Department of Energy Industrial Efficiency and Decarbonization Office (IEDO),token_prefix,4,1
+Earlybird,Earlybird Digital East Fund,token_prefix,4,1
+Earlybird,Earlybird Digital East Ventures,token_prefix,4,1
+Madrona,Madrona Venture Partners,same_loose_key,4,1
+Fidelity International,Fidelity International Strategic Ventures,token_prefix,1,4
+Decibel,Decibel Venture Capital,same_loose_key,4,1
+Samsung,Samsung Venture Investment,same_loose_key,3,2
+Samsung,Samsung Catalyst Fund,token_prefix,3,2
+Atlantic Bridge,Atlantic Bridge Capital,same_loose_key,4,1
+Booz Allen,Booz Allen Ventures,same_loose_key,1,4
+Golden,Golden Ventures,same_loose_key,1,4
+BBVA,BBVA Spark,token_prefix,4,1
+Bridgepoint,Bridgepoint Development Capital,token_prefix,4,1
+JLL Spark,JLL Spark Global Venture Fund,token_prefix,4,1
+S2G Investments,S2G Ventures,same_loose_key,1,4
+Elron,Elron Ventures,same_loose_key,1,4
+Alsop Louie,Alsop Louie Partners,same_loose_key,1,4
+Emerge,Emerge Capital,same_loose_key,4,1
+Emerge,Emerge Ventures,same_loose_key,4,1
+Evolvence,Evolvence India Fund,token_prefix,4,1
+OpenAI,OpenAI Startup Fund,token_prefix,1,4
+Aster,Aster Capital,same_loose_key,1,4
+Sam Altman,Sam Altman (personal investment),token_prefix,4,1
+VI Partners,VI Ventures,same_loose_key,4,1
+Workday,Workday Ventures,same_loose_key,1,4
+10D,10D VC,same_loose_key,4,1
+Airbus,Airbus Ventures,same_loose_key,1,4
+Lerer Hippeau,Lerer Hippeau Ventures,same_loose_key,4,1
+Square Peg,Square Peg Ventures,same_loose_key,4,1
+Zoom,Zoom Apps Fund,token_prefix,4,1
+Zoom,Zoom Ventures,same_loose_key,4,1
+Invus,Invus Opportunities,token_prefix,1,4
+Diagram,Diagram Collective,token_prefix,4,1
+Apax Funds,Apax Partners,same_loose_key,1,4
+D1 Capital,D1 Capital Partners,same_loose_key,1,4
+Deutsche Bank,Deutsche Bank Corporate Venture Capital,token_prefix,4,1
+Deutsche Bank,Deutsche Bank Ventures,same_loose_key,4,1
+GFT,GFT Ventures,same_loose_key,1,4
+Alkeon Capital,Alkeon Capital Management,same_loose_key,4,1
+Silversmith Capital,Silversmith Capital Partners,same_loose_key,1,4
+Slack,Slack Fund,same_loose_key,1,4
+Deerfield Management,Deerfield Management Company,token_prefix,4,1
+Sony Innovation Fund,Sony Innovation Fund by IGV,token_prefix,4,1
+AllegisCyber,AllegisCyber Capital,same_loose_key,1,4
+10X Capital,10X Group,same_loose_key,4,1
+Anzu,Anzu Partners,same_loose_key,1,4
+Motier,Motier Ventures,same_loose_key,1,4
+Forbion,Forbion Capital Partners,same_loose_key,4,1
+Marc Benioff,Marc Benioff's TIME Ventures,token_prefix,4,1
+Eclipse,Eclipse Capital,same_loose_key,4,1
+KB,KB Investment,same_loose_key,1,4
+KB Investment,KB Investments,same_loose_key,4,1
+Cervin,Cervin Ventures,same_loose_key,1,4
+Transpose Platform,Transpose Platform Management,same_loose_key,4,1
+Overture,Overture Ventures,same_loose_key,3,2
+Exor,Exor Ventures,same_loose_key,3,2
+Blue Owl,Blue Owl Capital,same_loose_key,2,3
+Falcon Edge,Falcon Edge Capital,same_loose_key,2,3
+Company Capital,Company Ventures,same_loose_key,2,3
+Kaszek,Kaszek Ventures,same_loose_key,3,2
+Avenir,Avenir Growth Capital,token_prefix,3,2
+LDV Capital,LDV Partners,same_loose_key,3,2
+Serena,Serena Capital,same_loose_key,3,2
+Glade Brook Capital,Glade Brook Capital Partners,same_loose_key,2,3
+Merck,Merck Global Health Innovation Fund,token_prefix,2,3
+Carlyle,Carlyle Group,same_loose_key,3,2
+Altair Capital,Altair Capital Management,same_loose_key,3,2
+Ventures,Ventures Platform,token_prefix,3,2
+Episode 1,Episode 1 Ventures,same_loose_key,3,2
+Essence VC,Essence Venture Capital,same_loose_key,2,3
+XYZ Venture Capital,XYZ Ventures,same_loose_key,2,3
+Square Peg,SquarePeg Capital,typo,4,1
+NAventures,NuVentures,typo,4,1
+Triple Point,TriplePoint Capital,typo,1,4
+Triple Point Capital,TriplePoint Capital,typo,1,4
+Allegis Cyber,AllegisCyber Capital,typo,1,4
+U.S. Department of Energy,US Department of Energy,typo,4,1
+California Energy Commission,CalSEED (California Energy Commission),parenthetical_alias,4,1
+3Lines Venture Capital,3VC,initialism,1,4
+Armilar Venture Partners,AVP,initialism,3,2
+Ohio Innovation Fund,OIF,initialism,3,2
+Carbon Direct Capital,CDC,initialism,4,1
+Lightspeed India,Lightspeed India Partners,same_loose_key,1,3
+SoftBank Investment Advisers,SoftBank Ventures,same_loose_key,3,1
+Dell,Dell Technologies,token_prefix,3,1
+F-Prime,F-Prime Capital Partners,same_loose_key,3,1
+M&G,M&G Investments,same_loose_key,1,3
+M-Fund,M Venture Partners,same_loose_key,2,2
+M-Fund VC,M Venture Partners,same_loose_key,2,2
+M-Fund,M-Fund VC,same_loose_key,2,2
+Valor Capital,Valor Ventures,same_loose_key,1,3
+Draper,Draper Triangle Ventures,token_prefix,2,2
+TPG Rise,TPG Rise Climate,token_prefix,1,3
+Madrona Venture Partners,Madrona Ventures,same_loose_key,1,3
+Fidelity Investments,Fidelity Management,same_loose_key,3,1
+Fidelity Investments,Fidelity Ventures,same_loose_key,3,1
+SBI,SBI Holdings,same_loose_key,1,3
+SBI Group,SBI Holdings,same_loose_key,1,3
+Shell,Shell Overseas Investments,token_prefix,3,1
+Shell,Shell Technology Ventures,token_prefix,3,1
+DFJ,DFJ Gotham,token_prefix,3,1
+DFJ,DFJ Mercury,token_prefix,3,1
+Sixth Street,Sixth Street Partners,same_loose_key,1,3
+Samsung,Samsung Life Science Fund,token_prefix,3,1
+Samsung,Samsung NEXT's Q Fund,token_prefix,3,1
+Samsung,Samsung Securities,token_prefix,3,1
+National Reconstruction Fund Corporation,National Reconstruction Fund Corporation (NRFC),token_prefix,2,2
+Lead Capital,Lead Ventures,same_loose_key,2,2
+Franklin,Franklin Templeton Investments,token_prefix,2,2
+ServiceNow,ServiceNow Ecosystem Ventures,token_prefix,3,1
+IRIS,Iris Fund,same_loose_key,2,2
+Mitsubishi Corporation,Mitsubishi Chemical,token_prefix,3,1
+Mitsubishi Corporation,Mitsubishi Heavy Industries,token_prefix,3,1
+Mitsubishi Corporation,Mitsubishi Tanabe Pharma,token_prefix,3,1
+Mitsubishi Corporation,Mitsubishi UFJ Bank,token_prefix,3,1
+Mitsubishi Corporation,Mitsubishi UFJ Financial Group,token_prefix,3,1
+Alibaba Capital Partners,Alibaba Group,same_loose_key,1,3
+Seraphim,Seraphim Capital,same_loose_key,2,2
+Square Peg Capital,Square Peg Ventures,same_loose_key,3,1
+SK Inc.,SK Telecom,token_prefix,2,2
+Susquehanna Asia VC,Susquehanna Asia Venture Capital,same_loose_key,1,3
+Maverick,Maverick Ventures Israel,token_prefix,2,2
+Eclipse Capital,Eclipse Ventures,same_loose_key,1,3
+Overture,Overture Climate,token_prefix,3,1
+Owl Rock,Owl Rock Capital,same_loose_key,2,2
+International Finance Corporation,International Finance Corporation (IFC),token_prefix,3,1
+Amgen,Amgen Ventures,same_loose_key,1,3
+Itochu,ITOCHU Technology Ventures,token_prefix,1,3
+Positive Sum,Positive Sum Ventures,same_loose_key,3,1
+January Capital,January Ventures,same_loose_key,3,1
+FINTOP,FINTOP Capital,same_loose_key,1,3
+aMoon,aMoon Growth,token_prefix,3,1
+JC2,JC2 Ventures,same_loose_key,1,3
+PSP,PSP Growth,token_prefix,1,3
+Atlassian,Atlassian Ventures,same_loose_key,1,3
+Kedaara,Kedaara Capital,same_loose_key,1,3
+Alchemist,Alchemist Accelerator,token_prefix,1,3
+CVS,CVS Health,token_prefix,1,3
+Avataar Venture Partners,Avataar Ventures,same_loose_key,1,3
+Avenir,Avenir Growth,token_prefix,3,1
+FTX,FTX Ventures,same_loose_key,3,1
+British International Investment,British International Investment (UK Government),token_prefix,3,1
+Sands Capital,Sands Capital Ventures,same_loose_key,3,1
+Santander,Santander UK,token_prefix,3,1
+Future Venture Capital,Future Ventures,same_loose_key,1,3
+SC Holdings,SC Ventures,same_loose_key,1,3
+Schneider Electric,Schneider Electric Ventures,same_loose_key,3,1
+Animo,ANIMO Ventures,same_loose_key,1,3
+Serena,Serena Ventures,same_loose_key,3,1
+Shine,Shine Capital,same_loose_key,1,3
+Lingotto,Lingotto Investment Management,same_loose_key,3,1
+Backed,Backed VC,same_loose_key,3,1
+SMBC,SMBC Venture Capital,same_loose_key,1,3
+SMBC Capital,SMBC Venture Capital,same_loose_key,1,3
+Defy Partners,Defy Ventures,same_loose_key,3,1
+Defy Partners,Defy.vc,same_loose_key,3,1
+Anthemis,Anthemis Group,same_loose_key,3,1
+Goldcrest,Goldcrest Capital,same_loose_key,1,3
+Maniv,Maniv Mobility,token_prefix,1,3
+Golub Capital,"Golub Capital, Blackstone Credit, Ares Management Credit Funds, Owl Rock Capital, Oak Hill Advisors",token_prefix,3,1
+Standard Capital,Standard Ventures,same_loose_key,3,1
+Standard Investments,Standard Ventures,same_loose_key,3,1
+Barclays,Barclays Bank,token_prefix,3,1
+Barclays,Barclays Climate,token_prefix,3,1
+Barclays,Barclays Climate Ventures,token_prefix,3,1
+Cantos,Cantos Ventures,same_loose_key,3,1
+Sumitomo Corporation,Sumitomo Corporation of Americas,token_prefix,3,1
+Sumitomo Corporation,Sumitomo Heavy Industries,token_prefix,3,1
+Sumitomo Corporation,Sumitomo Mitsui venture arm,token_prefix,3,1
+Talis,Talis Capital,same_loose_key,1,3
+Tau Capital,Tau Ventures,same_loose_key,1,3
+Technology Crossover Ventures,Technology Crossover Ventures (TCV),token_prefix,1,3
+Dragonfly Capital,Dragonfly Capital Partners,same_loose_key,3,1
+3STATE Capital,3STATE Ventures,same_loose_key,1,3
+Thomas,Thomas H. Lee Partners,token_prefix,1,3
+Thomas H. Lee Partners,Thomas H. Lee Partners (THL),token_prefix,3,1
+TIME Equity Partners,Time Ventures,same_loose_key,1,3
+TITAN,Titan Capital,same_loose_key,1,3
+Titanium Investments,Titanium Ventures,same_loose_key,1,3
+Cerca,Cerca Partners,same_loose_key,1,3
+Helion,Helion Venture Partners,same_loose_key,1,3
+Helion Venture Partners,Helion Ventures,same_loose_key,3,1
+Tzvi Neta,Tzvi Neta Holdings,same_loose_key,3,1
+Hg,Hg Capital,same_loose_key,3,1
+Hg,HG Ventures,same_loose_key,3,1
+BEYOND,Beyond Next Ventures,token_prefix,1,3
+Elephant,Elephant Partners,same_loose_key,3,1
+Chevron,Chevron Technology Ventures,token_prefix,3,1
+Next Play Capital,Next Play Ventures,same_loose_key,3,1
+Vector,Vector Capital,same_loose_key,1,3
+Arm,Arm and Samsung,token_prefix,3,1
+Arm,Arm Holdings,same_loose_key,3,1
+Arm,ARM IoT Fund,token_prefix,3,1
+ACE Investment Partners,ACE Ventures,same_loose_key,1,3
+Armilar,Armilar Venture Partners,same_loose_key,1,3
+Vulcan Capital,Vulcan Capital Management,same_loose_key,3,1
+Human Capital,Human Capital Development,token_prefix,3,1
+W Capital Partners,W Investments Group,same_loose_key,3,1
+W Capital Partners,W Venture Capital,same_loose_key,3,1
+W Capital Partners,W Ventures,same_loose_key,3,1
+Circle,Circle Ventures,same_loose_key,1,3
+AI Capital,AI Fund,same_loose_key,1,3
+ID Capital,iD Ventures,same_loose_key,1,3
+ETF,ETF Partners,same_loose_key,1,3
+BlackSoil,Blacksoil Capital,same_loose_key,3,1
+BlackSoil,BlackSoil Global,token_prefix,3,1
+Impact,Impact Assets,token_prefix,1,3
+PeakBridge,PeakBridge VC,same_loose_key,2,2
+SAP.io,SAP.iO Fund,same_loose_key,2,2
+Tal,Tal Ventures,same_loose_key,2,2
+Tech Nation,Tech Nation Group,same_loose_key,2,2
+Curql,Curql Fund,same_loose_key,2,2
+Catalio Capital,Catalio Capital Management,same_loose_key,2,2
+Mirae Asset,Mirae Asset Capital,same_loose_key,2,2
+Mirae Asset,Mirae Asset Global Investments,token_prefix,2,2
+Mirae Asset,Mirae Asset Venture Investment,same_loose_key,2,2
+Mirae Asset Capital,Mirae Asset Venture Investment,same_loose_key,2,2
+Tether,Tether Investments,same_loose_key,2,2
+Framework,Framework Venture Partners,same_loose_key,2,2
+Experian,Experian Ventures,same_loose_key,2,2
+A Capital,A.Capital Ventures,same_loose_key,2,2
+Momenta,Momenta Ventures,same_loose_key,2,2
+Think Investments,Think + Ventures,same_loose_key,2,2
+MSD Capital,MSD Partners,same_loose_key,2,2
+Haystack,Haystack Management Company,token_prefix,2,2
+Helena,Helena Capital,same_loose_key,2,2
+Zurich Insurance,Zurich Insurance Group,same_loose_key,2,2
+Flashpoint VC,Flashpoint Venture Capital Group,same_loose_key,2,2
+Flashpoint,Flashpoint Venture Capital Group,same_loose_key,2,2
+Flashpoint,Flashpoint VC,same_loose_key,2,2
+Qualgro,Qualgro VC,same_loose_key,2,2
+Jibe,Jibe Ventures,same_loose_key,2,2
+Providence Equity Partners,Providence Ventures,same_loose_key,2,2
+NewSpring,NewSpring Capital,same_loose_key,2,2
+Primary Venture,Primary Venture Partners,same_loose_key,2,2
+HubSpot,HubSpot Ventures,same_loose_key,2,2
+SixThirty,SixThirty Ventures,same_loose_key,2,2
+Hyundai,Hyundai Motor Group,token_prefix,2,2
+Alicorn,Alicorn Global Ventures,token_prefix,2,2
+RP Global,RTP Global Partners,typo,2,2
+Square Peg Capital,SquarePeg Capital,typo,3,1
+Funders Club,FundersClub,typo,1,3
+Amplify Venture Partners,AVP,initialism,2,2
+ATX Venture Partners,AVP,initialism,2,2
+Access Venture Partners,AVP,initialism,2,2
+Atlantic Vantage Point,AVP,initialism,2,2
+UMI,Universal Materials Incubator,initialism,2,2
+London Venture Partners,LVP,initialism,3,1
+SoftBank Capital,SoftBank Ventures,same_loose_key,2,1
+Google for Startups,Google for Startups Accelerator: Black Founders,token_prefix,2,1
+New Era Capital,New Era Capital Partners,same_loose_key,1,2
+Cisco,"Cisco Systems, Inc.",token_prefix,2,1
+Wing VC,Wing Ventures,same_loose_key,2,1
+M-Fund,M-Fund Club,token_prefix,2,1
+M12 (Microsoft Venture Fund),M12 (Microsoft Ventures),same_loose_key,2,1
+Mosaic,Mosaic Capital,same_loose_key,1,2
+Draper,Draper University Ventures,token_prefix,2,1
+Draper,Draper VC,same_loose_key,2,1
+Aleph VC,Aleph Venture Capital,same_loose_key,2,1
+TPG Rise,TPG Rise Fund,same_loose_key,1,2
+Capital,Capital 2B,token_prefix,1,2
+Toyota,Toyota Tsusho Corporation,token_prefix,2,1
+Trinity Capital,Trinity Capital Inc BDC,token_prefix,2,1
+Fidelity Management,Fidelity Management and Research Company,token_prefix,1,2
+Fidelity Management and Research,Fidelity Management and Research Company,token_prefix,1,2
+T.Capital,T-Venture,same_loose_key,2,1
+Alpha Wave,Alpha Wave Incubation,token_prefix,1,2
+Alpha Wave,Alpha Wave Ventures,same_loose_key,1,2
+JPMorgan,JPMorgan Chase Sustainable Growth Equity Team,token_prefix,2,1
+European Union,European Union Horizon 2020,token_prefix,1,2
+European Union Horizon 2020,European Union (Horizon 2020 Program),token_prefix,2,1
+Decibel Venture Capital,Decibel Ventures,same_loose_key,1,2
+Flybridge Capital,Flybridge Capital Partners,same_loose_key,1,2
+Franklin,Franklin Resources,token_prefix,2,1
+Franklin,Franklin Venture Partners,same_loose_key,2,1
+Red Dot,Red Dot Capital,same_loose_key,1,2
+Sofina Group,Sofina Ventures,same_loose_key,1,2
+IDG,IDG Ventures,same_loose_key,1,2
+IDG Ventures,IDG Ventures India,token_prefix,2,1
+Novartis,Novartis (dRx Capital),token_prefix,2,1
+Novartis,Novartis Pharma AG,token_prefix,2,1
+Energize,Energize Capital,same_loose_key,1,2
+Prime Venture Partners,Prime Ventures,same_loose_key,2,1
+Golden,Golden Seeds,token_prefix,1,2
+Blockchain.com,Blockchain.com Ventures,same_loose_key,1,2
+SK Inc.,SK Gas,token_prefix,2,1
+SK Inc.,SK Group,same_loose_key,2,1
+SK Inc.,SK Materials,token_prefix,2,1
+SK Inc.,SK Networks,token_prefix,2,1
+SK Inc.,SK Square Americas,token_prefix,2,1
+Alkeon,Alkeon Capital Management,same_loose_key,2,1
+State Street,State Street Investment,same_loose_key,2,1
+KB,KB Securities,token_prefix,1,2
+Owl Rock Capital,Owl Rock Capital Partners,same_loose_key,2,1
+Owl Rock,Owl Rock Capital Partners,same_loose_key,2,1
+Active Capital,Active Fund,same_loose_key,2,1
+Avenir Growth,Avenir Growth Capital,same_loose_key,1,2
+La Famiglia,La Famiglia VC,same_loose_key,2,1
+Serena Capital,Serena Ventures,same_loose_key,2,1
+SMBC,SMBC Asia Rising Fund,token_prefix,1,2
+Merck,Merck (MRL Ventures Fund),token_prefix,2,1
+Third Point,Third Point Ventures,same_loose_key,1,2
+Third Prime,Third Prime Capital,same_loose_key,2,1
+Thomas,Thomas Noonan,token_prefix,1,2
+Thomas,Thomas Tull,token_prefix,1,2
+BEYOND,Beyond Earth Ventures,token_prefix,1,2
+Next Equity,Next Ventures,same_loose_key,1,2
+Impact,Impact America Fund,token_prefix,1,2
+Stellantis,Stellantis / Mercedes-Benz / TotalEnergies,token_prefix,2,1
+Pelion,Pelion Venture Partners,same_loose_key,1,2
+MassChallenge,MassChallenge Israel,token_prefix,1,2
+STIC Investment,Stic Ventures,same_loose_key,1,2
+STIC Investments,Stic Ventures,same_loose_key,1,2
+SciFi VC,SciFi Ventures,same_loose_key,2,1
+Wildcat,Wildcat Capital Management,same_loose_key,2,1
+ABN Amro,ABN AMRO Ventures,same_loose_key,2,1
+AVP,AVP (formerly AXA Venture Partners),token_prefix,2,1
+Stride,Stride Ventures,same_loose_key,1,2
+LAUNCH,Launch Fund,same_loose_key,1,2
+Capria Fund,Capria Ventures,same_loose_key,1,2
+McRock Capital,McRock Capital Advisors,same_loose_key,2,1
+Discovery,Discovery Ventures,same_loose_key,1,2
+Greenspring,Greenspring Associates,token_prefix,1,2
+Disruptive,Disruptive AI,token_prefix,1,2
+Greymatter,Greymatter Capital,same_loose_key,1,2
+BIP Capital,BIP Ventures,same_loose_key,1,2
+Merak Capital,Merak Ventures,same_loose_key,2,1
+Saison Capital,Saison Investment,same_loose_key,2,1
+Wintermute,Wintermute Ventures,same_loose_key,1,2
+Metaplanet,Metaplanet Holdings,same_loose_key,2,1
+Freestyle,Freestyle Capital,same_loose_key,1,2
+Freestyle Capital,Freestyle VC,same_loose_key,2,1
+SaaStr,SaaStr Fund,same_loose_key,2,1
+Apollo,Apollo Funds,same_loose_key,1,2
+Apollo Capital,Apollo Funds,same_loose_key,1,2
+King,King River Capital,token_prefix,1,2
+TELUS,TELUS Global Ventures,token_prefix,1,2
+TenEleven,TenEleven Ventures,same_loose_key,1,2
+Ocean Azul,Ocean Azul Partners,same_loose_key,1,2
+Mindset,Mindset Ventures,same_loose_key,1,2
+Keyframe Capital,Keyframe Capital Partners,same_loose_key,2,1
+Applied Ventures,Applied Ventures ITIC Innovation Fund,token_prefix,1,2
+Mirae Asset,Mirae Asset Financial Group,token_prefix,2,1
+Rogue Capital,Rogue Venture Partners,same_loose_key,2,1
+Citius,Citius Capital,same_loose_key,1,2
+OGCI Climate Investment,OGCI Climate Investments,same_loose_key,1,2
+Think +,Think + Ventures,same_loose_key,1,2
+Think +,Think Investments,same_loose_key,1,2
+Riverstone,Riverstone Holdings,same_loose_key,1,2
+Dynamic,Dynamic Loop Capital,token_prefix,1,2
+Inovo,Inovo VC,same_loose_key,1,2
+Albion,Albion Crown VCT,token_prefix,2,1
+Albion,Albion Ventures,same_loose_key,2,1
+Fortress,Fortress Investment Group,same_loose_key,1,2
+Fortress Fund,Fortress Investment Group,same_loose_key,1,2
+Hanabi,Hanabi Capital,same_loose_key,1,2
+Rincon Venture Partners,Rincon Ventures,same_loose_key,1,2
+Moonfire,Moonfire Ventures,same_loose_key,2,1
+Analog Capital,Analog Ventures,same_loose_key,1,2
+Fortino Capital,Fortino Capital Partners,same_loose_key,2,1
+OIF,OIF Ventures,same_loose_key,2,1
+"COLOPL, Inc.",Colopl Next,token_prefix,1,2
+Kajima Corporation,Kajima Ventures,same_loose_key,1,2
+BPI,BPI France,token_prefix,1,2
+Tobias Lutke,Tobias Lutke's family office,token_prefix,2,1
+Tokio Marine,Tokio Marine & Nichido Fire Insurance,token_prefix,2,1
+responsAbility,ResponsAbility Investments,same_loose_key,2,1
+Crescent Cove,Crescent Cove Advisors,same_loose_key,1,2
+Exfinity Venture,Exfinity Venture Partners,same_loose_key,1,2
+Exfinity Venture Partners,Exfinity Ventures,same_loose_key,2,1
+Reliance,Reliance Retail,token_prefix,1,2
+Reliance,Reliance Industries,token_prefix,1,2
+Amplifyher,Amplifyher Ventures,same_loose_key,1,2
+Haystack,Haystack VC,same_loose_key,2,1
+Haystack,Haystack Ventures,same_loose_key,2,1
+MUFG,MUFG Bank,token_prefix,1,2
+MUFG Bank,MUFG Bank venture arm,token_prefix,2,1
+Reinventure,Reinventure Group,same_loose_key,2,1
+JumpStart,Jumpstart Capital,same_loose_key,2,1
+JumpStart,Jumpstart Nova,token_prefix,2,1
+Bertelsmann,Bertelsmann India Investments,token_prefix,1,2
+Pareto Holdings,Pareto Ventures,same_loose_key,2,1
+Rebel,Rebel Fund,same_loose_key,1,2
+Rebel Fund,Rebel Partners,same_loose_key,2,1
+Nasdaq,Nasdaq Ventures,same_loose_key,2,1
+Access,Access Venture Partners,same_loose_key,1,2
+Floodgate,Floodgate Capital,same_loose_key,2,1
+Floodgate,Floodgate Fund,same_loose_key,2,1
+Heliconia Capital,Heliconia Capital Management,same_loose_key,1,2
+Flashpoint Venture Capital,Flashpoint Venture Capital Group,same_loose_key,1,2
+Flashpoint Venture Capital Group,Flashpoint Ventures,same_loose_key,2,1
+Flashpoint VC,Flashpoint Venture Capital,same_loose_key,2,1
+Flashpoint VC,Flashpoint Ventures,same_loose_key,2,1
+Flashpoint,Flashpoint Venture Capital,same_loose_key,2,1
+Flashpoint,Flashpoint Ventures,same_loose_key,2,1
+Bonnier Capital,Bonnier Ventures,same_loose_key,2,1
+Johnson & Johnson,Johnson & Johnson Innovation,token_prefix,1,2
+Johnson & Johnson Innovation,"Johnson & Johnson Innovation – JJDC, Inc.",token_prefix,2,1
+UBS,UBS O'Connor,token_prefix,1,2
+Courtside VC,Courtside Ventures,same_loose_key,1,2
+Ascend VC,Ascend Venture Capital,same_loose_key,1,2
+Blockchange,Blockchange Ventures,same_loose_key,2,1
+Elev8.vc,Elev8 Venture Partners,same_loose_key,1,2
+Unreasonable,Unreasonable Impact,token_prefix,1,2
+UntroD,UntroD Capital,same_loose_key,1,2
+Ares Management,Ares Management Credit Funds,token_prefix,2,1
+BOM,BOM Brabant Ventures,token_prefix,2,1
+Eli Lilly,Eli Lilly and Company,token_prefix,1,2
+Hike,Hike Ventures,same_loose_key,1,2
+Pruven,PruVen Capital,same_loose_key,1,2
+Boeing,Boeing HorizonX Ventures,token_prefix,1,2
+Hillhouse,Hillhouse Capital,same_loose_key,1,2
+Hillhouse Capital,Hillhouse Capital Group,same_loose_key,2,1
+Hillhouse Capital,Hillhouse Investment,same_loose_key,2,1
+33N,33N Ventures,same_loose_key,1,2
+Japan Post Capital,Japan Post Investment Corporation,same_loose_key,2,1
+Velocity Capital,Velocity.Partners,same_loose_key,2,1
+JAFCO,Jafco Ventures,same_loose_key,2,1
+Powerhouse,Powerhouse Ventures,same_loose_key,1,2
+HP Tech,HP Tech Ventures,same_loose_key,1,2
+Virtue,Virtue Ventures,same_loose_key,1,2
+Visionaries,Visionaries Club,token_prefix,1,2
+Planven,Planven Entrepreneur Ventures,token_prefix,1,2
+Altor,Altor Equity Partners,same_loose_key,2,1
+FCA Venture Partners,FCA Ventures,same_loose_key,2,1
+VoLo Earth,VoLo Earth Ventures,same_loose_key,1,2
+Overwatch,Overwatch Capital,same_loose_key,1,2
+Gigi Levy-Weiss,Gigi Levy-Weiss (NFX),token_prefix,2,1
+SineWave Venture Partners,SineWave Ventures,same_loose_key,1,2
+Sinai VC,Sinai Ventures,same_loose_key,1,2
+3L,3L Capital,same_loose_key,1,2
+Simon Capital,Simon Ventures,same_loose_key,2,1
+C2 Investment,C2 Ventures,same_loose_key,2,1
+Abu Dhabi,Abu Dhabi Investment Authority,token_prefix,1,2
+Geodesic,Geodesic Capital,same_loose_key,1,2
+Hyperplane,Hyperplane Venture Capital,same_loose_key,1,2
+Hyperplane Venture,Hyperplane Venture Capital,same_loose_key,1,2
+Cambium Capital,Cambium Capital Management,same_loose_key,2,1
+Shopify,Shopify Ventures,same_loose_key,2,1
+Hyundai,Hyundai CRADLE,token_prefix,2,1
+Hyundai,Hyundai Motor Company,token_prefix,2,1
+Hyundai,Hyundai Motor Company / Kia (HKMC),token_prefix,2,1
+Genesis Capital,Genesis Partners,same_loose_key,1,2
+Genesis Partners,Genesis Ventures,same_loose_key,2,1
+Alicorn,Alicorn Venture Partners,same_loose_key,2,1
+Macquarie Capital,Macquarie Group,same_loose_key,2,1
+SFC,SFC Capital,same_loose_key,1,2
+Maersk,Maersk Growth,token_prefix,1,2
+Advantech Capital,Advantech Capital Partners,same_loose_key,1,2
+Magic Johnson,Magic Johnson Enterprises,token_prefix,1,2
+Liberty,Liberty Strategic Capital,token_prefix,1,2
+Liberty,Liberty Mutual Strategic Ventures,token_prefix,1,2
+Liberty,Liberty City Ventures,token_prefix,1,2
+AdvantEdge,AdvantEdge VC,same_loose_key,2,1
+Springboard,Springboard Enterprises,token_prefix,2,1
+Maple Capital,Maple Investment Partners,same_loose_key,2,1
+Adobe,Adobe Ventures,same_loose_key,1,2
+SEB Greentech VC,SEB Greentech Venture Capital,same_loose_key,1,2
+Factorial Capital,Factorial Funds,same_loose_key,2,1
+ARC Angel Fund,Archangel Ventures,typo,1,2
+Liquidity Group,Litquidity Ventures,typo,2,1
+Stone Mill Ventures,StoneMill Ventures,typo,2,1
+Twenty Two Ventures,TwentyTwo VC,typo,2,1
+Visionaire Ventures,Visionnaire Ventures,typo,1,2
+Black Forest Ventures,BlackForest Ventures,typo,2,1
+Sequoia Capital India's Surge,Sequoia Capital India (Surge),typo,2,1
+Capricorn's Technology Impact Fund,Capricorn Technology Impact Fund,typo,1,2
+National Reconstruction Fund Corporation (NRFC),NRFC,parenthetical_alias,2,1
+M12 (Microsoft Venture Fund),Microsoft Venture Fund,parenthetical_alias,2,1
+SDTC (Sustainable Development Technology Canada),Sustainable Development Technology Canada,parenthetical_alias,1,2
+University of Tokyo Edge Capital (UTEC),UTEC,parenthetical_alias,1,2
+German Federal Agency for Leapfrog (SPRIND),SPRIND,parenthetical_alias,1,2
+Acre Venture Partners,AVP,initialism,1,2
+Alicorn Venture Partners,AVP,initialism,1,2
+Allied Venture Partners,AVP,initialism,1,2
+Alter Venture Partners,AVP,initialism,1,2
+Ardent Venture Partners,AVP,initialism,1,2
+Athera Venture Partners,AVP,initialism,1,2
+Avataar Venture Partners,AVP,initialism,1,2
+AVP,AXA Venture Partners,initialism,2,1
+OIF,Oxford Innovation Finance,initialism,2,1
+Bank of Montreal,BOM,initialism,1,2
+Opera Tech Ventures,OTV,initialism,2,1
+SCG,Siris Capital Group,initialism,1,2
+SCV,Strategic Cyber Ventures,initialism,1,2
+SCV,Squared Circle Ventures,initialism,1,2
+SCV,Secret Chord Ventures,initialism,1,2
+BPI,Burda Principal Investments,initialism,1,2
+Accel Solutions,Accel Solutions Group,same_loose_key,1,1
+Lightspeed Partners,Lightspeed Venture,same_loose_key,1,1
+Lightspeed Venture,Lightspeed Venture Partners Scout Fund,token_prefix,1,1
+Index,Index Partners,same_loose_key,1,1
+SoftBank Ventures,SoftBank Ventures Korea,token_prefix,1,1
+True Capital Management,True Equity,same_loose_key,1,1
+Emergence,Emergence Equity Management,same_loose_key,1,1
+Vista,Vista Venture Partners,same_loose_key,1,1
+GIC Private,GIC Private Equity,same_loose_key,1,1
+Point72,Point72 Hyperscale,token_prefix,1,1
+Point72,Point72 Private,token_prefix,1,1
+Point72,Point72 Private Investments,token_prefix,1,1
+Point72 Private,Point72 Private Investments,same_loose_key,1,1
+Energy Revolution,Energy Revolution Ventures,same_loose_key,1,1
+Highland Capital,Highland Capital Partners Europe,token_prefix,1,1
+M&G,M&G Catalyst,token_prefix,1,1
+Partech Capital Partners,Partech Partners,same_loose_key,1,1
+Partech Capital Partners,Partech Ventures,same_loose_key,1,1
+Partech Partners,Partech Ventures,same_loose_key,1,1
+Evolution,Evolution VC,same_loose_key,1,1
+Evolution,Evolution VC Partners,same_loose_key,1,1
+Evolution,Evolution X,token_prefix,1,1
+Evolution VC,Evolution VC Partners,same_loose_key,1,1
+Snowflake,Snowflake Startup Accelerator,token_prefix,1,1
+Capital,Capital (partial list),token_prefix,1,1
+Capital,Capital Center Limited Partnership,token_prefix,1,1
+Capital,Capital Energy Quantum,token_prefix,1,1
+Capital,Capital Partners & Co,token_prefix,1,1
+Capital,Capital Q Ventures Inc.,token_prefix,1,1
+Capital,Capital Today,token_prefix,1,1
+Earlybird Digital East Fund,Earlybird Digital East Ventures,same_loose_key,1,1
+Innovation Industries,Innovation Industries Strategic Partners Fund,token_prefix,1,1
+Fidelity Management,Fidelity Management and Research,token_prefix,1,1
+Fidelity Management,Fidelity Ventures,same_loose_key,1,1
+Alpha Funds,Alpha Partners,same_loose_key,1,1
+Pear,Pear (California),token_prefix,1,1
+Pear,Pear Ventures,same_loose_key,1,1
+SBI,SBI Group,same_loose_key,1,1
+SBI,SBI Ven Capital,token_prefix,1,1
+European Innovation Council (EIC),European Innovation Council (EIC Accelerator),token_prefix,1,1
+European Union,European Union (EU4Health),token_prefix,1,1
+European Union,European Union (Grant),token_prefix,1,1
+European Union,European Union (Horizon 2020 Program),token_prefix,1,1
+Moore,Moore Capital Management,same_loose_key,1,1
+Jack,Jack Young,token_prefix,1,1
+Omidyar,Omidyar Network India,token_prefix,1,1
+IDG,IDG Ventures India,token_prefix,1,1
+Motive,Motive Ventures,same_loose_key,1,1
+US Department of Energy,US Department of Energy ARPA-E,token_prefix,1,1
+LG,LG Energy Solution,token_prefix,1,1
+LG,LG Technology,token_prefix,1,1
+Norrsken,Norrsken Launcher,token_prefix,1,1
+HSBC Innovation Banking,HSBC Innovation Banking UK,token_prefix,1,1
+Fuse VC,Fuse Venture Partners,same_loose_key,1,1
+The Rise Fund,The Rise Fund (TPG),token_prefix,1,1
+Golden,Golden Equator Capital,token_prefix,1,1
+Golden,Golden Gate Capital,token_prefix,1,1
+Emerge Capital,Emerge Ventures,same_loose_key,1,1
+Square Enix,Square Enix Holdings,same_loose_key,1,1
+KB,KB Global Platform Fund,token_prefix,1,1
+KB,KB Investments,same_loose_key,1,1
+Oxford Innovation,Oxford Innovation Finance,token_prefix,1,1
+PSP,PSP Investments,same_loose_key,1,1
+CVS,CVS Ventures,same_loose_key,1,1
+Secure Trust Bank,Secure Trust Bank Commercial Finance,token_prefix,1,1
+SMBC,SMBC Capital,same_loose_key,1,1
+SMBC,SMBC Nikko Securities,token_prefix,1,1
+Defy.vc,Defy Ventures,same_loose_key,1,1
+Barclays Climate,Barclays Climate Ventures,same_loose_key,1,1
+Green Harvest Capital Industries,Green Harvest Capital Industries (GHC Industries),token_prefix,1,1
+Thomas,Thomas Fast,token_prefix,1,1
+Thomas,Thomas H. Lee Partners (THL),token_prefix,1,1
+Helion,Helion Ventures,same_loose_key,1,1
+Hg Capital,HG Ventures,same_loose_key,1,1
+BEYOND,Beyond (Greenwich),token_prefix,1,1
+BEYOND,Beyond Investing,token_prefix,1,1
+W Investments Group,W Venture Capital,same_loose_key,1,1
+W Investments Group,W Ventures,same_loose_key,1,1
+W Venture Capital,W Ventures,same_loose_key,1,1
+Circle,Circle & Co Ventures,token_prefix,1,1
+Impact,Impact First Investments,token_prefix,1,1
+STIC Investment,STIC Investments,same_loose_key,1,1
+Base Partners,Base Ventures,same_loose_key,1,1
+Angel Bridge,Angel Bridge VC,same_loose_key,1,1
+Disruptive,Disruptive Technology Ventures,token_prefix,1,1
+O.G.,O.G. Venture Partners,same_loose_key,1,1
+O.G.,O.G. VenturePartners,token_prefix,1,1
+Freestyle,Freestyle VC,same_loose_key,1,1
+Apis Growth Fund,Apis Growth Fund II,token_prefix,1,1
+Apollo,Apollo Capital,same_loose_key,1,1
+Apollo,Apollo Health Ventures,token_prefix,1,1
+Apollo,Apollo Projects,token_prefix,1,1
+S Capital,S Capital VC,same_loose_key,1,1
+TELUS,TELUS Ventures,same_loose_key,1,1
+Dynamic,Dynamic Yield,token_prefix,1,1
+Fortress,Fortress Fund,same_loose_key,1,1
+Exfinity Venture,Exfinity Ventures,same_loose_key,1,1
+Reliance,Reliance New Energy Solar,token_prefix,1,1
+Reliance,Reliance New Ventures,token_prefix,1,1
+Haystack VC,Haystack Ventures,same_loose_key,1,1
+MUFG,MUFG Bank venture arm,token_prefix,1,1
+MUFG,MUFG Innovation Partners,token_prefix,1,1
+Bertelsmann,Bertelsmann Investments,same_loose_key,1,1
+Rebel,Rebel Partners,same_loose_key,1,1
+Access,Access Biotechnology,token_prefix,1,1
+Access,Access Industries,token_prefix,1,1
+Floodgate Capital,Floodgate Fund,same_loose_key,1,1
+Flashpoint Venture Capital,Flashpoint Ventures,same_loose_key,1,1
+Johnson & Johnson,"Johnson & Johnson Innovation – JJDC, Inc.",token_prefix,1,1
+Johnson & Johnson,Johnson & Johnson JJDC,token_prefix,1,1
+UBS,UBS Next,token_prefix,1,1
+Eli Lilly,Eli Lilly Asia Ventures,token_prefix,1,1
+Hillhouse,Hillhouse Capital Group,same_loose_key,1,1
+Hillhouse,Hillhouse Investment,same_loose_key,1,1
+Hillhouse Capital Group,Hillhouse Investment,same_loose_key,1,1
+Virginia Innovation,Virginia Innovation Partnership Corporation,token_prefix,1,1
+Singularity Capital,Singularity Investments,same_loose_key,1,1
+Singularity Capital,Singularity Venture Partners,same_loose_key,1,1
+Singularity Capital,Singularity Ventures,same_loose_key,1,1
+Singularity Investments,Singularity Venture Partners,same_loose_key,1,1
+Singularity Investments,Singularity Ventures,same_loose_key,1,1
+Singularity Venture Partners,Singularity Ventures,same_loose_key,1,1
+Smart Agro,Smart Agro Fund,same_loose_key,1,1
+Abu Dhabi,Abu Dhabi Catalyst Partners,token_prefix,1,1
+Hyperplane,Hyperplane Venture,same_loose_key,1,1
+Hyundai Motor Company,Hyundai Motor Company / Kia (HKMC),token_prefix,1,1
+Genesis Capital,Genesis Ventures,same_loose_key,1,1
+David Ulevitch,David Ulevitch at A16Z,token_prefix,1,1
+Cambridge Capital,Cambridge Capital Group,same_loose_key,1,1
+Liberty,Liberty Technology Venture Fund,token_prefix,1,1
+Integra Holdings,Integra Partners,same_loose_key,1,1
+Invest-NL,Invest-NL Deep Tech Fund,token_prefix,1,1
+IRDI Capital Investissement,IRDI Capital Investissement and SWEN Capital Partners,token_prefix,1,1
+Isomer,Isomer Capital,same_loose_key,1,1
+Jane Street,Jane Street Capital,same_loose_key,1,1
+Jetstream,Jetstream Ventures,same_loose_key,1,1
+Jigsaw,Jigsaw VC,same_loose_key,1,1
+JITO Incubation,JITO INCUBATION & INNOVATION FOUNDATION,token_prefix,1,1
+Jolt Capital,Jolt VC,same_loose_key,1,1
+Justin Mateen,Justin Mateen / JAM Fund,token_prefix,1,1
+Kakao,Kakao Games,token_prefix,1,1
+Kakao,Kakao Investment,same_loose_key,1,1
+Katapult,Katapult Accelerator,token_prefix,1,1
+Katapult,Katapult VC,same_loose_key,1,1
+KAYA,Kaya VC,same_loose_key,1,1
+KDB Capital,KDB Investment,same_loose_key,1,1
+Lakehouse,Lakehouse Ventures,same_loose_key,1,1
+Lateral Capital,Lateral Capital Management,same_loose_key,1,1
+LGF,LGF Capital,same_loose_key,1,1
+Lion,Lion X Ventures,token_prefix,1,1
+Lion,Lion's Head,token_prefix,1,1
+LionBird,LionBird Ventures,same_loose_key,1,1
+Lip-Bu Tan,Lip-Bu Tan (personal investment),token_prefix,1,1
+MaC Venture Capital,MaC Ventures,same_loose_key,1,1
+Math Capital,Math Venture Partners,same_loose_key,1,1
+Maven Capital Partners,Maven Ventures,same_loose_key,1,1
+MediaTek,MediaTek Innovation Fund,token_prefix,1,1
+MediaTek,MediaTek Ventures,same_loose_key,1,1
+Menora Mivtachim Group,Menora Mivtachim Holdings,same_loose_key,1,1
+Mercury,Mercury Fund,same_loose_key,1,1
+MetaProp,MetaProp NYC,token_prefix,1,1
+MIT Solve Innovation,MIT Solve Innovation Future,token_prefix,1,1
+Mithril,Mithril Capital Management,same_loose_key,1,1
+Moneta,Moneta VC,same_loose_key,1,1
+Moneta,Moneta Venture Capital,same_loose_key,1,1
+Moneta,Moneta Ventures,same_loose_key,1,1
+Moneta VC,Moneta Venture Capital,same_loose_key,1,1
+Moneta VC,Moneta Ventures,same_loose_key,1,1
+Moneta Venture Capital,Moneta Ventures,same_loose_key,1,1
+Move Capital,Move Capital Fund I,token_prefix,1,1
+Moxxie,Moxxie Ventures,same_loose_key,1,1
+Neom,NEOM Investment Fund,same_loose_key,1,1
+NetApp,NetApp Excellerator,token_prefix,1,1
+Newfund Capital,Newfund Management,same_loose_key,1,1
+"Niterra Co., Ltd.",Niterra Ventures,same_loose_key,1,1
+noa,Noa Capital Partners,same_loose_key,1,1
+Noteus,Noteus Partners,same_loose_key,1,1
+NTT,NTT DOCOMO,token_prefix,1,1
+NTT,NTT Group,same_loose_key,1,1
+Olive Tree Capital,Olive Tree Venture,same_loose_key,1,1
+Omega Capital Partners,Omega Funds,same_loose_key,1,1
+Omron,OMRON HEALTHCARE,token_prefix,1,1
+Ontario Teachers' Pension Plan,Ontario Teachers' Pension Plan Growth,token_prefix,1,1
+Outward VC,Outward Venture,same_loose_key,1,1
+Parkwalk,Parkwalk Advisors,same_loose_key,1,1
+Pavestone,Pavestone Capital,same_loose_key,1,1
+Peninsula,Peninsula Corporate Innovation,token_prefix,1,1
+Penny Jar,Penny Jar Capital,same_loose_key,1,1
+Pentathlon VC,Pentathlon Ventures,same_loose_key,1,1
+Pivotal BioVenture,Pivotal bioVenture Partners,same_loose_key,1,1
+Protagonist,Protagonist Ventures,same_loose_key,1,1
+PSL,PSL Ventures,same_loose_key,1,1
+Rapyd,Rapyd Ventures,same_loose_key,1,1
+Renegade Investments,Renegade Partners,same_loose_key,1,1
+Ripple,Ripple Impact Investments,token_prefix,1,1
+Roc Nation,Roc Nation Ventures,same_loose_key,1,1
+Round13,Round13 Capital,same_loose_key,1,1
+SABIC,SABIC Ventures,same_loose_key,1,1
+Saga,Saga VC,same_loose_key,1,1
+Sagard,Sagard NewGen,token_prefix,1,1
+SAIC,SAIC Group,same_loose_key,1,1
+SAIC,SAIC Motor,token_prefix,1,1
+Samos,Samos Investments,same_loose_key,1,1
+Saratoga Investment,Saratoga Partners,same_loose_key,1,1
+SAS,SAS Group,same_loose_key,1,1
+SAS,SAS Private Equities,token_prefix,1,1
+SCG,SCG Cleanergy,token_prefix,1,1
+Science,Science 37,token_prefix,1,1
+ScOp VC,ScOp Venture Capital,same_loose_key,1,1
+ScOp VC,ScOp Ventures,same_loose_key,1,1
+ScOp Venture Capital,ScOp Ventures,same_loose_key,1,1
+Sea,Sea Lane Ventures,token_prefix,1,1
+Seek,Seek Investments,same_loose_key,1,1
+Sigma Partners,Sigma Ventures,same_loose_key,1,1
+Smedvig Capital,Smedvig Ventures,same_loose_key,1,1
+Smilegate Holdings,Smilegate Investment,same_loose_key,1,1
+Spruce,Spruce Capital Partners,same_loose_key,1,1
+Stanford,Stanford StartX Fund,token_prefix,1,1
+Stormbreaker,Stormbreaker Ventures,same_loose_key,1,1
+Sun,Sun Life Global Investments (Canada),token_prefix,1,1
+Surge,Surge (Sequoia Capital India's Accelerator),token_prefix,1,1
+Synchrony,Synchrony Ventures,same_loose_key,1,1
+Takeda,Takeda Digital Ventures,token_prefix,1,1
+Takeda,Takeda Pharmaceutical,token_prefix,1,1
+Takeda,Takeda Ventures,same_loose_key,1,1
+Tandem,Tandem Capital,same_loose_key,1,1
+Tao Capital,Tao Capital Partners,same_loose_key,1,1
+Tawazun,Tawazun Strategic Development Fund,token_prefix,1,1
+Teachers' Venture Growth,Teachers' Ventures Growth,same_loose_key,1,1
+TechNexus,TechNexus Venture Collaborative,token_prefix,1,1
+Techstart,TechStart Ventures,same_loose_key,1,1
+TotalEnergies,TotalEnergies (Saft),token_prefix,1,1
+Trammell,Trammell Venture Partners,same_loose_key,1,1
+Translink,Translink Capital,same_loose_key,1,1
+Triphammer,Triphammer Ventures,same_loose_key,1,1
+Triple Point,Triple Point Capital,same_loose_key,1,1
+Trust Fund,Trust Ventures,same_loose_key,1,1
+UniCredit,UniCredit Start Lab,token_prefix,1,1
+Untitled Investments,Untitled Ventures,same_loose_key,1,1
+UpHonest,UpHonest Capital,same_loose_key,1,1
+VantagePoint Capital Partners,VantagePoint Venture Partners,same_loose_key,1,1
+Ventura,Ventura BioMed Investors,token_prefix,1,1
+Ventura,Ventura Capital,same_loose_key,1,1
+Vintage Investment,Vintage Investment Partners,same_loose_key,1,1
+Volution,Volution Capital,same_loose_key,1,1
+Vostok,Vostok New Ventures,token_prefix,1,1
+WAVE,WAVE Ventures,same_loose_key,1,1
+Wayfinder Capital,Wayfinder Ventures,same_loose_key,1,1
+Welsh,"Welsh, Carson, Anderson & Stowe",token_prefix,1,1
+WEX,WEX Venture Capital,same_loose_key,1,1
+Wilson Sonsini,Wilson Sonsini Goodrich & Rosati,token_prefix,1,1
+WisdomTree,"WisdomTree Investments, Inc.",same_loose_key,1,1
+360 Capital,360 Capital Partners,same_loose_key,1,1
+360 One,360 ONE Asset,token_prefix,1,1
+360 One,360 ONE Asset Management,token_prefix,1,1
+360 One,360 One Large Value Fund,token_prefix,1,1
+360 ONE Asset,360 ONE Asset Management,same_loose_key,1,1
+3Lines Venture Capital,3Lines Ventures,same_loose_key,1,1
+9Yards,9yards Capital,same_loose_key,1,1
+Accion,Accion Venture Lab,token_prefix,1,1
+Acuity Group,Acuity Ventures,same_loose_key,1,1
+Aditum,Aditum Investment Management,same_loose_key,1,1
+ADM Capital,ADM Capital (Cibus Fund),token_prefix,1,1
+Aflac,Aflac Global Ventures,token_prefix,1,1
+Agent Capital,Agent Fund,same_loose_key,1,1
+AiiM,AiiM Partners,same_loose_key,1,1
+Allied Group,Allied Venture Partners,same_loose_key,1,1
+Allison,Allison Pickens Ventures,token_prefix,1,1
+Allstate Corporation,Allstate Strategic Ventures,token_prefix,1,1
+Alter,Alter Venture Partners,same_loose_key,1,1
+Amdocs,Amdocs Ventures,same_loose_key,1,1
+AMP,AMP Coalition,token_prefix,1,1
+AMP,AMP PBC,token_prefix,1,1
+Anchor Capital,Anchor Capital Group,same_loose_key,1,1
+AnGes,Anges Québec,token_prefix,1,1
+Anthropic,Anthropic's Anthology Fund,token_prefix,1,1
+Arc,ARC Angel Fund,token_prefix,1,1
+ArcelorMittal,ArcelorMittal XCarb,token_prefix,1,1
+ARIA Fund,Aria Group,same_loose_key,1,1
+ArtofIn,Artofin Venture Capital,same_loose_key,1,1
+Asahi,Asahi Broadcasting Company,token_prefix,1,1
+Asahi,Asahi Kasei Corporation,token_prefix,1,1
+Asia Partners Fund Management,Asia Venture Group,same_loose_key,1,1
+Asymmetry Capital,Asymmetry Ventures,same_loose_key,1,1
+Aurum Investments,Aurum Ventures,same_loose_key,1,1
+Austin,Austin Rief,token_prefix,1,1
+AXA Venture Partners,AXA Ventures,same_loose_key,1,1
+Baring Private Equity Asia,Baring Private Equity Asia (EQT Private Capital Asia),token_prefix,1,1
+Bayer,Bayer Leaps,token_prefix,1,1
+BBG,BBG Ventures,same_loose_key,1,1
+BCI,BCI Finance,token_prefix,1,1
+BDT & MSD,BDT & MSD Partners,same_loose_key,1,1
+BIO,Bio-Rad Laboratories,token_prefix,1,1
+Block,Block Wolves,token_prefix,1,1
+Block,Block.one,token_prefix,1,1
+BlueOrchard,BlueOrchard-managed InsuResilience Investment Fund II,token_prefix,1,1
+Blueprint Equity,Blueprint Ventures,same_loose_key,1,1
+Brick and Mortar VC,Brick & Mortar Ventures,same_loose_key,1,1
+Bullpen,Bullpen Capital,same_loose_key,1,1
+C5 Capital,C5 Capital's C5 Impact Partners LP,token_prefix,1,1
+Cambrian,Cambrian Ventures,same_loose_key,1,1
+Canada Pension Plan,Canada Pension Plan Investment Board,token_prefix,1,1
+Canon Marketing Japan,Canon Marketing Japan MIRAI Fund,token_prefix,1,1
+Carya Venture,Carya Venture Partners,same_loose_key,1,1
+Catalyst,Catalyst Fund,same_loose_key,1,1
+Catalyst,Catalyst Investors,token_prefix,1,1
+Catalyst,Catalyst Paper Corporation (Private Equity Take-Private),token_prefix,1,1
+CBC,CBC Group,same_loose_key,1,1
+CBRE,CBRE Investment Management,same_loose_key,1,1
+CDH,CDH Investments,same_loose_key,1,1
+CDIB,CDIB Capital Group,same_loose_key,1,1
+Cedar Capital Group,Cedar Fund,same_loose_key,1,1
+Cedars-Sinai,Cedars-Sinai Accelerator,token_prefix,1,1
+Character,Character Capital,same_loose_key,1,1
+Check Point Software,Check Point Software Technologies,token_prefix,1,1
+Chrysalix,Chrysalix Venture Capital,same_loose_key,1,1
+Clal,Clal Biotechnology Industries,token_prefix,1,1
+CMT Digital,CMT Digital Holdings,same_loose_key,1,1
+Continental,Continental Grain Company,token_prefix,1,1
+Converge,Converge Venture Partners,same_loose_key,1,1
+Conviction,Conviction Partners,same_loose_key,1,1
+Coral Capital,Coral Ventures,same_loose_key,1,1
+Crédit Agricole,Credit Agricole Alpes Développement,token_prefix,1,1
+Cross Creek,Cross Creek Advisors,same_loose_key,1,1
+Cross Creek,Cross Creek Capital,same_loose_key,1,1
+Cross Creek Advisors,Cross Creek Capital,same_loose_key,1,1
+Crowley,Crowley Maritime Corporation,token_prefix,1,1
+Cubit,Cubit Capital,same_loose_key,1,1
+CVC Capital Partners,CVC Capital Partners VII,token_prefix,1,1
+CyberArk,CyberArk Ventures,same_loose_key,1,1
+Data Collective,Data Collective VC,same_loose_key,1,1
+DayBreak,Daybreak Ventures,same_loose_key,1,1
+Defined,Defined Capital,same_loose_key,1,1
+Delta,Delta Capital,same_loose_key,1,1
+Delta,DELTA Equity Partners,same_loose_key,1,1
+Delta,Delta Partners,same_loose_key,1,1
+Delta,Delta-v Capital,token_prefix,1,1
+Delta Capital,DELTA Equity Partners,same_loose_key,1,1
+Delta Capital,Delta Partners,same_loose_key,1,1
+DELTA Equity Partners,Delta Partners,same_loose_key,1,1
+Dentsu,Dentsu Soken,token_prefix,1,1
+DNX,DNX Ventures,same_loose_key,1,1
+Dragon Fund,Dragon Funds,same_loose_key,1,1
+Drake,Drake Management,same_loose_key,1,1
+Dropbox,Dropbox Ventures,same_loose_key,1,1
+DRW VC,DRW Venture Capital,same_loose_key,1,1
+eBay,eBay Ventures,same_loose_key,1,1
+EBRD Venture,EBRD Venture Capital Investment,same_loose_key,1,1
+EBRD Venture,EBRD Venture Capital Investment Programme,token_prefix,1,1
+EBRD Venture Capital Investment,EBRD Venture Capital Investment Programme,token_prefix,1,1
+EDF,EDF Energy North America,token_prefix,1,1
+EDGE,Edge Investments,same_loose_key,1,1
+EIFO,EIFO (Export and Investment Fund of Denmark),token_prefix,1,1
+Elbow Beach,Elbow Beach Capital,same_loose_key,1,1
+ENI,Eni Next,token_prefix,1,1
+Entrada Oy,Entrada Ventures,same_loose_key,1,1
+Evantic,Evantic Capital,same_loose_key,1,1
+Fairmount,Fairmount Partners,same_loose_key,1,1
+FIS,FIS Impact,token_prefix,1,1
+Flipkart,Flipkart Ventures,same_loose_key,1,1
+Flow Capital,Flow Ventures,same_loose_key,1,1
+Flyer One Venture,Flyer One Ventures,same_loose_key,1,1
+Force,Force Over Mass Capital,token_prefix,1,1
+Foresight,Foresight Canada,token_prefix,1,1
+Foresight,Foresight Enterprise VCT,token_prefix,1,1
+Foresight,Foresight Group,same_loose_key,1,1
+Foxconn Technology,Foxconn Technology Group,same_loose_key,1,1
+Fusion Fund,Fusion VC,same_loose_key,1,1
+GapMinder,GapMinder VC,same_loose_key,1,1
+GitHub,GitHub Accelerator,token_prefix,1,1
+GitHub,GitHub CEO Thomas Dohmke,token_prefix,1,1
+GitHub,GitHub Fund,same_loose_key,1,1
+Goat Capital,Goat Group,same_loose_key,1,1
+Grishin Robotics,Grishin Robotics and Antler New York,token_prefix,1,1
+GRO,GRO Capital,same_loose_key,1,1
+Growth Capital Partners,Growth Capital Ventures,same_loose_key,1,1
+GSK,GSK (GlaxoSmithKline),token_prefix,1,1
+Guidepoint,Guidepoint CEO Albert Sebag,token_prefix,1,1
+Hack Capital,Hack VC,same_loose_key,1,1
+Harpoon,Harpoon VC,same_loose_key,1,1
+Harpoon,Harpoon Ventures,same_loose_key,1,1
+Harpoon VC,Harpoon Ventures,same_loose_key,1,1
+Hatch,Hatch Blue,token_prefix,1,1
+Hellman & Friedman,Hellman & Friedman and Bain Capital,token_prefix,1,1
+Hikma,Hikma Ventures,same_loose_key,1,1
+Hype Venture,Hype Ventures,same_loose_key,1,1
+ilab,ilab Accelerator,token_prefix,1,1
+IMM Investment,IMM Investment Management,same_loose_key,1,1
+Indaco Venture Partners,Indaco Ventures,same_loose_key,1,1
+Inflection,Inflection Point Ventures,token_prefix,1,1
+Inflection,Inflection Point Ventures (IPV),token_prefix,1,1
+Inflection Point Ventures,Inflection Point Ventures (IPV),token_prefix,1,1
+Not Boring Capital,NotBoring,typo,1,1
+Square Peg Ventures,SquarePeg Capital,typo,1,1
+West River,WestRiver Group,typo,1,1
+Digital-Dx Ventures,DigitalDx Ventures,typo,1,1
+SpringTide,SpringTime Ventures,typo,1,1
+Spring Lake Equity Partners,Spring Lane Capital,typo,1,1
+AEI Horizon X,AEI HorizonX,typo,1,1
+Allegis Cyber,AllegisCyber,typo,1,1
+Clean Energy Ventures,Clear Energy Ventures,typo,1,1
+Tech Operators,TechOperators,typo,1,1
+J.P. Morgan Asset Management,JP Morgan Asset Management,typo,1,1
+SDC Technologies,SS&C Technologies,typo,1,1
+Jaguar Land Rover InMotion Ventures,Jaguar Land Rover's InMotion Ventures,typo,1,1
+Kleiner Perkins Caufield & Byers,Kleiner Perkins Caulfield Beyers,typo,1,1
+IFC,International Finance Corporation (IFC),parenthetical_alias,1,1
+KKR (Kohlberg Kravis Roberts & Co.),Kohlberg Kravis Roberts & Co.,parenthetical_alias,1,1
+Merck (MRL Ventures Fund),MRL Ventures Fund,parenthetical_alias,1,1
+NVentures (NVIDIA Ventures),Nvidia Ventures,parenthetical_alias,1,1
+Cambrian,Rex Salisbury (Cambrian),parenthetical_alias,1,1
+Sequoia Capital India (Surge),Surge,parenthetical_alias,1,1
+IFU,The Investment Fund for Developing Countries (IFU),parenthetical_alias,1,1
+AVP (formerly AXA Venture Partners),AXA Venture Partners,parenthetical_alias,1,1
+Data Collective,DCVC (Data Collective),parenthetical_alias,1,1
+EIFO (Export and Investment Fund of Denmark),Export and Investment Fund of Denmark,parenthetical_alias,1,1
+EIC Accelerator,European Innovation Council (EIC Accelerator),parenthetical_alias,1,1
+Lightstone Value Plus,LVP,initialism,1,1
+Long Venture Partners,LVP,initialism,1,1
+Mitsubishi UFJ Financial Group,MUFG,initialism,1,1
+Olive Technology Ventures,OTV,initialism,1,1
+Olive Tree Venture,OTV,initialism,1,1
+PCI,Peninsula Corporate Innovation,initialism,1,1
+Penny Jar Capital,PJC,initialism,1,1
+Pioneer Square Labs,PSL,initialism,1,1
+Primer Sazze Partners,PSP,initialism,1,1
+S Capital VC,SCV,initialism,1,1
+Sands Capital Ventures,SCV,initialism,1,1
+Santa Cruz Ventures,SCV,initialism,1,1
+SCV,Strawberry Creek Ventures,initialism,1,1
+SCV,Sustainable Conversion Ventures,initialism,1,1
+Acorn Pacific Ventures,APV,initialism,1,1
+Allison Pickens Ventures,APV,initialism,1,1
+BFA Global Investors,BGI,initialism,1,1
+CBC,China Broadband Capital,initialism,1,1
+CDH,CMT Digital Holdings,initialism,1,1
+ECP,Endurance Capital Partners,initialism,1,1
+I Am,Integrated Asset Management,initialism,1,1
+I Am,Invesco Asset Management,initialism,1,1
+IBF,Israel Biotech Fund,initialism,1,1
+ICV,Israel Cleantech Ventures,initialism,1,1
+IGF,ITI Growth Fund,initialism,1,1

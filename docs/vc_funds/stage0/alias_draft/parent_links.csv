@@ -1,0 +1,15 @@
+﻿parent,child,relation,rounds_child
+Google,GV,investment_arm,34
+Google,Gradient Ventures,investment_arm,11
+Google,Google for Startups,investment_arm,2
+Nvidia,NVentures,investment_arm,6
+Goldman Sachs,Goldman Sachs Asset Management,investment_arm,16
+Bain Capital,Bain Capital Ventures,investment_arm,46
+EQT,EQT Ventures,investment_arm,20
+SoftBank Group,SoftBank Vision Fund,investment_arm,9
+SoftBank Group,SoftBank Ventures Asia,investment_arm,5
+Microsoft,M12,investment_arm,13
+Temasek,Vertex Ventures,investment_arm,12
+Temasek,Vertex Ventures Israel,investment_arm,8
+Temasek,Vertex Ventures US,investment_arm,2
+Temasek,Vertex Ventures Southeast Asia & India,investment_arm,2
