@@ -14,7 +14,17 @@ import { decode } from "../lib/enrichment/collectedStore.ts";
 const BATCH = process.env.BATCH ?? "10", dir = join(process.env.COLLECTED_DIR ?? "collected", `batch_${BATCH}`);
 const CUT_ABOVE = Number(process.env.CUT_ABOVE ?? 100_000), TARGET = Number(process.env.TARGET ?? 90_000), CPT = Number(process.env.CHARS_PER_TOKEN ?? 3.5), TOOLS = Number(process.env.TOOLS_TOKENS ?? 6000);
 type Src = { source_id: string; url: string; title?: string; content?: string; prompt_content?: string; source_type?: string; query_label?: string };
-const chars = (s: Src) => (s.url?.length ?? 0) + (s.title?.length ?? 0) + (s.prompt_content ?? s.content ?? "").length + 12;
+// Tokens: Latin text at CHARS_PER_TOKEN characters a token; a character of another script (Han, Kana, Hangul, Cyrillic, Arabic, Hebrew, Thai, Devanagari) is about one token (2026-11-27: the estimate said no company was over 100K while the
+// run's cost report showed 12 profile calls over it; pages in /jp/ and /ar/ weigh far more than their length).
+const NON_LATIN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}]/gu;
+const NON_LATIN_PER_TOKEN = Number(process.env.NON_LATIN_CHARS_PER_TOKEN ?? 1);
+let CPT_NOW = 0;
+function tokensOf(s: Src, cpt: number): number {
+  const text = `${s.url ?? ""} ${s.title ?? ""} ${s.prompt_content ?? s.content ?? ""}`;
+  const other = (text.match(NON_LATIN) ?? []).length;
+  return (text.length - other + 12) / cpt + other / NON_LATIN_PER_TOKEN;
+}
+const chars = (s: Src) => tokensOf(s, 1) * 0 + tokensOf(s, CPT_NOW || CPT) * (CPT_NOW || CPT);   // kept in "characters" units so the rest reads as before
 const KEEP_PATH = /\/(?:about|about-us|team|our-team|company|press|news|newsroom|media|contact|contact-us|investors?|leadership|management)(?:\/|$)/i;
 const LEGAL_PATH = /\/(?:impressum|imprint|legal|terms|privacy|datenschutz|cookies?)(?:\/|$|-)/i;
 function tier(s: Src): number {   // the lower, the longer it stays
@@ -46,7 +56,8 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
   rows.push({ id: f.replace(/\.json$/, ""), name: `${String(c.domain ?? "?")} (${f.replace(/\.json$/, "").slice(0, 8)})`, est: prefix.reduce((n, s) => n + chars(s), 0) / CPT + TOOLS, sources: prefix, c });
 }
 console.log(`batch ${BATCH}: ${rows.length} collected companies; estimated prompt tokens (chars ÷ ${CPT} + ${TOOLS}): median ${Math.round([...rows].sort((a, b) => a.est - b.est)[Math.floor(rows.length / 2)]?.est ?? 0)}, largest ${Math.round(Math.max(0, ...rows.map((r) => r.est)))}`);
-for (const r of [3.0, 3.5, 4.0]) console.log(`  companies over ${CUT_ABOVE} at ${r} characters a token: ${rows.filter((x) => x.sources.reduce((n, s) => n + chars(s), 0) / r + TOOLS > CUT_ABOVE).length}`);
+for (const r of [3.0, 3.5, 4.0]) console.log(`  companies over ${CUT_ABOVE} at ${r} characters a token: ${rows.filter((x) => x.sources.reduce((n, s) => n + tokensOf(s, r), 0) + TOOLS > CUT_ABOVE).length}`);
+console.log(`  other scripts counted at ${NON_LATIN_PER_TOKEN} character a token; pages with other scripts: ${rows.filter((x) => x.sources.some((s) => (`${s.prompt_content ?? s.content ?? ""}`.match(NON_LATIN) ?? []).length > 500)).length} companies`);
 let totalCut = 0, affected = 0, valuesOnCut = 0;
 for (const r of rows.filter((x) => x.est > CUT_ABOVE).sort((a, b) => b.est - a.est)) {
   const ranked = [...r.sources].sort((a, b) => tier(b) - tier(a) || chars(b) - chars(a));   // the first of these goes first
