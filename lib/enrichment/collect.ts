@@ -2293,7 +2293,8 @@ export async function collectCompany(
   if (componentOn("linkedin_links") && !ctx.update) {
     const withLink = (list: Array<{ name?: string; linkedin_url?: unknown }> | null | undefined, n: string) => (list ?? []).some((p) => p?.name && samePersonName(p.name, n) && (typeof p.linkedin_url === "string" ? p.linkedin_url : (p.linkedin_url as { value?: string } | null | undefined)?.value));
     const distinct = <T extends { name: string }>(xs: T[]) => xs.filter((x, i) => x.name && xs.findIndex((y) => samePersonName(y.name, x.name)) === i);
-    const founders = distinct([...(profile.profile.founders ?? []).map((f) => ({ name: f.name })), ...(row.founders ?? []).map((f) => ({ name: f.name ?? "" }))]).filter((f) => !withLink(profile.profile.founders as never, f.name) && !withLink(row.founders as never, f.name)).slice(0, 5);
+    // Only the founders this run verified are looked up (owner, 2026-11-27): a link is filed only for them (people.ts attachFounderLinks), so a search for a founder on file that no source of the run names is a search for nothing.
+    const founders = distinct((profile.profile.founders ?? []).map((f) => ({ name: f.name }))).filter((f) => !withLink(profile.profile.founders as never, f.name) && !withLink(row.founders as never, f.name)).slice(0, 5);
     const leaders = distinct([...(profile.leadership ?? []).map((l) => ({ name: l.name, role: l.role })), ...(row.leadership ?? []).map((l) => ({ name: l.name ?? "", role: (l as { role?: string }).role }))])
       .filter((l) => !founders.some((f) => samePersonName(f.name, l.name)) && !withLink(profile.leadership as never, l.name) && !withLink(row.leadership as never, l.name)).slice(0, 5);
     const people = [...founders.map((f) => ({ ...f, kind: "founder" as const })), ...leaders.map((l) => ({ ...l, kind: "leader" as const }))];
