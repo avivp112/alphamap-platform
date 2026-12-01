@@ -103,6 +103,15 @@ const ENTRIES: Array<[string, string]> = [
   ["san mateo", "United States"], ["milwaukee", "United States"], ["redwood city", "United States"], ["fremont", "United States"], ["tulsa", "United States"], ["san antonio", "United States"], ["tucson", "United States"],
   ["coquitlam", "Canada"], ["burnaby", "Canada"],
   ["newcastle", "United Kingdom"], ["newcastle", "Australia"], ["freiburg", "Germany"],
+  // Gaps of the 100-company dry run of 2026-11-27 (owner: Rhombus's "Global HQ" in Sacramento was not read, the city was not on the list); a city that is also a first name or a street is left out.
+  ["sacramento", "United States"], ["charlotte", "United States"], ["raleigh", "United States"], ["nashville", "United States"], ["philadelphia", "United States"], ["baltimore", "United States"],
+  ["detroit", "United States"], ["minneapolis", "United States"], ["kansas city", "United States"], ["columbus", "United States"], ["cleveland", "United States"], ["indianapolis", "United States"],
+  ["las vegas", "United States"], ["tampa", "United States"], ["boulder", "United States"], ["sunnyvale", "United States"], ["santa clara", "United States"], ["cupertino", "United States"],
+  ["oakland", "United States"], ["irvine", "United States"], ["santa monica", "United States"], ["santa barbara", "United States"], ["plano", "United States"], ["ann arbor", "United States"],
+  ["birmingham", "United Kingdom"], ["birmingham", "United States"], ["glasgow", "United Kingdom"], ["belfast", "United Kingdom"], ["cardiff", "United Kingdom"], ["sheffield", "United Kingdom"],
+  ["nottingham", "United Kingdom"], ["liverpool", "United Kingdom"], ["antwerp", "Belgium"], ["ghent", "Belgium"], ["gdansk", "Poland"], ["poznan", "Poland"], ["aarhus", "Denmark"],
+  ["bergen", "Norway"], ["tampere", "Finland"], ["espoo", "Finland"], ["bilbao", "Spain"], ["seville", "Spain"], ["malaga", "Spain"], ["bologna", "Italy"], ["graz", "Austria"],
+  ["tbilisi", "Georgia"], ["yerevan", "Armenia"], ["belgrade", "Serbia"], ["cluj", "Romania"], ["nagoya", "Japan"], ["sapporo", "Japan"], ["ho chi minh city", "Vietnam"],
 ];
 
 export const MAJOR_CITIES: Map<string, Set<string>> = (() => {

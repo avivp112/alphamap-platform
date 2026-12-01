@@ -246,6 +246,10 @@ describe("owner, 2026-11-27: 'Global HQ' declares the headquarters (Rhombus)", (
     expect(got.find((s) => s.city === "San Francisco")).toMatchObject({ viaAddress: false });
     expect(decideHeadquarters(got)).toMatchObject({ kind: "declared", statement: { city: "San Francisco" } });
   });
+  it("Rhombus: Sacramento, marked '(Global HQ)' among Charlotte, London and Sydney", () => {
+    const got = contactPageAddresses(page("California (Global HQ) 1610 R Street, Sacramento, CA 95811\nCharlotte 201 S College St, Charlotte, NC 28244\nLondon 1 Poultry, London EC2R 8EJ"));
+    expect(decideHeadquarters(got)).toMatchObject({ kind: "declared", statement: { city: "Sacramento" } });
+  });
   it("the same label on one line with the address", () => {
     const got = contactPageAddresses(page("San Francisco (Global HQ) 1 Market Street, San Francisco, CA 94105\nLondon 1 Poultry, London EC2R 8EJ"));
     expect(decideHeadquarters(got)).toMatchObject({ kind: "declared", statement: { city: "San Francisco" } });
