@@ -4,7 +4,7 @@
  */
 import { acquirerIn, buyerKey } from "./acquisition.ts";
 import { quoteIsNotASentence } from "./evidence.ts";
-import { roleRegex } from "./people.ts";
+import { roleRegex, isHeadlinePhrase } from "./people.ts";
 import { rowProblem, roundKey, cleanCompetitorName, roundCurrencyProblem } from "./rowRules.ts";
 import { isAddressLine } from "./headquarters.ts";
 import { isCoreField } from "./tiers.ts";
@@ -168,6 +168,7 @@ export function runAcceptance(checks0: Check[], rows: Row[], notEnriched: string
           else if (/[,:]/.test(name)) reason = "a comma or a colon: a sentence, not a name";
           else if (/\b(?:said|says)\b/i.test(name)) reason = "a quote's verb";
           else if (name.split(/\s+/).filter(Boolean).length > 5) reason = "more than 5 words";
+          else if (isHeadlinePhrase(name)) reason = "a headline: three words in capitals or a function word";
           else if (tokens.some((t) => NOT_NAME.has(t))) reason = "a title or a company word";
           else if (tokens.some((t) => VERBS.has(t))) reason = "a verb of a headline";
           if (reason) { bad.push(r); why.push(`${r.company} "${name}" (${reason})`); }

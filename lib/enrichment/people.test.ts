@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { foundersFromText, personMentionedIn, cleanPeople, isLeadershipRole, founderNamesNotExtracted } from "./people";
+import { foundersFromText, personMentionedIn, cleanPeople, isLeadershipRole, founderNamesNotExtracted, isHeadlinePhrase, founderTitleFromQuote, attachFounderLinks } from "./people";
 import { parseLinkedInPersonResult } from "./linkedin";
 
 describe("foundersFromText — 'founded by' sentences about THIS company", () => {
@@ -315,5 +315,38 @@ d1124("a hyphen inside a name does not split name from title (owner, 2026-11-24:
     expect1124(cards1124("Osama Al-Raee, Chief Executive Officer and Co-Founder of Lendo, said:", "Lendo")).toEqual([]);
     const r = cards1124("Osama Al-Raee - Co-Founder & CEO", "Lendo");
     expect1124(r[0]?.name).toBe("Osama Al-Raee");
+  });
+});
+
+describe("owner, 2026-11-27: founders of the batch-10 dry run", () => {
+  it("a headline is not a person (Altshare's 'TEAMS ARE GETTING LEANER'); a name in capitals and a name with initials are", () => {
+    expect(isHeadlinePhrase("TEAMS ARE GETTING LEANER")).toBe(true);
+    expect(isHeadlinePhrase("Teams Are Getting Leaner")).toBe(true);
+    expect(isHeadlinePhrase("FOUNDERS TEAM PAGE")).toBe(true);
+    expect(isHeadlinePhrase("ALEX KRAUS")).toBe(false);
+    expect(isHeadlinePhrase("JJ Wang")).toBe(false);
+    expect(isHeadlinePhrase("Anne-Marie Dupont")).toBe(false);
+    expect(isHeadlinePhrase("Mohammed Al-Raee")).toBe(false);
+    expect(cleanPeople([{ name: "TEAMS ARE GETTING LEANER" }, { name: "Nishant Sood" }]).map((p) => p.name)).toEqual(["Nishant Sood"]);
+  });
+  it("a founder's title stands on the quote (Candi Solar's 'BOD, Executive Management' on 'Founded in 2018 by …')", () => {
+    const q = "Candi Solar was founded in 2018 by Nishant Sood, Fabio Gualandri and Philippe Malbranche.";
+    expect(founderTitleFromQuote("BOD, Executive Management", q)).toBe("Co-founder");
+    expect(founderTitleFromQuote("Co-founder", q)).toBe("Co-founder");
+    expect(founderTitleFromQuote("Founder", q)).toBe("Founder");
+    expect(founderTitleFromQuote("Founder & CEO", q)).toBe("Founder");
+    expect(founderTitleFromQuote("Founder & CEO", "Nishant Sood, Founder and CEO of Candi Solar, said the round")).toBe("Founder & CEO");
+    expect(founderTitleFromQuote("CEO", "Nishant Sood is CEO of Candi Solar")).toBe("CEO");
+    expect(founderTitleFromQuote("BOD, Executive Management", undefined)).toBe("BOD, Executive Management");
+    expect(founderTitleFromQuote(null, q)).toBeNull();
+  });
+  it("a link goes only to a founder this run verified (Badi's Pablo, on file, named by no source of the run)", () => {
+    const links = [{ name: "Pablo Perez Bonfils Llaurado", kind: "founder", url: "https://linkedin.com/in/pablo" }, { name: "Carlos Pierre", kind: "founder", url: "https://linkedin.com/in/carlos" }, { name: "Dana Lev", kind: "leader", url: "https://linkedin.com/in/dana" }];
+    const onFile = [{ name: "Carlos Pierre" }, { name: "Pablo Perez Bonfils Llaurado" }, { name: "Alvaro Cordoba", linkedin_url: "https://linkedin.com/in/alvaro" }];
+    const out = attachFounderLinks(onFile, links, ["Carlos Pierre"]);
+    expect(out.founders).toEqual([{ name: "Carlos Pierre", linkedin_url: "https://linkedin.com/in/carlos" }, { name: "Pablo Perez Bonfils Llaurado" }, { name: "Alvaro Cordoba", linkedin_url: "https://linkedin.com/in/alvaro" }]);
+    expect(out.attached.map((a) => a.founder.name)).toEqual(["Carlos Pierre"]);
+    expect(attachFounderLinks(onFile, links, []).attached).toEqual([]);
+    expect(attachFounderLinks([{ name: "Carlos Pierre", linkedin_url: "https://x" }], links, ["Carlos Pierre"]).attached).toEqual([]);
   });
 });

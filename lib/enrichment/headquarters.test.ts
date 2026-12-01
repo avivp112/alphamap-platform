@@ -238,3 +238,16 @@ describe("a line is an address only with address parts (owner, batch 6)", () => 
     expect(isAddressLine("Level 3, 100 George St, Sydney NSW 2000")).toBe(true);
   });
 });
+
+describe("owner, 2026-11-27: 'Global HQ' declares the headquarters (Rhombus)", () => {
+  const page = (content: string) => ({ url: "https://rhombus.com/contact", content, source_type: "company_site" as const, source_id: "W1" });
+  it("an address marked '(Global HQ)' is declared, among several offices", () => {
+    const got = contactPageAddresses(page("Global HQ\n1 Market Street, San Francisco, CA 94105\nLondon\n1 Poultry, London EC2R 8EJ"));
+    expect(got.find((s) => s.city === "San Francisco")).toMatchObject({ viaAddress: false });
+    expect(decideHeadquarters(got)).toMatchObject({ kind: "declared", statement: { city: "San Francisco" } });
+  });
+  it("the same label on one line with the address", () => {
+    const got = contactPageAddresses(page("San Francisco (Global HQ) 1 Market Street, San Francisco, CA 94105\nLondon 1 Poultry, London EC2R 8EJ"));
+    expect(decideHeadquarters(got)).toMatchObject({ kind: "declared", statement: { city: "San Francisco" } });
+  });
+});

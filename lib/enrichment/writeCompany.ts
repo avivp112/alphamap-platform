@@ -22,7 +22,7 @@ import { detectClosure } from "./closure.ts";
 import { gateLines, parseRoundLine, pruneOfficeFromPatch } from "./reportGate.ts";
 import { ruleOf } from "./ruleRegistry.ts";
 import { brandFromTexts } from "./rowRules.ts";
-import { leaderRoleEvidence, cleanPeople, mergeFoundersByName, isFounderEntry, cleanFounderTitle, canonicalTitle } from "./people.ts";
+import { leaderRoleEvidence, cleanPeople, mergeFoundersByName, isFounderEntry, cleanFounderTitle, canonicalTitle, founderTitleFromQuote, attachFounderLinks } from "./people.ts";
 import { samePersonName } from "./linkedin.ts";
 import { checkHeadcountOutlier } from "./validation.ts";
 import { screenPoints, type HistoryPoint } from "./headcountHistory.ts";
@@ -465,7 +465,7 @@ export async function writeCollected(
 
   // Leadership & founders (additive merge, never destructive)
   const founderCandidates = cleanPeople(mergeFoundersByName(profile.profile.founders ?? []).map((f) => keepBio({
-    name: f.name, title: cleanFounderTitle(f.title, row.name), bio: f.bio, linkedin_url: f.linkedin_url?.value,
+    name: f.name, title: founderTitleFromQuote(cleanFounderTitle(f.title, row.name), (f as { grounded_quote?: string }).grounded_quote), bio: f.bio, linkedin_url: f.linkedin_url?.value,
     had_prior_exit: f.had_prior_exit, elite_background: f.elite_background, notable_pedigree: f.notable_pedigree,
     ...(f.background?.length && (!OPEN || writesFounderBackground(OPEN)) ? { background: f.background } : {}),
   })));
@@ -490,14 +490,9 @@ export async function writeCollected(
   const founderLinkRows: Array<{ name: string; url: string; source_url: string; quote: string }> = [];
   if (collected.personLinks?.length && (!OPEN || OPEN.includes("founder_linkedin"))) {
     const base = ((patch.founders ?? row.founders ?? []) as Array<{ name?: string; linkedin_url?: string | null }>);
-    let changed = false;
-    const next = base.map((f) => {
-      const l = collected.personLinks!.find((x) => x.kind === "founder" && f?.name && samePersonName(x.name, f.name));
-      if (!l || f.linkedin_url) return f;
-      changed = true; founderLinkRows.push({ name: f.name ?? l.name, url: l.url, source_url: l.source_url, quote: l.quote });
-      return { ...f, linkedin_url: l.url };
-    });
-    if (changed) patch.founders = next;
+    const { founders: next, attached } = attachFounderLinks(base, collected.personLinks!, cleanFounders.map((c) => c.name));   // only a founder this run verified (owner, 2026-11-27: Badi's Pablo)
+    for (const { founder: f, link: l } of attached) founderLinkRows.push({ name: f.name ?? l.name, url: l.url, source_url: l.source_url, quote: l.quote });
+    if (attached.length) patch.founders = next;
   }
   // The board is its own group and its own field (owner, 2026-11-09): carried through as group "board" (it was dropped here, so board
   // members were written as leaders with the role "Board member"), and written only when the board field is open.

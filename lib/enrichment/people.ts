@@ -38,8 +38,33 @@ function badNameToken(t: string): boolean {
 /** An organisation, not a person ("GE Healthcare", "Elbit Medical Imaging"). */
 export const isOrganisationName = (name: string) => NOT_A_PERSON.test(name);
 
+/**
+ * A headline or a phrase, not a name (owner, 2026-11-27: Altshare's "TEAMS ARE GETTING LEANER", taken from a page's heading): three or more words written in capitals only, or a function word of a sentence
+ * ("are", "is", "the", "to", "of"...) among three words or more. "JJ Wang" (one group of capitals) and "Anne-Marie Dupont" are names.
+ */
+const FUNCTION_WORDS = new Set(["are", "is", "was", "were", "be", "been", "being", "to", "of", "for", "with", "from", "our", "we", "you", "your", "how", "why", "what", "when", "that", "these", "those", "into", "than", "getting", "becoming", "meet", "about"]);
+export function isHeadlinePhrase(name: string): boolean {
+  const tokens = name.split(/\s+/).filter(Boolean);
+  const caps = tokens.filter((t) => t.length >= 3 && /\p{L}/u.test(t) && t === t.toUpperCase());
+  if (caps.length >= 3) return true;   // a name in capitals ("ALEX KRAUS") is a name: three words in capitals are a headline
+  return tokens.length >= 3 && tokens.some((t) => FUNCTION_WORDS.has(t.toLowerCase().replace(/[.,]$/, "")));
+}
+
 export function looksLikePersonName(p: string): boolean {
-  return NAME_RE.test(p) && !NOT_A_PERSON.test(p) && !p.split(/\s+/).some(badNameToken);
+  return NAME_RE.test(p) && !NOT_A_PERSON.test(p) && !p.split(/\s+/).some(badNameToken) && !isHeadlinePhrase(p);
+}
+
+/**
+ * A founder's title stands only on what the founder's quote says (owner, 2026-11-27: Candi Solar's "BOD, Executive Management" on "Founded in 2018 by Nishant, Fabio and Philippe"). The parts of the title
+ * (split at "&", ",", "/", "and") that the quote does not write are dropped; a title with nothing left is "Co-founder" (or "Founder" when the title said so and no "co" stands in it). No quote: the title as it is.
+ */
+export function founderTitleFromQuote(title: string | null | undefined, quote: string | null | undefined): string | null | undefined {
+  if (!title || !quote || quote.trim().length < 10) return title;
+  const parts = title.split(/\s*(?:&|,|\/|\band\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+  const kept = parts.filter((x) => /^(?:co-?\s?)?founders?$/i.test(x) || roleRegex(x).test(quote));
+  if (kept.length === parts.length) return title;
+  if (kept.length) return kept.join(" & ");
+  return /co-?\s?found/i.test(title) || !/\bfounder\b/i.test(title) ? "Co-founder" : "Founder";
 }
 const SUBJECT_GAP_WORDS = new Set(["was", "is", "were", "has", "been", "originally", "officially", "which", "that", "first", "initially", "a", "an", "the"]);
 
@@ -204,7 +229,7 @@ export function cleanPeople<T extends { name: string }>(people: T[]): T[] {
     const p = raw?.name ? { ...raw, name: cleanPersonName(raw.name) } : raw;
     if (!p?.name || fold(p.name).trim().split(/\s+/).filter((t) => /\p{L}{2,}/u.test(t)).length < 2) continue;
     // "Mark Spera.  However", "Virgin Money" — not a person's name.
-    if (NOT_A_PERSON.test(p.name) || p.name.trim().split(/\s+/).some(badNameToken)) continue;
+    if (NOT_A_PERSON.test(p.name) || p.name.trim().split(/\s+/).some(badNameToken) || isHeadlinePhrase(p.name)) continue;
     const same = out.find((o) => samePersonName(o.name, p.name));
     if (same) {
       for (const [k, v] of Object.entries(p)) {
@@ -789,4 +814,21 @@ export function leaderRoleEvidence(name: string, role: string, sources: Array<{ 
     }
   }
   return null;
+}
+
+/**
+ * LinkedIn links filed inside the founders' entries (owner, 2026-11-24), only for a founder this run verified (owner, 2026-11-27: Badi's Pablo, a founder on file that no source of the run names, got a link). A founder
+ * that has a link already keeps it. Returns the new list and the links that were attached.
+ */
+export function attachFounderLinks<F extends { name?: string; linkedin_url?: string | null }, L extends { name: string; kind: string; url: string }>(
+  founders: F[], links: L[], verifiedNames: string[],
+): { founders: F[]; attached: Array<{ founder: F; link: L }> } {
+  const attached: Array<{ founder: F; link: L }> = [];
+  const next = founders.map((f) => {
+    const l = links.find((x) => x.kind === "founder" && f?.name && samePersonName(x.name, f.name));
+    if (!l || f.linkedin_url || !verifiedNames.some((n) => samePersonName(n, f.name!))) return f;
+    attached.push({ founder: f, link: l });
+    return { ...f, linkedin_url: l.url };
+  });
+  return { founders: next, attached };
 }
