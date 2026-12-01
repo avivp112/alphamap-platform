@@ -33,3 +33,20 @@ describe("'Since <year>' (owner, round 10: Paradox 2016, not 2020)", () => {
     expect(foundedYearFromSite("Some text\nSince 2016\nMore text")?.year).toBe(2016);
   });
 });
+
+describe("owner, 2026-11-27: the company's own beginning, said as 'we'", () => {
+  const about = { companyName: "SemiQon", ownSite: true };
+  it("'We started operations in 2022' and 'We launched operations in 2021' on its own site", () => {
+    expect(foundedYearFromSite("About us\nWe started operations in 2022, and set out to develop cost-effective, scalable solutions based on silicon.", 2026, about)).toMatchObject({ year: 2022 });
+    expect(foundedYearFromSite("We launched operations in 2021 with five customers.", 2026, about)).toMatchObject({ year: 2021 });
+    expect(foundedYearFromSite("We began in 2019 as a small lab.", 2026, about)).toMatchObject({ year: 2019 });
+  });
+  it("not a product or a service that began: the verb must be followed by the year", () => {
+    expect(foundedYearFromSite("We launched our new app in 2021.", 2026, about)).toBeNull();
+    expect(foundedYearFromSite("We started offering support in 2023.", 2026, about)).toBeNull();
+    expect(foundedYearFromSite("We launched in 2021 with five customers.", 2026, about)).toBeNull();   // round 10: "launched" alone is a product
+  });
+  it("not on a page that is not the company's own site: 'we' there is someone else", () => {
+    expect(foundedYearFromSite("We started operations in 2022.", 2026, { companyName: "SemiQon", ownSite: false })).toBeNull();
+  });
+});

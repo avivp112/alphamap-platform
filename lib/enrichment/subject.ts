@@ -76,6 +76,8 @@ export function foundingSentenceIsAboutCompany(quote: string, year: number | str
   const hay = fv(`${o.url ?? ""} ${o.title ?? ""}`);
   const pageIsAboutIt = !!o.ownSite || (!!o.url && !isThirdPartyPage(o.url) && nameKeys.some((k) => hay.includes(k)));
   if (pageIsAboutIt && PRONOUN_SUBJECT.test(sentence)) return true;
+  // "Founded in 2017 by Jakub Barwaniec, …" with no subject, in an article whose address or title carries the company's name (owner, 2026-11-27: Pergamin): the article is about the company, and so is its founding sentence.
+  if (pageIsAboutIt && /^(?:co-?\s?)?founded\s+(?:in\s+)?(?:[A-Z][a-z]+\s+(?:\d{1,2},?\s+)?)?\d{4}\s+by\s+\p{Lu}/iu.test(sentence.trim())) return true;
   if (pageIsAboutIt && /^(?:it|ela|ele|elle|il|es)\s+(?:was|foi|a été|fue|wurde)\b/i.test(sentence.trim()) && /\/(?:company|companies|profile|profiles|empresas?|startups?|organi[sz]ations?|c)\/[^/?#]+\/?$/i.test((o.url ?? "").replace(/[?#].*$/, ""))) return true;
   return false;
 }

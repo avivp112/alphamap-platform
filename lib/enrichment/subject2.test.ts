@@ -33,3 +33,17 @@ describe("founding sentence subject (owner, batch 7: rules rejected correct valu
     expect(ok("The company was founded in 1990 by Mr Smith.", 1990, "Ardens Health Informatics", { url: "https://other.com/news/some-other-firm" })).toBe(false);
   });
 });
+
+describe("owner, 2026-11-27: 'Founded in YYYY by …' without a subject, in an article about the company", () => {
+  const q = "Founded in 2017 by Jakub Barwaniec, Piotr Łuczak, and Antoni Wędzikowski";
+  it("stands when the address or the title carries the company's name (Pergamin)", () => {
+    expect(ok(q, 2017, "Pergamin", { url: "https://www.thesaasnews.com/news/pergamin-secures-2-6-million-in-funding" })).toBe(true);
+    expect(ok(q, 2017, "Pergamin", { url: "https://example.com/news/42", title: "Pergamin secures $2.6M" })).toBe(true);
+    expect(ok("Co-founded in March 2017 by Jakub Barwaniec", 2017, "Pergamin", { url: "https://x.com/pergamin" })).toBe(true);
+  });
+  it("not when the page does not carry the name, is a customer page, or the sentence says something else", () => {
+    expect(ok(q, 2017, "Pergamin", { url: "https://www.thesaasnews.com/news/another-startup-raises-5m", title: "Another startup raises $5M" })).toBe(false);
+    expect(ok(q, 2017, "Pergamin", { url: "https://pergamin.com/customers/acme" })).toBe(false);
+    expect(ok("Founded in 2017 and headquartered in Warsaw", 2017, "Pergamin", { url: "https://x.com/news/pergamin-raises" })).toBe(false);
+  });
+});

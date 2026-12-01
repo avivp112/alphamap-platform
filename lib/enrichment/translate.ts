@@ -26,6 +26,8 @@ export function looksEnglish(text: string): boolean {
 export function buildTranslateRequest(lines: string[]) {
   return {
     max_tokens: 6000, temperature: 0,
+    // No thinking: a translation is a copy, and a thinking block was written in 195 of the 338 translation calls of the 100-company dry run (owner, 2026-11-27).
+    thinking: { type: "disabled" as const },
     system: "You translate web page text into English, faithfully and completely. Each input line is numbered: N<TAB>text. Answer with the same numbers, one line per input line, in the form N<TAB>English text. Never merge, split, skip or reorder lines. Keep every name, number, date, address and title exactly as written. Do not summarise or add anything. A line that is already English or has nothing to translate is repeated as it is.",
     messages: [{ role: "user" as const, content: lines.map((l, i) => `${i + 1}\t${l}`).join("\n") }],
   };
@@ -74,11 +76,34 @@ export interface Translatable { url: string; content: string; prompt_content?: s
  * The original line of every translated line is kept with the item (translation_pairs), so a quote found in the translation can be written beside the page's own words.
  * A failure of the model call leaves the item as it was.
  */
-export async function translateItems<T extends Translatable>(items: T[], client: Anthropic, model: string, max = Number(process.env.TRANSLATE_MAX ?? 8), log: (m: string) => void = () => {}): Promise<number> {
+/** The address of a page without its language folder ("https://datadome.co/fr/blog" → "https://datadome.co/blog"), or null when the first folder is not a language. */
+export function withoutLanguageFolder(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const parts = u.pathname.split("/");
+    if (!/^[a-z]{2}(?:[-_][a-zA-Z]{2})?$/.test(parts[1] ?? "") || /^en([-_]|$)/i.test(parts[1])) return null;
+    parts.splice(1, 1);
+    const path = parts.join("/") || "/";
+    return `${u.protocol}//${u.host.replace(/^www\./, "")}${path.replace(/\/+$/, "") || "/"}`;
+  } catch { return null; }
+}
+const plainAddress = (url: string): string | null => { try { const u = new URL(url); return `${u.protocol}//${u.host.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "") || "/"}`; } catch { return null; } };
+
+/** A page in a language folder whose English version of the same path was read as well (owner, 2026-11-27: datadome.co/fr/blog beside datadome.co/blog): its translation adds nothing. */
+export function hasEnglishCounterpart(item: Translatable, all: Translatable[]): boolean {
+  const bare = withoutLanguageFolder(item.url); if (!bare) return false;
+  return all.some((o) => o !== item && plainAddress(o.url) === bare && looksEnglish(o.content));
+}
+
+/** Pages translated at most (TRANSLATE_MAX; was 8, 4 since 2026-11-27: the dry run's 338 translations were 10% of its model cost). */
+export const TRANSLATE_MAX_DEFAULT = 4;
+
+export async function translateItems<T extends Translatable>(items: T[], client: Anthropic, model: string, max = Number(process.env.TRANSLATE_MAX ?? TRANSLATE_MAX_DEFAULT), log: (m: string) => void = () => {}): Promise<number> {
   let done = 0;
   for (const it of items) {
     if (done >= max) break;
     if (it.translation_offset != null || looksEnglish(it.content)) continue;
+    if (hasEnglishCounterpart(it, items)) continue;
     try {
       const pairs = await translateToEnglish(client, model, it.prompt_content ?? it.content);
       if (!pairs) continue;

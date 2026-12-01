@@ -17,9 +17,12 @@ export function foundedYearFromSite(text: string, currentYear = new Date().getFu
     // "Since <year>" counts only as "in business since", "serving … since", "established since", or as a line of its own — not after a growth verb or a "%" (owner, round 10: "Growing by 720% Since 2020").
     new RegExp(`\\b(?:in business|established|operating|trusted|serving[^.]{0,60}?)\\s+since\\s+(${YEAR})\\b`, "i"),
     new RegExp(`^(?:since|est\\.?)\\s+(${YEAR})$`, "i"),
+    // "We started operations in 2022", "We began in 2019", "We launched operations in 2021" (owner, 2026-11-27: SemiQon): the company speaking of its own beginning. "We launched in 2019 with one product" stays no founding year
+    // (round 10): "launched" counts only when it is the operations, the business or the company that launched.
+    new RegExp(`(?<![\\w.@])we\\s+(?:(?:started|began|commenced)(?:\\s+(?:operations|operating|business|trading|the company))?|launched\\s+(?:operations|our operations|the company|our company|the business|our business))\\s+in\\s+(${YEAR})\\b`, "i"),
   ];
   for (const line of lines) {
-    if (/©|\(c\)|copyright|launched|launch of/i.test(line) && !/\b(founded|established|since|est\.)/i.test(line)) continue;
+    if (/©|\(c\)|copyright|launched|launch of/i.test(line) && !/\b(founded|established|since|est\.)/i.test(line) && !new RegExp(`(?<![\\w.@])we\\s+launched\\s+(?:operations|our operations|the company|our company|the business|our business)\\s+in\\s+${YEAR}\\b`, "i").test(line)) continue;
     if (line.length > 400 || /!\[|\]\(/.test(line)) continue;
     for (const re of candidates) {
       const m = line.match(re);
