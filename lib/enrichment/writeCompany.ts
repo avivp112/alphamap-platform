@@ -12,6 +12,9 @@
 
 import { appendFileSync } from "fs";
 import { existingChanges } from "./writeDiff.ts";
+import { judgeAcquisition, domainOf, hostOf } from "./acquisitionRules.ts";
+import { keepPlaceholderEntries } from "./people.ts";
+import { lockedOutLines } from "./writeLock.ts";
 import type { LabeledSource } from "./sources.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CollectedCompany, V2StartupRow } from "./collect.ts";
@@ -411,11 +414,33 @@ export async function writeCollected(
 
   // A purchase (owner, round 10): status acquired / majority_acquired, who bought, when (the date of the headline), and the name it trades under afterwards — from the company's
   // accepted news alone, only for a company still "active" on file, and only when the acquired field is open. Each value has its provenance row: the headline's page.
+  // HOLD_STATUS_CHANGES=1 (owner, 2026-12-02): a status change is not written in this run; it is listed (ACQUISITION_AUDIT_FILE) for the owner's reading and stays a candidate. ACQUISITION_RULES=off switches the two rules
+  // of acquisitionRules.ts (identity by domain, direction from a party's release) off, to compare with the gate's recordings.
+  let acquisitionDetected = false;
+  const auditAcquisition = (kind: string, who: string, date: string | null, url: string, quote: string, identity: string, direction: string, decision: string) => {
+    if (!process.env.ACQUISITION_AUDIT_FILE) return;
+    try {
+      const q = (v: unknown) => { const t = v == null ? "" : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      appendFileSync(process.env.ACQUISITION_AUDIT_FILE, [row.id, row.name, row.status ?? "", domainOf(row.website), kind, who, date ?? "", url, hostOf(url), quote.slice(0, 300), identity, direction, decision].map(q).join(",") + "\r\n");
+    } catch { /* an audit is a convenience */ }
+  };
   {
     const hit = row.status === "active" || row.status == null
       ? claimFromEvents(market.news ?? []) ?? detectAcquisition((market.news ?? []).map((n) => ({ url: n.url, title: n.title, content: "", date: n.published_date ?? null })), row.name)
       : null;
-    if (hit) {
+    if (hit) acquisitionDetected = true;
+    const judged = hit && process.env.ACQUISITION_RULES !== "off"
+      ? judgeAcquisition({
+        companyName: row.name, companyWebsite: row.website ?? null, foundedYear: row.founded_year ?? (profile.profile.founded_year as { value?: number } | undefined)?.value ?? null,
+        acquirer: hit.acquirer, date: hit.date, url: hit.url, sourceType: allSources.find((x) => x.url === hit.url)?.source_type ?? null,
+        text: (() => { const x = allSources.find((y) => y.url === hit.url); return `${x?.title ?? ""}\n${x?.content ?? ""}\n${hit.quote}`; })(),
+        ownSiteText: allSources.filter((x) => x.source_type === "company_site").map((x) => x.content ?? "").join("\n").slice(0, 40_000),
+      })
+      : null;
+    const heldWhy = !hit ? null : process.env.HOLD_STATUS_CHANGES === "1" ? "held in this run (HOLD_STATUS_CHANGES)" : judged && !judged.accepted ? `held by the rules: ${judged.identity.verdict === "mismatch" ? `identity — ${judged.identity.how}` : `direction — ${judged.direction.how}`}` : null;
+    if (hit) auditAcquisition(hit.status, hit.acquirer, hit.date, hit.url, hit.quote, judged ? `${judged.identity.verdict}: ${judged.identity.how}` : "(rules off)", judged ? `${judged.direction.verdict}: ${judged.direction.how}` : "(rules off)", heldWhy ?? "written");
+    if (hit && heldWhy) console.log(`    ⏸️   Purchase by ${hit.acquirer} (${hit.date ?? "undated"}) not written — ${heldWhy}.`);
+    if (hit && !heldWhy) {
       let src = allSources.find((x) => x.url === hit.url);
       if (!src) {
         src = { source_id: `A${allSources.length + 1}`, source_type: "news", url: hit.url, title: hit.quote, content: hit.quote, provider: "serper", query_label: "acquired_news" } as LabeledSource;
@@ -448,9 +473,15 @@ export async function writeCollected(
         allSources.push(src); sourceById.set(src.source_id, src);
       }
       const ev = { source_id: src.source_id, evidence_quote: shut.quote };
-      patch.status = "closed"; provenance("status", "closed", ev);
-      if (shut.date) { patch.exit_date = shut.date; provenance("exit_date", shut.date, ev); }
-      console.log(`    🏁  Closed (${shut.date ?? "undated"}) — from "${shut.quote.slice(0, 80)}"`);
+      if (process.env.HOLD_STATUS_CHANGES === "1") {
+        auditAcquisition("closed", "", shut.date, shut.url, shut.quote, "", "", "held in this run (HOLD_STATUS_CHANGES)");
+        console.log(`    ⏸️   Closure (${shut.date ?? "undated"}) not written — held in this run (HOLD_STATUS_CHANGES).`);
+      } else {
+        patch.status = "closed"; provenance("status", "closed", ev);
+        if (shut.date) { patch.exit_date = shut.date; provenance("exit_date", shut.date, ev); }
+        console.log(`    🏁  Closed (${shut.date ?? "undated"}) — from "${shut.quote.slice(0, 80)}"`);
+        auditAcquisition("closed", "", shut.date, shut.url, shut.quote, "", "", "written");
+      }
     }
   }
 
@@ -486,7 +517,7 @@ export async function writeCollected(
     const aligned = allFounderInputs.map((f) => ({ ...f, name: knownNames.find((n) => samePersonName(n, f.name)) ?? f.name }));
     // cleanPeople also folds duplicates already on file ("Mitch"/"Mitchell Stewart").
     // (A cleaned title can be null; the founders column takes it as is.)
-    setIfChanged("founders", cleanPeople(mergePeople(row.founders ?? [], aligned as NonNullable<V2StartupRow["founders"]>)), row.founders);
+    setIfChanged("founders", keepPlaceholderEntries(row.founders ?? [], cleanPeople(mergePeople(row.founders ?? [], aligned as NonNullable<V2StartupRow["founders"]>)), process.env.REMOVE_UNKNOWN_FOUNDERS === "1", (m) => console.log(`    🧹  ${m}`)), row.founders);
   }
   // LinkedIn links of the founders (owner, 2026-11-24): a link only, filed inside the founder's entry, with its own report line and provenance row; never a source of a field.
   const founderLinkRows: Array<{ name: string; url: string; source_url: string; quote: string }> = [];
@@ -535,7 +566,7 @@ export async function writeCollected(
       leadershipOnFile = leaders;
       for (const r of retired) console.log(`    👔  ${r} replaced by a newly announced leader — kept as "Former".`);
     }
-    setIfChanged("leadership", cleanPeople(mergePeople(leadershipOnFile, alignedLeaders)), row.leadership);
+    setIfChanged("leadership", keepPlaceholderEntries(leadershipOnFile, cleanPeople(mergePeople(leadershipOnFile, alignedLeaders)), process.env.REMOVE_UNKNOWN_FOUNDERS === "1", (m) => console.log(`    🧹  ${m}`)), row.leadership);
   }
 
   // Competitors & market (additive: entries on file are never removed)
@@ -902,7 +933,8 @@ export async function writeCollected(
     }
     if (collected.websiteProposal) reportLines.push({ field: "website_proposal", before: collected.websiteProposal.from, after: `website = ${collected.websiteProposal.to} — the address on file is another business or unreadable; for review, not applied`, source_url: collected.websiteProposal.to, quote: collected.websiteProposal.reason });
     const renamedTo = (profile.profile as { rebrand_to?: string }).rebrand_to;
-    if (renamedTo) reportLines.push({ field: "name_proposal", before: row.name, after: `name = "${renamedTo}", former_names += "${row.name}" — the same company renamed; for review, not applied`, source_url: row.website ? (/^https?:/.test(row.website) ? row.website : `https://${row.website}`) : null, quote: null });
+    if (renamedTo && acquisitionDetected) console.log(`    ℹ️   "${renamedTo}" is not proposed as a new name: the company was bought (owner, 2026-12-02: Codecov / Sentry), a purchase is not a rename.`);
+    if (renamedTo && !acquisitionDetected) reportLines.push({ field: "name_proposal", before: row.name, after: `name = "${renamedTo}", former_names += "${row.name}" — the same company renamed; for review, not applied`, source_url: row.website ? (/^https?:/.test(row.website) ? row.website : `https://${row.website}`) : null, quote: null });
     for (const u of plan.updates) {
       // A filled round field shows the source of the evidence it was filled from (it had "no source" in the report; the provenance row had it all along).
       const ev = roundFieldEvidence(u.patch, funding.funding_rounds)[0];
@@ -931,6 +963,8 @@ export async function writeCollected(
     // The report's rules are the write's rules (owner, batch 6): what they drop is not written, what they change is written as changed.
     {
       const g = gateLines(reportLines as never, row.name, new Date().toISOString().slice(0, 10), { domain: row.website });
+      // WRITE_LOCK=<csv> (owner, 2026-12-02): the locked list. Only a value the approved preview report holds (company_id, field, after) is written; any other is held back, listed, and never silent.
+      for (const i of lockedOutLines(row.id, reportLines.map((l) => ({ field: l.field, after: l.after })))) { g.drop.add(i); const l = reportLines[i]; console.log(`    🔒  not in the locked list, not written: ${l.field}: ${(typeof l.after === "string" ? l.after : JSON.stringify(l.after)).slice(0, 90)}`); }
       const insertLines = reportLines.map((l, i) => ({ l, i })).filter(({ l }) => l.field === "round" && l.before === null);
       const cannotHold: string[] = [];
       const dropInserts = new Set<number>();

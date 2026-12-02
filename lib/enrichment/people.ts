@@ -861,3 +861,20 @@ export function attachFounderLinks<F extends { name?: string; linkedin_url?: str
   });
   return { founders: next, attached };
 }
+
+/**
+ * An entry on file named "<UNKNOWN>" (a placeholder an old run wrote: Heron Data, P-Cure, Lukka) is kept by the write unless the owner has asked to remove it (REMOVE_UNKNOWN_FOUNDERS=1) — and then only when it has no
+ * other field with a value; each removal is reported. `cleaned` is the merged list after cleanPeople; the placeholders it dropped are put back at the end of it, as they were on file.
+ */
+export function keepPlaceholderEntries<T extends { name?: string | null }>(onFile: T[], cleaned: T[], remove: boolean, log: (message: string) => void = () => {}): T[] {
+  const placeholder = (e: T) => /^<\s*unknown\s*>$/i.test((e?.name ?? "").trim());
+  const out = [...cleaned];
+  for (const e of onFile.filter(placeholder)) {
+    if (out.some((x) => placeholder(x))) continue;
+    const others = Object.entries(e as Record<string, unknown>).filter(([k, v]) => k !== "name" && v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0));
+    if (remove && others.length === 0) { log(`removed the placeholder "${e.name}" (no other field on it)`); continue; }
+    out.push(e);
+    if (remove) log(`kept the placeholder "${e.name}": it has other fields (${others.map(([k]) => k).join(", ")})`);
+  }
+  return out;
+}
