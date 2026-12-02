@@ -11,7 +11,7 @@ import { existsSync, readFileSync, readdirSync } from "fs";
 import { join } from "path";
 import { parseCsv } from "../lib/enrichment/acceptance.ts";
 import { decode } from "../lib/enrichment/collectedStore.ts";
-import { isHeadlinePhrase } from "../lib/enrichment/people.ts";
+import { isHeadlinePhrase, personNameProblem, namesRepeatedAcrossCompanies } from "../lib/enrichment/people.ts";
 import { samePersonName } from "../lib/enrichment/linkedin.ts";
 const PREVIEW = process.env.PREVIEW ?? "pilot_report_write_preview.csv", DRY = process.env.DRY ?? "pilot_report_dry.csv", CHANGES = process.env.CHANGES ?? "existing_changes.csv";
 const BATCH = process.env.BATCH_NO ?? "10", COLLECTED = process.env.COLLECTED_DIR ?? `collected/batch_${BATCH}`;
@@ -25,10 +25,15 @@ console.log(`1. VALUES THE WRITE WOULD WRITE (${real(prev).length} rows, ${new S
 for (const f of [...new Set([...p.keys(), ...d.keys()])].sort()) console.log(`${f.padEnd(26)} ${String(p.get(f) ?? 0).padStart(7)} ${String(d.get(f) ?? 0).padStart(12)} ${String((p.get(f) ?? 0) - (d.get(f) ?? 0)).padStart(11)}`);
 if (dry) {
   const key = (r: Record<string, string>) => `${r.company_id}|${r.field}|${r.after}`;
-  const inPrev = new Set(real(prev).map(key)), gone = real(dry).filter((r) => !inPrev.has(key(r)));
-  const added = real(prev).filter((r) => !new Set(real(dry).map(key)).has(key(r)));
-  console.log(`\n   in the dry report and not in the preview: ${gone.length}${gone.length ? "\n" + gone.slice(0, 60).map((r) => `     − ${r.company} · ${r.field}: ${r.after.slice(0, 90)}`).join("\n") : ""}`);
-  console.log(`   in the preview and not in the dry report: ${added.length}${added.length ? "\n" + added.slice(0, 60).map((r) => `     + ${r.company} · ${r.field}: ${r.after.slice(0, 90)}`).join("\n") : ""}`);
+  const inPrev = new Set(real(prev).map(key)), inDry = new Set(real(dry).map(key));
+  const gone = real(dry).filter((r) => !inPrev.has(key(r))), added = real(prev).filter((r) => !inDry.has(key(r)));
+  // A field the preview writes no row of at all is a field the write does not open (the dry run showed every field: ALL_FIELDS): counted, not listed. Every row of a field the write does open is listed.
+  const written = new Set(real(prev).map((r) => r.field));
+  const closed = gone.filter((r) => !written.has(r.field)), open = gone.filter((r) => written.has(r.field));
+  const byField = new Map<string, number>(); for (const r of closed) byField.set(r.field, (byField.get(r.field) ?? 0) + 1);
+  console.log(`\n   fields the write does not open (in the dry report, nothing of them in the preview): ${closed.length} rows — ${[...byField].map(([f, n]) => `${f}×${n}`).join(", ")}`);
+  console.log(`   rows of a written field that are in the dry report and not in the preview: ${open.length}${open.length ? "\n" + open.map((r) => `     − ${r.company} · ${r.field}: ${r.after.slice(0, 110)}`).join("\n") : ""}`);
+  console.log(`   rows in the preview and not in the dry report: ${added.length}${added.length ? "\n" + added.map((r) => `     + ${r.company} · ${r.field}: ${r.after.slice(0, 110)}   ← "${(r.quote ?? "").slice(0, 90)}"`).join("\n") : ""}`);
 }
 const ch = load(CHANGES);
 console.log(`\n2. VALUES ALREADY ON FILE THAT THE WRITE WOULD CHANGE (${CHANGES})`);
@@ -39,13 +44,26 @@ else {
   const by = new Map<string, number>(); for (const r of rows) by.set(`${r.column} · ${r.kind}`, (by.get(`${r.column} · ${r.kind}`) ?? 0) + 1);
   console.log(`   ${rows.length} change(s): ${[...by].map(([k, n]) => `${k} ×${n}`).join(", ") || "none"}`);
   for (const r of rows.filter((x) => x.kind !== "filled")) console.log(`   ${r.kind.toUpperCase().padEnd(9)} ${r.company} · ${r.column}${r.entry ? ` [${r.entry}${r.subfield ? "." + r.subfield : ""}]` : ""}: ${r.old.slice(0, 90)} → ${r.new.slice(0, 90)}`);
+  // Each status change with the evidence the dry report holds for it: who bought (or closed), when, from what page, in which words.
+  const statusRows = rows.filter((x) => x.column === "status");
+  if (statusRows.length && dry) {
+    console.log(`\n   THE ${statusRows.length} STATUS CHANGES, WITH THEIR EVIDENCE (read each one: a wrong purchase or closure is the error that reached batch 9):`);
+    for (const r of statusRows) {
+      const ev = real(dry).filter((d) => d.company_id === r.company_id && /^(acquired|closed|status|exit_date|brand_after_acquisition)$/.test(d.field));
+      console.log(`   • ${r.company}: ${r.old} → ${r.new}`);
+      for (const e of ev.slice(0, 3)) console.log(`       ${e.field}: ${e.after.slice(0, 100)}\n       ${e.source_url}\n       "${e.quote.slice(0, 200)}"`);
+      if (!ev.length) console.log("       (no acquired / closed row for it in the dry report)");
+    }
+  }
   const fills = rows.filter((x) => x.kind === "filled");
   console.log(`   (${fills.length} empty sub-field(s) of an entry on file filled — a link or a bio on a founder already there: ${fills.slice(0, 10).map((r) => `${r.company}/${r.entry}.${r.subfield}`).join("; ")}${fills.length > 10 ? " …" : ""})`);
 }
 console.log(`\n3. EXCLUSIONS`);
 const founders = real(prev).filter((r) => r.field === "founder");
-const bad = founders.filter((r) => isHeadlinePhrase(r.after.split(" — ")[0]));
-console.log(`   founder names that are a headline: ${bad.length ? bad.map((r) => `${r.company}: ${r.after}`).join(" | ") : "none"}`);
+const bad = founders.filter((r) => personNameProblem(r.after.split(" — ")[0]) || isHeadlinePhrase(r.after.split(" — ")[0]));
+console.log(`   founder names that are not a person's name: ${bad.length ? bad.map((r) => `${r.company}: ${r.after} (${personNameProblem(r.after.split(" — ")[0])})`).join(" | ") : "none"}`);
+const rep = namesRepeatedAcrossCompanies(founders.map((r) => ({ company: r.company, name: r.after.split(" — ")[0] })));
+console.log(`   a founder name given for two companies or more (a button, a heading, or a serial founder — look): ${rep.length ? rep.map((x) => `${x.name} → ${x.companies.join(", ")}`).join(" | ") : "none"}`);
 const altshare = founders.filter((r) => /^altshare/i.test(r.company));
 console.log(`   Altshare founder rows: ${altshare.length ? altshare.map((r) => r.after).join(" | ") : "none"}`);
 const candi = founders.filter((r) => /^candi solar/i.test(r.company));

@@ -43,11 +43,40 @@ export const isOrganisationName = (name: string) => NOT_A_PERSON.test(name);
  * ("are", "is", "the", "to", "of"...) among three words or more. "JJ Wang" (one group of capitals) and "Anne-Marie Dupont" are names.
  */
 const FUNCTION_WORDS = new Set(["are", "is", "was", "were", "be", "been", "being", "to", "of", "for", "with", "from", "our", "we", "you", "your", "how", "why", "what", "when", "that", "these", "those", "into", "than", "getting", "becoming", "meet", "about"]);
+// The words of a page's buttons and links ("Read More", "Learn More", "View All", "Sign Up"): a name made of these alone is a link's text, not a person (owner, 2026-12-02: Kindbody's founder "Read More").
+const UI_WORDS = new Set(["read", "more", "learn", "view", "click", "here", "all", "see", "show", "sign", "up", "log", "in", "contact", "us", "about", "menu", "home", "share", "apply", "join", "follow", "next", "previous", "back", "page", "top", "close", "open", "get", "started", "start", "now", "today", "download", "subscribe", "full", "story"]);
 export function isHeadlinePhrase(name: string): boolean {
   const tokens = name.split(/\s+/).filter(Boolean);
+  if (tokens.length >= 2 && tokens.every((t) => UI_WORDS.has(t.toLowerCase().replace(/[.,]$/, "")))) return true;
   const caps = tokens.filter((t) => t.length >= 3 && /\p{L}/u.test(t) && t === t.toUpperCase());
   if (caps.length >= 3) return true;   // a name in capitals ("ALEX KRAUS") is a name: three words in capitals are a headline
   return tokens.length >= 3 && tokens.some((t) => FUNCTION_WORDS.has(t.toLowerCase().replace(/[.,]$/, "")));
+}
+
+const PARTICLES = new Set(["van", "von", "der", "den", "de", "da", "di", "du", "del", "della", "dos", "das", "do", "la", "le", "al", "el", "bin", "ibn", "ben", "bar", "ter", "ten", "y", "e", "af", "av", "st", "mc", "mac", "o"]);
+/**
+ * Why a string is not a person's name, or null (owner, 2026-12-02: the check of a founder's name is general, not one string — "Read More" was the case that showed the gap). Four tests, each a reason:
+ *  - a symbol or a digit in a word ("Team 2", "Q&A", "Sales@x");
+ *  - a word in lower case that is not a name particle ("van", "bin", "de la"): a phrase, not a name;
+ *  - the words of a page's buttons or links alone ("Read More", "Sign Up"), three words in capitals, or a function word in a name of three words or more (isHeadlinePhrase);
+ *  - an organisation word (NOT_A_PERSON) or a sentence word glued to the name (badNameToken).
+ * What no word list can say is whether a string that passes is a person: for that, a name repeated for different companies in one batch is listed (namesRepeatedAcrossCompanies) and a founder must be grounded in a source's sentence.
+ */
+export function personNameProblem(name: string): string | null {
+  const tokens = name.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return "one word";
+  if (tokens.some((t) => /[\d@#&:;()\[\]{}<>|/\\=+*_~^%$]/.test(t))) return "a symbol or a digit";
+  if (tokens.some((t) => /^\p{Ll}/u.test(t) && !PARTICLES.has(t.toLowerCase().replace(/\.$/, "")))) return "a word in lower case";
+  if (isHeadlinePhrase(name)) return "the words of a button, a headline or a sentence";
+  if (NOT_A_PERSON.test(name) || tokens.some(badNameToken)) return "an organisation word or a sentence word";
+  return null;
+}
+
+/** The same "name" given as a founder of two or more different companies of one batch: a button, a heading or a name every site prints (a real serial founder is listed too, for a look, never removed by this). */
+export function namesRepeatedAcrossCompanies(rows: Array<{ company: string; name: string }>): Array<{ name: string; companies: string[] }> {
+  const by = new Map<string, Set<string>>();
+  for (const r of rows) { const k = r.name.toLowerCase().replace(/\s+/g, " ").trim(); if (!k) continue; (by.get(k) ?? by.set(k, new Set()).get(k)!).add(r.company); }
+  return [...by].filter(([, cs]) => cs.size >= 2).map(([name, cs]) => ({ name, companies: [...cs] }));
 }
 
 export function looksLikePersonName(p: string): boolean {
@@ -229,7 +258,7 @@ export function cleanPeople<T extends { name: string }>(people: T[]): T[] {
     const p = raw?.name ? { ...raw, name: cleanPersonName(raw.name) } : raw;
     if (!p?.name || fold(p.name).trim().split(/\s+/).filter((t) => /\p{L}{2,}/u.test(t)).length < 2) continue;
     // "Mark Spera.  However", "Virgin Money" — not a person's name.
-    if (NOT_A_PERSON.test(p.name) || p.name.trim().split(/\s+/).some(badNameToken) || isHeadlinePhrase(p.name)) continue;
+    if (personNameProblem(p.name)) continue;
     const same = out.find((o) => samePersonName(o.name, p.name));
     if (same) {
       for (const [k, v] of Object.entries(p)) {

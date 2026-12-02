@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { foundersFromText, personMentionedIn, cleanPeople, isLeadershipRole, founderNamesNotExtracted, isHeadlinePhrase, founderTitleFromQuote, attachFounderLinks } from "./people";
+import { foundersFromText, personMentionedIn, cleanPeople, isLeadershipRole, founderNamesNotExtracted, isHeadlinePhrase, founderTitleFromQuote, attachFounderLinks, personNameProblem, namesRepeatedAcrossCompanies } from "./people";
 import { parseLinkedInPersonResult } from "./linkedin";
 
 describe("foundersFromText — 'founded by' sentences about THIS company", () => {
@@ -323,6 +323,12 @@ describe("owner, 2026-11-27: founders of the batch-10 dry run", () => {
     expect(isHeadlinePhrase("TEAMS ARE GETTING LEANER")).toBe(true);
     expect(isHeadlinePhrase("Teams Are Getting Leaner")).toBe(true);
     expect(isHeadlinePhrase("FOUNDERS TEAM PAGE")).toBe(true);
+    expect(isHeadlinePhrase("Read More")).toBe(true);
+    expect(isHeadlinePhrase("Learn more")).toBe(true);
+    expect(isHeadlinePhrase("View All")).toBe(true);
+    expect(isHeadlinePhrase("Sign Up")).toBe(true);
+    expect(isHeadlinePhrase("Thomas More")).toBe(false);
+    expect(isHeadlinePhrase("John Read")).toBe(false);
     expect(isHeadlinePhrase("ALEX KRAUS")).toBe(false);
     expect(isHeadlinePhrase("JJ Wang")).toBe(false);
     expect(isHeadlinePhrase("Anne-Marie Dupont")).toBe(false);
@@ -348,5 +354,26 @@ describe("owner, 2026-11-27: founders of the batch-10 dry run", () => {
     expect(out.attached.map((a) => a.founder.name)).toEqual(["Carlos Pierre"]);
     expect(attachFounderLinks(onFile, links, []).attached).toEqual([]);
     expect(attachFounderLinks([{ name: "Carlos Pierre", linkedin_url: "https://x" }], links, ["Carlos Pierre"]).attached).toEqual([]);
+  });
+});
+
+describe("owner, 2026-12-02: the name check is general", () => {
+  it("what is not a name, with the reason", () => {
+    expect(personNameProblem("Read More")).toMatch(/button/);
+    expect(personNameProblem("Team 2")).toBe("a symbol or a digit");
+    expect(personNameProblem("Q&A Session")).toBe("a symbol or a digit");
+    expect(personNameProblem("our founders")).toBe("a word in lower case");
+    expect(personNameProblem("TEAMS ARE GETTING LEANER")).toMatch(/headline/);
+    expect(personNameProblem("Virgin Money")).toMatch(/organisation/);
+    expect(personNameProblem("Shannon")).toBe("one word");
+  });
+  it("names stay names: particles, initials, hyphens, apostrophes, accents, a name in capitals", () => {
+    for (const n of ["Ali bin Said", "Marc de la Cruz", "Ludwig van Beethoven", "J. P. Morgan", "Anne-Marie Dupont", "Sinéad O'Connor", "Mohammed Al-Raee", "ALEX KRAUS", "Thomas More", "John Read", "Łukasz Wędzikowski"]) expect(personNameProblem(n)).toBeNull();
+  });
+  it("cleanPeople uses it", () => {
+    expect(cleanPeople([{ name: "Read More" }, { name: "Team 2" }, { name: "Ann Lee" }]).map((p) => p.name)).toEqual(["Ann Lee"]);
+  });
+  it("a name given for different companies of one batch is listed", () => {
+    expect(namesRepeatedAcrossCompanies([{ company: "A", name: "Read More" }, { company: "B", name: "read more" }, { company: "A", name: "Ann Lee" }, { company: "A", name: "Ann Lee" }])).toEqual([{ name: "read more", companies: ["A", "B"] }]);
   });
 });
