@@ -5,11 +5,16 @@
       "acquirer": "Harness",
       "date": "2026-06-02",
       "url": "https://www.harness.io/press-and-news/harness-acquires-codecov",
-      "quote": null,
-      "previous": [{ "acquirer": "Sentry", "date": "2022-11" }],
+      "quote": "Harness Acquires Codecov from Sentry to Strengthen Software Delivery Governance in the AI Era",
+      "previous": [
+        {
+          "acquirer": "Sentry",
+          "date": "2022-11"
+        }
+      ],
       "approved_by": "aviv",
       "approved_on": "2026-12-02",
-      "note": "Harness's own press release of 2 June 2026 (given by the owner). The page could not be opened from the session that wrote this entry (host not reachable), so the release's words are not copied here: quote stays null until someone pastes the sentence that says Harness acquires Codecov. The current owner is Harness; the earlier purchase is Sentry, 2022-11."
+      "note": "Harness's own press release (given by the owner, 2026-12-02). The quote is the headline of the page (its NewsArticle headline and its breadcrumb), copied from the owner's curl of the page; it names the buyer, the company and the seller. The date 2026-06-02 is the owner's and is not in what the curl showed. The current owner is Harness; the earlier purchase is Sentry, 2022-11 (the headline itself says Codecov came from Sentry)."
     }
   ]
 }
