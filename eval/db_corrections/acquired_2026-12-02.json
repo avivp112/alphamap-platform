@@ -85,6 +85,28 @@
         }
       },
       "review": "the buyer on file was written with its owner ('Euronet's Ria Money Transfer'); the owner of the data gives the release of Euronet's own site (2026-12-02). The date 2022-11-03 is already the one on file and is not in the quote."
+    },
+    {
+      "company": "Fabrix Security",
+      "was": {
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "acquired_by": "Silverfort",
+        "exit_date": "2026-04-28"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.silverfort.com/?p=16988",
+          "quote": "Silverfort, the leading Identity Security company, today announced its acquisition of Fabrix Security."
+        },
+        "exit_date": {
+          "source_url": "https://www.silverfort.com/?p=16988",
+          "quote": "Silverfort, the leading Identity Security company, today announced its acquisition of Fabrix Security."
+        }
+      },
+      "review": "Owner's check (2026-12-02): fabrix.security is our company (identity security, AI, Israel), not Fabrix Systems (Ericsson 2014) and not Fabrix.ai; its own stealth exit release (Business Wire 20250916426190) links to fabrix.security. The buyer is Silverfort; the date 2026-04-28 is the date of Silverfort's own release. The pipeline's candidate read 2025-09-16 (the date of the stealth exit, not of the purchase): not written. Source address is the one the search returned for Silverfort's release; the canonical address is to be confirmed. Matched by name; the old values are empty (the held purchase never reached the database)."
     }
   ]
 }
