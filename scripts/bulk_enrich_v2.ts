@@ -689,10 +689,12 @@ async function main() {
   // EXCLUDE=<report numbers> (owner, batch 6): values of the reviewed dry report that are not written. The numbers are those of the report ("d6.17" or "17"); they are read from the preflight pass's
   // rows with the same numbering as the dry report. The writer works by field, so every other value of the same company and field is held back with them — listed, never silent.
   // pending_fixes.csv: a wrong value found in a check of this batch is excluded by its content, and the rest is written (owner, 2026-11-19).
-  const pendingTokens = !DRY_RUN ? pendingExcludes(BATCH_NO).map((f) => f.token) : [];
+  // WRITE_PREVIEW (owner, 2026-12-02): a dry pass that reads FROM_COLLECTED is the preview of a write — the exclusions apply in it as they will in the write, so the preview shows what would be written.
+  const WRITE_PREVIEW = DRY_RUN && !!process.env.FROM_COLLECTED;
+  const pendingTokens = (!DRY_RUN || WRITE_PREVIEW) ? pendingExcludes(BATCH_NO).map((f) => f.token) : [];
   // UNMARKED_FIELDS=tags,news (owner, 2026-11-19, batch 8): of these fields only the values the sample checked and marked correct are written; every other value of them is excluded by its content
   // (the writer then holds that company's field back whole, as for any excluded value). Read from EXCLUDE_FROM (the reviewed dry report).
-  if (!DRY_RUN && (process.env.UNMARKED_FIELDS ?? "").trim()) {
+  if ((!DRY_RUN || WRITE_PREVIEW) && (process.env.UNMARKED_FIELDS ?? "").trim()) {
     const fields = process.env.UNMARKED_FIELDS!.split(",").map((x) => x.trim()).filter(Boolean);
     const from = process.env.EXCLUDE_FROM ?? "pilot_report_preflight.csv";
     if (!existsSync(from)) { console.error(`⛔  UNMARKED_FIELDS needs the reviewed dry report (${from} is missing): EXCLUDE_FROM=pilot_report_dry.csv.`); process.exit(1); }
@@ -707,7 +709,7 @@ async function main() {
     console.log(`🧪  UNMARKED_FIELDS=${fields.join(",")}: ${n} value(s) the sample did not mark correct are not written.`);
   }
   if (pendingTokens.length) console.log(`📋  pending_fixes.csv: ${pendingTokens.length} value(s) of batch ${BATCH_NO} excluded by content: ${pendingTokens.map((t) => t.slice(0, 50)).join(" | ")}`);
-  if (!DRY_RUN && ((process.env.EXCLUDE ?? "").trim() || (process.env.EXCLUDE_RULE ?? "").trim() || pendingTokens.length)) {
+  if ((!DRY_RUN || WRITE_PREVIEW) && ((process.env.EXCLUDE ?? "").trim() || (process.env.EXCLUDE_RULE ?? "").trim() || pendingTokens.length)) {
     const from = process.env.EXCLUDE_FROM ?? "pilot_report_preflight.csv";
     if (!existsSync(from)) { console.error(`⛔  EXCLUDE needs the rows of the reviewed report (${from} is missing) — run with the preflight, or give EXCLUDE_FROM=<a dry report csv>.`); process.exit(1); }
     const [head, ...body] = parseReportCsv(readFileSync(from, "utf8"));

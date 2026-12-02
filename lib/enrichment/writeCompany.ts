@@ -10,6 +10,8 @@
 // script's globals.
 // =============================================================================
 
+import { appendFileSync } from "fs";
+import { existingChanges } from "./writeDiff.ts";
 import type { LabeledSource } from "./sources.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CollectedCompany, V2StartupRow } from "./collect.ts";
@@ -993,6 +995,14 @@ export async function writeCollected(
   }
 
   const fieldsPatched = Object.keys(patch).length;
+  // EXISTING_CHANGES_FILE=<csv> (owner, 2026-12-02): every value already on file that this write would replace, fill inside a list entry or remove, one line each — a preview of the write, never part of it.
+  if (process.env.EXISTING_CHANGES_FILE) {
+    try {
+      const changes = existingChanges(row as unknown as Record<string, unknown>, patch);
+      const q = (v: unknown) => { const t = v == null ? "" : typeof v === "string" ? v : JSON.stringify(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      if (changes.length) appendFileSync(process.env.EXISTING_CHANGES_FILE, changes.map((c) => [row.id, row.name, c.column, c.kind, c.entry ?? "", c.subfield ?? "", c.old, c.next].map(q).join(",")).join("\r\n") + "\r\n");
+    } catch (e) { console.warn(`    ⚠️  existing changes not listed: ${String(e)}`); }
+  }
 
   if (VERBOSE) {
     console.log(`    [VERBOSE] Full patch values${DRY_RUN ? " (would write)" : " (writing now)"}:`);
