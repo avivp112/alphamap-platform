@@ -12,7 +12,8 @@
 
 import { appendFileSync } from "fs";
 import { existingChanges } from "./writeDiff.ts";
-import { judgeAcquisition, domainOf, hostOf } from "./acquisitionRules.ts";
+import { domainOf, hostOf } from "./acquisitionRules.ts";
+import { judgeClaim, heldBecause } from "./acquisitionJudge.ts";
 import { keepPlaceholderEntries } from "./people.ts";
 import { lockedOutLines } from "./writeLock.ts";
 import { verifiedAcquisition } from "./acquisitionVerified.ts";
@@ -436,17 +437,10 @@ export async function writeCollected(
       ? { status: "acquired" as const, acquirer: verifiedAcq.acquirer, quote: verifiedAcq.quote ?? "", url: verifiedAcq.url, date: verifiedAcq.date }
       : found;
     if (hit) acquisitionDetected = true;
-    const judged = hit && !verifiedAcq && process.env.ACQUISITION_RULES !== "off"
-      ? judgeAcquisition({
-        version: process.env.ACQUISITION_RULES === "v1" ? "v1" : "v2",
-        agreeing: (market.news ?? []).filter((n) => n.url !== hit.url && (() => { const a = acquirerIn(n.title ?? "", row.name); return !!a && buyerKey(a.acquirer) === buyerKey(hit.acquirer); })()).map((n) => n.url),
-        companyName: row.name, companyWebsite: row.website ?? null, foundedYear: row.founded_year ?? (profile.profile.founded_year as { value?: number } | undefined)?.value ?? null,
-        acquirer: hit.acquirer, date: hit.date, url: hit.url, sourceType: allSources.find((x) => x.url === hit.url)?.source_type ?? null,
-        text: (() => { const x = allSources.find((y) => y.url === hit.url); return `${x?.title ?? ""}\n${x?.content ?? ""}\n${hit.quote}`; })(),
-        ownSiteText: allSources.filter((x) => x.source_type === "company_site").map((x) => x.content ?? "").join("\n").slice(0, 40_000),
-      })
+    const judged = hit && !verifiedAcq
+      ? judgeClaim({ companyName: row.name, website: row.website ?? null, foundedYear: row.founded_year ?? (profile.profile.founded_year as { value?: number } | undefined)?.value ?? null, claim: hit, sources: allSources as never, news: (market.news ?? []) as never })
       : null;
-    const heldWhy = !hit ? null : process.env.HOLD_STATUS_CHANGES === "1" ? "held in this run (HOLD_STATUS_CHANGES)" : verifiedAcq && !verifiedAcq.quote ? "verified by the owner, but the release's own words (the evidence quote) are not on file yet" : judged && !judged.accepted ? `held by the rules: ${judged.identity.verdict === "mismatch" ? `identity — ${judged.identity.how}` : `direction — ${judged.direction.how}`}` : null;
+    const heldWhy = !hit ? null : process.env.HOLD_STATUS_CHANGES === "1" ? "held in this run (HOLD_STATUS_CHANGES)" : verifiedAcq && !verifiedAcq.quote ? "verified by the owner, but the release's own words (the evidence quote) are not on file yet" : judged && !judged.accepted ? `held by the rules: ${heldBecause(judged)}` : null;
     if (hit) auditAcquisition(hit.status, hit.acquirer, hit.date, hit.url, hit.quote || "(no quote on file)", verifiedAcq ? `verified by the owner (${verifiedAcq.approved_on})${verifiedAcq.previous?.length ? `; before: ${verifiedAcq.previous.map((p) => `${p.acquirer} ${p.date}`).join(", ")}` : ""}` : judged ? `${judged.identity.verdict}: ${judged.identity.how}` : "(rules off)", verifiedAcq ? "party_release: the buyer's own press release" : judged ? `${judged.direction.verdict}: ${judged.direction.how}` : "(rules off)", heldWhy ?? "written");
     if (hit && heldWhy) console.log(`    ⏸️   Purchase by ${hit.acquirer} (${hit.date ?? "undated"}) not written — ${heldWhy}.`);
     if (hit && !heldWhy) {

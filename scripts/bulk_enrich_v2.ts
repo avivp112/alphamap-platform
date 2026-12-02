@@ -64,6 +64,8 @@ import { injectKnown } from "../lib/enrichment/knownInject.ts";
 import { readMarks } from "../lib/enrichment/fieldReview.ts";
 import { loadSectorTaxonomy, type SectorTaxonomy } from "../lib/enrichment/extractProfile.ts";
 import { openSearchCache } from "../lib/enrichment/searchCache.ts";
+import { judgeClaim, heldBecause } from "../lib/enrichment/acquisitionJudge.ts";
+import { verifiedAcquisition } from "../lib/enrichment/acquisitionVerified.ts";
 import { ACTIVE_DAYS, QUIET_DAYS, SeenUrls, isUpdateDue } from "../lib/enrichment/update.ts";
 import { websiteDomain, type DomainOwner } from "../lib/enrichment/websiteValidation.ts";
 
@@ -510,7 +512,21 @@ async function enrichCompany(
       companyRows = companyRows.filter((r) => r.field !== "acquired");
       // Only when the acquired field is open: a row the write cannot take is not a row of the report (owner, batch 6: Okra's "closed" was reported and not written).
       const acquiredOpen = openFieldsFor(row.name).includes("acquired");
-      const acq = acquiredOpen ? acquiredFromNews(companyRows, row.name, row.id, ((collected as { market?: { news?: Array<{ title: string; url: string }> } }).market?.news ?? []) as never) : null;
+      let acq = acquiredOpen ? acquiredFromNews(companyRows, row.name, row.id, ((collected as { market?: { news?: Array<{ title: string; url: string }> } }).market?.news ?? []) as never) : null;
+      // The two purchase rules (acquisitionRules.ts) apply to the purchase of the report as they do to the status the writer puts in the row, and a purchase the owner verified from a primary source stands in front of the news' own
+      // (acquisitionVerified.ts). A purchase the rules do not accept is not a row of the report; it is said here.
+      if (acquiredOpen && (row.status === "active" || row.status == null)) {
+        const vAcq = verifiedAcquisition(row.name);
+        if (vAcq) {
+          acq = vAcq.quote ? ({ company_id: row.id, company: row.name, field: "acquired", before: "", after: `status = acquired · Acquired by ${vAcq.acquirer} (${vAcq.date})`, source_url: vAcq.url, quote: vAcq.quote, origin: "owner_verified" } as unknown as typeof acq) : null;
+          console.log(vAcq.quote ? `    🏁  acquired by ${vAcq.acquirer} (${vAcq.date}) — verified by the owner from ${vAcq.url}` : `    ⏸️   acquired by ${vAcq.acquirer} — verified by the owner, but the release's own words are not on file: not reported`);
+        } else if (acq) {
+          const m = (acq.after as string).match(/Acquired by (.+?) \(([^)]*)\)\s*$/);
+          const col = collected as { allSources?: unknown[]; market?: { news?: Array<{ title: string; url: string }> }; profile?: { profile?: { founded_year?: { value?: number } } } };
+          const j = m ? judgeClaim({ companyName: row.name, website: row.website ?? null, foundedYear: row.founded_year ?? col.profile?.profile?.founded_year?.value ?? null, claim: { acquirer: m[1], date: /^\d{4}/.test(m[2]) ? m[2] : null, url: acq.source_url ?? "", quote: acq.quote ?? "" }, sources: (col.allSources ?? []) as never, news: col.market?.news ?? [] }) : null;
+          if (j && !j.accepted) { console.log(`    ⏸️   acquired by ${m![1]} (${m![2]}) not reported — held by the rules: ${heldBecause(j)}`); acq = null; }
+        }
+      }
       const closed = acq || !acquiredOpen ? null : closedFromNews(companyRows, row.name, row.id);
       if (closed) { companyRows.push({ ...(closed as object), rule: "closed_from_news" } as (typeof companyRows)[number]); console.log(`    🏁  closed — read from the company's news: ${closed.after}`); }
       if (acq) {
