@@ -37,3 +37,15 @@ describe("owner, 2026-12-02: the '<UNKNOWN>' placeholder", () => {
     expect(said2[0]).toMatch(/other fields \(title\)/);
   });
 });
+
+import { verifiedAcquisition, resetVerifiedCache } from "./acquisitionVerified";
+describe("owner, 2026-12-02: a purchase the owner verified", () => {
+  it("is found by the company's name, only when approved by the owner; an entry with no quote has none", () => {
+    const f = join(mkdtempSync(join(tmpdir(), "ver-")), "v.json");
+    writeFileSync(f, JSON.stringify({ verified: [{ company: "Codecov", acquirer: "Harness", date: "2026-06-02", url: "https://www.harness.io/press-and-news/harness-acquires-codecov", quote: null, approved_by: "aviv", approved_on: "2026-12-02" }, { company: "Other", acquirer: "X", date: "2026-01-01", url: "u", quote: "q", approved_by: "someone", approved_on: "2026-12-02" }] }));
+    resetVerifiedCache();
+    expect(verifiedAcquisition("CODECOV", f)).toMatchObject({ acquirer: "Harness", quote: null });
+    expect(verifiedAcquisition("Other", f)).toBeNull();
+    resetVerifiedCache();
+  });
+});

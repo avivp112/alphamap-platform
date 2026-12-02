@@ -7,17 +7,24 @@
  *      unverified  — neither: not a verdict, shown in the report.
  * 2. DIRECTION, who bought whom, only from a press release of one of the parties: the company's own site, the buyer's own site, or a press wire (PR Newswire, Business Wire, GlobeNewswire, Accesswire). A
  *    headline of an outlet can have the two the wrong way round (Phenom: the buyer was taken for the bought).
- * A purchase is accepted when its identity is not a mismatch and its direction is a party's release.
+ * A purchase is accepted when its identity is "ok" and its direction is settled (owner, 2026-12-02, second version): a press release of one of the parties, or at least two independent outlets that agree on the buyer
+ * (different registrable domains, none of them the company's or the buyer's own, none a site that gathers other sites' news — signalbase, privsource… — nor a data platform). "Unverified" is not accepted: it stays a candidate.
+ * ACQUISITION_RULES=v1 is the first version (identity: only a mismatch stops; direction: a party's release alone), ACQUISITION_RULES=off no rules (writeCompany.ts), to compare the three on the 43 purchases of batch 9.
  */
 import { brandLabelMatches } from "./ownDomain.ts";
 import { identityOverlap } from "./identityMismatch.ts";
+import { isDataPlatformUrl } from "./dataPlatforms.ts";
+import { registrable } from "./addCompanies.ts";
 
 export interface AcquisitionJudgement {
   identity: { verdict: "ok" | "unverified" | "mismatch"; how: string };
-  direction: { verdict: "party_release" | "not_party_release"; how: string };
+  direction: { verdict: "party_release" | "independent_outlets" | "not_party_release"; how: string };
   accepted: boolean;
 }
 
+/** Sites that gather other sites' news: never a source for who bought whom, and not counted as an independent outlet. */
+const AGGREGATORS = /(^|\.)(signalbase|privsource|newsbreak|flipboard|feedly|alltop|newsnow|inoreader|newslookup|newsbtc|tipranks|stocktwits|investing|marketscreener|finanznachrichten|globalcapital|vcnewsdaily|startupticker|tracxn|craft|owler|growjo|zoominfo|rocketreach|cbinsights|dealroom|pitchbook|crunchbase)\.[a-z.]+$/i;
+export const isAggregatorUrl = (url: string): boolean => AGGREGATORS.test(hostOf(url)) || isDataPlatformUrl(url);
 const WIRES = /(^|\.)(prnewswire|businesswire|globenewswire|accessnewswire|accesswire)\.[a-z.]+$/i;
 export const hostOf = (url: string | null | undefined): string => { try { return new URL((url ?? "").startsWith("http") ? url! : `https://${url}`).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -30,6 +37,10 @@ export function domainOf(website: string | null | undefined): string {
 export function judgeAcquisition(o: {
   companyName: string; companyWebsite: string | null; foundedYear: number | null;
   acquirer: string; date: string | null; url: string; sourceType?: string | null;
+  /** The addresses of other news items that name the same buyer for the same company (the caller reads them from the company's news). */
+  agreeing?: string[];
+  /** "v1": the first version of the two rules; the default is the second. */
+  version?: "v1" | "v2";
   /** The page that tells of the purchase: its title and text (the quote when the page was not kept). */
   text: string;
   /** The company's own pages. */
@@ -59,5 +70,21 @@ export function judgeAcquisition(o: {
   if (o.sourceType === "company_site" || (dom && (host === dom || host.endsWith(`.${dom}`)))) direction = { verdict: "party_release", how: "the company's own site" };
   else if (o.acquirer && (brandLabelMatches(o.url, o.acquirer) || brandLabelMatches(o.url, o.acquirer.replace(/\s+(holdings?|group|inc|ltd|llc|corp)\.?$/i, "")))) direction = { verdict: "party_release", how: `the buyer's own site (${host})` };
   else if (WIRES.test(host)) direction = { verdict: "party_release", how: `a press wire (${host})` };
-  return { identity, direction, accepted: identity.verdict !== "mismatch" && direction.verdict === "party_release" };
+  // The second version: independent outlets that agree (the first accepted a party's release alone).
+  if (direction.verdict === "not_party_release" && o.version !== "v1") {
+    const own = new Set([dom, registrable(host)].filter(Boolean));
+    const buyerHosts = (u: string) => brandLabelMatches(u, o.acquirer) || brandLabelMatches(u, o.acquirer.replace(/\s+(holdings?|group|inc|ltd|llc|corp)\.?$/i, ""));
+    const outlets = new Set<string>();
+    for (const u of [o.url, ...(o.agreeing ?? [])]) {
+      if (!u || isAggregatorUrl(u) || buyerHosts(u)) continue;
+      const r = registrable(hostOf(u)); if (!r || (dom && r === dom)) continue;
+      outlets.add(r);
+    }
+    void own;
+    if (outlets.size >= 2) direction = { verdict: "independent_outlets", how: `${outlets.size} independent outlets agree on the buyer: ${[...outlets].slice(0, 4).join(", ")}` };
+    else direction = { verdict: "not_party_release", how: `${host || "the page"} is ${isAggregatorUrl(o.url) ? "a site that gathers other sites' news, never a source for the direction" : "an outlet"}; ${outlets.size} independent outlet(s) name this buyer — two are needed, or a party's own release` };
+  }
+  const directionOk = direction.verdict === "party_release" || direction.verdict === "independent_outlets";
+  const identityOk = o.version === "v1" ? identity.verdict !== "mismatch" : identity.verdict === "ok";
+  return { identity, direction, accepted: identityOk && directionOk };
 }
