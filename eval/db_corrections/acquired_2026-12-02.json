@@ -1,0 +1,25 @@
+{
+  "corrections": [
+    {
+      "company": "Spaceship",
+      "website": "https://spaceship.com.au",
+      "was": { "acquired_by": "Toro", "exit_date": "2024-11-06" },
+      "set": { "acquired_by": "eToro", "exit_date": "2024-09-26" },
+      "evidence": {
+        "acquired_by": { "source_url": "https://www.spaceship.com.au/news/etoro-completes-acquisition-spaceship/", "quote": "eToro completes acquisition of Spaceship" },
+        "exit_date": { "source_url": null, "quote": null }
+      },
+      "review": "exit_date 2024-09-26 is the owner's (indailysa / AAP of 2024-09-26, eToro.com): the source address and the sentence that states it are still to be given — until then the date is not written."
+    },
+    {
+      "company": "CheckMarket",
+      "website": "https://checkmarket.com",
+      "was": { "acquired_by": "Inc", "exit_date": "2023-02-24" },
+      "set": { "acquired_by": "Medallia", "exit_date": null },
+      "evidence": {
+        "acquired_by": { "source_url": "https://www.marketscreener.com/quote/stock/MEDALLIA-INC-62037862/news/Medallia-Inc-acquired-Checkmarket-Bv-43392024/", "quote": "Medallia, Inc. acquired Checkmarket Bv." }
+      },
+      "review": "exit_date emptied: 2023-02-24 is wrong; 2021-02-24 is on Mergr (an aggregator) only. No primary source (Medallia, CheckMarket, press) has been found: the date stays empty until one is."
+    }
+  ]
+}

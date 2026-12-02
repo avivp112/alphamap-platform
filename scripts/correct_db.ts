@@ -136,9 +136,67 @@ async function foundersMode(list: string) {
   console.log(`recorded under run ${runId} (undo: RUN_ID=${runId} DRY_RUN=false npx tsx scripts/undo_run.ts)`);
 }
 
+
+/**
+ * ACQUIRED_FIX_FILE=eval/db_corrections/acquired_2026-12-02.json (owner, 2026-12-02: Spaceship "Toro", CheckMarket "Inc"): a purchase's buyer and date corrected, each value with the source and the quote that state it. Listed first —
+ * the value on file against the expected old value (a company whose value is no longer the expected one is skipped), the new value, its source and quote, and whether the quote names the new value as a whole word. A value is
+ * written only with its source and quote (the values of a company that are ready are written, the others are listed as not ready); a value to be emptied needs a note saying why (it is listed for review). Written only with APPROVED_BY=aviv DRY_RUN=false: startups.acquired_by / exit_date, a field_changes row
+ * under a run of its own (undo_run.ts), and a field_provenance row per value that was set. A company is found by its name AND its website on file.
+ */
+type Fix = { company: string; website: string; was: Record<string, string | null>; set: Record<string, string | null>; evidence: Record<string, { source_url: string | null; quote: string | null }>; review?: string };
+async function acquiredFixMode(file: string) {
+  const fixes = (JSON.parse(readFileSync(file, "utf8")) as { corrections: Fix[] }).corrections;
+  const wholeWord = (name: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(text.toLowerCase());
+  const todo: Array<{ id: string; name: string; old: Record<string, string | null>; now: Record<string, string | null>; ev: Fix["evidence"] }> = [];
+  for (const f of fixes) {
+    const { data: cs } = await db.from("startups").select("id, name, website, status, acquired_by, exit_date").ilike("name", f.company).eq("website", f.website);
+    const rows = (cs ?? []) as Array<{ id: string; name: string; website: string | null; status: string | null; acquired_by: string | null; exit_date: string | null }>;
+    if (rows.length !== 1) { console.log(`\n✗ ${f.company} (${f.website}): ${rows.length} compan(ies) match name and website (exactly one is needed) — skipped`); continue; }
+    const c = rows[0] as unknown as Record<string, string | null>;
+    console.log(`\n${c.name} (${c.website}, status ${c.status})`);
+    const now: Record<string, string | null> = {}, old: Record<string, string | null> = {};
+    for (const [col, want] of Object.entries(f.set)) {
+      const cur = c[col] ?? null, expected = f.was[col] ?? null, ev = f.evidence[col];
+      const stale = cur !== expected;
+      console.log(`   ${col}: ${JSON.stringify(cur)} → ${JSON.stringify(want)}${stale ? `   ⛔ the value on file is not the expected old one (${JSON.stringify(expected)}) — skipped` : ""}`);
+      if (stale) continue;
+      if (cur === want) { console.log("      already the new value — nothing to do"); continue; }
+      if (want === null) {
+        console.log(`      emptied for review — ${f.review ?? "(no note: required)"}`);
+        if (!f.review) continue;
+      } else {
+        const named = col === "acquired_by" ? wholeWord(want, ev?.quote ?? "") : true;
+        console.log(`      source: ${ev?.source_url ?? "(none)"}\n      quote: "${(ev?.quote ?? "(none)").slice(0, 300)}"${col === "acquired_by" ? `\n      the quote names "${want}" as a whole word: ${named ? "yes" : "NO"}` : ""}`);
+        if (!ev?.source_url || !ev?.quote) { console.log("      ⛔ SOURCE and QUOTE are required for a new value — this value is not written (the others of the company are)"); continue; }
+        if (!named) { console.log("      ⛔ the quote does not name the new value — this value is not written"); continue; }
+      }
+      old[col] = cur; now[col] = want;
+    }
+    if (Object.keys(now).length) todo.push({ id: c.id as string, name: c.name as string, old, now, ev: f.evidence });
+    else console.log("   nothing of this company is ready to write");
+  }
+  if (!WRITE) { console.log(`\n${todo.length} compan(ies) ready — nothing written. After the owner approves: ACQUIRED_FIX_FILE=${file} APPROVED_BY=aviv DRY_RUN=false npx tsx scripts/correct_db.ts`); return; }
+  if (!todo.length) { console.log("nothing to write."); return; }
+  const { data: run, error } = await db.from("enrichment_runs").insert({ pipeline: "v2", run_kind: "on_demand", dry_run: false, thresholds: { MODE: "correct_db_acquired", changes: todo.length } }).select("run_id").single();
+  if (error || !run) { console.error(`could not register the run (${error?.message}) — nothing changed`); process.exit(1); }
+  const runId = (run as { run_id: string }).run_id;
+  for (const t of todo) {
+    const ch = await db.from("field_changes").insert(startupChanges(t.id, t.old, t.now, runId)); if (ch.error) { console.error(`✗ ${t.name}: field_changes not recorded (${ch.error.message}) — not changed`); continue; }
+    const up = await db.from("startups").update(t.now).eq("id", t.id); if (up.error) { console.error(`✗ ${t.name}: ${up.error.message}`); continue; }
+    for (const [col, v] of Object.entries(t.now)) {
+      if (v === null) { console.log(`   ${t.name}: ${col} emptied — FOR REVIEW`); continue; }
+      const pv = await db.from("field_provenance").insert({ startup_id: t.id, field: col, value: v, source_url: t.ev[col].source_url, source_type: "news", confidence: computeFieldConfidence([{ source_type: "news" }]), run_id: runId, evidence_quote: t.ev[col].quote });
+      if (pv.error) console.log(`   ⚠️  ${t.name} ${col} provenance: ${pv.error.message}`);
+    }
+    console.log(`✔ ${t.name}: ${Object.entries(t.now).map(([k, v]) => `${k} ${JSON.stringify(t.old[k])} → ${JSON.stringify(v)}`).join(", ")}`);
+  }
+  console.log(`recorded under run ${runId} (undo: RUN_ID=${runId} DRY_RUN=false npx tsx scripts/undo_run.ts)`);
+}
+
 interface Change { startup_id: string; company: string; table: "startups" | "funding_rounds"; id: string; column: string; old: unknown; now: unknown; source: string; quote: string }
 
 (async () => {
+  if (process.env.ACQUIRED_FIX_FILE) { await acquiredFixMode(process.env.ACQUIRED_FIX_FILE); return; }
   if (process.env.EXIT_DATE) { await exitDateMode(process.env.EXIT_DATE); return; }
   if (process.env.WEBSITE) { await websiteMode(process.env.WEBSITE); return; }
   if (process.env.FOUNDERS) { await foundersMode(process.env.FOUNDERS); return; }

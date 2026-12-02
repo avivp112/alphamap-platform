@@ -37,3 +37,11 @@ export function englishShare(text: string): number {
 export function identityAbout(siteText: string): string {
   return siteText.replace(/https?:\/\/\S+/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\b(?:Title|URL Source|Final URL|Markdown Content|Published Time):/g, " ").replace(/[#*_`>|\[\]()]/g, " ").replace(/\s+/g, " ").trim().slice(0, 600);
 }
+
+/**
+ * When the check of the profile against the company's own pages cannot settle it — no verdict (the site is not in English, or an error page) or a share within the band of the cut — the article check also compares with
+ * the description the database holds for the company, when that description has a source (owner, 2026-12-02: Aperio, whose Leica articles were refused against a search profile of another company of the same name).
+ */
+export function needsDatabaseDescription(idv: IdentityOverlap | null, cut = IDENTITY_CUT, band = 0.05): boolean {
+  return idv == null || Math.abs(idv.share - cut) <= band;
+}

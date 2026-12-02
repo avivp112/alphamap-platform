@@ -20,11 +20,11 @@ for (const m of modes) {
   const r = spawnSync("npx", ["tsx", "scripts/regression.ts", "acquired"], { env, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
   const out = `${r.stdout ?? ""}${r.stderr ?? ""}`;
   writeFileSync(`acquired_rules_${m}.log`, out);
-  const sum = out.match(/purchases of batch 9: (\d+) reviewed · identical (\d+) · different (\d+) · lost (\d+) · cost \$([\d.]+)/);
+  const sum = out.match(/purchases of batch 9: (\d+) reviewed · identical (\d+) · different (\d+) · lost (\d+)(?: · NOT RUN (\d+))? · cost \$([\d.]+)/);
   const bad = [...out.matchAll(/❌ (?:LOST|DIFFERENT) \[Tier 1\] ([^:]+):/g)].map((x) => x[1].trim());
   if (!sum) { console.log(`   no summary line — see acquired_rules_${m}.log (exit ${r.status})`); continue; }
-  results.set(m, { reviewed: +sum[1], identical: +sum[2], different: +sum[3], lost: +sum[4], cost: sum[5], lostLines: bad, sameCompanies: new Set() });
-  console.log(`   reviewed ${sum[1]} · identical ${sum[2]} · different ${sum[3]} · lost ${sum[4]} · cost $${sum[5]}   (log: acquired_rules_${m}.log)`);
+  results.set(m, { reviewed: +sum[1], identical: +sum[2], different: +sum[3], lost: +sum[4], cost: sum[6], lostLines: [...bad, ...[...out.matchAll(/NOT RUN \[not a loss[^\]]*\] ([^:]+):/g)].map((x) => `${x[1].trim()} (not run)`)], sameCompanies: new Set() });
+  console.log(`   reviewed ${sum[1]} · identical ${sum[2]} · different ${sum[3]} · lost ${sum[4]}${sum[5] ? ` · NOT RUN ${sum[5]}` : ""} · cost $${sum[6]}   (log: acquired_rules_${m}.log)`);
 }
 console.log(`\nmode   reviewed  kept (identical)  different  lost`);
 for (const [m, r] of results) console.log(`${m.padEnd(6)} ${String(r.reviewed).padStart(8)} ${String(r.identical).padStart(16)} ${String(r.different).padStart(10)} ${String(r.lost).padStart(5)}`);

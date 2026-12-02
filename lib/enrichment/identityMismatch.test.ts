@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { identityOverlap, englishShare, identityAbout, looksLikeErrorPage } from "./identityMismatch.ts";
+import { identityOverlap, englishShare, identityAbout, looksLikeErrorPage, needsDatabaseDescription } from "./identityMismatch.ts";
 
 const pathologySite = "Aperio digital pathology scanners let pathologists view slides on screen instead of a microscope. The Aperio GT Elite scanner digitises glass slides in clinical laboratories. Image management software gives laboratory professionals and IT teams access to the resulting images, and image analysis helps with cancer diagnosis. Aperio products are sold to hospitals, reference laboratories and research institutions worldwide. Pathologists review cases remotely and share images with colleagues for consultation and education. Our laboratory customers scan thousands of slides every day and store the images securely for later review and study.";
 describe("identity: the search profile against the company's own pages (owner, 2026-11-24: Aperio)", () => {
@@ -39,5 +39,15 @@ describe("no verdict: another language, an error page (owner, 2026-11-24)", () =
     const a = identityAbout("Title: Aperio digital pathology URL Source: https://aperio.com/ Markdown Content: ![Image 2](https://x.com/a.png) # Digital pathology scanners for **laboratories**");
     expect(a).toContain("Aperio digital pathology");
     expect(a).not.toMatch(/https?:|!\[|URL Source/);
+  });
+});
+
+describe("owner, 2026-12-02: when the identity check cannot settle, the database's description is also compared", () => {
+  it("no verdict, or a share within 0.05 of the cut: yes; a clear verdict: no", () => {
+    expect(needsDatabaseDescription(null)).toBe(true);
+    expect(needsDatabaseDescription({ share: 0.24, profileWords: 46, siteWords: 260, mismatch: true })).toBe(true);
+    expect(needsDatabaseDescription({ share: 0.29, profileWords: 46, siteWords: 260, mismatch: false })).toBe(true);
+    expect(needsDatabaseDescription({ share: 0.8, profileWords: 41, siteWords: 1096, mismatch: false })).toBe(false);
+    expect(needsDatabaseDescription({ share: 0.05, profileWords: 41, siteWords: 1096, mismatch: true })).toBe(false);
   });
 });

@@ -218,18 +218,24 @@ if (cmd === "acquired") {
   const got = new Map<string, string>();
   for (const r of res.rows) if (r.field === "acquired") got.set(r.company, r.value);
   const fold = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  let same = 0; const lost: string[] = [], diff: string[] = [];
+  // A company the run did not finish (the 5-minute cap, twice; an error) has no purchase because it has no run — that is not a lost purchase, and is said so (owner, 2026-12-02: CheckMarket and SpearUAV had no block in the log).
+  const ranDir = liveFor.length ? `${OUT}/acquired_9_live` : `${OUT}/acquired_9`;
+  const notRun = new Map<string, string>();
+  if (existsSync(`${ranDir}/not_enriched.csv`)) { const ne = readCsv(`${ranDir}/not_enriched.csv`); for (const r of ne.body) notRun.set(r[ne.ix("company")] ?? "", `${r[ne.ix("why")] ?? ""}${r[ne.ix("detail")] ? ` — ${r[ne.ix("detail")]}` : ""}`); }
+  let same = 0; const lost: string[] = [], diff: string[] = [], didNotRun: string[] = [];
   for (const { company, after } of want.values()) {
     const g = got.get(company);
-    if (g == null) lost.push(`${company}: expected "${after}" — no purchase now`);
+    if (g == null && notRun.has(company)) didNotRun.push(`${company}: expected "${after}" — the company did not run (${notRun.get(company)})`);
+    else if (g == null) lost.push(`${company}: expected "${after}" — no purchase now`);
     else if (fold(g) === fold(after)) same++;
     else diff.push(`${company}: expected "${after}" · now "${g}"`);
   }
-  console.log(`\n── purchases of batch 9: ${want.size} reviewed · identical ${same} · different ${diff.length} · lost ${lost.length} · cost $${res.cost.toFixed(2)}${res.capped ? " · ⛔ the cap was reached, the check is incomplete" : ""}`);
+  console.log(`\n── purchases of batch 9: ${want.size} reviewed · identical ${same} · different ${diff.length} · lost ${lost.length}${didNotRun.length ? ` · NOT RUN ${didNotRun.length}` : ""} · cost $${res.cost.toFixed(2)}${res.capped ? " · ⛔ the cap was reached, the check is incomplete" : ""}`);
+  for (const d of didNotRun) console.log(`   ⏱️  NOT RUN [not a loss: the company was not finished] ${d}`);
   for (const l of lost) console.log(`   ❌ LOST [Tier 1] ${l}`);
   for (const d of diff) console.log(`   ❌ DIFFERENT [Tier 1] ${d}`);
-  console.log(lost.length + diff.length === 0 && !res.capped ? "\n✅ every reviewed purchase is found again, identical." : "\n⛔  Tier 1: a purchase is lost or different — shown to the owner; nothing is accepted by anyone else.");
-  process.exit(lost.length + diff.length === 0 && !res.capped ? 0 : 1);
+  console.log(lost.length + diff.length + didNotRun.length === 0 && !res.capped ? "\n✅ every reviewed purchase is found again, identical." : didNotRun.length && lost.length + diff.length === 0 ? "\n⛔  the check is incomplete: some companies did not run (see NOT RUN) — run them again, they are not lost." : "\n⛔  Tier 1: a purchase is lost or different — shown to the owner; nothing is accepted by anyone else.");
+  process.exit(lost.length + diff.length + didNotRun.length === 0 && !res.capped ? 0 : 1);
 }
 
 // One-time "complete the recordings" (owner, 2026-11-19): the replay lacks web responses that a later fix asked for (the acquisition searches). `fill-estimate` counts them from the last gate run's logs and

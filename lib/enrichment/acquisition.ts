@@ -4,7 +4,7 @@
  * A controlling / majority stake is "majority_acquired". A partner, a buyer or a company that only joins something is not acquired.
  */
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const BUY = "(?:completes (?:its |the )?acquisition of|completed (?:its |the )?acquisition of|announces (?:its |the )?acquisition of|acquires?|acquired|buys|bought|buyout of|snaps up|picks up|takes over|to acquire|to buy|przejmuje|przejął|przejęła|kupuje|adquiere|adquirió|adquirida|compra|compró|übernimmt|übernahm|rachète|rachètent|acquiert|רוכשת|רכשה|רוכש)";
+const BUY = "(?:(?:agrees?|has agreed|have agreed|agreed|signs?|signed|announces?|announced) (?:an? |the )?(?:definitive |binding )?(?:agreement|intent(?:ion)?|plans?|deal) to (?:acquire|buy)|(?:agrees?|has agreed|have agreed|agreed) to (?:acquire|buy)|is (?:acquiring|buying)|(?:closes|closed|finali[sz]es|finali[sz]ed) (?:its |the )?acquisition of|completes (?:its |the )?acquisition of|completed (?:its |the )?acquisition of|announces (?:its |the )?acquisition of|acquires?|acquired|buys|bought|buyout of|snaps up|picks up|takes over|to acquire|to buy|przejmuje|przejął|przejęła|kupuje|adquiere|adquirió|adquirida|compra|compró|übernimmt|übernahm|rachète|rachètent|acquiert|רוכשת|רכשה|רוכש)";
 const BOUGHT_BY = "(?:acquired by|bought by|sold to|taken over by|to be acquired by|is being acquired by|adquirida por|przejęta przez|übernommen von|racheté par|נרכשה על ידי|נרכשת על ידי)";
 const MAJORITY = /\b(?:control\w*|majority)\s+(?:stake|share|shares|interest|package|holding)|\bstake\s+in\b|\bprzejmuje\s+(?:większościowy|kontrolny|kontrol)|\bpakiet\s+(?:kontrolny|większościowy)|\bwiększościow|\bparticipaci[oó]n\s+mayoritaria|\bmayor[ií]a\b|\bmehrheit|\bparticipation\s+majoritaire|\bprise\s+de\s+contr[oô]le|\bmajorit[eé]\b|\bmaggioranza|\bmaioria|\bcontrole\s+acion[aá]rio|\bמניית\s+שליטה|\bשליטה\s+ב/i;
 
@@ -79,11 +79,40 @@ function acquirerInRaw(text: string, companyName: string): { acquirer: string; m
   const before = text.slice(0, nm.index);
   const verb = [...before.matchAll(new RegExp(`\\b${BUY}\\b`, "gi"))].pop();
   if (verb && verb.index != null && before.slice(verb.index + verb[0].length).length <= 90 && !/[.:;|]/.test(before.slice(verb.index + verb[0].length))) {
-    const t = before.slice(0, verb.index).match(TRAILING);
+    // "Medallia, Inc. acquired Checkmarket Bv." is Medallia's: the legal suffix that closes the buyer's name is not the name (owner, 2026-12-02: CheckMarket).
+    const t = before.slice(0, verb.index).replace(/[,\s]+(?:Inc|Incorporated|Ltd|Limited|LLC|L\.L\.C|LLP|LP|Corp|Corporation|Co|GmbH|AG|plc|SA|S\.A|BV|B\.V|NV|N\.V|AB|Oy|Pty|SAS|Srl|SpA)\.?[,\s]*$/i, " ").match(TRAILING);
     const a = t && trimName(t[1]);
     if (a && !GENERIC_BUYER.test(a) && !sameName(a, companyName)) return { acquirer: a, majority };
   }
+  // A stake raised to the whole company, said outright (owner, 2026-12-02: SpearUAV, whose buyer held a minority stake since 2022): "X increases its stake in Y to 100%", "X takes full ownership of Y", "X buys the remaining
+  // shares of Y". Never a stake that is not said to be the whole: that is a majority or a minority, not a purchase of the company.
+  {
+    const nameSrc = name;
+    const whole = text.match(new RegExp(`^(.*?)\\s+(?:increases|increased|raises|raised|boosts|lifts|takes|raising|increasing)\\s+(?:its\\s+)?(?:stake|holding|ownership|shareholding)\\s+in\\s+${nameSrc}\\b[^.]{0,40}?\\b(?:to\\s+100\\s?(?:%|percent)|to\\s+full\\s+ownership|to\\s+the\\s+whole)`, "i"))
+      ?? text.match(new RegExp(`^(.*?)\\s+(?:takes|assumes|gains|takes over|acquires|buys|bought|acquired)\\s+(?:the\\s+)?(?:full|100\\s?%|complete|total|sole)\\s+(?:ownership|control)\\s+(?:of|in)\\s+${nameSrc}\\b`, "i"))
+      ?? text.match(new RegExp(`^(.*?)\\s+(?:acquires|buys|acquired|bought|purchases|purchased)\\s+the\\s+remaining\\s+(?:shares|stake|interest|equity)\\s+(?:of|in)\\s+${nameSrc}\\b`, "i"));
+    if (whole) { const t = whole[1].match(TRAILING); const a = t && trimName(t[1]); if (a && !GENERIC_BUYER.test(a) && !sameName(a, companyName)) return { acquirer: a, majority: false }; }
+  }
+  // "<Company> joins <Buyer>" is a purchase only when the same headline also says acquisition, deal, buyout or takeover; alone it is a company joining an organisation or a person joining a company ("GoCardless joins Good
+  // Business Pays" is not a purchase of GoCardless).
+  if (/\b(?:acqui\w+|deal|buyout|takeover|merger)\b/i.test(text)) {
+    const j = afterName.match(/^[,\s]*(?:is\s+)?(?:now\s+)?joins\s+(?=\p{Lu})/iu);
+    if (j) { const lead = afterName.slice(j[0].length).match(LEADING); const a = lead && trimName(lead[1]); if (a && !GENERIC_BUYER.test(a) && !sameName(a, companyName)) return { acquirer: a, majority };  }
+  }
   return null;
+}
+
+/**
+ * A merger of two companies ("Mollie and GoCardless to combine", "A to merge with B", "the merger of A and B") is not a purchase and is never written as one (owner, 2026-12-02): this says so, so the report can list it.
+ * Returns the other party, or null.
+ */
+export function mergerIn(text: string, companyName: string): string | null {
+  const n = esc(companyName.trim()).replace(/\s+/g, "\\s+");
+  const m = text.match(new RegExp(`\\b${n}\\s+(?:and|&)\\s+(${WORD}(?:\\s+${WORD}){0,2})\\s+(?:to\\s+)?(?:merge|combine|join\\s+forces)\\b`, "iu"))
+    ?? text.match(new RegExp(`\\b(${WORD}(?:\\s+${WORD}){0,2})\\s+(?:and|&)\\s+${n}\\s+(?:to\\s+)?(?:merge|combine|join\\s+forces)\\b`, "iu"))
+    ?? text.match(new RegExp(`\\b${n}\\s+(?:to\\s+)?merges?\\s+with\\s+(${WORD}(?:\\s+${WORD}){0,2})`, "iu"))
+    ?? text.match(new RegExp(`\\bmerger\\s+of\\s+(?:${n}\\s+(?:and|with)\\s+(${WORD}(?:\\s+${WORD}){0,2})|(${WORD}(?:\\s+${WORD}){0,2})\\s+(?:and|with)\\s+${n})`, "iu"));
+  return m ? (m[1] ?? m[2] ?? null) : null;
 }
 
 /** A buyer's name as a key: case, punctuation and a closing "Group", "Inc", "Ltd"… do not make it another buyer ("Żabka" and "Żabka Group"). */

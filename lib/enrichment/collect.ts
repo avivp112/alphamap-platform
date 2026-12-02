@@ -74,7 +74,7 @@ import { teamPeopleCount, foundersFromText, foundersFromCards, foundersFromMenti
 import { componentOn } from "./components.ts";
 import { preferBetterRoundSources } from "./roundSourcePreference.ts";
 import { ambiguousName } from "./rowRules.ts";
-import { identityOverlap, englishShare, identityAbout, looksLikeErrorPage, MIN_ENGLISH } from "./identityMismatch.ts";
+import { identityOverlap, englishShare, identityAbout, looksLikeErrorPage, MIN_ENGLISH, needsDatabaseDescription } from "./identityMismatch.ts";
 import { findPersonResult, discoverFounders, founderTitleFromHeadline, samePersonName, parseLinkedInFacts, bioFromLinkedInFacts, findLinkedInLink } from "./linkedin.ts";
 import { findListingStatement, type ListingStatement } from "./listing.ts";
 import { QUIET_DAYS, buildUpdateQueries, knownUrlSet, mentionsFunding, newResultsOnly, type SeenUrls } from "./update.ts";
@@ -206,6 +206,8 @@ export interface CollectContext {
   seen: SeenUrls | null;
   /** Update mode: source URLs already in field_provenance for this company. */
   knownProvenanceUrls?: () => Promise<Array<string | null>>;
+  /** True when the description the database holds for this company has a source (a field_provenance row): then the article check also compares with it when the identity check cannot settle (identityMismatch.ts needsDatabaseDescription). */
+  descriptionHasSource?: () => Promise<boolean>;
   /** Called once per model call with its token usage (the caller prices it). */
   recordCost: (model: string, usage: ExtractionUsage) => void;
   /** Progress, for a user watching one company (the check worker). */
@@ -761,7 +763,9 @@ export async function collectCompany(
     const siteDoubtful = !!idv0?.mismatch && websiteLooksLikeAnotherCompany({ sitePages: allSources.filter((x) => x.source_type === "company_site").map((x) => x.content ?? ""), pressFounders: (profile.profile.founders ?? []).filter((f) => f.grounded_url && !(domain ? [domain] : []).some((d) => f.grounded_url!.includes(d))).map((f) => f.name) });
     const idv = siteDoubtful ? null : idv0;
     identityState = idv?.mismatch ? { overlap: idv.share } : null;
-    const company: CompanyProfileForMatch = { name: row.name, website: effectiveWebsite ?? row.website, countryHint: countryOfHost(domain) ?? row.country ?? null, about: idv?.mismatch ? identityAbout(ownText) :  [profile.profile.description, profile.profile.value_proposition, row.description].filter(Boolean).join(" ") };
+    // No verdict, or a share near the cut: the description the database holds for the company, when it has a source, is also what the article is compared with (identityMismatch.ts needsDatabaseDescription).
+    const dbDesc = row.description && needsDatabaseDescription(idv0) && ctx.descriptionHasSource && (await ctx.descriptionHasSource().catch(() => false)) ? row.description : null;
+    const company: CompanyProfileForMatch = { name: row.name, website: effectiveWebsite ?? row.website, countryHint: countryOfHost(domain) ?? row.country ?? null, about: (dbDesc ? `${dbDesc} ` : "") + (idv?.mismatch ? identityAbout(ownText) :  [profile.profile.description, profile.profile.value_proposition, dbDesc ? null : row.description].filter(Boolean).join(" ")) };
     return judgeArticleEntity(async (request) => {
       const msg = await ctx.anthropic.messages.create(requestFor(request, ctx.models.enrich));
       ctx.recordCost(ctx.models.enrich, { inputTokens: msg.usage.input_tokens, outputTokens: msg.usage.output_tokens, cacheReadTokens: 0, cacheWriteTokens: 0 } as never);

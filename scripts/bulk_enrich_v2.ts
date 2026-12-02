@@ -398,6 +398,10 @@ async function enrichCompany(
     update: UPDATE, deepDive: DEEP_DIVE, techGate: TECH_GATE, articlesToRead: ARTICLES_TO_READ, verbose: VERBOSE,
     seen,
     onStage: () => { if (attemptCancelled()) throw new Error("attempt given up"); },
+    descriptionHasSource: async () => {
+      const { count } = await supabase.from("field_provenance").select("startup_id", { count: "exact", head: true }).eq("startup_id", row.id).in("field", ["description", "profile.description"]);
+      return (count ?? 0) > 0;
+    },
     knownProvenanceUrls: async () => {
       const { data: prov } = await supabase.from("field_provenance").select("source_url").eq("startup_id", row.id).limit(2000);
       return ((prov ?? []) as Array<{ source_url: string | null }>).map((p) => p.source_url);

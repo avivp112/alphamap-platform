@@ -109,9 +109,9 @@ const validDate = (y: string, m: string, d: string, today: string): string | nul
   return iso <= today ? iso : null;
 };
 
-/** The date in an article's address: /2024/11/06/…, /news-release/2026/10/21/…, businesswire's /home/20240919738626/. */
+/** The date in an article's address: /2024/11/06/…, /news-release/2026/10/21/…, businesswire's /home/20240919738626/, and a date that closes the address after a hyphen (nasdaq's /press-release/realpager-to-acquire-buildiumr-2019-11-06; owner, 2026-12-02: Buildium). */
 export function dateFromUrl(url: string, today = new Date().toISOString().slice(0, 10)): string | null {
-  const m = url.match(/\/((?:19|20)\d{2})[\/-](\d{2})[\/-](\d{2})(?=[\/\-_?#]|$)/) ?? url.match(/\/home\/((?:19|20)\d{2})(\d{2})(\d{2})\d{4,}/) ?? url.match(/\/((?:19|20)\d{2})(\d{2})(\d{2})(?=[\/\-_?#]|$)/);
+  const m = url.match(/\/((?:19|20)\d{2})[\/-](\d{2})[\/-](\d{2})(?=[\/\-_?#]|$)/) ?? url.match(/\/home\/((?:19|20)\d{2})(\d{2})(\d{2})\d{4,}/) ?? url.match(/\/((?:19|20)\d{2})(\d{2})(\d{2})(?=[\/\-_?#]|$)/) ?? url.match(/[A-Za-z0-9]-((?:19|20)\d{2})-(\d{2})-(\d{2})\/?(?=[?#]|$)/);
   return m ? validDate(m[1], m[2], m[3], today) : null;
 }
 
