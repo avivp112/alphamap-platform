@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { writeFileSync, mkdtempSync } from "fs";
 import { join } from "path";
 import { tmpdir } from "os";
-import { lockedOutLines, lockedSet, gateSkippedByOwnerLock, noteNotInList, notInListCount } from "./writeLock";
+import { lockedOutLines, lockedSet, gateSkippedByOwnerLock, noteNotInList, notInListCount, wouldHaveBeenWritten } from "./writeLock";
 import { keepPlaceholderEntries } from "./people";
 
 describe("owner, 2026-12-02: the locked write list", () => {
@@ -66,4 +66,11 @@ describe("owner, 2026-12-02: a locked list the owner approved is written without
     expect(() => gateSkippedByOwnerLock({ ...ok, WRITE_LOCK: "/nonexistent/x.csv" })).toThrow(/missing/);
   });
   it("a value that is not in the list is counted", () => { noteNotInList("A", "round"); expect(notInListCount()).toContain("A: round"); });
+});
+
+describe("owner, 2026-12-02: what counts as 'not in the locked list' (a STOP)", () => {
+  const open = ["round", "founder", "founder_linkedin", "description"];
+  it("an open field the write would have written counts", () => { expect(wouldHaveBeenWritten("round", open, false)).toBe(true); expect(wouldHaveBeenWritten("description_what_only", open, false)).toBe(true); });
+  it("a field that is not open (leader_linkedin, name_proposal) never counts", () => { expect(wouldHaveBeenWritten("leader_linkedin", open, false)).toBe(false); expect(wouldHaveBeenWritten("name_proposal", open, false)).toBe(false); });
+  it("a line another rule had already dropped (a junk founder name) never counts", () => { expect(wouldHaveBeenWritten("founder", open, true)).toBe(false); });
 });

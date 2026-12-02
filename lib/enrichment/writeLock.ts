@@ -42,4 +42,9 @@ export function gateSkippedByOwnerLock(env: NodeJS.ProcessEnv = process.env): bo
 }
 const notInList: string[] = [];
 export const noteNotInList = (company: string, field: string): void => { notInList.push(`${company}: ${field}`); };
+/** A line the lock holds back counts as a STOP only when the write would otherwise have written it: its field is open, and no other rule had dropped it already (a field that is not open, or a name the check refuses, is never written anyway). */
+export function wouldHaveBeenWritten(field: string, open: readonly string[] | undefined, alreadyDropped: boolean): boolean {
+  if (alreadyDropped) return false;
+  return !open || open.some((f) => field === f || field.startsWith(`${f}_`));
+}
 export const notInListCount = (): string[] => notInList;

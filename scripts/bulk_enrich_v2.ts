@@ -1181,7 +1181,7 @@ const isDirectlyInvoked = !!process.argv[1] && import.meta.url === pathToFileURL
 if (isDirectlyInvoked) {
   main().then(() => {
     // A locked list of the owner (WRITE_LOCK): a value the code made that the list does not hold was held back, never written; the run ends as FAILED so it is read (owner, 2026-12-02).
-    if (process.env.WRITE_LOCK && notInListCount().length) { console.error(`\n⛔  STOP: ${notInListCount().length} value(s) are not in the locked list (WRITE_LOCK=${process.env.WRITE_LOCK}) and were NOT written: ${notInListCount().slice(0, 12).join(" | ")}`); process.exitCode = 1; }
+    if (!DRY_RUN && process.env.WRITE_LOCK && notInListCount().length) { console.error(`\n⛔  STOP: ${notInListCount().length} value(s) are not in the locked list (WRITE_LOCK=${process.env.WRITE_LOCK}) and were NOT written: ${notInListCount().slice(0, 12).join(" | ")}`); process.exitCode = 1; }
     // Everything is written: a connection or timer left open (a page read for the memory of verified sources) must not keep the process alive for minutes (owner, round 10).
     setTimeout(() => process.exit(process.exitCode ?? 0), 5000).unref();
   }).catch((e) => {
