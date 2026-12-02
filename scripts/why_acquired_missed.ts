@@ -2,7 +2,7 @@
 /**
  * scripts/why_acquired_missed.ts — why a reviewed purchase of batch 9 is not found again (READS only; the database for the website on file; owner, 2026-12-02: Buildium, CheckMarket, Enso, Spaceship, GoCardless, SpearUAV, Aperio).
  * For each company, in the order of the road a purchase takes: 1 SEARCH — what the company's cached searches (cache/enrich_v2/<id>.json) returned that speaks of a purchase of it (the reviewed article among them, or not);
- * 2 SELECTION — which of those the run's own log shows as news accepted or refused (eval/regression/out/acquired_9/run.log, the last run of the check); 3 EXTRACTION — what the buyer-reader (acquirerIn) makes of each
+ * 2 SELECTION — which of those the run's own log shows as news accepted or refused (regression/out/acquired_9/run.log, the last run of the check); 3 EXTRACTION — what the buyer-reader (acquirerIn) makes of each
  * headline: a buyer, or nothing; 4 IDENTITY — the domains of the results that name the company, the website on file, the lines of the log about identity. Nothing is changed.
  *   COMPANIES="Buildium,CheckMarket,Enso,Spaceship,GoCardless,SpearUAV,Aperio" REPORT=batch9_dry_report.csv npx tsx scripts/why_acquired_missed.ts
  */
@@ -15,7 +15,8 @@ const fold = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 const PURCHASE = /\b(acqui\w*|buys?|bought|purchas\w*|takeover|take over|takes over|merge\w*|combine|combination|joins|stake|snaps up|sold to|sale of|to be acquired|agreed to)\b/i;
 const pilot = (JSON.parse(readFileSync("pilot_batch_9.json", "utf8")) as { companies: Array<{ id: string; name: string }> }).companies;
 const rep = existsSync(process.env.REPORT ?? "batch9_dry_report.csv") ? (() => { const [h, ...b] = parseCsv(readFileSync(process.env.REPORT ?? "batch9_dry_report.csv", "utf8").replace(/^﻿/, "")); return b.map((r) => Object.fromEntries(h.map((c, i) => [c, r[i] ?? ""]))) as Array<Record<string, string>>; })() : [];
-const runLog = existsSync("eval/regression/out/acquired_9/run.log") ? readFileSync("eval/regression/out/acquired_9/run.log", "utf8").split("\n") : [];
+const LOG = process.env.LOG ?? "regression/out/acquired_9/run.log";
+const runLog = existsSync(LOG) ? readFileSync(LOG, "utf8").split("\n") : [];
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 (async () => {
   const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -62,7 +63,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
         let end = runLog.findIndex((l, i) => i > at && /^── .+ \([0-9a-f-]{36}\) ──/.test(l)); if (end < 0) end = runLog.length;
         const block = runLog.slice(at, end).filter((l) => /🏁|acquisition|acquired|acquires|🚫  (news|Acquired)|identity|ambigu|another company|not about|REPLAY MISS|would write news|🧭|🧹|🚦/i.test(l)).map((l) => l.trim().slice(0, 190));
         console.log(`2 SELECTION (the last run's own lines): ${block.length ? "\n   " + block.slice(0, 22).join("\n   ") : "none about a purchase"}`);
-      } else console.log("2 SELECTION: no block of this company in eval/regression/out/acquired_9/run.log");
+      } else console.log(`2 SELECTION: no block of this company in ${LOG}${runLog.length ? "" : " (the file is missing or empty)"}`);
     }
   }
 })();
