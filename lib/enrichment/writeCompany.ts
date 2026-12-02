@@ -15,7 +15,7 @@ import { existingChanges } from "./writeDiff.ts";
 import { domainOf, hostOf } from "./acquisitionRules.ts";
 import { judgeClaim, heldBecause } from "./acquisitionJudge.ts";
 import { keepPlaceholderEntries } from "./people.ts";
-import { lockedOutLines, noteNotInList, wouldHaveBeenWritten } from "./writeLock.ts";
+import { lockedOutLines, noteNotInList, wouldHaveBeenWritten, linesAsWritten } from "./writeLock.ts";
 import { verifiedAcquisition } from "./acquisitionVerified.ts";
 import type { LabeledSource } from "./sources.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -967,7 +967,7 @@ export async function writeCollected(
     {
       const g = gateLines(reportLines as never, row.name, new Date().toISOString().slice(0, 10), { domain: row.website });
       // WRITE_LOCK=<csv> (owner, 2026-12-02): the locked list. Only a value the approved preview report holds (company_id, field, after) is written; any other is held back, listed, and never silent.
-      for (const i of lockedOutLines(row.id, reportLines.map((l) => ({ field: l.field, after: l.after })))) { const l = reportLines[i]; if (wouldHaveBeenWritten(l.field, OPEN, g.drop.has(i))) noteNotInList(row.name, l.field); g.drop.add(i); console.log(`    🔒  not in the locked list, not written: ${l.field}: ${(typeof l.after === "string" ? l.after : JSON.stringify(l.after)).slice(0, 90)}`); }
+      for (const i of lockedOutLines(row.id, linesAsWritten(reportLines.map((l) => ({ field: l.field, after: l.after })), g.after))) { const l = reportLines[i]; if (wouldHaveBeenWritten(l.field, OPEN, g.drop.has(i))) noteNotInList(row.name, l.field); g.drop.add(i); console.log(`    🔒  not in the locked list, not written: ${l.field}: ${(typeof l.after === "string" ? l.after : JSON.stringify(l.after)).slice(0, 90)}`); }
       const insertLines = reportLines.map((l, i) => ({ l, i })).filter(({ l }) => l.field === "round" && l.before === null);
       const cannotHold: string[] = [];
       const dropInserts = new Set<number>();

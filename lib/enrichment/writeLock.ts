@@ -48,3 +48,8 @@ export function wouldHaveBeenWritten(field: string, open: readonly string[] | un
   return !open || open.some((f) => field === f || field.startsWith(`${f}_`));
 }
 export const notInListCount = (): string[] => notInList;
+
+/** The lines as the lock must compare them: the text the write would write, i.e. after the report's rules changed some (a round's type → Unknown, its lead taken out). The owner approved that text, not the raw one (owner, 2026-12-02: 21 rounds held by mistake). */
+export function linesAsWritten(lines: Array<{ field: string; after: unknown }>, changed: Map<number, string>): Array<{ field: string; after: unknown }> {
+  return lines.map((l, i) => ({ field: l.field, after: changed.get(i) ?? l.after }));
+}
