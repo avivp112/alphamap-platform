@@ -29,3 +29,17 @@ export function lockedOutLines(companyId: string, lines: Array<{ field: string; 
   lines.forEach((l, i) => { const text = typeof l.after === "string" ? l.after : JSON.stringify(l.after); if (!lock.has(keyOf(companyId, l.field, text))) out.push(i); });
   return out;
 }
+
+/**
+ * Owner, 2026-12-02: a wet write from a locked list the owner approved needs no regression pass file. All of these hold, or the pass file is needed as before:
+ *   WRITE_LOCK is set (the file is read: a lock that cannot be read throws), OWNER_APPROVED=aviv, HOLD_STATUS_CHANGES=1 (no status change is written), and the write is from saved data (FROM_COLLECTED).
+ * Every value written is in the list (lockedOutLines holds the rest); a value the code makes that the list does not hold is counted here and the run ends with a failing exit code.
+ */
+export function gateSkippedByOwnerLock(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (!env.WRITE_LOCK || env.OWNER_APPROVED !== "aviv" || env.HOLD_STATUS_CHANGES !== "1" || !env.FROM_COLLECTED) return false;
+  lockedSet();
+  return true;
+}
+const notInList: string[] = [];
+export const noteNotInList = (company: string, field: string): void => { notInList.push(`${company}: ${field}`); };
+export const notInListCount = (): string[] => notInList;

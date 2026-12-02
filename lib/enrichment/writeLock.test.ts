@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { writeFileSync, mkdtempSync } from "fs";
 import { join } from "path";
 import { tmpdir } from "os";
-import { lockedOutLines, lockedSet } from "./writeLock";
+import { lockedOutLines, lockedSet, gateSkippedByOwnerLock, noteNotInList, notInListCount } from "./writeLock";
 import { keepPlaceholderEntries } from "./people";
 
 describe("owner, 2026-12-02: the locked write list", () => {
@@ -48,4 +48,22 @@ describe("owner, 2026-12-02: a purchase the owner verified", () => {
     expect(verifiedAcquisition("Other", f)).toBeNull();
     resetVerifiedCache();
   });
+});
+
+describe("owner, 2026-12-02: a locked list the owner approved is written without the regression pass file", () => {
+  const f = join(mkdtempSync(join(tmpdir(), "lock2-")), "approved.csv");
+  writeFileSync(f, "company_id,company,field,before,after\r\nc1,A,description,,A makes boats\r\n");
+  const ok = { WRITE_LOCK: f, OWNER_APPROVED: "aviv", HOLD_STATUS_CHANGES: "1", FROM_COLLECTED: "collected/batch_10" } as NodeJS.ProcessEnv;
+  afterEach(() => { delete process.env.WRITE_LOCK; });
+  it("all four conditions: skipped", () => { expect(gateSkippedByOwnerLock(ok)).toBe(true); });
+  it("any one missing: the pass file is needed", () => {
+    for (const k of ["WRITE_LOCK", "OWNER_APPROVED", "HOLD_STATUS_CHANGES", "FROM_COLLECTED"]) expect(gateSkippedByOwnerLock({ ...ok, [k]: undefined })).toBe(false);
+    expect(gateSkippedByOwnerLock({ ...ok, OWNER_APPROVED: "someone" })).toBe(false);
+    expect(gateSkippedByOwnerLock({ ...ok, HOLD_STATUS_CHANGES: "0" })).toBe(false);
+  });
+  it("a lock that cannot be read stops the write, never skips the gate", () => {
+    process.env.WRITE_LOCK = "/nonexistent/x.csv";
+    expect(() => gateSkippedByOwnerLock({ ...ok, WRITE_LOCK: "/nonexistent/x.csv" })).toThrow(/missing/);
+  });
+  it("a value that is not in the list is counted", () => { noteNotInList("A", "round"); expect(notInListCount()).toContain("A: round"); });
 });

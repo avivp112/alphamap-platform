@@ -72,6 +72,7 @@ import { websiteDomain, type DomainOwner } from "../lib/enrichment/websiteValida
 import { assertEnrichmentWritesAllowed, PILOT_FIELDS } from "../lib/enrichment/writeGate.ts";
 import { CORE_FIELDS, isCoreField } from "../lib/enrichment/tiers.ts";
 import { writeFileSync as realWriteFileSync, appendFileSync, mkdirSync, readdirSync, readFileSync, existsSync } from "fs";
+import { gateSkippedByOwnerLock, notInListCount } from "../lib/enrichment/writeLock.ts";
 import { passFor, headCommit, headTree, addWrittenBatch, saveBaseline, watched, loadBaseline, writtenBatches } from "../lib/enrichment/regressionGate.ts";
 import { parseVerifyMissing, quarantinable, dropRowsFromCsv } from "../lib/enrichment/postWrite.ts";
 import { pendingExcludes, heldFieldsOf, addHeldFields, readMarks as readSampleMarks, markKey as sampleMarkKey } from "../lib/enrichment/batchProcess.ts";
@@ -151,11 +152,12 @@ if (REGRESSION) {
 // A wet run needs the regression gate passed for the code it runs on (owner, 2026-11-19): the first thing it checks, before the tracker, the preflight, the database.
 if (!DRY_RUN && !process.env.VITEST) {
   const commit = headCommit(), pass = passFor(commit, headTree());
-  if (!pass) {
+  if (!pass && gateSkippedByOwnerLock()) console.log(`🚦  gate skipped: owner-approved locked list (WRITE_LOCK=${process.env.WRITE_LOCK}, OWNER_APPROVED=aviv, HOLD_STATUS_CHANGES=1): only the values of that list are written.`);
+  else if (!pass) {
     console.error(`⛔  The regression gate has not passed for this code (${commit ? commit.slice(0, 10) : "no git commit found"}): a wet run is refused.\n    Run it: npx tsx scripts/regression.ts   — it writes regression_pass_${commit.slice(0, 12)}.json when every written batch still gives its good values.`);
     process.exit(1);
   }
-  console.log(`🚦  Regression gate passed at ${pass.at} for ${pass.batches.length} batch(es), ${pass.values} value(s).`);
+  else console.log(`🚦  Regression gate passed at ${pass!.at} for ${pass!.batches.length} batch(es), ${pass!.values} value(s).`);
 }
 /** Fields a batch holds back (held_fields.csv, the sample check or a failed acceptance): written for no company of the batch. */
 const HELD_ALL = new Set<string>();
@@ -1178,8 +1180,10 @@ async function quarantineUnwritten(rows0: Array<{ company_id: string; company: s
 const isDirectlyInvoked = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isDirectlyInvoked) {
   main().then(() => {
+    // A locked list of the owner (WRITE_LOCK): a value the code made that the list does not hold was held back, never written; the run ends as FAILED so it is read (owner, 2026-12-02).
+    if (process.env.WRITE_LOCK && notInListCount().length) { console.error(`\n⛔  STOP: ${notInListCount().length} value(s) are not in the locked list (WRITE_LOCK=${process.env.WRITE_LOCK}) and were NOT written: ${notInListCount().slice(0, 12).join(" | ")}`); process.exitCode = 1; }
     // Everything is written: a connection or timer left open (a page read for the memory of verified sources) must not keep the process alive for minutes (owner, round 10).
-    setTimeout(() => process.exit(0), 5000).unref();
+    setTimeout(() => process.exit(process.exitCode ?? 0), 5000).unref();
   }).catch((e) => {
     console.error("💥  Fatal error:", e);
     process.exit(1);
