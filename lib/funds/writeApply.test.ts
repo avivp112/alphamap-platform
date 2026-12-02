@@ -5,7 +5,7 @@ import { planFirm, mergeLayers, type Row } from "./writePlan.ts";
 function memory(): FundsDb & { firms: Map<string, any>; people: Map<string, any>; prov: ProvRow[] } {
   const firms = new Map<string, any>(), people = new Map<string, any>(), prov: ProvRow[] = []; let n = 0;
   return { firms, people, prov,
-    async findFirm(name) { return [...firms.values()].find((f) => f.name === name) ?? null; },
+    async findFirm(name, website) { const dom = (u?: string | null) => (u ?? "").toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""); return [...firms.values()].find((f) => f.name === name) ?? (website ? [...firms.values()].find((f) => dom(f.website) === dom(website)) : null) ?? null; },
     async insertFirm(row) { const f = { id: `f${++n}`, ...row }; firms.set(f.id, f); return f; },
     async updateFirm(id, cols) { Object.assign(firms.get(id), cols); },
     async upsertPerson(firmId, p) { const k = `${firmId}|${p.full_name}`; const ex = people.get(k) ?? { id: `p${++n}` }; people.set(k, Object.assign(ex, p)); return { id: ex.id }; },
@@ -55,5 +55,10 @@ describe("applyPlans", () => {
   it("a firm with nothing in the plan is left as it is", async () => {
     const db = memory(); await applyPlans([plan(rows)], db, "2026-12-02");
     const empty = plan([]); await applyPlans([empty], db, "2026-12-09"); expect([...db.firms.values()][0].stages).toEqual(["Seed"]);
+  });
+  it("a firm brought in from the old list under another spelling of its name is found by its domain, not created twice", async () => {
+    const db = memory(); await db.insertFirm({ name: "General Catalyst Partners", website: "https://www.generalcatalyst.com", legacy_investor_ids: ["g1"] });
+    const p = planFirm({ name: "General Catalyst", website: "https://generalcatalyst.com", type: "vc", legacy_ids: [] }, mergeLayers([{ label: "L", rows: [r({ firm: "General Catalyst", field: "stages", value: "Seed", quote: "We invest at Seed" })] }]).get("General Catalyst"));
+    const res = await applyPlans([p], db, "2026-12-02"); expect(res.firms_created).toBe(0); expect(db.firms.size).toBe(1); expect([...db.firms.values()][0].stages).toEqual(["Seed"]);
   });
 });

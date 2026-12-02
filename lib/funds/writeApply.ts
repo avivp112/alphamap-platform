@@ -7,7 +7,7 @@ import type { FirmPlan, Prov } from "./writePlan.ts";
 
 export interface ProvRow { id?: string; entity_type: string; entity_id: string; field: string; value: unknown; source_url: string | null; source_type: string; evidence_quote: string | null; quote_original: string | null; quote_translated: string | null; as_of: string | null; valid_from: string; valid_to: string | null }
 export interface FundsDb {
-  findFirm(name: string): Promise<{ id: string; legacy_investor_ids?: string[] | null } | null>;
+  findFirm(name: string, website?: string | null): Promise<{ id: string; legacy_investor_ids?: string[] | null } | null>;   // by name, else by the website's domain (a firm brought in from the old list may carry another spelling of the name)
   insertFirm(row: Record<string, unknown>): Promise<{ id: string }>;
   updateFirm(id: string, cols: Record<string, unknown>): Promise<void>;
   upsertPerson(firmId: string, p: { full_name: string; title: string; role_class: string; seniority: string; background: string | null }): Promise<{ id: string }>;
@@ -38,7 +38,7 @@ export async function applyPlans(plans: FirmPlan[], db: FundsDb, today: string):
   };
   for (const p of plans) {
     const cols = { ...p.columns }; if (cols.aum_as_of && !isDate(String(cols.aum_as_of))) delete cols.aum_as_of;
-    let firm = await db.findFirm(p.name);
+    let firm = await db.findFirm(p.name, p.website);
     if (!firm) { firm = await db.insertFirm({ name: p.name, website: p.website, depth: "full", on_aviv_list: true, investor_type: p.investor_type, scope_status: "in_scope", legacy_investor_ids: p.legacy_investor_ids, ...cols }); res.firms_created++; }
     else {
       // the list records this entity IS: added to what is there (never removed), also for a firm that already exists
