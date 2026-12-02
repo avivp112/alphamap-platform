@@ -3,23 +3,61 @@
     {
       "company": "Spaceship",
       "website": "https://spaceship.com.au",
-      "was": { "acquired_by": "Toro", "exit_date": "2024-11-06" },
-      "set": { "acquired_by": "eToro", "exit_date": "2024-09-26" },
-      "evidence": {
-        "acquired_by": { "source_url": "https://www.spaceship.com.au/news/etoro-completes-acquisition-spaceship/", "quote": "eToro completes acquisition of Spaceship" },
-        "exit_date": { "source_url": null, "quote": null }
+      "was": {
+        "acquired_by": "Toro",
+        "exit_date": "2024-11-06"
       },
-      "review": "exit_date 2024-09-26 is the owner's (indailysa / AAP of 2024-09-26, eToro.com): the source address and the sentence that states it are still to be given — until then the date is not written."
+      "set": {
+        "acquired_by": "eToro",
+        "exit_date": "2024-09-26"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.spaceship.com.au/news/etoro-completes-acquisition-spaceship/",
+          "quote": "eToro completes acquisition of Spaceship"
+        },
+        "exit_date": {
+          "source_url": "https://investors.etoro.com/news-releases/news-release-details/etoro-expands-long-term-savings-offer-acquisition-spaceship-deal",
+          "quote": "eToro, the trading and investing platform, has entered into an agreement to acquire the Australian investing app Spaceship in a deal worth up to $80 million AUD."
+        }
+      },
+      "review": "exit_date 2024-09-26 is the date of eToro's own release (given by the owner, 2026-12-02; the date is the release's, it is not written in the quote). It is the first announcement (the agreement), as the date rule asks; the completion was 2024-11-06."
     },
     {
       "company": "CheckMarket",
       "website": "https://checkmarket.com",
-      "was": { "acquired_by": "Inc", "exit_date": "2023-02-24" },
-      "set": { "acquired_by": "Medallia", "exit_date": null },
+      "was": {
+        "acquired_by": "Inc",
+        "exit_date": "2023-02-24"
+      },
+      "set": {
+        "acquired_by": "Medallia",
+        "exit_date": null
+      },
       "evidence": {
-        "acquired_by": { "source_url": "https://www.marketscreener.com/quote/stock/MEDALLIA-INC-62037862/news/Medallia-Inc-acquired-Checkmarket-Bv-43392024/", "quote": "Medallia, Inc. acquired Checkmarket Bv." }
+        "acquired_by": {
+          "source_url": "https://www.marketscreener.com/quote/stock/MEDALLIA-INC-62037862/news/Medallia-Inc-acquired-Checkmarket-Bv-43392024/",
+          "quote": "Medallia, Inc. acquired Checkmarket Bv."
+        }
       },
       "review": "exit_date emptied: 2023-02-24 is wrong; 2021-02-24 is on Mergr (an aggregator) only. No primary source (Medallia, CheckMarket, press) has been found: the date stays empty until one is."
+    },
+    {
+      "company": "Apono",
+      "was": {
+        "acquired_by": "Password",
+        "exit_date": "2026-06-15"
+      },
+      "set": {
+        "acquired_by": "1Password"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://1password.com/press/2026/june/1password-acquires-apono",
+          "quote": "1Password Acquires Apono"
+        }
+      },
+      "review": "found by the scan of acquired_by (2026-12-02): the parser cut the digit of '1Password'. Matched by name and the old values (no website given); proposed, awaiting the owner's approval."
     }
   ]
 }

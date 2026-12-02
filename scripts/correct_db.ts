@@ -141,17 +141,18 @@ async function foundersMode(list: string) {
  * ACQUIRED_FIX_FILE=eval/db_corrections/acquired_2026-12-02.json (owner, 2026-12-02: Spaceship "Toro", CheckMarket "Inc"): a purchase's buyer and date corrected, each value with the source and the quote that state it. Listed first —
  * the value on file against the expected old value (a company whose value is no longer the expected one is skipped), the new value, its source and quote, and whether the quote names the new value as a whole word. A value is
  * written only with its source and quote (the values of a company that are ready are written, the others are listed as not ready); a value to be emptied needs a note saying why (it is listed for review). Written only with APPROVED_BY=aviv DRY_RUN=false: startups.acquired_by / exit_date, a field_changes row
- * under a run of its own (undo_run.ts), and a field_provenance row per value that was set. A company is found by its name AND its website on file.
+ * under a run of its own (undo_run.ts), and a field_provenance row per value that was set. A company is found by its name AND its website on file (a correction with no website is found by name, and its expected old values must match).
  */
-type Fix = { company: string; website: string; was: Record<string, string | null>; set: Record<string, string | null>; evidence: Record<string, { source_url: string | null; quote: string | null }>; review?: string };
+type Fix = { company: string; website?: string; was: Record<string, string | null>; set: Record<string, string | null>; evidence: Record<string, { source_url: string | null; quote: string | null }>; review?: string };
 async function acquiredFixMode(file: string) {
   const fixes = (JSON.parse(readFileSync(file, "utf8")) as { corrections: Fix[] }).corrections;
   const wholeWord = (name: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(text.toLowerCase());
   const todo: Array<{ id: string; name: string; old: Record<string, string | null>; now: Record<string, string | null>; ev: Fix["evidence"] }> = [];
   for (const f of fixes) {
-    const { data: cs } = await db.from("startups").select("id, name, website, status, acquired_by, exit_date").ilike("name", f.company).eq("website", f.website);
+    const q0 = db.from("startups").select("id, name, website, status, acquired_by, exit_date").ilike("name", f.company);
+    const { data: cs } = await (f.website ? q0.eq("website", f.website) : q0);
     const rows = (cs ?? []) as Array<{ id: string; name: string; website: string | null; status: string | null; acquired_by: string | null; exit_date: string | null }>;
-    if (rows.length !== 1) { console.log(`\n✗ ${f.company} (${f.website}): ${rows.length} compan(ies) match name and website (exactly one is needed) — skipped`); continue; }
+    if (rows.length !== 1) { console.log(`\n✗ ${f.company} (${f.website ?? "no website given"}): ${rows.length} compan(ies) match (exactly one is needed) — skipped`); continue; }
     const c = rows[0] as unknown as Record<string, string | null>;
     console.log(`\n${c.name} (${c.website}, status ${c.status})`);
     const now: Record<string, string | null> = {}, old: Record<string, string | null> = {};
