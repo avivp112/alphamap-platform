@@ -1,0 +1,370 @@
+{
+  "corrections": [
+    {
+      "company": "Spaceship",
+      "website": "https://spaceship.com.au",
+      "was": {
+        "acquired_by": "Toro",
+        "exit_date": "2024-11-06"
+      },
+      "set": {
+        "acquired_by": "eToro",
+        "exit_date": "2024-09-26"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.spaceship.com.au/news/etoro-completes-acquisition-spaceship/",
+          "quote": "eToro completes acquisition of Spaceship"
+        },
+        "exit_date": {
+          "source_url": "https://investors.etoro.com/news-releases/news-release-details/etoro-expands-long-term-savings-offer-acquisition-spaceship-deal",
+          "quote": "eToro, the trading and investing platform, has entered into an agreement to acquire the Australian investing app Spaceship in a deal worth up to $80 million AUD."
+        }
+      },
+      "review": "exit_date 2024-09-26 is the date of eToro's own release (given by the owner, 2026-12-02; the date is the release's, it is not written in the quote). It is the first announcement (the agreement), as the date rule asks; the completion was 2024-11-06."
+    },
+    {
+      "company": "CheckMarket",
+      "website": "https://checkmarket.com",
+      "was": {
+        "acquired_by": "Inc",
+        "exit_date": "2023-02-24"
+      },
+      "set": {
+        "acquired_by": "Medallia",
+        "exit_date": null
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.marketscreener.com/quote/stock/MEDALLIA-INC-62037862/news/Medallia-Inc-acquired-Checkmarket-Bv-43392024/",
+          "quote": "Medallia, Inc. acquired Checkmarket Bv."
+        }
+      },
+      "review": "exit_date emptied: 2023-02-24 is wrong; 2021-02-24 is on Mergr (an aggregator) only. No primary source (Medallia, CheckMarket, press) has been found: the date stays empty until one is."
+    },
+    {
+      "company": "Apono",
+      "was": {
+        "acquired_by": "Password",
+        "exit_date": "2026-06-15"
+      },
+      "set": {
+        "acquired_by": "1Password",
+        "exit_date": "2026-06-15"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://1password.com/press/2026/june/1password-acquires-apono",
+          "quote": "1Password Acquires Apono"
+        },
+        "exit_date": {
+          "source_url": "https://1password.com/press/2026/june/1password-acquires-apono",
+          "quote": "1Password Acquires Apono"
+        }
+      },
+      "review": "found by the scan of acquired_by (2026-12-02): the parser cut the digit of '1Password'. The owner gives a second source: Business Wire release 20260615694209 (its address is not on file here). The date 2026-06-15 is the release's and is already the one on file. Matched by name and the old values (no website given); awaiting the owner's approval."
+    },
+    {
+      "company": "Sikhona",
+      "was": {
+        "acquired_by": "Euronet's Ria Money Transfer",
+        "exit_date": "2022-11-03"
+      },
+      "set": {
+        "acquired_by": "Ria Money Transfer",
+        "exit_date": "2022-11-03"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.euronet.com/use-cases/ria-acquires-sikhona/",
+          "quote": "Ria Money Transfer Expands Presence in South Africa Through Acquisition of Sikhona"
+        },
+        "exit_date": {
+          "source_url": "https://www.euronet.com/use-cases/ria-acquires-sikhona/",
+          "quote": "Ria Money Transfer Expands Presence in South Africa Through Acquisition of Sikhona"
+        }
+      },
+      "review": "the buyer on file was written with its owner ('Euronet's Ria Money Transfer'); the owner of the data gives the release of Euronet's own site (2026-12-02). The date 2022-11-03 is already the one on file and is not in the quote."
+    },
+    {
+      "company": "Fabrix Security",
+      "was": {
+        "acquired_by": null,
+        "exit_date": null,
+        "status": "active"
+      },
+      "set": {
+        "acquired_by": "Silverfort",
+        "exit_date": "2026-04-28",
+        "status": "acquired"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.silverfort.com/?p=16988",
+          "quote": "Silverfort, the leading Identity Security company, today announced its acquisition of Fabrix Security."
+        },
+        "exit_date": {
+          "source_url": "https://www.silverfort.com/?p=16988",
+          "quote": "Silverfort, the leading Identity Security company, today announced its acquisition of Fabrix Security."
+        },
+        "status": {
+          "source_url": "https://www.silverfort.com/?p=16988",
+          "quote": "Silverfort, the leading Identity Security company, today announced its acquisition of Fabrix Security."
+        }
+      },
+      "review": "Owner's check (2026-12-02): fabrix.security is our company (identity security, AI, Israel), not Fabrix Systems (Ericsson 2014) and not Fabrix.ai; its own stealth exit release (Business Wire 20250916426190) links to fabrix.security. The buyer is Silverfort; the date 2026-04-28 is the date of Silverfort's own release. The pipeline's candidate read 2025-09-16 (the date of the stealth exit, not of the purchase): not written. Source address is the one the search returned for Silverfort's release; the canonical address is to be confirmed. Matched by name; the old values are empty (the held purchase never reached the database)."
+    },
+    {
+      "company": "Habana Labs",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "Intel",
+        "exit_date": "2019-12-16"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://download.intel.com/newsroom/2021/archive/2019-12-16-news-releases-intel-ai-acquisition.pdf",
+          "quote": "Intel Acquires Artificial Intelligence Chipmaker Habana Labs"
+        },
+        "acquired_by": {
+          "source_url": "https://download.intel.com/newsroom/2021/archive/2019-12-16-news-releases-intel-ai-acquisition.pdf",
+          "quote": "Intel Acquires Artificial Intelligence Chipmaker Habana Labs"
+        },
+        "exit_date": {
+          "source_url": "https://download.intel.com/newsroom/2021/archive/2019-12-16-news-releases-intel-ai-acquisition.pdf",
+          "quote": "Intel Acquires Artificial Intelligence Chipmaker Habana Labs"
+        }
+      },
+      "review": "the buyer's own release (Intel newsroom PDF); the identity of the page was ok (69%). Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Polar Security",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "IBM",
+        "exit_date": "2023-05-16"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://siliconangle.com/2023/05/16/ibm-buys-data-security-startup-polar-security-reported-60m-deal/",
+          "quote": "IBM buys data security startup Polar Security in reported $60M deal"
+        },
+        "acquired_by": {
+          "source_url": "https://siliconangle.com/2023/05/16/ibm-buys-data-security-startup-polar-security-reported-60m-deal/",
+          "quote": "IBM buys data security startup Polar Security in reported $60M deal"
+        },
+        "exit_date": {
+          "source_url": "https://siliconangle.com/2023/05/16/ibm-buys-data-security-startup-polar-security-reported-60m-deal/",
+          "quote": "IBM buys data security startup Polar Security in reported $60M deal"
+        }
+      },
+      "review": "approved by the owner as it is (2026-12-02), although the page is an outlet and does not name polar.security. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Coatsink",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "Thunderful Group",
+        "exit_date": "2020-10-05"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://thunderfulgroup.com/news-room/press-releases/2020-10-05-thunderful-group-acquires-coatsink-software",
+          "quote": "2020-10-05 Thunderful Group acquires Coatsink Software - Thunderful Group AB"
+        },
+        "acquired_by": {
+          "source_url": "https://thunderfulgroup.com/news-room/press-releases/2020-10-05-thunderful-group-acquires-coatsink-software",
+          "quote": "2020-10-05 Thunderful Group acquires Coatsink Software - Thunderful Group AB"
+        },
+        "exit_date": {
+          "source_url": "https://thunderfulgroup.com/news-room/press-releases/2020-10-05-thunderful-group-acquires-coatsink-software",
+          "quote": "2020-10-05 Thunderful Group acquires Coatsink Software - Thunderful Group AB"
+        }
+      },
+      "review": "the buyer's own newsroom (the rules classed it as an outlet: backlog). Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Doti",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "Salesforce",
+        "exit_date": "2025-11-13"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-doti/",
+          "quote": "Salesforce Signs Definitive Agreement to Acquire Doti"
+        },
+        "acquired_by": {
+          "source_url": "https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-doti/",
+          "quote": "Salesforce Signs Definitive Agreement to Acquire Doti"
+        },
+        "exit_date": {
+          "source_url": "https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-doti/",
+          "quote": "Salesforce Signs Definitive Agreement to Acquire Doti"
+        }
+      },
+      "review": "the buyer's own release; an agreement to acquire, approved by the owner as it is. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Codecov",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "Harness",
+        "exit_date": "2026-06-02"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://www.harness.io/press-and-news/harness-acquires-codecov",
+          "quote": "Harness Acquires Codecov from Sentry to Strengthen Software Delivery Governance in the AI Era"
+        },
+        "acquired_by": {
+          "source_url": "https://www.harness.io/press-and-news/harness-acquires-codecov",
+          "quote": "Harness Acquires Codecov from Sentry to Strengthen Software Delivery Governance in the AI Era"
+        },
+        "exit_date": {
+          "source_url": "https://www.harness.io/press-and-news/harness-acquires-codecov",
+          "quote": "Harness Acquires Codecov from Sentry to Strengthen Software Delivery Governance in the AI Era"
+        }
+      },
+      "review": "verified by the owner (Sentry 2022-11, then Harness 2026-06); the current owner is Harness. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Evotix",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "SAI360",
+        "exit_date": "2023-05-02"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://stg.com/news/sai360-announces-intent-to-acquire-evotix/",
+          "quote": "SAI360 Announces Intent to Acquire Evotix"
+        },
+        "acquired_by": {
+          "source_url": "https://stg.com/news/sai360-announces-intent-to-acquire-evotix/",
+          "quote": "SAI360 Announces Intent to Acquire Evotix"
+        },
+        "exit_date": {
+          "source_url": "https://stg.com/news/sai360-announces-intent-to-acquire-evotix/",
+          "quote": "SAI360 Announces Intent to Acquire Evotix"
+        }
+      },
+      "review": "the buyer is SAI360 (the parser put 'Announces Intent' into the name: backlog); date by the owner. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "BridgeFT",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "iAltA Holdings",
+        "exit_date": "2026-01-09"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://www.wealthmanagement.com/alternative-investments/ialta-has-acquired-the-wealth-infrastructure-provider-bridgeft",
+          "quote": "iAltA Holdings Acquires BridgeFT Wealth Tech Firm"
+        },
+        "acquired_by": {
+          "source_url": "https://www.wealthmanagement.com/alternative-investments/ialta-has-acquired-the-wealth-infrastructure-provider-bridgeft",
+          "quote": "iAltA Holdings Acquires BridgeFT Wealth Tech Firm"
+        },
+        "exit_date": {
+          "source_url": "https://www.wealthmanagement.com/alternative-investments/ialta-has-acquired-the-wealth-infrastructure-provider-bridgeft",
+          "quote": "iAltA Holdings Acquires BridgeFT Wealth Tech Firm"
+        }
+      },
+      "review": "the buyer's name begins with a small i (iAltA); the owner's correction. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "PathAI",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "Roche",
+        "exit_date": "2026-05-07"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://www.roche.com/media/releases/med-cor-2026-05-07",
+          "quote": "Roche (SIX: RO, ROP; OTCQX: RHHBY) announced today that it has entered into a definitive merger agreement to acquire PathAI"
+        },
+        "acquired_by": {
+          "source_url": "https://www.roche.com/media/releases/med-cor-2026-05-07",
+          "quote": "Roche (SIX: RO, ROP; OTCQX: RHHBY) announced today that it has entered into a definitive merger agreement to acquire PathAI"
+        },
+        "exit_date": {
+          "source_url": "https://www.roche.com/media/releases/med-cor-2026-05-07",
+          "quote": "Roche (SIX: RO, ROP; OTCQX: RHHBY) announced today that it has entered into a definitive merger agreement to acquire PathAI"
+        }
+      },
+      "review": "the buyer's own release (roche.com); a definitive agreement to acquire, approved by the owner as it is. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    },
+    {
+      "company": "Marstone",
+      "was": {
+        "status": "active",
+        "acquired_by": null,
+        "exit_date": null
+      },
+      "set": {
+        "status": "acquired",
+        "acquired_by": "FusionIQ",
+        "exit_date": "2026-06-22"
+      },
+      "evidence": {
+        "status": {
+          "source_url": "https://www.businesswire.com/news/home/20260622054913/en/FusionIQ-Acquires-Marstone-Uniting-Two-Digital-Wealth-Management-Pioneers",
+          "quote": "FusionIQ Acquires Marstone, Uniting Two Digital Wealth Management Pioneers"
+        },
+        "acquired_by": {
+          "source_url": "https://www.businesswire.com/news/home/20260622054913/en/FusionIQ-Acquires-Marstone-Uniting-Two-Digital-Wealth-Management-Pioneers",
+          "quote": "FusionIQ Acquires Marstone, Uniting Two Digital Wealth Management Pioneers"
+        },
+        "exit_date": {
+          "source_url": "https://www.businesswire.com/news/home/20260622054913/en/FusionIQ-Acquires-Marstone-Uniting-Two-Digital-Wealth-Management-Pioneers",
+          "quote": "FusionIQ Acquires Marstone, Uniting Two Digital Wealth Management Pioneers"
+        }
+      },
+      "review": "a party's release on Business Wire; approved by the owner. Old values assumed empty/active: the dry run shows if the database says otherwise (then skipped)."
+    }
+  ]
+}
