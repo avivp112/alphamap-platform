@@ -49,15 +49,42 @@
         "exit_date": "2026-06-15"
       },
       "set": {
-        "acquired_by": "1Password"
+        "acquired_by": "1Password",
+        "exit_date": "2026-06-15"
       },
       "evidence": {
         "acquired_by": {
           "source_url": "https://1password.com/press/2026/june/1password-acquires-apono",
           "quote": "1Password Acquires Apono"
+        },
+        "exit_date": {
+          "source_url": "https://1password.com/press/2026/june/1password-acquires-apono",
+          "quote": "1Password Acquires Apono"
         }
       },
-      "review": "found by the scan of acquired_by (2026-12-02): the parser cut the digit of '1Password'. Matched by name and the old values (no website given); proposed, awaiting the owner's approval."
+      "review": "found by the scan of acquired_by (2026-12-02): the parser cut the digit of '1Password'. The owner gives a second source: Business Wire release 20260615694209 (its address is not on file here). The date 2026-06-15 is the release's and is already the one on file. Matched by name and the old values (no website given); awaiting the owner's approval."
+    },
+    {
+      "company": "Sikhona",
+      "was": {
+        "acquired_by": "Euronet's Ria Money Transfer",
+        "exit_date": "2022-11-03"
+      },
+      "set": {
+        "acquired_by": "Ria Money Transfer",
+        "exit_date": "2022-11-03"
+      },
+      "evidence": {
+        "acquired_by": {
+          "source_url": "https://www.euronet.com/use-cases/ria-acquires-sikhona/",
+          "quote": "Ria Money Transfer Expands Presence in South Africa Through Acquisition of Sikhona"
+        },
+        "exit_date": {
+          "source_url": "https://www.euronet.com/use-cases/ria-acquires-sikhona/",
+          "quote": "Ria Money Transfer Expands Presence in South Africa Through Acquisition of Sikhona"
+        }
+      },
+      "review": "the buyer on file was written with its owner ('Euronet's Ria Money Transfer'); the owner of the data gives the release of Euronet's own site (2026-12-02). The date 2022-11-03 is already the one on file and is not in the quote."
     }
   ]
 }

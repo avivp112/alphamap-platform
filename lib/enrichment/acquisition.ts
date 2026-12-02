@@ -11,8 +11,9 @@ const MAJORITY = /\b(?:control\w*|majority)\s+(?:stake|share|shares|interest|pac
 export interface AcquisitionClaim { status: "acquired" | "majority_acquired"; acquirer: string; quote: string; url: string; date: string | null }
 
 
-// a brand written with a small first letter before a capital ("iAltA", "eBay", "iRobot") is one word
-const WORD = "(?:\\p{Ll}(?=\\p{Lu}))?\\p{Lu}[\\p{L}\\d&.'’-]*";
+// A brand that begins with a digit and goes on in letters ("1Password", "3M", "23andMe") is one word — not a bare number ("2024"), not an amount ("$3M", "50M") and not an ordinal ("3rd", "1990s"); a brand written with
+// a small first letter before a capital ("iAltA", "eBay", "iRobot") is one word too.
+const WORD = "(?<![\\p{L}\\d])(?:(?<![$€£¥])(?!\\d{2,}[MBKmbk]\\b)(?!\\d+(?:st|nd|rd|th|s)\\b)\\d+\\p{L}[\\p{L}\\d&.'’-]*|(?:\\p{Ll}(?=\\p{Lu}))?\\p{Lu}[\\p{L}\\d&.'’-]*)";
 const TRAILING = new RegExp(`((?:${WORD}\\s+){0,3}${WORD})\\W*$`, "u");
 const LEADING = new RegExp(`^\\W*((?:${WORD}\\s+){0,3}${WORD})`, "u");
 const DESCRIPTOR_THEN_NAME = new RegExp(`^(?:[\\p{L}\\d-]+\\s+){0,6}?(?:company|firm|startup|start-up|giant|provider|maker|group|bank|platform|vendor|leader|player|unicorn|business|developer|operator|specialist|powerhouse)\\s+((?:${WORD}\\s+){0,3}${WORD})`, "u");

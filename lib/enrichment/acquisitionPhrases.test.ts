@@ -46,3 +46,19 @@ describe("owner, 2026-12-02: the phrasings of a purchase", () => {
     expect(buyer("Medallia Acquires CheckMarket", "CheckMarket")).toBe("Medallia");
   });
 });
+
+describe("owner, 2026-12-02: a brand that begins with a digit (Apono's buyer, 1Password)", () => {
+  it("the digit stays", () => {
+    expect(buyer("1Password Acquires Apono", "Apono")).toBe("1Password");
+    expect(buyer("3M acquires Acme", "Acme")).toBe("3M");
+    expect(buyer("23andMe acquires Acme", "Acme")).toBe("23andMe");
+    expect(buyer("Acme acquired by 1Password", "Acme")).toBe("1Password");
+  });
+  it("a bare number, an amount and an ordinal are not part of the name", () => {
+    expect(buyer("In 2024 Etsy acquires Reverb", "Reverb")).toBe("Etsy");
+    expect(buyer("Raises $50M, Etsy acquires Reverb", "Reverb")).toBe("Etsy");
+    expect(buyer("Raises 50M Etsy acquires Reverb", "Reverb")).toBe("Etsy");
+    expect(buyer("The 3rd Etsy acquires Reverb", "Reverb")).toBe("Etsy");
+    expect(buyer("Since the 1990s Etsy acquires Reverb", "Reverb")).toBe("Etsy");
+  });
+});
