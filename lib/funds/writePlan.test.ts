@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mergeLayers, planFirm, planAll, splitIds, type Row } from "./writePlan.ts";
+import { mergeLayers, planFirm, planAll, splitIds, legacyIdsByDomain, type Row } from "./writePlan.ts";
 
 const r = (o: Partial<Row>): Row => ({ id: "x", firm: "T Capital", field: "", status: "accepted", value: "", reason: "", source_url: "https://t.vc/about", source_type: "company_site", quote: "q", quote_original: "q", quote_translated: "", role_class: "", extra: "", ...o });
 const info = { name: "T Capital", website: "https://t.vc", type: "vc", legacy_ids: ["id1"] };
@@ -103,5 +103,13 @@ describe("owner review of ident2: one spelling of a country, 'based in A and B',
     ] }]).get("T Capital"));
     expect(p.columns).toMatchObject({ hq_city: "New York City and Silicon Valley", hq_country: "United States" });
     expect(p.columns.offices).toEqual([{ country: "United States", level: "country" }, { country: "United Arab Emirates", level: "country" }]);
+  });
+});
+
+describe("legacyIdsByDomain", () => {
+  it("a written firm gets the id(s) of the old records with its domain (two records of one domain = two ids); a firm with none is left as it is", () => {
+    const a = planFirm({ name: "General Catalyst", website: "https://generalcatalyst.com", type: "vc", legacy_ids: [] }, undefined), b = planFirm({ name: "Other", website: "https://other.vc", type: "vc", legacy_ids: [] }, undefined);
+    const out = legacyIdsByDomain([a, b], [{ id: "g1", website: "https://www.generalcatalyst.com/" }, { id: "g2", website: "generalcatalyst.com" }, { id: "x", website: "https://unrelated.com" }]);
+    expect(out[0].legacy_investor_ids.sort()).toEqual(["g1", "g2"]); expect(out[1].legacy_investor_ids).toEqual([]);
   });
 });

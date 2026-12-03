@@ -136,3 +136,10 @@ export function planAll(list: ListInfo[], layers: Layer[]): { plans: FirmPlan[];
   const totals = { firms: plans.length, firms_with_data: plans.filter((p) => Object.keys(p.columns).length > 0).length, people: plans.reduce((a, p) => a + p.people.length, 0), provenance_rows: plans.reduce((a, p) => a + p.prov.length + p.people.length, 0), descriptions: plans.filter((p) => p.computed.description).length };
   return { plans, totals };
 }
+
+/** The old list records a firm IS, found by its website's registrable domain (the old id keeps the watchlist, the SEC filings and the tier working for it). Only for a firm that is written anyway: no empty firm is created for an old record. */
+export function legacyIdsByDomain(plans: FirmPlan[], legacy: Array<{ id: string; website: string | null }>): FirmPlan[] {
+  const dom = (w: string | null | undefined): string => { const t = (w ?? "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, ""); const p = t.split("."); return p.length >= 3 && /^(co|com|org|net|ac)$/.test(p[p.length - 2]) ? p.slice(-3).join(".") : p.slice(-2).join("."); };
+  const by = new Map<string, string[]>(); for (const l of legacy) { const d = dom(l.website); if (d) by.set(d, [...(by.get(d) ?? []), l.id]); }
+  return plans.map((p) => { const ids = by.get(dom(p.website)) ?? []; return ids.length ? { ...p, legacy_investor_ids: [...new Set([...p.legacy_investor_ids, ...ids])] } : p; });
+}

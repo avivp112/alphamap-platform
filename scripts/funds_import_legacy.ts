@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * NOT USED NOW (owner, 2026-12-03: "we start new"): importing the old list would put ~550 empty firms in the directory. The old ids are linked by domain, for the firms that ARE written, by funds_write.ts (legacyIdsByDomain).
  * scripts/funds_import_legacy.ts — the 558 records of the old directory (`investors`) as MINIMAL firms in the funds tables, linked by id (owner, 2026-12-02: the platform runs on one entity).
  *   npx tsx scripts/funds_import_legacy.ts                                   # DRY: reads the two tables, writes cache/funds_runs/legacy_import/plan.csv and prints the counts; changes nothing
  *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> [HOLD="Nagoya University Venture Capital (NUVC),Target Ventures (Stuttgart)"] npx tsx scripts/funds_import_legacy.ts

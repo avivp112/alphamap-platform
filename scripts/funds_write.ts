@@ -10,7 +10,7 @@
  * The type of firm is Aviv's list's; the site's is never written over it.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { planAll, splitIds, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
+import { planAll, splitIds, legacyIdsByDomain, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
 import { applyPlans, type FundsDb, type ProvRow } from "../lib/funds/writeApply.ts";
 import { reapplyRules } from "../lib/funds/reapply.ts";
 
@@ -66,6 +66,10 @@ if (E("CONFIRM") !== String(plans.length)) { console.error(`CONFIRM must be ${pl
     async closeProv(ids, validTo) { const r = await sb.from("fund_provenance").update({ valid_to: validTo }).in("id", ids); fail(r.error); },
     async insertProv(rows) { const r = await sb.from("fund_provenance").insert(rows); fail(r.error); },
   };
-  const res = await applyPlans(plans, db, new Date().toISOString().slice(0, 10));
+  // the old id of each firm that is written (by its domain): the watchlist, the SEC filings and the tier keep working for it; no empty firm is made for an old record
+  const old = await sb.from("investors").select("id, website").limit(5000);
+  const linked = old.error ? plans : legacyIdsByDomain(plans, (old.data ?? []) as Array<{ id: string; website: string | null }>);
+  if (old.error) console.warn(`(the old directory could not be read, no old ids linked: ${old.error.message})`);
+  const res = await applyPlans(linked, db, new Date().toISOString().slice(0, 10));
   console.log(`\n✅ written: ${JSON.stringify(res)}`);
 })().catch((e) => { console.error(`⛔ ${e.message}`); process.exit(1); });
