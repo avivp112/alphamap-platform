@@ -17,9 +17,9 @@ const TYPES = new Set(["vc", "pe", "growth"]);
 const domainOf = (w: string | null | undefined): string => { const t = (w ?? "").trim(); if (!t) return ""; try { return registrableDomain(t); } catch { return ""; } };
 const nameKey = (n: string): string => investorKey(n).exact_key;
 
-export interface ImportOptions { keepSeparate?: string[]; notInstitutions?: string[] }
+export interface ImportOptions { keepSeparate?: string[]; notInstitutions?: string[]; holdBack?: string[] }
 export function planLegacyImport(legacy: LegacyRow[], existing: ExistingFirm[], opts: ImportOptions = {}): LegacyPlan {
-  const apart = new Set((opts.keepSeparate ?? []).map((x) => x.trim().toLowerCase())), out = new Set((opts.notInstitutions ?? []).map((x) => x.trim().toLowerCase()));
+  const hold = new Set((opts.holdBack ?? []).map((x) => x.trim().toLowerCase())), apart = new Set((opts.keepSeparate ?? []).map((x) => x.trim().toLowerCase())), out = new Set((opts.notInstitutions ?? []).map((x) => x.trim().toLowerCase()));
   const plan: LegacyPlan = { create: [], link: [], skipped: [], groups: [] };
   const haveId = new Set(existing.flatMap((f) => f.legacy_investor_ids ?? []));
   const byDomain = new Map<string, ExistingFirm>(), byName = new Map<string, ExistingFirm>();
@@ -30,6 +30,7 @@ export function planLegacyImport(legacy: LegacyRow[], existing: ExistingFirm[], 
   for (let r of legacy) {
     if (!r.name?.trim()) { plan.skipped.push({ id: r.id, name: r.name ?? "", reason: "no name" }); continue; }
     if (out.has(r.name.trim().toLowerCase())) { plan.skipped.push({ id: r.id, name: r.name, reason: "not an institution (owner's classification)" }); continue; }
+    if (hold.has(r.name.trim().toLowerCase())) { plan.skipped.push({ id: r.id, name: r.name, reason: "candidate: the entity is not decided (owner); it stays in the rounds under its name" }); continue; }
     if (haveId.has(r.id)) { plan.skipped.push({ id: r.id, name: r.name, reason: "already linked to a firm" }); continue; }
     // a record the owner keeps apart (its website is the other firm's): its own firm, with NO website (the domain belongs to the other)
     const own = apart.has(r.name.trim().toLowerCase()), d = own ? "" : domainOf(r.website), key = d ? `d:${d}` : `n:${nameKey(r.name)}${own ? ":" + r.id : ""}`;

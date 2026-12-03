@@ -9,7 +9,7 @@
 
 **Waiting**
 - ~~Merge of **GitLab `main`** (not the GitHub v2 branch: the GitHub copy lags; GitLab main already holds the v2 modules and is 345 commits ahead of GitHub main) into `claude/vc-funds`, from Cloud Shell; checked beforehand with `git merge-tree`: no conflicts, no path collisions, latest migration on main is 20261206 < 20261210. Then push to GitLab and open the MR into `main`.
-- Two pairs that share a domain but are different firms: Target Ventures (Stuttgart) / Target Global; Nagoya University VC / Nippon VC.
+- Two list records that share a domain with another firm are CANDIDATES WITHOUT AN ENTITY (owner, 2026-12-03): Target Ventures (Stuttgart) (Target Global, Berlin 2012 / or Target Partners, Munich 1999?) and Nagoya University VC (a university fund of Nippon VC / NVCC?). Not created, not merged; decided from their rounds (`scripts/sql/vc_funds_two_candidates.sql`). Ventech + Ventech DACH = one entity (DACH is the Munich office's area); Ventech China is a sister company, a separate entity if it appears.
 - Pitango, Antler Australia, Headline Asia as list records of existing entities: confirmed.
 - Funds enrichment code (extract, verify, write to `fund_provenance`) — after the merge.
 - Keys (Serper, Anthropic) through the secure form, with a cost estimate, before the first paid dry run.

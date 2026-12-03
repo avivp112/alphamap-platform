@@ -25,4 +25,8 @@ describe("planLegacyImport", () => {
     const p = planLegacyImport([L("t1", "Target Global", "https://www.targetglobal.vc"), L("t2", "Target Ventures (Stuttgart)", "https://www.targetglobal.vc"), L("c1", "Capital", "https://capital.example")], [], { keepSeparate: ["Target Ventures (Stuttgart)"], notInstitutions: ["Capital"] });
     expect(p.create.map((c) => [c.name, c.website])).toEqual([["Target Global", "https://www.targetglobal.vc"], ["Target Ventures (Stuttgart)", null]]); expect(p.skipped.map((s) => s.reason)[0]).toContain("not an institution");
   });
+  it("a record held back as a candidate is neither created nor merged into the firm that shares its website", () => {
+    const p = planLegacyImport([L("t1", "Target Global", "https://www.targetglobal.vc"), L("t2", "Target Ventures (Stuttgart)", "https://www.targetglobal.vc")], [], { holdBack: ["Target Ventures (Stuttgart)"] });
+    expect(p.create.map((c) => [c.name, c.legacy_investor_ids])).toEqual([["Target Global", ["t1"]]]); expect(p.skipped).toEqual([expect.objectContaining({ id: "t2", reason: expect.stringContaining("candidate") })]);
+  });
 });
