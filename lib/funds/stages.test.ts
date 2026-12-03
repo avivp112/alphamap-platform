@@ -29,3 +29,11 @@ describe("formation capital, first check, public markets; an unknown start of a 
 });
 
 describe("'from inception to growth'", () => { it("is every stage; the start is a known word", () => { expect(stagesFromQuote("We invest from inception to growth")).toEqual(["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"]); expect(unknownRangeStart("We invest from inception to growth")).toBeNull(); }); });
+
+describe("tier-3 review: 'Series A and B'; 'stages of growth' is not the Growth stage", () => {
+  it("Series A and B / A, B and C are those stages", () => {
+    expect(stagesFromQuote("Eighty percent of our investments are lead checks at Series A and B.")).toEqual(["Series A", "Series B"]);
+    expect(stagesFromQuote("We lead rounds at Series A & B")).toEqual(["Series A", "Series B"]);
+  });
+  it("'all stages of growth' says nothing about the Growth stage", () => { expect(stagesFromQuote("businesses at all stages of growth")).toEqual([]); expect(stagesFromQuote("We invest in growth stage companies")).toEqual(["Growth"]); });
+});

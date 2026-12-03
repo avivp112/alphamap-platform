@@ -27,7 +27,7 @@ describe("reapplyRules", () => {
 describe("the platform's own description", () => {
   it("is built from the accepted fields in one structure, with Aviv's kind of firm preferred", () => {
     const { rows } = reapplyRules([
-      row({ id: "a", field: "stages", value: "Seed | Series A", quote: "We invest at Seed and Series A" }), row({ id: "b", field: "geographies", value: "India", quote: "q" }), row({ id: "c", field: "founded_year", value: "2010", quote: "q" }),
+      row({ id: "a", field: "stages", value: "Seed | Series A", quote: "We invest at Seed and Series A" }), row({ id: "b", field: "geographies", value: "India", quote: "We invest across India" }), row({ id: "c", field: "founded_year", value: "2010", quote: "q" }),
       row({ id: "d", firm: "Other", field: "stages", value: "Seed", quote: "We invest at Seed" }),
     ], new Map([["t capital", "vc"]]));
     expect(rows.find((r) => r.firm === "T Capital" && r.field === "description")?.value).toBe("T Capital is a venture capital firm investing at the Seed and Series A stages across India. Founded in 2010.");
@@ -71,5 +71,21 @@ describe("facts a thesis quote says in passing, on a report made before the rule
     expect(rows.find((r) => r.firm === "Oak HC/FT" && r.field === "check_size")?.value).toBe("$1M to $100M");
     expect(rows.find((r) => r.firm === "Red Dot" && r.field === "geographies")?.value).toBe("Israel");
     expect(rows.find((r) => r.firm === "Oak HC/FT" && r.field === "stages")?.value).toBe("Seed | Series A | Series B | Series C+ | Growth");
+  });
+});
+
+describe("tier-3 review on replay", () => {
+  it("AUM must say AUM; a testimonial is not policy; 'teams in' is not where it invests", () => {
+    const { rows } = reapplyRules([
+      row({ id: "a", field: "aum", value: "$900M Fund VIII", quote: "We are based in the Bay Area, investing out of our $900M Fund VIII." }),
+      row({ id: "b", field: "aum", value: "$688m", quote: "Total AUM [$688m]" }),
+      row({ id: "c", field: "aum", value: "over $18 billion", quote: "Norwest is managing over $18 billion in capital and investing out of one global fund" }),
+      row({ id: "d", field: "aum", value: "$1.2B", quote: "$1.2B" }),
+      row({ id: "e", field: "stages", value: "Series A | Series B", quote: "Their partnership helped accelerate our path from Series A to IPO](https://www.emcap.com/portfolio/doximity)", source_url: "https://www.emcap.com" }),
+      row({ id: "f", field: "geographies", value: "US | India | Israel", quote: "With teams in the US, India, and Israel, Norwest's global presence is a value add to help source, recruit and build" }),
+      row({ id: "g", field: "geographies", value: "Israel", quote: "Iron Nation backs Israeli scale-ready startups" }),
+    ]);
+    const by = (id: string) => rows.find((r) => r.id === id)!.status;
+    expect([by("a"), by("b"), by("c"), by("d"), by("e"), by("f"), by("g")]).toEqual(["rejected", "accepted", "accepted", "rejected", "rejected", "rejected", "accepted"]);
   });
 });

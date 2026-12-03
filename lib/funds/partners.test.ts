@@ -68,3 +68,5 @@ describe("a title that names another organisation is not a role in the firm (8VC
 describe("isFullName: initials as a first name", () => {
   it.each([["A.J. Aldana", true], ["M.G. Thibaut", true], ["J.R. Smith", true], ["C.J. Fitzgerald", true], ["Jane Smith", true], ["Jane Q. Smith", true], ["Dana", false], ["J. Smith", false], ["Smith", false], ["jane@x.com", false], ["A.J.", false]])("%s → %s", (n, want) => expect(isFullName(n as string)).toBe(want));
 });
+
+describe("tier-3 review: Board Partner, Partner Portfolio Success", () => { it.each(["Board Partner", "Advisory Partner", "Partner, Portfolio Success"])("%s → other", (t) => expect(seniorityOf(t)).toBe("other")); });

@@ -6,7 +6,7 @@
  *   - headquarters: only when the quote SAYS so (headquartered / based in / head office); an address alone becomes an office;
  *   - people: seniority recomputed from the title as written; the per-firm count of senior investors (a number, or "unknown" above 30% unknown).
  */
-import { HQ_EXPLICIT, FIRM_FACTS, POLICY_FIELDS, notAPolicyPage, opensAboutFirm, speaksForFirm, PREDECESSOR } from "./firmExtract.ts";
+import { HQ_EXPLICIT, FIRM_FACTS, POLICY_FIELDS, notAPolicyPage, opensAboutFirm, speaksForFirm, statesAum, isTestimonial, aboutWhereFirmInvests, PREDECESSOR } from "./firmExtract.ts";
 import { stagesFromQuote, stageBandFromQuote } from "./stages.ts";
 import { checkSizeFromQuote, geographiesFromQuote } from "./quoteFacts.ts";
 import { describeFirm } from "./describe.ts";
@@ -27,6 +27,9 @@ export function reapplyRules(rows: Row[], types: Map<string, string> = new Map()
       else if (r.field === "thesis_point" && r.quote && !speaksForFirm(r.quote, r.firm)) { r.status = "rejected"; r.reason = "quote_is_not_about_the_firm"; note(r, "thesis_point → rejected (the quote is not about the firm)"); }
       else if (r.field === "thesis_point" && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !(/^(we|our|us)\b/i.test(r.quote) || (r.quote.split(/\s+/).slice(0, 3).join(" ").toLowerCase().includes(r.firm.split(/\s+/)[0].toLowerCase())))) { r.status = "rejected"; r.reason = "about_another_company_on_a_portfolio_or_news_page"; note(r, "thesis_point → rejected (about another company)"); }
       else if (r.field === "office" && /^(.+), \1$/i.test(r.value)) { const c = r.value.split(", ")[0]; r.value = c; r.extra = `${r.extra.replace(/city=[^;]*;?\s*/, "").replace(/country=[^;]*/, "").trim()}; city=; country=${c}; level=country`.replace(/^;\s*/, ""); note(r, "office: city = country → country-level office"); }
+      else if (r.field === "aum" && !statesAum(r.quote)) { r.status = "rejected"; r.reason = "quote_does_not_say_assets_under_management"; note(r, "aum → rejected (a fund size, returns or a bare number is not AUM)"); }
+      else if (POLICY_FIELDS.has(r.field) && isTestimonial(r.quote)) { r.status = "rejected"; r.reason = "testimonial_not_the_firms_policy"; note(r, `${r0.field} → rejected (a testimonial)`); }
+      else if (r.field === "geographies" && r.quote && !aboutWhereFirmInvests(r.quote)) { r.status = "rejected"; r.reason = "quote_is_not_about_where_the_firm_invests"; note(r, "geographies → rejected (teams or offices, not where it invests)"); }
       else if (POLICY_FIELDS.has(r.field) && r.source_url && notAPolicyPage(r.source_url)) { r.status = "rejected"; r.reason = "policy_is_not_taken_from_a_news_or_portfolio_page"; note(r, `${r0.field} → rejected (a deal or a company page is not the firm's policy)`); }
       else if (FIRM_FACTS.has(r.field) && /^(portfolio|news)$/.test(kindOfPath(r.source_url)) && !opensAboutFirm(r.quote, r.firm, true)) { r.status = "rejected"; r.reason = "about_a_company_on_a_portfolio_or_news_page"; note(r, `${r0.field} → rejected (about a company on a portfolio or news page)`); }
       else if (r.field === "founded_year" && PREDECESSOR.test(r.quote)) { r.field = "origin_year"; note(r, "founded_year → origin_year (the quote speaks of a predecessor)"); }
