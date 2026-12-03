@@ -49,6 +49,10 @@ const GROUPS = ASKED.map((n) => FIELD_GROUPS[GROUP_NAMES.indexOf(n)]);
 const only = new Set(E("ONLY").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
 let firms: FirmInput[] = lists.flat().filter((f) => f.name && f.website);
 if (only.size) firms = firms.filter((f) => only.has(f.name.toLowerCase()));
+// SKIP_DONE=batch3: leave out the firms that run already has in its report (continue a run that stopped at MAX_COST without paying for them again)
+if (E("SKIP_DONE")) { const f = `cache/funds_runs/${E("SKIP_DONE")}/firms_report_dry.csv`; if (!existsSync(f)) { console.error(`SKIP_DONE: no ${f}`); process.exit(2); }
+  const done = new Set(parse(readFileSync(f, "utf8").replace(/^﻿/, "")).slice(1).map((r) => r[1]?.trim().toLowerCase())); const before = firms.length; firms = firms.filter((x) => !done.has(x.name.toLowerCase()));
+  console.log(`SKIP_DONE=${E("SKIP_DONE")}: ${before - firms.length} firm(s) already in that run are left out, ${firms.length} to do`); }
 if (E("LIMIT")) firms = firms.slice(0, Number(E("LIMIT")));
 if (!firms.length) { console.error("no firm to run (check INPUT / ONLY / LIMIT)"); process.exit(2); }
 
