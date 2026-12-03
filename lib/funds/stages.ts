@@ -5,7 +5,7 @@
  */
 export const STAGE_ORDER = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"] as const;
 const WORDS: Array<[(typeof STAGE_ORDER)[number], RegExp]> = [
-  ["Pre-Seed", /\b(pre[- ]?seed|formation capital|first[- ]checks?|(?<=stages?\s*[\[:(]?\s*)inception|inception(?=[\s,;·|/&\]-]+seed\b))\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
+  ["Pre-Seed", /\b(pre[- ]?seed|formation capital|first[- ]checks?|(?<=from\s+)inception(?=\s+(?:to|through)\b)|(?<=stages?\s*[\[:(]?\s*)inception|inception(?=[\s,;·|/&\]-]+seed\b))\b/gi], ["Seed", /\bseed\b(?!\s*(?:round|funding)s?\s*(?:of|at)\b)/gi], ["Series A", /\bseries a\b/gi], ["Series B", /\bseries b\b/gi],
   ["Series C+", /\bseries [c-z]\b/gi], ["Growth", /\b(growth|pre[- ]?ipo|ipo|expansion|late[- ]stage|(?<=(?:through|to|until)\s+(?:to\s+)?)public markets?)\b/gi],
 ];
 const RANGE = /^\s*[,.;]?\s*(?:through to|through|thru|to|until|up to|[–—-])\s*(?:and\s+)?$/i;
@@ -33,5 +33,5 @@ export function unknownRangeStart(quote: string): string | null {
   const m = /\bfrom\s+((?:[a-z][a-z-]*\s+){0,2}[a-z][a-z-]*)\s+(?:to|through)\s+(?:the\s+)?(?:seed|series\s+[a-z]|growth|pre[- ]?ipo|ipo)\b/i.exec(quote ?? "");
   if (!m) return null;
   const term = m[1].trim();
-  return WORDS.some(([, re]) => { re.lastIndex = 0; return re.test(term); }) || /^(the\s+)?(first|earliest)\b/i.test(term) && /first[- ]checks?/i.test(term) ? null : term;
+  return WORDS.some(([, re]) => { re.lastIndex = 0; return re.test(`from ${term} to`); }) || /^(the\s+)?(first|earliest)\b/i.test(term) && /first[- ]checks?/i.test(term) ? null : term;
 }

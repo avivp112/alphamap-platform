@@ -46,8 +46,9 @@ export function partnerClass(title: string, firmName = ""): RoleClass {
 
 /** A full name: at least two words of two letters or more ("Jane Smith", "Jane Q. Smith"); not a lone first name, not initials. */
 export function isFullName(name: string): boolean {
-  const words = (name ?? "").replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, "").trim().split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w));
-  return words.length >= 2 && !/[@\d]/.test(name);
+  const toks = (name ?? "").replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, "").trim().split(/\s+/).filter(Boolean);
+  const initials = (w: string) => /^(\p{L}\.){2,3}$/u.test(w), word = (w: string) => !initials(w) && /\p{L}{2,}/u.test(w.replace(/\./g, ""));   // "A.J." is a first name, "J." alone is not
+  return toks.length >= 2 && toks.some(word) && toks.every((w) => word(w) || initials(w) || (/^\p{L}\.?$/u.test(w) && toks.length > 2)) && !/[@\d]/.test(name);
 }
 
 /** The normalized seniority of a title as written. An empty title is unknown. */

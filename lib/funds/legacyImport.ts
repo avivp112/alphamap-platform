@@ -17,7 +17,9 @@ const TYPES = new Set(["vc", "pe", "growth"]);
 const domainOf = (w: string | null | undefined): string => { const t = (w ?? "").trim(); if (!t) return ""; try { return registrableDomain(t); } catch { return ""; } };
 const nameKey = (n: string): string => investorKey(n).exact_key;
 
-export function planLegacyImport(legacy: LegacyRow[], existing: ExistingFirm[]): LegacyPlan {
+export interface ImportOptions { keepSeparate?: string[]; notInstitutions?: string[] }
+export function planLegacyImport(legacy: LegacyRow[], existing: ExistingFirm[], opts: ImportOptions = {}): LegacyPlan {
+  const apart = new Set((opts.keepSeparate ?? []).map((x) => x.trim().toLowerCase())), out = new Set((opts.notInstitutions ?? []).map((x) => x.trim().toLowerCase()));
   const plan: LegacyPlan = { create: [], link: [], skipped: [], groups: [] };
   const haveId = new Set(existing.flatMap((f) => f.legacy_investor_ids ?? []));
   const byDomain = new Map<string, ExistingFirm>(), byName = new Map<string, ExistingFirm>();
@@ -25,10 +27,13 @@ export function planLegacyImport(legacy: LegacyRow[], existing: ExistingFirm[]):
 
   // one domain = one entity: the records of the same registrable domain are one group
   const groups = new Map<string, LegacyRow[]>();
-  for (const r of legacy) {
+  for (let r of legacy) {
     if (!r.name?.trim()) { plan.skipped.push({ id: r.id, name: r.name ?? "", reason: "no name" }); continue; }
+    if (out.has(r.name.trim().toLowerCase())) { plan.skipped.push({ id: r.id, name: r.name, reason: "not an institution (owner's classification)" }); continue; }
     if (haveId.has(r.id)) { plan.skipped.push({ id: r.id, name: r.name, reason: "already linked to a firm" }); continue; }
-    const d = domainOf(r.website), key = d ? `d:${d}` : `n:${nameKey(r.name)}`;
+    // a record the owner keeps apart (its website is the other firm's): its own firm, with NO website (the domain belongs to the other)
+    const own = apart.has(r.name.trim().toLowerCase()), d = own ? "" : domainOf(r.website), key = d ? `d:${d}` : `n:${nameKey(r.name)}${own ? ":" + r.id : ""}`;
+    if (own) r = { ...r, website: null };
     groups.set(key, [...(groups.get(key) ?? []), r]);
   }
   const linkOf = new Map<string, LinkExisting>();

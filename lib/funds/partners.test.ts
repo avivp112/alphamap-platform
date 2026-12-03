@@ -64,3 +64,7 @@ describe("a title that names another organisation is not a role in the firm (8VC
   it.each([["Managing Director, Granaria Holdings", true], ["EVP and CIO, Schneider", true], ["Founder, Intuit", true], ["VC, Magi Ventures", true], ["Partner, Healthcare", false], ["Managing Director, Finance", false], ["Partner, Investing", false], ["General Partner", false], ["Vice President, DeVC Investments", false]])("%s → %s", (t, want) => expect(namesAnotherOrganization(t as string, "8VC")).toBe(want));
   it("the firm's own name after the comma is its own", () => { expect(namesAnotherOrganization("Partner, Bain Capital Ventures", "Bain Capital Ventures")).toBe(false); expect(seniorityOf("Managing Director, Granaria Holdings", "8VC")).toBe("other"); expect(partnerClass("Managing Director, Granaria Holdings", "8VC")).toBe("advisor"); });
 });
+
+describe("isFullName: initials as a first name", () => {
+  it.each([["A.J. Aldana", true], ["M.G. Thibaut", true], ["J.R. Smith", true], ["C.J. Fitzgerald", true], ["Jane Smith", true], ["Jane Q. Smith", true], ["Dana", false], ["J. Smith", false], ["Smith", false], ["jane@x.com", false], ["A.J.", false]])("%s → %s", (n, want) => expect(isFullName(n as string)).toBe(want));
+});

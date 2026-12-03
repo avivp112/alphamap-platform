@@ -21,4 +21,8 @@ describe("planLegacyImport", () => {
     const p = planLegacyImport([{ ...L("z1", "Zed", "https://zed.vc"), description: "old text", headquarters: "Nowhere" } as never], []);
     expect(Object.keys(p.create[0]).sort()).toEqual(["investor_type", "legacy_investor_ids", "merged_names", "name", "note", "website"]);
   });
+  it("a record kept apart is its own firm with no website; a name that is not an institution is skipped", () => {
+    const p = planLegacyImport([L("t1", "Target Global", "https://www.targetglobal.vc"), L("t2", "Target Ventures (Stuttgart)", "https://www.targetglobal.vc"), L("c1", "Capital", "https://capital.example")], [], { keepSeparate: ["Target Ventures (Stuttgart)"], notInstitutions: ["Capital"] });
+    expect(p.create.map((c) => [c.name, c.website])).toEqual([["Target Global", "https://www.targetglobal.vc"], ["Target Ventures (Stuttgart)", null]]); expect(p.skipped.map((s) => s.reason)[0]).toContain("not an institution");
+  });
 });

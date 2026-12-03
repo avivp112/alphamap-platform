@@ -27,3 +27,5 @@ describe("formation capital, first check, public markets; an unknown start of a 
   it("'from first check through to public markets' is every stage", () => expect(stagesFromQuote("We back founders at every stage from first check through to public markets.")).toEqual(["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"]));
   it("an unknown start is reported, not cut", () => { expect(unknownRangeStart("investments from idea to Series A")).toBe("idea"); expect(unknownRangeStart("from formation capital to Series A")).toBeNull(); expect(unknownRangeStart("from seed to IPO")).toBeNull(); });
 });
+
+describe("'from inception to growth'", () => { it("is every stage; the start is a known word", () => { expect(stagesFromQuote("We invest from inception to growth")).toEqual(["Pre-Seed", "Seed", "Series A", "Series B", "Series C+", "Growth"]); expect(unknownRangeStart("We invest from inception to growth")).toBeNull(); }); });

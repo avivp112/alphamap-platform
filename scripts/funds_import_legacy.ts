@@ -2,11 +2,11 @@
 /**
  * scripts/funds_import_legacy.ts — the 558 records of the old directory (`investors`) as MINIMAL firms in the funds tables, linked by id (owner, 2026-12-02: the platform runs on one entity).
  *   npx tsx scripts/funds_import_legacy.ts                                   # DRY: reads the two tables, writes cache/funds_runs/legacy_import/plan.csv and prints the counts; changes nothing
- *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> npx tsx scripts/funds_import_legacy.ts
+ *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> [KEEP_SEPARATE="Nagoya University Venture Capital (NUVC),Target Ventures (Stuttgart)"] npx tsx scripts/funds_import_legacy.ts
  * Takes only name, website and the old id (Aviv's own list: source_type 'manual'); the old description, headquarters, fund size are NOT copied (unverified, never shown as facts). The old table is not touched.
  * A record that is already a firm is only linked; two records with one domain become one firm with two ids. Needs SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (source ~/start.sh).
  */
-import { mkdirSync, writeFileSync } from "fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
 import { planLegacyImport, type LegacyRow, type ExistingFirm } from "../lib/funds/legacyImport.ts";
 
@@ -19,7 +19,10 @@ const q = (v: unknown) => { const s = String(v ?? ""); return /[",\n]/.test(s) ?
   if (leg.error) { console.error(`⛔ investors: ${leg.error.message}`); process.exit(1); }
   const ex = await db.from("fund_firms").select("id, name, website, legacy_investor_ids").limit(5000);
   if (ex.error) { console.error(`⛔ fund_firms: ${ex.error.message}`); process.exit(1); }
-  const plan = planLegacyImport((leg.data ?? []) as LegacyRow[], (ex.data ?? []) as ExistingFirm[]);
+  const ov = "docs/vc_funds/stage0/alias_draft/class_overrides.json", notInstitutions = existsSync(ov) ? ((JSON.parse(readFileSync(ov, "utf8")).not_institution ?? []) as string[]) : [];
+  // KEEP_SEPARATE="Name A,Name B": list records the owner keeps apart from the firm that shares their website (each its own firm, no website)
+  const keepSeparate = E("KEEP_SEPARATE").split(",").map((x) => x.trim()).filter(Boolean);
+  const plan = planLegacyImport((leg.data ?? []) as LegacyRow[], (ex.data ?? []) as ExistingFirm[], { keepSeparate, notInstitutions });
   mkdirSync("cache/funds_runs/legacy_import", { recursive: true });
   const rows = [["action", "name", "website", "legacy_ids", "type", "note"],
     ...plan.create.map((c) => ["create", c.name, c.website, c.legacy_investor_ids.join(" | "), c.investor_type, c.note || (c.merged_names.length > 1 ? c.merged_names.join(" | ") : "")]),
