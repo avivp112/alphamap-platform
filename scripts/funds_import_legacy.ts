@@ -2,7 +2,7 @@
 /**
  * scripts/funds_import_legacy.ts — the 558 records of the old directory (`investors`) as MINIMAL firms in the funds tables, linked by id (owner, 2026-12-02: the platform runs on one entity).
  *   npx tsx scripts/funds_import_legacy.ts                                   # DRY: reads the two tables, writes cache/funds_runs/legacy_import/plan.csv and prints the counts; changes nothing
- *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> [HOLD="Nagoya University Venture Capital (NUVC),Target Ventures (Stuttgart)"] npx tsx scripts/funds_import_legacy.ts
+ *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> [HOLD="…"] [CREATE_ANYWAY="Name,Name"] [TYPES="Name=pe,Name=growth"] npx tsx scripts/funds_import_legacy.ts
  * Takes only name, website and the old id (Aviv's own list: source_type 'manual'); the old description, headquarters, fund size are NOT copied (unverified, never shown as facts). The old table is not touched.
  * A record that is already a firm is only linked; two records with one domain become one firm with two ids. Needs SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (source ~/start.sh).
  */
@@ -32,6 +32,10 @@ const q = (v: unknown) => { const s = String(v ?? ""); return /[",\n]/.test(s) ?
   const createAnyway = E("CREATE_ANYWAY").split(",").map((x) => x.trim()).filter(Boolean);
   const holdBack = E("HOLD").split(",").map((x) => x.trim()).filter(Boolean);
   const plan = planLegacyImport((leg.data ?? []) as LegacyRow[], (ex.data ?? []) as ExistingFirm[], { keepSeparate, notInstitutions, holdBack, entities, planned, createAnyway });
+  // TYPES="Name=type,Name=type": the owner's type of a firm (vc / pe / growth / cvc / accelerator / micro_vc / family_office); it replaces the old table's
+  const types = new Map(E("TYPES").split(",").map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.lastIndexOf("="); return [x.slice(0, i).trim().toLowerCase(), x.slice(i + 1).trim()] as [string, string]; }));
+  const ok = new Set(["vc", "cvc", "micro_vc", "accelerator", "pe", "growth", "family_office"]);
+  for (const c of plan.create) { const t = types.get(c.name.toLowerCase()); if (t) { if (!ok.has(t)) { console.error(`TYPES: "${t}" is not a type`); process.exit(2); } c.investor_type = t; } }
   mkdirSync("cache/funds_runs/legacy_import", { recursive: true });
   const rows = [["action", "name", "website", "legacy_ids", "type", "note"],
     ...plan.create.map((c) => ["create", c.name, c.website, c.legacy_investor_ids.join(" | "), c.investor_type, c.note || (c.merged_names.length > 1 ? c.merged_names.join(" | ") : "")]),
