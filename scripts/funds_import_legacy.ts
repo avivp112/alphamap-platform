@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 /**
- * NOT USED NOW (owner, 2026-12-03: "we start new"): importing the old list would put ~550 empty firms in the directory. The old ids are linked by domain, for the firms that ARE written, by funds_write.ts (legacyIdsByDomain).
  * scripts/funds_import_legacy.ts — the 558 records of the old directory (`investors`) as MINIMAL firms in the funds tables, linked by id (owner, 2026-12-02: the platform runs on one entity).
  *   npx tsx scripts/funds_import_legacy.ts                                   # DRY: reads the two tables, writes cache/funds_runs/legacy_import/plan.csv and prints the counts; changes nothing
  *   WRITE=1 CONFIRM=<the number of firms to create shown by the dry run> [HOLD="Nagoya University Venture Capital (NUVC),Target Ventures (Stuttgart)"] npx tsx scripts/funds_import_legacy.ts
@@ -9,7 +8,7 @@
  */
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
-import { planLegacyImport, type LegacyRow, type ExistingFirm } from "../lib/funds/legacyImport.ts";
+import { planLegacyImport, type LegacyRow, type ExistingFirm, type EntityGroup } from "../lib/funds/legacyImport.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
 const db = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
@@ -24,15 +23,24 @@ const q = (v: unknown) => { const s = String(v ?? ""); return /[",\n]/.test(s) ?
   // KEEP_SEPARATE="Name A,Name B": list records the owner keeps apart from the firm that shares their website (each its own firm, no website)
   const keepSeparate = E("KEEP_SEPARATE").split(",").map((x) => x.trim()).filter(Boolean);
   // HOLD="Name A,Name B": candidates, no entity yet (owner, 2026-12-03): not created, not merged, they stay in the rounds under their name
+  // the stage-0 entities (a name and its aliases = one entity) and the firms of the three enriched lists (and their aliases): nothing is created twice
+  const rd = (f: string): string[][] => { if (!existsSync(f)) return []; const t = readFileSync(f, "utf8").replace(/^\uFEFF/, ""), out: string[][] = []; let row: string[] = [], c = "", q = false;
+    for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"' && t[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === ",") { row.push(c); c = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; row.push(c); c = ""; if (row.some(Boolean)) out.push(row); row = []; } else c += ch; }
+    if (c || row.length) { row.push(c); if (row.some(Boolean)) out.push(row); } return out; };
+  const entities: EntityGroup[] = rd("docs/vc_funds/stage0/alias_draft/canonical_entities.csv").slice(1).map((r) => ({ canonical: r[0], aliases: (r[7] ?? "").split("|").map((x) => x.trim()).filter(Boolean) }));
+  const planned: EntityGroup[] = ["tier1", "tier2", "batch3"].flatMap((n) => { const [h, ...b] = rd(`docs/vc_funds/stage0/${n}_input_verified.csv`); const mi = h?.indexOf("merged_aliases") ?? -1; return b.map((r) => ({ canonical: r[0], aliases: mi >= 0 ? (r[mi] ?? "").split(";").map((x) => x.trim()).filter(Boolean) : [] })); });
+  const createAnyway = E("CREATE_ANYWAY").split(",").map((x) => x.trim()).filter(Boolean);
   const holdBack = E("HOLD").split(",").map((x) => x.trim()).filter(Boolean);
-  const plan = planLegacyImport((leg.data ?? []) as LegacyRow[], (ex.data ?? []) as ExistingFirm[], { keepSeparate, notInstitutions, holdBack });
+  const plan = planLegacyImport((leg.data ?? []) as LegacyRow[], (ex.data ?? []) as ExistingFirm[], { keepSeparate, notInstitutions, holdBack, entities, planned, createAnyway });
   mkdirSync("cache/funds_runs/legacy_import", { recursive: true });
   const rows = [["action", "name", "website", "legacy_ids", "type", "note"],
     ...plan.create.map((c) => ["create", c.name, c.website, c.legacy_investor_ids.join(" | "), c.investor_type, c.note || (c.merged_names.length > 1 ? c.merged_names.join(" | ") : "")]),
     ...plan.link.map((l) => ["link", l.firm_name, "", l.add_ids.join(" | "), "", `existing firm, matched by ${l.basis}`]),
+    ...plan.possibleDuplicates.map((d) => ["hold: possible duplicate", d.name, "", d.ids.join(" | "), "", `${d.reason}; of "${d.of}"`]),
     ...plan.skipped.map((s) => ["skip", s.name, "", s.id, "", s.reason])];
   writeFileSync("cache/funds_runs/legacy_import/plan.csv", "﻿" + rows.map((r) => r.map(q).join(",")).join("\n") + "\n");
   console.log(`old records: ${leg.data?.length} · existing firms: ${ex.data?.length}\nto create: ${plan.create.length} (${plan.create.filter((c) => !c.website).length} without a website) · to link to an existing firm: ${plan.link.length} · skipped: ${plan.skipped.length}`);
+  if (plan.possibleDuplicates.length) console.log(`\nHELD, possible duplicates (not created; CREATE_ANYWAY="Name" to create one):\n${plan.possibleDuplicates.map((d) => `  ${d.name}  ~  ${d.of}  (${d.reason})`).join("\n")}`);
   if (plan.groups.length) console.log(`\nrecords with one domain, merged into one firm (confirm the name):\n${plan.groups.map((g) => `  ${g.name}  ←  ${g.names.join(" | ")}`).join("\n")}`);
   if (plan.link.length) console.log(`\nlinked to a firm that already exists:\n${plan.link.map((l) => `  ${l.firm_name}  +${l.add_ids.length} id (${l.basis})`).join("\n")}`);
   console.log("\n→ cache/funds_runs/legacy_import/plan.csv");

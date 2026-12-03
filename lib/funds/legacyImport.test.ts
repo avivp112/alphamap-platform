@@ -29,4 +29,24 @@ describe("planLegacyImport", () => {
     const p = planLegacyImport([L("t1", "Target Global", "https://www.targetglobal.vc"), L("t2", "Target Ventures (Stuttgart)", "https://www.targetglobal.vc")], [], { holdBack: ["Target Ventures (Stuttgart)"] });
     expect(p.create.map((c) => [c.name, c.legacy_investor_ids])).toEqual([["Target Global", ["t1"]]]); expect(p.skipped).toEqual([expect.objectContaining({ id: "t2", reason: expect.stringContaining("candidate") })]);
   });
+  it("list records of one stage-0 entity are ONE firm, even on different websites; an alias of a written firm is linked to it", () => {
+    const p = planLegacyImport([L("s1", "Sequoia Capital India", "https://sequoiacap.in"), L("s2", "Sequoia India", "https://sequoia.in"), L("a1", "Accel", "https://www.accel.com"), L("a2", "Accel India", "https://accel.in"), L("a3", "Accel Leaders Fund", null)],
+      [{ id: "f9", name: "Peak XV Partners", website: "https://www.peakxv.com", legacy_investor_ids: [] }],
+      { entities: [{ canonical: "Peak XV Partners", aliases: ["Sequoia Capital India", "Sequoia India"] }, { canonical: "Accel", aliases: ["Accel India", "Accel Leaders Fund"] }] });
+    expect(p.link).toEqual([{ firm_id: "f9", firm_name: "Peak XV Partners", add_ids: ["s1", "s2"], basis: "name" }]);
+    expect(p.create.map((c) => [c.name, c.legacy_investor_ids.sort()])).toEqual([["Accel", ["a1", "a2", "a3"]]]);
+  });
+  it("an old record that is a firm of the enriched lists is not created again (it is planned)", () => {
+    const p = planLegacyImport([L("g1", "General Catalyst Partners", "https://generalcatalyst.com"), L("n1", "New Fund", "https://newfund.vc")], [], { planned: [{ canonical: "General Catalyst", aliases: ["General Catalyst Partners"] }] });
+    expect(p.create.map((c) => c.name)).toEqual(["New Fund"]); expect(p.skipped[0].reason).toContain("General Catalyst");
+  });
+  it("a name that differs only in generic words from a firm we have waits for a person; the owner can confirm it", () => {
+    const base = [L("l1", "Lux Capital Partners", "https://luxpartners.example")], ex = [{ id: "f2", name: "Lux Capital", website: "https://luxcapital.com", legacy_investor_ids: [] }];
+    const held = planLegacyImport(base, ex); expect(held.create).toEqual([]); expect(held.possibleDuplicates[0]).toMatchObject({ name: "Lux Capital Partners", of: "Lux Capital" });
+    expect(planLegacyImport(base, ex, { createAnyway: ["Lux Capital Partners"] }).create.map((c) => c.name)).toEqual(["Lux Capital Partners"]);
+  });
+  it("two new firms that differ only in generic words: the first is created, the other waits", () => {
+    const p = planLegacyImport([L("a", "Foo Ventures", "https://foo.vc"), L("b", "Foo Capital", "https://foocap.example")], []);
+    expect(p.create.map((c) => c.name)).toEqual(["Foo Capital"]); expect(p.possibleDuplicates).toHaveLength(1);
+  });
 });
