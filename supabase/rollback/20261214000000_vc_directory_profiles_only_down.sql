@@ -1,0 +1,1 @@
+-- the previous view is in 20261213000000_funds_growth_bands_view.sql: run its CREATE OR REPLACE VIEW again; the column does_buyout may stay.

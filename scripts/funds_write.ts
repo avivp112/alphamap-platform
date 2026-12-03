@@ -13,8 +13,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { planAll, splitIds, legacyIdsByDomain, type Layer, type Row, type ListInfo } from "../lib/funds/writePlan.ts";
 import { applyPlans, type FundsDb, type ProvRow } from "../lib/funds/writeApply.ts";
 import { reapplyRules } from "../lib/funds/reapply.ts";
+import { parseOwnerFacts } from "../lib/funds/ownerFacts.ts";
 
 const E = (n: string, d = "") => process.env[n] ?? d;
+const parse2 = (t: string): string[][] => { const out: string[][] = []; let row: string[] = [], f = "", q = false; t = t.replace(/^﻿/, "");
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some(Boolean)) out.push(row); row = []; } else f += c; }
+  if (f || row.length) { row.push(f); if (row.some(Boolean)) out.push(row); } return out; };
 const parse = (t: string): Row[] => { const out: string[][] = []; let row: string[] = [], f = "", q = false; t = t.replace(/^﻿/, "");
   for (let i = 0; i < t.length; i++) { const c = t[i];
     if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
@@ -35,6 +39,13 @@ const list: ListInfo[] = inputs.flatMap((f) => parse(readFileSync(f, "utf8"))).m
 const types = new Map(list.filter((l) => l.type).map((l) => [l.name.toLowerCase(), l.type]));
 const layers: Layer[] = labels.map((label) => { const f = `cache/funds_runs/${label}/firms_report_dry.csv`; if (!existsSync(f)) { console.error(`missing ${f}`); process.exit(2); } return { label, rows: reapplyRules(parse(readFileSync(f, "utf8")), types).rows }; });   // the CURRENT rules on every layer, whenever its run was made
 
+// the owner's facts (docs/vc_funds/owner_facts.csv): loaded LAST, not re-judged by the rules; a row needs its page and its sentence
+const ownerFile = E("OWNER_FACTS", "docs/vc_funds/owner_facts.csv");
+if (E("OWNER_FACTS") !== "0" && existsSync(ownerFile)) {
+  const [oh, ...ob] = parse2(readFileSync(ownerFile, "utf8")); const { rows: orows, refused } = parseOwnerFacts(ob.map((r) => Object.fromEntries(oh.map((k, i) => [k, r[i] ?? ""]))));
+  if (orows.length) layers.push({ label: "owner_facts", rows: orows });
+  console.log(`owner facts: ${orows.length} used${refused.length ? `, ${refused.length} NOT USED (${refused.map((r) => `line ${r.line} ${r.firm}/${r.field}: ${r.why}`).join(" · ")})` : ""}`);
+}
 const { plans, totals } = planAll(list, layers);
 const dir = "cache/funds_runs/write_plan"; mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/plan.json`, JSON.stringify(plans, null, 1));

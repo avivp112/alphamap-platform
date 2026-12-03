@@ -72,5 +72,5 @@ export const UNKNOWN_SHARE_LIMIT = 0.3;
 export interface SeniorCount { value: number | "unknown"; n: number; senior: number; unknown: number }
 export function seniorCount(people: Array<{ seniority: Seniority }>): SeniorCount {
   const n = people.length, unknown = people.filter((p) => p.seniority === "unknown").length, senior = people.filter((p) => p.seniority === "senior_investor").length;
-  return { value: n === 0 || unknown / n > UNKNOWN_SHARE_LIMIT ? "unknown" : senior, n, senior, unknown };
+  return { value: n === 0 || senior === 0 || unknown / n > UNKNOWN_SHARE_LIMIT ? "unknown" : senior, n, senior, unknown };   // a firm with people and no senior investor found is "unknown", never 0 (owner, 2026-12-04)
 }

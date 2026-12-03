@@ -18,8 +18,8 @@ export interface FundsDb {
 export interface ApplyResult { firms_created: number; firms_updated: number; people: number; prov_inserted: number; prov_closed: number }
 
 /** What the approved reports decide (columns and provenance fields). A value that is no longer in the plan is CLEARED (the column emptied, its provenance row closed, never deleted): the database mirrors the approved reports, it does not keep a value that a rule has since rejected. */
-const MANAGED_COLUMNS: Record<string, unknown> = { hq_city: null, hq_country: null, offices: null, founded_year: null, origin_year: null, stage_band: null, check_size_text: null, aum_text: null, aum_as_of: null, accepts_pitches: null, pitch_url: null, description: null, thesis: null, stages: [], sectors: [], geographies: [] };
-const MANAGED_FIELDS = ["firm.headquarters", "firm.office", "firm.founded_year", "firm.origin_year", "firm.stage_band", "firm.stages", "firm.sectors", "firm.geographies", "firm.check_size", "firm.aum", "firm.accepts_pitches", "firm.general_contact", "firm.self_description", "firm.self_thesis", "firm.thesis_point", "firm.portfolio_listed", "firm.description"];
+const MANAGED_COLUMNS: Record<string, unknown> = { hq_city: null, hq_country: null, offices: null, founded_year: null, origin_year: null, stage_band: null, does_buyout: null, check_size_text: null, aum_text: null, aum_as_of: null, accepts_pitches: null, pitch_url: null, description: null, thesis: null, stages: [], sectors: [], geographies: [] };
+const MANAGED_FIELDS = ["firm.headquarters", "firm.office", "firm.founded_year", "firm.origin_year", "firm.stage_band", "firm.does_buyout", "firm.stages", "firm.sectors", "firm.geographies", "firm.check_size", "firm.aum", "firm.accepts_pitches", "firm.general_contact", "firm.self_description", "firm.self_thesis", "firm.thesis_point", "firm.portfolio_listed", "firm.description"];
 const key = (v: unknown) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x as object).sort()) : x));
 const isDate = (s: string | null) => !!s && /^\d{4}-\d{2}-\d{2}$/.test(s);
 

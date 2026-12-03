@@ -1,0 +1,5 @@
+firm,field,value,source_url,source_type,quote,note
+Battery Ventures,stages,Seed | Series A | Series B | Series C+ | Growth,,press_release,"all stages, ranging from seed and early to growth and buyout","owner 2026-12-04: Seed to Growth; fill in source_url (the press release)"
+Battery Ventures,does_buyout,true,,press_release,"all stages, ranging from seed and early to growth and buyout","owner 2026-12-04; fill in source_url"
+Maniv Mobility,sectors,Transportation | Energy,,press_release,"early-stage transportation and energy startups","owner 2026-12-04: Maniv III press release; fill in source_url"
+Maniv Mobility,stages,Seed | Series A,,press_release,"Seed and Series A","owner 2026-12-04: Maniv III press release; fill in source_url"

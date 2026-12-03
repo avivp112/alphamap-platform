@@ -15,7 +15,7 @@ export type Row = Record<string, string>;
 export interface Layer { label: string; rows: Row[] }
 
 export const GROUPS: Record<string, string[]> = {
-  identity: ["investor_type", "founded_year", "origin_year", "stage_band", "stages", "sectors", "geographies", "check_size", "aum", "accepts_pitches", "general_contact", "headquarters", "self_description", "self_thesis"],
+  identity: ["investor_type", "founded_year", "origin_year", "stage_band", "does_buyout", "stages", "sectors", "geographies", "check_size", "aum", "accepts_pitches", "general_contact", "headquarters", "self_description", "self_thesis"],
   people: ["partner"], offices: ["office"], thesis: ["thesis_point"], portfolio: ["portfolio"],
 };
 const groupOf = (field: string): string | undefined => Object.keys(GROUPS).find((g) => GROUPS[g].includes(field));
@@ -97,6 +97,7 @@ export function planFirm(info: ListInfo, merged: { rows: Row[]; from: Record<str
   }
   const oy = one("origin_year"); if (oy) { columns.origin_year = Number(oy.value); prov.push(provOf(name, oy, "firm.origin_year", Number(oy.value))); }
   const sb = one("stage_band"); if (sb) { columns.stage_band = sb.value; prov.push(provOf(name, sb, "firm.stage_band", sb.value)); }
+  const bo = one("does_buyout"); if (bo) { columns.does_buyout = /^(true|yes|1)$/i.test(bo.value.trim()); prov.push(provOf(name, bo, "firm.does_buyout", columns.does_buyout)); }
   const cs = one("check_size"); if (cs) { columns.check_size_text = cs.value; prov.push(provOf(name, cs, "firm.check_size", cs.value)); }
   const aum = one("aum"); if (aum) { const e = kv(aum.extra); columns.aum_text = aum.value; if (e.as_of) columns.aum_as_of = e.as_of; else gaps.push("aum without a source date: kept as written, date empty"); prov.push(provOf(name, aum, "firm.aum", aum.value)); }
   const pitch = one("accepts_pitches"); if (pitch) { columns.accepts_pitches = true; columns.pitch_url = pitch.value; prov.push(provOf(name, pitch, "firm.accepts_pitches", pitch.value)); }
